@@ -1,0 +1,56 @@
+{
+  "name": "default-single-channel",
+  "description": "Five forearm gestures. One gesture alone = a UI command (after a short pause). Two gestures in a row = a word or an app action.",
+  "gestures": ["fist", "flex", "extend", "pinch", "double"],
+  "confirm_gesture": "fist",
+  "cancel_gesture": "pinch",
+  "direct": {
+    "fist": "select",
+    "flex": "next",
+    "extend": "prev",
+    "pinch": "back",
+    "double": "home"
+  },
+  "codebook": {
+    "fist flex": "yes",
+    "fist extend": "no",
+    "fist double": "ok",
+    "flex flex": "time",
+    "flex extend": "timer",
+    "flex double": "music",
+    "extend flex": "call",
+    "extend extend": "text",
+    "extend double": "help",
+    "double flex": "mute",
+    "double extend": "dismiss",
+    "double double": "emergency",
+    "pinch flex": "later",
+    "pinch extend": "busy"
+  },
+  "commands": {
+    "select":    {"kind": "ui",   "desc": "Tap / confirm the focused item",      "ferrum": {"action": "ui.select"}},
+    "next":      {"kind": "ui",   "desc": "Move focus to the next item",         "ferrum": {"action": "ui.next"}},
+    "prev":      {"kind": "ui",   "desc": "Move focus to the previous item",     "ferrum": {"action": "ui.prev"}},
+    "back":      {"kind": "ui",   "desc": "Go back one screen",                  "ferrum": {"action": "ui.back"}},
+    "home":      {"kind": "ui",   "desc": "Return to the watch face",            "ferrum": {"action": "ui.home"}},
+    "yes":       {"kind": "text", "desc": "Reply 'Yes'",                         "ferrum": {"action": "text.reply", "args": {"text": "Yes"}}},
+    "no":        {"kind": "text", "desc": "Reply 'No'",                          "ferrum": {"action": "text.reply", "args": {"text": "No"}}},
+    "ok":        {"kind": "text", "desc": "Reply 'OK'",                          "ferrum": {"action": "text.reply", "args": {"text": "OK"}}},
+    "later":     {"kind": "text", "desc": "Reply 'Can't talk now, later'",       "ferrum": {"action": "text.reply", "args": {"text": "Can't talk now, I'll get back to you later"}}},
+    "busy":      {"kind": "text", "desc": "Reply 'In a meeting'",                "ferrum": {"action": "text.reply", "args": {"text": "In a meeting, will call you back"}}},
+    "time":      {"kind": "app",  "desc": "Show the time / clock app",           "ferrum": {"action": "app.open", "args": {"app": "clock"}}},
+    "timer":     {"kind": "app",  "desc": "Start a 5 minute timer",              "ferrum": {"action": "timer.start", "args": {"seconds": 300}}},
+    "music":     {"kind": "app",  "desc": "Open music / play-pause",             "ferrum": {"action": "media.play_pause"}},
+    "mute":      {"kind": "app",  "desc": "Mute notifications / silence a call", "ferrum": {"action": "audio.mute"}},
+    "call":      {"kind": "app",  "desc": "Call favourite contact #1",           "ferrum": {"action": "call.start", "args": {"contact": "favorite_1"}}},
+    "text":      {"kind": "app",  "desc": "Open messages",                       "ferrum": {"action": "app.open", "args": {"app": "messages"}}},
+    "help":      {"kind": "app",  "desc": "Show the gesture cheat-sheet",        "ferrum": {"action": "display.show", "args": {"text": "fist=select flex=next extend=prev pinch=back double=home"}}},
+    "dismiss":   {"kind": "ui",   "desc": "Dismiss the current notification",    "ferrum": {"action": "notification.dismiss"}},
+    "emergency": {"kind": "critical", "desc": "Trigger SOS", "always_confirm": true, "ferrum": {"action": "sos.trigger"}}
+  },
+  "priors": {
+    "screen:notification": {"dismiss": 1.6, "yes": 1.3, "no": 1.3, "later": 1.3, "select": 1.2},
+    "screen:call":         {"yes": 1.5, "no": 1.5, "busy": 1.4, "mute": 1.3, "later": 1.2},
+    "screen:home":         {"time": 1.1, "music": 1.1, "timer": 1.1}
+  }
+}

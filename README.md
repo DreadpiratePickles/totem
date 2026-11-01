@@ -102,6 +102,8 @@ adaptive personalization.
 | [`docs/neuromotor-build-roadmap.md`](docs/neuromotor-build-roadmap.md) | Every route to test and build the neuromotor interface |
 | [`docs/route0-mac-setup.md`](docs/route0-mac-setup.md) | Exact steps to run Meta's models on an Apple Silicon Mac |
 | [`docs/learn-semg.md`](docs/learn-semg.md) | sEMG primer: the pipeline, running your own research, and the watch bridge |
+| [`docs/rm-chassis-feasibility.md`](docs/rm-chassis-feasibility.md) | Can the full sensor spec fit the tonneau? Area/height/power budget (`tools/watch_budget.py`), additional components, staged plan |
+| [`think2watch/`](think2watch/README.md) | Software: sEMG → gesture → word/command → watch pipeline with a System-1/System-2 decision engine, Ferrum command bridge, UNO Q and Arduino firmware, 32 tests |
 
 ---
 
