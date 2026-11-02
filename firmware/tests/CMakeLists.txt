@@ -21,6 +21,7 @@ add_executable(totem_tests
     mesh/test_contact_card.cpp
     mesh/test_sim_mesh_adapter.cpp
     armory/test_sim_scan_source.cpp
+    armory/test_signature_db.cpp
 )
 target_link_libraries(totem_tests PRIVATE totem_core GTest::gtest_main)
 gtest_discover_tests(totem_tests)
