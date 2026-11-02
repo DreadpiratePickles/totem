@@ -108,6 +108,17 @@ TEST(ArmoryService, HapticThrottledPerAddr) {
     EXPECT_EQ(r.board.h.count, 1);
 }
 
+// BleSurvey logs every nearby device; it must NOT buzz, or a crowded area is a haptic storm.
+TEST(ArmoryService, BleSurveyDetectionDoesNotBuzz) {
+    Rig r;
+    r.svc.enable(Submode::BleSurvey);
+    constexpr Mac kUnknown{0xAA, 0xAA, 0xAA, 0x11, 0x22, 0x33};  // matches no seed signature
+    r.bleAdv(kUnknown, -50, 0);
+    r.svc.tick(0);
+    ASSERT_FALSE(r.detections.empty());  // the survey still logs it
+    EXPECT_EQ(r.board.h.count, 0);       // but stays silent
+}
+
 TEST(ArmoryService, EnableAllRoutesBothBands) {
     Rig r;
     r.svc.enableAll();

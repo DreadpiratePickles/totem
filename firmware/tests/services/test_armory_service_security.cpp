@@ -202,6 +202,7 @@ TEST(ArmorySec, GarbageArgsAreRejectedSafely) {
     EXPECT_EQ(r.local("armory.watchlist.add", Value(Value::Map{{"uuid", Value(int64_t{70000})}})).code, bad);
     EXPECT_EQ(r.local("armory.watchlist.add", Value(Value::Map{{"companyId", Value(int64_t{-5})}})).code, bad);
     EXPECT_EQ(r.local("armory.watchlist.add", Value(Value::Map{{"name", Value(int64_t{1})}})).code, bad);
+    EXPECT_EQ(r.local("armory.watchlist.add", Value(Value::Map{{"name", Value(std::string(""))}})).code, bad);  // empty name = dead entry
     EXPECT_EQ(r.local("armory.watchlist.add", Value(Value::Map{{"tag", Value(std::string("t"))}})).code, bad);
     EXPECT_EQ(r.wl.size(), 0u);
     for (auto m : kAllModes) EXPECT_FALSE(r.svc.enabled(m));

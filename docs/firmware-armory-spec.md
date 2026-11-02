@@ -246,7 +246,7 @@ route each observation to every **enabled** submode whose `bands()` includes the
   `closeness` rises (Foxhunter/Sentinel); Sentinel uses a **distinct** effect id from Foxhunter.
 
 ### Event payloads (`ferrum::Value::Map`; ints are `int64`, Mac as a 6-byte byte-string)
-- `armory.detection` → `{band:int, addr:Bytes[6], rssi:int, label:str, submode:int, hits:int}`
+- `armory.detection` → `{band:int, addr:Bytes[6], rssi:int, label:str, submode:int, hits:int, category:int}`
 - `armory.proximity` → `{addr:Bytes[6], rssi:int, closeness:int, submode:int}`
 - `armory.submode`   → `{submode:int, enabled:bool}` (emitted on every toggle)
 

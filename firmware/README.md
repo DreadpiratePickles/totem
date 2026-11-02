@@ -61,8 +61,8 @@ active, so allow a moment (dwell time) for the Wi-Fi `f` frame to show up.
 
 ### Mesh conversation list
 
-`t` toggles the mesh screen (an opaque layer over the watch face). It renders
-`MeshScreenModel`, which folds the `mesh.contact` / `mesh.message` bus events published by
+`t` cycles to the mesh screen (watch face -> mesh -> Armory -> face; an opaque layer over the
+watch face). It renders `MeshScreenModel`, which folds the `mesh.contact` / `mesh.message` bus events published by
 `MeshService` into one row per peer (name, last message body, unread count, verified flag).
 
 - `i` encodes a real wire `Frame` and drops it into the sim radio; on the next

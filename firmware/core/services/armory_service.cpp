@@ -110,7 +110,9 @@ void ArmoryService::start(ServiceContext& ctx) {
             e.mac = mac;
         }
         if (const ferrum::Value* n = cmd.args.get("name")) {
-            if (!n->is<std::string>()) return ferrum::CommandResult{kBadArgs, {}};
+            // Reject an empty name: nameHits() never matches "", so it would add a dead entry.
+            if (!n->is<std::string>() || n->as<std::string>().empty())
+                return ferrum::CommandResult{kBadArgs, {}};
             e.name = n->as<std::string>();
         }
         if (cmd.args.get("uuid")) {
@@ -207,8 +209,13 @@ void ArmoryService::onDetection(const armory::Detection& d) {
                                   {"submode", ferrum::Value(static_cast<int64_t>(d.source))},
                                   {"hits", ferrum::Value(static_cast<int64_t>(d.hits))},
                                   {"category", ferrum::Value(static_cast<int64_t>(d.category))}});
-    if (buzzed_.size() >= kMaxBuzzedAddrs) buzzed_.clear();
-    if (buzzed_.insert(d.addr).second && haptics_) haptics_->buzz(kHapticDetect);
+    // BleSurvey logs *every* nearby device, so a confirm buzz per new survey row would be a
+    // haptic storm in any crowded area. Buzz only for targeted detections (watchlist / signature /
+    // Flock / drone / Sentinel), never for the passive survey feed.
+    if (d.source != Submode::BleSurvey) {
+        if (buzzed_.size() >= kMaxBuzzedAddrs) buzzed_.clear();
+        if (buzzed_.insert(d.addr).second && haptics_) haptics_->buzz(kHapticDetect);
+    }
 }
 
 void ArmoryService::onProximity(const armory::Proximity& p) {
