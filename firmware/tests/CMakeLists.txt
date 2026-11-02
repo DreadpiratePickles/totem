@@ -8,6 +8,7 @@ add_executable(totem_tests
     hal/test_sim_board.cpp
     services/test_container.cpp
     services/test_power_service.cpp
+    services/test_input_service.cpp
 )
 target_link_libraries(totem_tests PRIVATE totem_core GTest::gtest_main)
 gtest_discover_tests(totem_tests)
