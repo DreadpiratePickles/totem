@@ -30,7 +30,7 @@ Keybindings:
 | `2` | Switch to the **Expedition** power profile |
 | `3` | Switch to the **Sentinel** power profile |
 | `4` | Switch to the **Sleep** power profile |
-| `t` | Cycle the visible screen: watch face -> **mesh** list -> **Armory** -> **Wellness** -> watch face |
+| `t` | Cycle the visible screen: watch face -> **mesh** list -> **Armory** -> **Wellness** -> **Security** -> watch face |
 | `i` | Inject an inbound mesh text message from the demo peer "Ada" |
 | `n` | Simulate an NFC tap of the demo peer's contact card (verifies it → brass) |
 | `s` | Armory: toggle one submode (tile turns brass when on), then advance to the next of the six (Watchlist, Foxhunter, FlockWatch, DroneWatch, BleSurvey, Sentinel) |
@@ -43,6 +43,11 @@ Keybindings:
 | `r` | Wellness: heat burst (rising HR under load; core-temp estimate + PSI climb) |
 | `g` | Wellness: trigger a fall (free-fall dip then impact; red fall banner) |
 | `c` | Wellness: dismiss the fall banner |
+| `w` | Security: toggle wrist present/absent (Unlocked / Locked; a lock disarms any pending challenge) |
+| `k` | Security: request the demo T3 action `demo.export` (arms a challenge; needs Unlocked) |
+| `y` | Security: the crown-hold -- confirm the armed challenge as `Source::Local` (runs the action) |
+| `z` | Security: `config.seal` -- one-way config seal (no software unseal) |
+| `m` | Security: append a record to the sealed log (bumps the sealed count) |
 | `Esc` or `Q`, or close the window | Quit |
 
 Pressing `1`–`4` calls `PowerService::setProfile(...)`, which publishes `power.profile`;
@@ -79,6 +84,22 @@ warm-up takes well under a second of wall time) and `WellnessService::tick` is d
 same clock. Press `h` first to warm the baseline (readiness needs ~20 resting ticks); `l`
 warms automatically if you have not. Wellness is sense-only: nothing here transmits or exports.
 
+### Security screen
+
+`t` (four times from the face) shows the Security screen: a padlock glyph with the trust state
+(brass **UNLOCKED**, warn-red **LOCKED**), an **armed-challenge card** (live countdown plus
+"HOLD CROWN TO CONFIRM" over the **named action**, so the crown-hold always confirms a visible,
+specific action), a **CONFIG SEALED** indicator, the **sealed record** count and the last result
+(brass `committed:`, red `rejected:`). It renders `SecurityScreenModel`, which folds the
+`security.trust` / `.challenge` / `.committed` / `.rejected` / `.config` / `.sealed` bus events
+published by `SecurityService` into one `SecurityView`.
+
+`SecurityService` is registered with the container and ticked every frame (`tick(now)` expires an
+armed challenge past its 10 s window). Demo flow: `w` (put the watch on -> UNLOCKED), `k` (arm
+`demo.export`; the card appears), `y` (crown-hold: the action runs once, printed on stdout, and the
+card clears). Pressing `k` while Locked, or `y` after the window expires, shows a `rejected:` result instead;
+`w` mid-challenge re-locks and silently disarms the card. `z` seals the config and `m` appends sealed-log records.
+
 ### Mesh conversation list
 
 `t` cycles to the mesh screen (watch face -> mesh -> Armory -> face; an opaque layer over the
@@ -106,8 +127,8 @@ without opening a window.
   paths are rooted at `firmware/` (`#include "core/bus/bus.hpp"`). **Has no LVGL
   dependency**, so the test target links without a display.
 - `totem_ui`: static library with the LVGL rendering (`core/ui/shell_lvgl.cpp`,
-  `core/ui/mesh_screen_lvgl.cpp`, `core/ui/armory_screen_lvgl.cpp`, `core/ui/wellness_screen_lvgl.cpp`). This is the **only** target that links `lvgl::lvgl`. The
-  LVGL-free presentation models (`watch_face`, `mesh_screen_model`, `armory_screen_model`, `wellness_screen_model`) live in `totem_core`.
+  `core/ui/mesh_screen_lvgl.cpp`, `core/ui/armory_screen_lvgl.cpp`, `core/ui/wellness_screen_lvgl.cpp`, `core/ui/security_screen_lvgl.cpp`). This is the **only** target that links `lvgl::lvgl`. The
+  LVGL-free presentation models (`watch_face`, `mesh_screen_model`, `armory_screen_model`, `wellness_screen_model`, `security_screen_model`) live in `totem_core`.
 - `totem_sim`: host executable (`app/main_sim.cpp`), links `totem_ui` (→ `totem_core` +
   LVGL) and SDL2.
 - `totem_tests`: GoogleTest binary (`tests/`), links `totem_core` only (no LVGL, no

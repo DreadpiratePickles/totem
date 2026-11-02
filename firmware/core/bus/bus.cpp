@@ -47,8 +47,15 @@ CommandResult Bus::dispatch(const Command& cmd) {
     // registered. A caller can never lower the requirement by underclaiming.
     const Tier effective = std::max(cmd.tier, it->second.required);
 
-    // T3 never auto-executes: answer with a challenge before the handler can run.
-    if (effective == Tier::T3) return {202, std::monostate{}};
+    // T3 never auto-executes: answer with a challenge before the handler can run, unless
+    // the command was physically confirmed (Source::Confirmed), which falls through.
+    if (effective == Tier::T3) {
+        if (cmd.source == Source::Confirmed) {
+            // physically confirmed: fall through to run the handler below
+        } else {
+            return {202, std::monostate{}};  // challenge required (Local/External)
+        }
+    }
 
     // Externally-sourced commands can never run a privileged (>= T2) action.
     if (cmd.source == Source::External && effective >= Tier::T2) return {403, std::monostate{}};

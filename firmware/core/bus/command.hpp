@@ -17,7 +17,9 @@ enum class Tier { T0, T1, T2, T3 };
 
 // Where a command came from. External = received over a link (e.g. mesh frame) and is
 // the least trusted; it can never run a >= T2 action (see Bus::dispatch).
-enum class Source { Local, External };
+// Confirmed = a Tier-3 action physically confirmed via the crown-hold latch; only the
+// SecurityService mints it, never a transport. Appended last so Local/External keep 0/1.
+enum class Source : uint8_t { Local, External, Confirmed };
 
 struct Command {
     std::string action;
@@ -29,7 +31,7 @@ struct Command {
 
 // Result codes.
 //   0   ok
-//   202 challenge required (T3: needs a physical confirmation that does not exist yet)
+//   202 challenge required (T3 from a non-Confirmed source: needs a physical confirmation)
 //   403 refused: externally-sourced command for a privileged (>= T2) action
 //   404 unknown action
 //   429 rate-limited (defined, unused in Phase 0)

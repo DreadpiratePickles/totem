@@ -5,6 +5,7 @@ add_executable(totem_tests
     bus/test_value.cpp
     bus/test_bus_events.cpp
     bus/test_bus_commands.cpp
+    bus/test_bus_confirmed.cpp
     hal/test_sim_board.cpp
     services/test_container.cpp
     services/test_power_service.cpp
@@ -14,12 +15,15 @@ add_executable(totem_tests
     services/test_mesh_service_trust.cpp
     services/test_armory_service.cpp
     services/test_armory_service_security.cpp
+    services/test_security_service.cpp
+    services/test_security_latch.cpp
     services/test_wellness_service.cpp
     services/test_wellness_service_privacy.cpp
     ui/test_watch_face.cpp
     ui/test_mesh_screen_model.cpp
     ui/test_armory_screen_model.cpp
     ui/test_wellness_screen_model.cpp
+    ui/test_security_screen_model.cpp
     mesh/test_identity.cpp
     mesh/test_contact_store.cpp
     mesh/test_conversation_store.cpp
@@ -44,6 +48,10 @@ add_executable(totem_tests
     wellness/test_thermal_strain.cpp
     wellness/test_readiness.cpp
     wellness/test_fall_gait.cpp
+    security/test_trust_machine.cpp
+    security/test_confirmation.cpp
+    security/test_config_lock.cpp
+    security/test_sealed_log.cpp
 )
 target_link_libraries(totem_tests PRIVATE totem_core GTest::gtest_main)
 gtest_discover_tests(totem_tests)

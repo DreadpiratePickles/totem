@@ -1,0 +1,185 @@
+#include "core/services/security_service.hpp"
+
+#include <utility>
+
+namespace totem {
+
+namespace {
+
+// Fixed sim owner public key. NOT a real key; the real owner key is provisioned in the
+// hardware/crypto phase. Only the public half ever exists on-device.
+std::vector<uint8_t> simOwnerPubKey() {
+    std::vector<uint8_t> k(SecurityService::kOwnerPubKeyLen);
+    for (size_t i = 0; i < k.size(); ++i) k[i] = static_cast<uint8_t>(0xA0 + i);
+    return k;
+}
+
+// Defensive decoders: false on a missing key or wrong type.
+bool decodeBool(const ferrum::Value& args, const char* key, bool& out) {
+    const ferrum::Value* v = args.get(key);
+    if (!v || !v->is<bool>()) return false;
+    out = v->as<bool>();
+    return true;
+}
+
+}  // namespace
+
+SecurityService::SecurityService() : log_(sealer_, simOwnerPubKey()) {}
+
+void SecurityService::start(ServiceContext& ctx) {
+    bus_ = &ctx.bus;
+    clock_ = &ctx.board.clock();
+
+    // Wrist presence is an ordinary liveness signal: T1. Emits security.trust only on a
+    // transition; a lock transition has already zeroized the session key inside the machine.
+    // Local-only: on-wrist is a local PPG/EDA sensor signal, so an External (or Confirmed)
+    // source must never be able to flip trust.
+    bus_->registerHandler("security.wrist", ferrum::Tier::T1, [this](const ferrum::Command& cmd) {
+        if (cmd.source != ferrum::Source::Local) return ferrum::CommandResult{kRejected, {}};
+        bool present = false;
+        if (!decodeBool(cmd.args, "present", present)) return ferrum::CommandResult{kBadArgs, {}};
+        const security::Trust before = trust_.state();
+        trust_.onWrist(present, clock_ ? clock_->now_ms() : 0);
+        const security::Trust after = trust_.state();
+        // A challenge armed while Unlocked must not survive a re-lock.
+        if (after == security::Trust::Locked) broker_.clear();
+        if (after != before)
+            publish_("security.trust",
+                     {{"state", ferrum::Value(static_cast<int64_t>(after == security::Trust::Unlocked ? 1 : 0))}});
+        return ferrum::CommandResult{0, {}};
+    });
+
+    // Append-only; the device keeps only the sealed bytes. T1.
+    bus_->registerHandler("security.seal_log", ferrum::Tier::T1, [this](const ferrum::Command& cmd) {
+        const ferrum::Value* v = cmd.args.get("data");
+        if (!v || !v->is<ferrum::Value::Bytes>()) return ferrum::CommandResult{kBadArgs, {}};
+        const auto& bytes = v->as<ferrum::Value::Bytes>();
+        if (bytes.size() > kMaxLogRecord) return ferrum::CommandResult{kBadArgs, {}};
+        log_.append(bytes);
+        publish_("security.sealed", {{"count", ferrum::Value(static_cast<int64_t>(log_.count()))}});
+        return ferrum::CommandResult{0, {}};
+    });
+
+    // One-way config seal. T2: the bus refuses Source::External (403) before this runs.
+    bus_->registerHandler("config.seal", ferrum::Tier::T2, [this](const ferrum::Command&) {
+        cfg_.seal();
+        publish_("security.config", {{"locked", ferrum::Value(true)}});
+        return ferrum::CommandResult{0, {}};
+    });
+
+    // ---- Crown-hold latch -------------------------------------------------------------------
+
+    // Arm a T3 action. T1: arming is harmless, nothing runs until a Local confirm.
+    bus_->registerHandler("security.request", ferrum::Tier::T1, [this](const ferrum::Command& cmd) {
+        // Arming the latch is a local, on-wrist action. An External caller must not be able to
+        // arm or displace a challenge (DoS / confused-deputy) even though it could never confirm.
+        if (cmd.source != ferrum::Source::Local) return ferrum::CommandResult{kRejected, {}};
+        const ferrum::Value* a = cmd.args.get("action");
+        if (!a || !a->is<std::string>() || a->as<std::string>().empty())
+            return ferrum::CommandResult{kBadArgs, {}};
+        ferrum::Value actionArgs{ferrum::Value::Map{}};
+        if (const ferrum::Value* av = cmd.args.get("args")) {
+            if (!av->is<ferrum::Value::Map>()) return ferrum::CommandResult{kBadArgs, {}};
+            actionArgs = *av;
+        }
+        const std::string action = a->as<std::string>();
+        const uint64_t now = clock_ ? clock_->now_ms() : 0;
+        const auto token = broker_.request(action, actionArgs, trust_.state(), now);
+        if (!token) {
+            reject_(static_cast<int>(security::ConfirmResult::Locked));
+            return ferrum::CommandResult{kRejected, {}};
+        }
+        hasExpired_ = false;  // a fresh challenge supersedes any remembered expiry
+        publish_("security.challenge",
+                 {{"token", ferrum::Value(static_cast<int64_t>(*token))},
+                  {"action", ferrum::Value(action)},
+                  {"ttlMs", ferrum::Value(static_cast<int64_t>(broker_.remainingMs(now)))}});
+        return ferrum::CommandResult{0, {}};
+    });
+
+    // The crown-hold. Local-only: Source::Local is the ONLY thing that makes this "physical".
+    bus_->registerHandler("security.confirm", ferrum::Tier::T1, [this](const ferrum::Command& cmd) {
+        // Gate 1: source. Nothing but Local reaches broker_.confirm; the physical flag is derived
+        // from this, NEVER from cmd.args.
+        if (cmd.source != ferrum::Source::Local) {
+            reject_(static_cast<int>(security::ConfirmResult::NotPhysical));
+            return ferrum::CommandResult{kRejected, {}};
+        }
+        const ferrum::Value* t = cmd.args.get("token");
+        if (!t || !t->is<int64_t>()) return ferrum::CommandResult{kBadArgs, {}};
+        const int64_t tok = t->as<int64_t>();
+        if (tok < 0 || tok > 0xFFFFFFFFLL) return ferrum::CommandResult{kBadArgs, {}};
+        // Gate 2: re-check trust. The broker's confirm() takes no trust input, so a watch removed
+        // between request and confirm must be stopped here.
+        if (trust_.state() != security::Trust::Unlocked) {
+            broker_.clear();
+            reject_(static_cast<int>(security::ConfirmResult::Locked));
+            return ferrum::CommandResult{kRejected, {}};
+        }
+        const uint32_t token = static_cast<uint32_t>(tok);
+        const uint64_t now = clock_ ? clock_->now_ms() : 0;
+        // A token that tick() already expired reports Expired rather than NotArmed.
+        if (!broker_.armed() && hasExpired_ && token == expiredToken_) {
+            reject_(static_cast<int>(security::ConfirmResult::Expired));
+            return ferrum::CommandResult{kRejected, {}};
+        }
+        const security::ConfirmResult r = broker_.confirm(token, /*isLocalPhysical=*/true, now);
+        // Re-dispatch ONLY on Committed; never on pending() alone.
+        if (r != security::ConfirmResult::Committed) {
+            reject_(static_cast<int>(r));
+            return ferrum::CommandResult{kRejected, {}};
+        }
+        // Snapshot the challenge, then clear() IMMEDIATELY (double-commit guard): the broker is
+        // disarmed before any action code runs, so even a re-entrant confirm cannot commit twice.
+        const security::Challenge committed = *broker_.pending();
+        broker_.clear();
+        return confirmCommitted_(committed);
+    });
+
+    bus_->registerHandler("security.cancel", ferrum::Tier::T1, [this](const ferrum::Command&) {
+        broker_.clear();
+        return ferrum::CommandResult{0, {}};
+    });
+
+    // T3: a direct dispatch gets 202 from the bus; only the Confirmed re-dispatch reaches here.
+    // Models the physical boot-time crown-hold that clears the OUI-Spy config seal.
+    bus_->registerHandler("config.clear", ferrum::Tier::T3, [this](const ferrum::Command&) {
+        cfg_.clearAtBoot(true);
+        publish_("security.config", {{"locked", ferrum::Value(cfg_.locked())}});
+        return ferrum::CommandResult{0, {}};
+    });
+}
+
+// SOLE Source::Confirmed mint site. Reached only from the security.confirm handler, after a
+// Source::Local confirm, an Unlocked re-check, and broker_.confirm()==Committed.
+ferrum::CommandResult SecurityService::confirmCommitted_(const security::Challenge& c) {
+    const ferrum::CommandResult res = bus_->dispatch(
+        ferrum::Command{c.action, c.args, ferrum::Tier::T3, nonce_++, ferrum::Source::Confirmed});
+    if (res.code != 0) {
+        reject_(kReasonDispatchFailed);
+        return res;
+    }
+    publish_("security.committed", {{"action", ferrum::Value(c.action)}});
+    return res;
+}
+
+void SecurityService::tick(uint64_t now_ms) {
+    const bool wasArmed = broker_.armed();
+    const uint32_t tok = wasArmed ? broker_.pending()->token : 0;
+    broker_.tick(now_ms);
+    if (wasArmed && !broker_.armed()) {
+        hasExpired_ = true;
+        expiredToken_ = tok;
+        reject_(static_cast<int>(security::ConfirmResult::Expired));
+    }
+}
+
+void SecurityService::reject_(int reason) {
+    publish_("security.rejected", {{"reason", ferrum::Value(static_cast<int64_t>(reason))}});
+}
+
+void SecurityService::publish_(const char* topic, ferrum::Value::Map data) {
+    if (bus_) bus_->publish(ferrum::Event{topic, ferrum::Value(std::move(data))});
+}
+
+}  // namespace totem

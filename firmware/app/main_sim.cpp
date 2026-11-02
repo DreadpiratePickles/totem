@@ -37,12 +37,15 @@
 #include "core/services/input_service.hpp"
 #include "core/services/mesh_service.hpp"
 #include "core/services/power_service.hpp"
+#include "core/services/security_service.hpp"
 #include "core/services/service.hpp"
 #include "core/services/wellness_service.hpp"
 #include "core/ui/armory_screen_lvgl.hpp"
 #include "core/ui/armory_screen_model.hpp"
 #include "core/ui/mesh_screen_lvgl.hpp"
 #include "core/ui/mesh_screen_model.hpp"
+#include "core/ui/security_screen_lvgl.hpp"
+#include "core/ui/security_screen_model.hpp"
 #include "core/ui/shell_lvgl.hpp"
 #include "core/ui/watch_face.hpp"
 #include "core/ui/wellness_screen_lvgl.hpp"
@@ -142,13 +145,29 @@ int main(int /*argc*/, char** /*argv*/) {
     auto wellnessSvcOwned = std::make_unique<totem::WellnessService>(wellnessSensor);
     totem::WellnessService* wellnessSvc = wellnessSvcOwned.get();
 
+    // --- Security wiring ------------------------------------------------------------
+    // The Security-Vault service: wrist trust, the crown-hold challenge/confirm latch, the
+    // one-way config seal and the sealed log. Ticked every frame below (tick expires an armed
+    // challenge past its window).
+    auto securitySvcOwned = std::make_unique<totem::SecurityService>();
+    totem::SecurityService* securitySvc = securitySvcOwned.get();
+
     totem::ServiceContainer services;
     services.add(std::move(power));
     services.add(std::move(input));
     services.add(std::move(meshSvc));
     services.add(std::move(armorySvcOwned));
     services.add(std::move(wellnessSvcOwned));
+    services.add(std::move(securitySvcOwned));
     services.startAll(ctx);
+
+    // A demo T3 action for the latch. Direct dispatch of a T3 gets 202 from the bus; it only
+    // runs via the security.request -> Local security.confirm -> Source::Confirmed re-dispatch.
+    bus.registerHandler("demo.export", ferrum::Tier::T3, [](const ferrum::Command& c) {
+        std::printf("[security] demo.export EXECUTED (source=%s)\n",
+                    c.source == ferrum::Source::Confirmed ? "Confirmed" : "other");
+        return ferrum::CommandResult{0, {}};
+    });
 
     totem::ui::WatchFace face;
     bus.subscribe("time.tick", [&](const ferrum::Event& e) { face.onEvent(e); });
@@ -173,6 +192,23 @@ int main(int /*argc*/, char** /*argv*/) {
     for (const char* topic : {"wellness.vitals", "wellness.readiness", "wellness.illness",
                               "wellness.strain", "wellness.fall"})
         bus.subscribe(topic, [&](const ferrum::Event& e) { wellnessModel.onEvent(e); });
+
+    // The Security screen folds the six security.* topics into one SecurityView.
+    totem::ui::SecurityScreenModel securityModel;
+    for (const char* topic : {"security.trust", "security.challenge", "security.committed",
+                              "security.rejected", "security.config", "security.sealed"})
+        bus.subscribe(topic, [&](const ferrum::Event& e) { securityModel.onEvent(e); });
+
+    // Dispatch a security command as a Source::Local sender (the sim's keys stand in for the
+    // wrist sensor / physical crown-hold, the only things that are legitimately Local).
+    uint32_t securityNonce = 1;
+    auto secDispatch = [&](const char* action, ferrum::Value::Map args,
+                           ferrum::Tier tier = ferrum::Tier::T1) {
+        return bus.dispatch(ferrum::Command{action, ferrum::Value(std::move(args)), tier,
+                                            securityNonce++, ferrum::Source::Local});
+    };
+    bool wristOn = false;           // 'w' toggles; starts off-wrist (Locked)
+    uint32_t sealRecordSeq = 0;     // 'm' appends a distinct record each press
 
     // Crown rotation -> vertical scroll of the face.
     int scrollY = 0;
@@ -207,12 +243,15 @@ int main(int /*argc*/, char** /*argv*/) {
     totem::ui::ArmoryScreenLvgl armoryScreen;
     // The Wellness screen is a fourth opaque layer; 't' cycles face -> mesh -> armory -> wellness.
     totem::ui::WellnessScreenLvgl wellnessScreen;
-    enum class Screen { Face, Mesh, Armory, Wellness };
+    // The Security screen is a fifth opaque layer; 't' cycles ... -> wellness -> security -> face.
+    totem::ui::SecurityScreenLvgl securityScreen;
+    enum class Screen { Face, Mesh, Armory, Wellness, Security };
     Screen screen = Screen::Face;
     auto applyScreen = [&] {
         meshScreen.setVisible(screen == Screen::Mesh);
         armoryScreen.setVisible(screen == Screen::Armory);
         wellnessScreen.setVisible(screen == Screen::Wellness);
+        securityScreen.setVisible(screen == Screen::Security);
     };
     // Cursor for the 's' key: which submode it toggles next (advances after each press).
     size_t submodeCursor = 0;
@@ -247,13 +286,44 @@ int main(int /*argc*/, char** /*argv*/) {
                         case SDLK_3: powerPtr->setProfile(totem::Profile::Sentinel); publishPower(); break;
                         case SDLK_4: powerPtr->setProfile(totem::Profile::Sleep); publishPower(); break;
                         case SDLK_t:
-                            // Cycle the visible screen: face -> mesh -> armory -> wellness -> face.
-                            screen = screen == Screen::Face     ? Screen::Mesh
-                                     : screen == Screen::Mesh   ? Screen::Armory
-                                     : screen == Screen::Armory ? Screen::Wellness
-                                                                : Screen::Face;
+                            // Cycle the visible screen:
+                            // face -> mesh -> armory -> wellness -> security -> face.
+                            screen = screen == Screen::Face       ? Screen::Mesh
+                                     : screen == Screen::Mesh     ? Screen::Armory
+                                     : screen == Screen::Armory   ? Screen::Wellness
+                                     : screen == Screen::Wellness ? Screen::Security
+                                                                  : Screen::Face;
                             applyScreen();
                             break;
+                        // Security demo keys.
+                        case SDLK_w:
+                            // Toggle wrist present/absent: Unlocked <-> Locked (a lock also
+                            // disarms any pending challenge).
+                            wristOn = !wristOn;
+                            secDispatch("security.wrist", {{"present", ferrum::Value(wristOn)}});
+                            break;
+                        case SDLK_k:
+                            // Arm a T3 action. Needs the watch Unlocked ('w' first); otherwise the
+                            // service answers with a Locked rejection.
+                            secDispatch("security.request", {{"action", ferrum::Value(std::string("demo.export"))}});
+                            break;
+                        case SDLK_y:
+                            // The crown-hold: confirm the armed challenge as Source::Local.
+                            if (securityModel.view().challengeArmed)
+                                secDispatch("security.confirm",
+                                            {{"token", ferrum::Value(securityModel.view().challengeToken)}});
+                            break;
+                        case SDLK_z:
+                            // One-way config seal (T2; no software unseal).
+                            secDispatch("config.seal", {}, ferrum::Tier::T2);
+                            break;
+                        case SDLK_m: {
+                            // Append a record to the sealed log.
+                            const std::string rec = "demo-record-" + std::to_string(sealRecordSeq++);
+                            secDispatch("security.seal_log",
+                                        {{"data", ferrum::Value(ferrum::Value::Bytes(rec.begin(), rec.end()))}});
+                            break;
+                        }
                         case SDLK_d: {
                             // Inject a DJI drone BLE advertisement (seeded OUI 60:60:1F).
                             // Needs Watchlist enabled to produce a detection.
@@ -367,6 +437,9 @@ int main(int /*argc*/, char** /*argv*/) {
         // service on the demo's virtual clock so it polls, analyses and publishes wellness.*.
         wellnessDemo.step();
         wellnessSvc->tick(wellnessDemo.now());
+        // Security: expires an armed challenge past its window (emits security.rejected{Expired}).
+        // Same HAL clock the service stamps security.wrist / security.request with.
+        securitySvc->tick(board.clock().now_ms());
 
         lv_tick_inc(now - lastTick);
         lastTick = now;
@@ -383,6 +456,7 @@ int main(int /*argc*/, char** /*argv*/) {
         if (meshScreen.visible()) meshScreen.render(meshModel, scrollY);
         if (armoryScreen.visible()) armoryScreen.render(armoryModel, scrollY);
         if (wellnessScreen.visible()) wellnessScreen.render(wellnessModel, scrollY);
+        if (securityScreen.visible()) securityScreen.render(securityModel, scrollY);
         lv_timer_handler();
 
         // Present the RGB565 framebuffer through SDL.
