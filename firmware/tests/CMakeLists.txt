@@ -40,6 +40,7 @@ add_executable(totem_tests
     wellness/test_illness_radar.cpp
     wellness/test_thermal_strain.cpp
     wellness/test_readiness.cpp
+    wellness/test_fall_gait.cpp
 )
 target_link_libraries(totem_tests PRIVATE totem_core GTest::gtest_main)
 gtest_discover_tests(totem_tests)
