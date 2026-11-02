@@ -14,5 +14,11 @@
 #define LV_USE_STDLIB_SPRINTF LV_STDLIB_BUILTIN
 #define LV_MEM_SIZE (256 * 1024U)
 
+/* Task 9: fonts used by the watch face's type ramp (label 14 / body 20 / display 48). */
+#define LV_FONT_MONTSERRAT_14 1
+#define LV_FONT_MONTSERRAT_20 1
+#define LV_FONT_MONTSERRAT_48 1
+#define LV_FONT_DEFAULT &lv_font_montserrat_14
+
 #endif /* LV_CONF_H */
 #endif /* end of enable */

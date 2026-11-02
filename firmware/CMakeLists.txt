@@ -10,13 +10,13 @@ option(TOTEM_TESTS "Build the totem_tests unit-test target" OFF)
 
 include(cmake/deps.cmake)
 
-# totem_core: the OS skeleton. Nearly empty in Task 1 (header-only); later tasks add
-# core/bus, core/hal, core/services, core/ui sources via target_sources() here.
-# Both totem_sim and totem_tests link it.
+# totem_core: the OS skeleton. Header-only interface library plus pure .cpp sources.
+# Deliberately has NO LVGL dependency: core/ui/watch_face is a plain data model, so
+# totem_tests links it WITHOUT needing a display or the LVGL UI code. All LVGL rendering
+# lives in totem_ui below. Both totem_sim and totem_tests link totem_core.
 add_library(totem_core INTERFACE)
 target_include_directories(totem_core INTERFACE ${CMAKE_CURRENT_SOURCE_DIR})
 target_compile_features(totem_core INTERFACE cxx_std_20)
-target_link_libraries(totem_core INTERFACE lvgl::lvgl)
 # Sources compiled into every consumer of totem_core (absolute paths: required for
 # INTERFACE target_sources).
 target_sources(totem_core INTERFACE
@@ -25,11 +25,18 @@ target_sources(totem_core INTERFACE
     ${CMAKE_CURRENT_SOURCE_DIR}/core/services/container.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core/services/power_service.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core/services/input_service.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/core/ui/watch_face.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/boards/sim/sim_board.cpp
 )
 
+# totem_ui: the ONLY target that depends on LVGL. Holds the LVGL rendering of the face.
+# Keeping lvgl::lvgl here (instead of on totem_core, as Task 1 left it) is the deferred
+# Task-1 cleanup: the test target no longer drags in LVGL.
+add_library(totem_ui STATIC core/ui/shell_lvgl.cpp)
+target_link_libraries(totem_ui PUBLIC totem_core lvgl::lvgl)
+
 add_executable(totem_sim app/main_sim.cpp)
-target_link_libraries(totem_sim PRIVATE totem_core SDL2::SDL2)
+target_link_libraries(totem_sim PRIVATE totem_ui SDL2::SDL2)
 
 if(TOTEM_TESTS)
     enable_testing()
