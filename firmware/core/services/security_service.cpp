@@ -71,6 +71,9 @@ void SecurityService::start(ServiceContext& ctx) {
 
     // Arm a T3 action. T1: arming is harmless, nothing runs until a Local confirm.
     bus_->registerHandler("security.request", ferrum::Tier::T1, [this](const ferrum::Command& cmd) {
+        // Arming the latch is a local, on-wrist action. An External caller must not be able to
+        // arm or displace a challenge (DoS / confused-deputy) even though it could never confirm.
+        if (cmd.source != ferrum::Source::Local) return ferrum::CommandResult{kRejected, {}};
         const ferrum::Value* a = cmd.args.get("action");
         if (!a || !a->is<std::string>() || a->as<std::string>().empty())
             return ferrum::CommandResult{kBadArgs, {}};

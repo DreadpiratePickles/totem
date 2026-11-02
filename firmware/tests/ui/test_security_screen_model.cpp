@@ -58,6 +58,23 @@ TEST(SecurityScreenModel, BuildsViewFromBusEvents) {
     EXPECT_TRUE(m.view().configLocked);
 }
 
+// A reject whose reason leaves the broker still armed (BadToken=1, NotPhysical=4) must NOT disarm
+// the card -- otherwise the UI desyncs from the service and a genuine Local confirm looks impossible.
+TEST(SecurityScreenModel, RejectKeepsCardArmedWhenBrokerStaysArmed) {
+    SecurityScreenModel m;
+    m.onEvent(trustEvent(1));
+    m.onEvent(challengeEvent(7, "wellness.export", 5000));
+    ASSERT_TRUE(m.view().challengeArmed);
+
+    m.onEvent(rejectedEvent(1));  // BadToken: broker still armed
+    EXPECT_TRUE(m.view().challengeArmed);
+    m.onEvent(rejectedEvent(4));  // NotPhysical: broker still armed
+    EXPECT_TRUE(m.view().challengeArmed);
+
+    m.onEvent(rejectedEvent(2));  // Expired: broker dropped it -> disarm
+    EXPECT_FALSE(m.view().challengeArmed);
+}
+
 TEST(SecurityScreenModel, CommittedAndRejectedDisarmAndRecordResult) {
     SecurityScreenModel m;
     m.onEvent(trustEvent(1));

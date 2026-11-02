@@ -106,6 +106,18 @@ TEST(SecurityLatch, ExternalConfirmNeverExecutes) {
     EXPECT_TRUE(r.svc.broker().armed());
 }
 
+TEST(SecurityLatch, ExternalRequestRejected) {
+    Rig r;
+    r.wrist(true);  // Unlocked
+    const auto res = r.send("security.request",
+                            Value(Value::Map{{"action", Value(std::string("demo.privileged"))},
+                                             {"args", Value(Value::Map{})}}),
+                            Source::External);
+    EXPECT_EQ(res.code, SecurityService::kRejected);
+    EXPECT_TRUE(r.challenge.empty());        // an external caller cannot arm a challenge
+    EXPECT_FALSE(r.svc.broker().armed());
+}
+
 TEST(SecurityLatch, PhysicalFlagInArgsIsIgnored) {
     // A bus payload can never assert a physical press: extra "physical"/"isLocalPhysical" keys
     // on an External confirm change nothing.

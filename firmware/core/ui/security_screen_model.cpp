@@ -60,9 +60,13 @@ void SecurityScreenModel::onEvent(const ferrum::Event& e) {
     } else if (e.topic == "security.rejected") {
         auto reason = getInt(e, "reason");
         if (!reason || *reason < 0 || *reason > kIntMax) return;
-        view_.challengeArmed = false;
-        view_.lastRejectReason = static_cast<int>(*reason);
-        view_.lastResult = "rejected:" + std::to_string(*reason);
+        // Only disarm the card for reasons where the broker actually dropped the challenge
+        // (Expired=2, NotArmed=3, Locked=5, DispatchFailed=6). BadToken(1) and NotPhysical(4)
+        // leave the challenge armed, so keep showing it (don't desync from the service).
+        const int r = static_cast<int>(*reason);
+        if (r == 2 || r == 3 || r == 5 || r == 6) view_.challengeArmed = false;
+        view_.lastRejectReason = r;
+        view_.lastResult = "rejected:" + std::to_string(r);
     } else if (e.topic == "security.config") {
         const ferrum::Value* v = e.data.get("locked");
         if (!v || !v->is<bool>()) return;
