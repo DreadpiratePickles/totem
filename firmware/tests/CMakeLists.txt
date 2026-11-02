@@ -14,9 +14,12 @@ add_executable(totem_tests
     services/test_mesh_service_trust.cpp
     services/test_armory_service.cpp
     services/test_armory_service_security.cpp
+    services/test_wellness_service.cpp
+    services/test_wellness_service_privacy.cpp
     ui/test_watch_face.cpp
     ui/test_mesh_screen_model.cpp
     ui/test_armory_screen_model.cpp
+    ui/test_wellness_screen_model.cpp
     mesh/test_identity.cpp
     mesh/test_contact_store.cpp
     mesh/test_conversation_store.cpp
@@ -34,6 +37,13 @@ add_executable(totem_tests
     armory/test_foxhunter.cpp
     armory/test_sentinel.cpp
     armory/test_scan_scheduler.cpp
+    wellness/test_sim_sensor_source.cpp
+    wellness/test_vitals_window.cpp
+    wellness/test_baseline.cpp
+    wellness/test_illness_radar.cpp
+    wellness/test_thermal_strain.cpp
+    wellness/test_readiness.cpp
+    wellness/test_fall_gait.cpp
 )
 target_link_libraries(totem_tests PRIVATE totem_core GTest::gtest_main)
 gtest_discover_tests(totem_tests)
