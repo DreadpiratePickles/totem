@@ -15,7 +15,9 @@ public:
     Submode id() const override { return Submode::BleSurvey; }
     uint8_t bands() const override { return static_cast<uint8_t>(Band::Ble); }
     void onObservation(const Observation& obs, DetectSink& sink) override;
-    void tick(uint64_t, DetectSink&) override {}
+    // Rows not seen for kTtlMs are dropped from the table on tick() (5 minutes).
+    static constexpr uint64_t kTtlMs = 300000;
+    void tick(uint64_t now_ms, DetectSink&) override { table_.expire(now_ms, kTtlMs); }
 
 private:
     const SignatureDb& db_;

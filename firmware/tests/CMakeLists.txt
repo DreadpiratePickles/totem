@@ -24,6 +24,7 @@ add_executable(totem_tests
     armory/test_signature_db.cpp
     armory/test_watchlist.cpp
     armory/test_submode_ble.cpp
+    armory/test_detection_table.cpp
 )
 target_link_libraries(totem_tests PRIVATE totem_core GTest::gtest_main)
 gtest_discover_tests(totem_tests)

@@ -16,13 +16,20 @@ namespace totem::armory {
 
 class DetectionTable {
 public:
+    // Hard row cap so memory is bounded even if nobody calls expire() (BLE random private
+    // addresses rotate, so a survey would otherwise grow without limit on the ESP32 heap).
+    static constexpr size_t kMaxRows = 256;
+
     explicit DetectionTable(Submode source) : source_(source) {}
 
     // Returns the (new or updated) row. The reference is valid until the next erase/clear.
+    // Inserting a NEW addr into a full table first evicts the row with the oldest lastSeen;
+    // updating an existing addr never evicts.
     const Detection& upsert(Band band, const Mac& addr, int8_t rssi, uint64_t t_ms,
                             std::string label, Category category = Category::Unknown) {
         auto it = rows_.find(addr);
         if (it == rows_.end()) {
+            if (rows_.size() >= kMaxRows) evictOldest();
             Detection d{band, addr, rssi, std::move(label), source_, t_ms, t_ms, 1, category};
             return rows_.emplace(addr, std::move(d)).first->second;
         }
@@ -58,6 +65,13 @@ public:
     void clear() { rows_.clear(); }
 
 private:
+    void evictOldest() {
+        auto oldest = rows_.begin();
+        for (auto it = rows_.begin(); it != rows_.end(); ++it)
+            if (it->second.lastSeen < oldest->second.lastSeen) oldest = it;
+        if (oldest != rows_.end()) rows_.erase(oldest);
+    }
+
     Submode source_;
     std::map<Mac, Detection> rows_;
 };

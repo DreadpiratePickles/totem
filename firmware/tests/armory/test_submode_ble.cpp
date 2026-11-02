@@ -13,8 +13,9 @@ using namespace totem::armory;
 
 namespace {
 
-// Recording sink. onDetection is an upsert keyed by addr: a submode re-emits the
-// updated row on every repeat, and the sink keeps one logical row per addr.
+// Recording sink. onDetection is an upsert keyed by addr only (each test drives a single
+// submode, so source is constant): a submode re-emits the updated row on every repeat, and
+// the sink keeps one logical row per addr. detectionCalls counts raw emissions.
 struct RecSink : DetectSink {
     std::map<Mac, Detection> rows;
     int detectionCalls{0};
@@ -50,6 +51,8 @@ TEST(WatchlistSubmode, EmitsDetectionOnMatchAndDedupes) {
     sm.onObservation(bleObs(kDji, 1000), sink);
     sm.onObservation(bleObs(kDji, 2500, -50), sink);
 
+    // The submode itself re-emitted (not just the sink collapsing): two onDetection calls.
+    EXPECT_EQ(sink.detectionCalls, 2);
     ASSERT_EQ(sink.rows.size(), 1u);
     const Detection& d = sink.rows.at(kDji);
     EXPECT_EQ(d.hits, 2u);
@@ -116,6 +119,17 @@ TEST(BleSurveySubmode, LogsEveryAdvVendorWhenKnown) {
     EXPECT_EQ(sink.rows.at(kOther).hits, 2u);
     EXPECT_EQ(sink.rows.at(kOther).lastSeen, 450u);
     EXPECT_EQ(sink.rows.at(kOther).firstSeen, 200u);
+}
+
+TEST(BleSurveySubmode, TickExpiresStaleRows) {
+    SignatureDb db = SignatureDb::seeded();
+    BleSurveySubmode sm(db);
+    RecSink sink;
+    sm.onObservation(bleObs(kOther, 1000), sink);
+    sm.tick(1000 + BleSurveySubmode::kTtlMs + 1, sink);  // row expired from the table
+    sm.onObservation(bleObs(kOther, 1000 + BleSurveySubmode::kTtlMs + 2), sink);
+    // Re-created as a fresh row: hits restarts at 1 (sink upserts by addr, so it shows 1).
+    EXPECT_EQ(sink.rows.at(kOther).hits, 1u);
 }
 
 TEST(BleSurveySubmode, IgnoresNonBleObservations) {

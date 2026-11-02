@@ -31,9 +31,10 @@ struct Proximity {
     Submode source;
 };
 
-// Receiver of submode output. onDetection is an UPSERT keyed by (source, addr): a submode
-// re-emits the updated row (hits/lastSeen/rssi bumped) on every repeat from the same addr,
-// so a sink keeps one logical row per addr rather than appending.
+// Receiver of submode output. onDetection is an UPSERT keyed by addr within one submode
+// (Detection::source says which; a sink fed by several submodes should key by
+// (source, addr)). A submode re-emits the updated row (hits/lastSeen/rssi bumped) on every
+// repeat from the same addr, so a sink keeps one logical row per addr rather than appending.
 struct DetectSink {
     virtual void onDetection(const Detection&) = 0;
     virtual void onProximity(const Proximity&) = 0;
