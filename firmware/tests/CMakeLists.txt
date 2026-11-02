@@ -9,6 +9,7 @@ add_executable(totem_tests
     services/test_container.cpp
     services/test_power_service.cpp
     services/test_input_service.cpp
+    services/test_mesh_service_rx.cpp
     ui/test_watch_face.cpp
     mesh/test_identity.cpp
     mesh/test_contact_store.cpp
