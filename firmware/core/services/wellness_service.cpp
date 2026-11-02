@@ -23,6 +23,13 @@ bool isVitalsChannel(SensorChannel c) {
 
 ferrum::Value i64(int v) { return ferrum::Value(static_cast<int64_t>(v)); }
 
+// Argument decode for the no-arg commands: args must be null or an empty map. Anything else
+// (non-map, or unexpected keys) is rejected with kBadArgs and changes nothing.
+bool argsEmpty(const ferrum::Value& args) {
+    if (args.is<ferrum::Value::Null>()) return true;
+    return args.is<ferrum::Value::Map>() && args.as<ferrum::Value::Map>().empty();
+}
+
 }  // namespace
 
 WellnessService::WellnessService(wellness::ISensorSource& sensor) : sensor_(sensor) {}
@@ -31,6 +38,38 @@ void WellnessService::start(ServiceContext& ctx) {
     bus_ = &ctx.bus;
     haptics_ = &ctx.board.haptics();
     resetState_();
+
+    // Command surface. Handlers only run when a caller dispatches; no tick/sample path ever
+    // calls Bus::dispatch (wellness is sense-only). Bus::dispatch applies max(cmd.tier,
+    // registered), so a caller cannot lower these.
+    //
+    // T1: reading the latest values is an ordinary action (allowed from External).
+    bus_->registerHandler("wellness.snapshot", ferrum::Tier::T1, [this](const ferrum::Command& cmd) {
+        if (!argsEmpty(cmd.args)) return ferrum::CommandResult{kBadArgs, {}};
+        const Snapshot s = snapshot();
+        return ferrum::CommandResult{0, ferrum::Value(ferrum::Value::Map{
+                                            {"hr", i64(s.hr)},
+                                            {"spo2", i64(s.spo2)},
+                                            {"resp", i64(s.resp)},
+                                            {"rmssd", i64(s.rmssd)},
+                                            {"skinTempC", i64(s.skinTempC)},
+                                            {"readiness", i64(s.readiness)},
+                                            {"illnessScore", i64(s.illnessScore)},
+                                            {"illnessState", i64(static_cast<int>(s.illnessState))},
+                                            {"coreTempC", i64(static_cast<int>(std::lround(s.coreTempC * 100.0)))},
+                                            {"psi", i64(static_cast<int>(std::lround(s.psi * 10.0)))}})};
+    });
+    // T2: discarding the learned baseline is deliberate; Bus::dispatch refuses it from External (403).
+    bus_->registerHandler("wellness.baseline.reset", ferrum::Tier::T2, [this](const ferrum::Command& cmd) {
+        if (!argsEmpty(cmd.args)) return ferrum::CommandResult{kBadArgs, {}};
+        resetBaseline();
+        return ferrum::CommandResult{0, {}};
+    });
+    // T3: deferred off-device export seam. Bus::dispatch answers 202 before this body can run.
+    // Inert on purpose: there is no export/transmit path, and it returns no health data, so
+    // even a future confirmation path reaching it has nothing to leak.
+    bus_->registerHandler("wellness.export", ferrum::Tier::T3,
+                          [](const ferrum::Command&) { return ferrum::CommandResult{202, {}}; });
 }
 
 void WellnessService::resetState_() {

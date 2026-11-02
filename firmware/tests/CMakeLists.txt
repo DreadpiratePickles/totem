@@ -15,6 +15,7 @@ add_executable(totem_tests
     services/test_armory_service.cpp
     services/test_armory_service_security.cpp
     services/test_wellness_service.cpp
+    services/test_wellness_service_privacy.cpp
     ui/test_watch_face.cpp
     ui/test_mesh_screen_model.cpp
     ui/test_armory_screen_model.cpp

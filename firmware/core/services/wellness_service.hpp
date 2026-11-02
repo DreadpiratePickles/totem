@@ -54,6 +54,13 @@
 //   wellness.strain    {coreTempC:int, psi:int}     coreTempC = round(ct*100) centi-degC; psi = round(psi*10) (0..100)
 //   wellness.fall      {accelMilliG:int}            the impact sample's |accel| in milli-g
 //
+// Bus commands (registered in start(); args must be null or an empty map, else {kBadArgs 400, null}):
+//   wellness.snapshot        T1  -> {0, Map{hr,spo2,resp,rmssd,skinTempC,readiness,illnessScore,illnessState,
+//                                          coreTempC (centi-degC), psi (x10)}}  all int64, same units as events
+//   wellness.baseline.reset  T2  -> 0 (External is refused 403 by Bus::dispatch)
+//   wellness.export          T3  -> inert stub; Bus::dispatch answers 202 and never runs it. No export path,
+//                                   no health data is ever returned or sent.
+//
 // Haptics (IHaptics::buzz(uint8_t effect)). Ids are disjoint from MeshService (1, 2) and
 // ArmoryService (0x10, 0x40..0x5F, 0x80..0x9F):
 //   kHapticFall    = 0x20  fall detected
@@ -79,6 +86,7 @@ namespace totem {
 
 class WellnessService final : public Service {
 public:
+    static constexpr int kBadArgs = 400;  // command result: malformed args (same code as ArmoryService)
     static constexpr uint8_t kHapticFall = 0x20;
     static constexpr uint8_t kHapticIllness = 0x21;
     static constexpr int32_t kRestingMeanMilliG = 1200;
