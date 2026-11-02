@@ -25,14 +25,23 @@ target_sources(totem_core INTERFACE
     ${CMAKE_CURRENT_SOURCE_DIR}/core/services/container.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core/services/power_service.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core/services/input_service.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/core/services/mesh_service.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core/ui/watch_face.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/core/ui/mesh_screen_model.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/core/mesh/identity.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/core/mesh/mem_contact_store.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/core/mesh/mem_conversation_store.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/core/mesh/contact_card.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/core/mesh/wire.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/core/mesh/sim_mesh_adapter.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/core/mesh/radio_arbiter.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/boards/sim/sim_board.cpp
 )
 
 # totem_ui: the ONLY target that depends on LVGL. Holds the LVGL rendering of the face.
 # Keeping lvgl::lvgl here (instead of on totem_core, as Task 1 left it) is the deferred
 # Task-1 cleanup: the test target no longer drags in LVGL.
-add_library(totem_ui STATIC core/ui/shell_lvgl.cpp)
+add_library(totem_ui STATIC core/ui/shell_lvgl.cpp core/ui/mesh_screen_lvgl.cpp)
 target_link_libraries(totem_ui PUBLIC totem_core lvgl::lvgl)
 
 add_executable(totem_sim app/main_sim.cpp)

@@ -43,8 +43,15 @@ CommandResult Bus::dispatch(const Command& cmd) {
     auto it = handlers_.find(cmd.action);
     if (it == handlers_.end()) return {404, std::monostate{}};
 
+    // Effective tier: the stricter of what the caller claims and what the action
+    // registered. A caller can never lower the requirement by underclaiming.
+    const Tier effective = std::max(cmd.tier, it->second.required);
+
     // T3 never auto-executes: answer with a challenge before the handler can run.
-    if (cmd.tier == Tier::T3) return {202, std::monostate{}};
+    if (effective == Tier::T3) return {202, std::monostate{}};
+
+    // Externally-sourced commands can never run a privileged (>= T2) action.
+    if (cmd.source == Source::External && effective >= Tier::T2) return {403, std::monostate{}};
 
     // Copy so the handler may re-entrantly (re)register handlers without destroying
     // the std::function it is running from.

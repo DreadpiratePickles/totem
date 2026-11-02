@@ -40,17 +40,20 @@ public:
     using Handler = std::function<CommandResult(const Command&)>;
 
     // Registers the handler for `action`, replacing any previous one. `required` is the
-    // tier the action demands; it is stored but not yet enforced (Phase 0 has no caller
-    // identity, so there is nothing to check it against).
+    // minimum tier the action demands; dispatch enforces it via the effective tier
+    // (the stricter of the caller's claimed tier and `required`).
     void registerHandler(std::string action, Tier required, Handler handler);
 
     // Command arbiter, in this order:
     //   1. No handler for cmd.action        -> {404, null}; the tier is not consulted.
-    //   2. cmd.tier == Tier::T3             -> {202, null}; the handler is NEVER invoked.
-    //      Security invariant: a T3 command must not auto-execute. In Phase 0 the
-    //      challenge is the end of the line (the physical confirmation that would
-    //      complete it does not exist yet).
-    //   3. Otherwise                        -> the handler's result.
+    //   2. effective tier = max(cmd.tier, registered required), by enum value.
+    //   3. effective tier == T3             -> {202, null}; the handler is NEVER invoked.
+    //      Security invariant: a T3 command must not auto-execute (challenge only).
+    //   4. cmd.source == External and effective tier >= T2
+    //                                       -> {403, null}; the handler is NEVER invoked.
+    //      Security invariant: an externally-sourced command can never run a privileged
+    //      action.
+    //   5. Otherwise                        -> the handler's result.
     // Rate limiting (429) and HMAC/nonce verification arrive in a later phase.
     CommandResult dispatch(const Command& cmd);
 
