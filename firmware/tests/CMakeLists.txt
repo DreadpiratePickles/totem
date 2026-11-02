@@ -13,6 +13,7 @@ add_executable(totem_tests
     services/test_mesh_service_tx.cpp
     services/test_mesh_service_trust.cpp
     ui/test_watch_face.cpp
+    ui/test_mesh_screen_model.cpp
     mesh/test_identity.cpp
     mesh/test_contact_store.cpp
     mesh/test_conversation_store.cpp

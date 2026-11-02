@@ -30,10 +30,30 @@ Keybindings:
 | `2` | Switch to the **Expedition** power profile |
 | `3` | Switch to the **Sentinel** power profile |
 | `4` | Switch to the **Sleep** power profile |
+| `t` | Toggle between the watch face and the **mesh** conversation list |
+| `i` | Inject an inbound mesh text message from the demo peer "Ada" |
+| `n` | Simulate an NFC tap of the demo peer's contact card (verifies it → brass) |
 | `Esc` or `Q`, or close the window | Quit |
 
 Pressing `1`–`4` calls `PowerService::setProfile(...)`, which publishes `power.profile`;
 the `WatchFace` model updates and the brass profile label changes live.
+
+### Mesh conversation list
+
+`t` toggles the mesh screen (an opaque layer over the watch face). It renders
+`MeshScreenModel`, which folds the `mesh.contact` / `mesh.message` bus events published by
+`MeshService` into one row per peer (name, last message body, unread count, verified flag).
+
+- `i` encodes a real wire `Frame` and drops it into the sim radio; on the next
+  `radio.pump()` it flows through `MeshService` like an over-the-air frame, creating an
+  **unverified** contact (muted grey, warn glyph) and a conversation row with the body.
+- `n` builds the demo peer's NFC contact card (`encodeCard`) and calls
+  `MeshService::onNfcCard`, which **verifies** that contact — its row turns warm brass with
+  an OK glyph.
+
+The main loop calls `MeshService::tick(now)` and `radio.pump()` every frame, so the
+send-path retransmit/failure clock runs and queued inbound frames are delivered. The crown
+(arrows / wheel) scrolls whichever screen is showing.
 
 To run headlessly (CI / no display), set `SDL_VIDEODRIVER=dummy` — the render loop runs
 without opening a window.
@@ -44,8 +64,9 @@ without opening a window.
   `core/services`, and the pure (no-LVGL) `core/ui/watch_face` + `core/ui/tokens`. Include
   paths are rooted at `firmware/` (`#include "core/bus/bus.hpp"`). **Has no LVGL
   dependency**, so the test target links without a display.
-- `totem_ui`: static library with the LVGL rendering (`core/ui/shell_lvgl.cpp`). This is
-  the **only** target that links `lvgl::lvgl`.
+- `totem_ui`: static library with the LVGL rendering (`core/ui/shell_lvgl.cpp`,
+  `core/ui/mesh_screen_lvgl.cpp`). This is the **only** target that links `lvgl::lvgl`. The
+  LVGL-free presentation models (`watch_face`, `mesh_screen_model`) live in `totem_core`.
 - `totem_sim`: host executable (`app/main_sim.cpp`), links `totem_ui` (→ `totem_core` +
   LVGL) and SDL2.
 - `totem_tests`: GoogleTest binary (`tests/`), links `totem_core` only (no LVGL, no

@@ -15,13 +15,25 @@
 #include <memory>
 #include <string>
 
+#include <vector>
+
 #include "boards/sim/sim_board.hpp"
 #include "core/bus/bus.hpp"
 #include "core/hal/input_source.hpp"
+#include "core/mesh/contact_card.hpp"
+#include "core/mesh/identity.hpp"
+#include "core/mesh/mem_contact_store.hpp"
+#include "core/mesh/mem_conversation_store.hpp"
+#include "core/mesh/radio_arbiter.hpp"
+#include "core/mesh/sim_mesh_adapter.hpp"
+#include "core/mesh/wire.hpp"
 #include "core/services/container.hpp"
 #include "core/services/input_service.hpp"
+#include "core/services/mesh_service.hpp"
 #include "core/services/power_service.hpp"
 #include "core/services/service.hpp"
+#include "core/ui/mesh_screen_lvgl.hpp"
+#include "core/ui/mesh_screen_model.hpp"
 #include "core/ui/shell_lvgl.hpp"
 #include "core/ui/watch_face.hpp"
 
@@ -80,9 +92,26 @@ int main(int /*argc*/, char** /*argv*/) {
     auto input = std::make_unique<totem::InputService>();
     totem::InputService* inputPtr = input.get();
 
+    // --- Mesh wiring ----------------------------------------------------------------
+    // This node's identity + an in-memory radio/stores (the sim owns them; MeshService
+    // holds them by reference). A second deterministic identity stands in for a remote
+    // peer: its public key drives BOTH the injected inbound frames and the tapped NFC
+    // card, so the "tap" verifies the very peer whose messages appear in the list.
+    totem::mesh::Identity self = totem::mesh::Identity::deterministic(1);
+    totem::mesh::Identity peerIdent = totem::mesh::Identity::deterministic(2);  // demo contact "Ada"
+    totem::mesh::MemContactStore contactStore;
+    totem::mesh::MemConversationStore convStore;
+    totem::mesh::SimMeshAdapter adapter{self.id};
+    totem::mesh::RadioArbiter radio;
+    radio.setStack(&adapter);  // MeshService::start installs its receive cb on this stack
+
+    auto meshSvc = std::make_unique<totem::MeshService>(self, contactStore, convStore, radio);
+    totem::MeshService* meshPtr = meshSvc.get();
+
     totem::ServiceContainer services;
     services.add(std::move(power));
     services.add(std::move(input));
+    services.add(std::move(meshSvc));
     services.startAll(ctx);
 
     totem::ui::WatchFace face;
@@ -90,6 +119,11 @@ int main(int /*argc*/, char** /*argv*/) {
     bus.subscribe("power.profile", [&](const ferrum::Event& e) { face.onEvent(e); });
     bus.subscribe("power.hours", [&](const ferrum::Event& e) { face.onEvent(e); });
     bus.subscribe("power.battery", [&](const ferrum::Event& e) { face.onEvent(e); });
+
+    // The mesh conversation list folds mesh.contact + mesh.message into per-peer rows.
+    totem::ui::MeshScreenModel meshModel;
+    bus.subscribe("mesh.contact", [&](const ferrum::Event& e) { meshModel.onEvent(e); });
+    bus.subscribe("mesh.message", [&](const ferrum::Event& e) { meshModel.onEvent(e); });
 
     // Crown rotation -> vertical scroll of the face.
     int scrollY = 0;
@@ -118,6 +152,11 @@ int main(int /*argc*/, char** /*argv*/) {
 
     // --- LVGL shell -----------------------------------------------------------------
     totem::ui::ShellLvgl shell(board);
+    // The mesh screen is an opaque layer over the face; starts hidden ('t' toggles it).
+    totem::ui::MeshScreenLvgl meshScreen;
+
+    // Monotonic id for demo-injected inbound frames (a fresh id each tap avoids Rx dedup).
+    uint64_t injectId = 1000;
 
     // --- Loop -----------------------------------------------------------------------
     bool running = true;
@@ -145,6 +184,31 @@ int main(int /*argc*/, char** /*argv*/) {
                         case SDLK_2: powerPtr->setProfile(totem::Profile::Expedition); publishPower(); break;
                         case SDLK_3: powerPtr->setProfile(totem::Profile::Sentinel); publishPower(); break;
                         case SDLK_4: powerPtr->setProfile(totem::Profile::Sleep); publishPower(); break;
+                        case SDLK_t:
+                            // Toggle between the watch face and the mesh conversation list.
+                            meshScreen.setVisible(!meshScreen.visible());
+                            break;
+                        case SDLK_i: {
+                            // Inject an inbound text from the demo peer. Encodes a real wire
+                            // Frame and drops it into the sim radio; it is delivered on the
+                            // next radio.pump() and flows through MeshService (contact +
+                            // message events) exactly like an over-the-air frame.
+                            std::string body = "ping " + std::to_string(injectId);
+                            std::vector<uint8_t> frame = totem::mesh::encode(
+                                {totem::mesh::kCurrentVersion, totem::mesh::FrameType::Text,
+                                 injectId++, peerIdent.id, self.id, 0, body});
+                            adapter.injectInbound(peerIdent.id, frame);
+                            break;
+                        }
+                        case SDLK_n: {
+                            // Simulate an NFC tap of the demo peer's contact card: builds a
+                            // real card (pub / peerIdOf(pub) / name) and hands it to the
+                            // service, which Verifies the contact (its row turns brass).
+                            std::vector<uint8_t> card = totem::mesh::encodeCard(
+                                peerIdent.pub, totem::mesh::peerIdOf(peerIdent.pub), "Ada");
+                            meshPtr->onNfcCard(card);
+                            break;
+                        }
                         case SDLK_ESCAPE:
                         case SDLK_q: running = false; break;
                         default: break;
@@ -159,6 +223,13 @@ int main(int /*argc*/, char** /*argv*/) {
         inputPtr->tick();
 
         uint32_t now = SDL_GetTicks();
+
+        // Drive the mesh every frame: pump() delivers queued inbound frames to the service,
+        // and tick() runs the retransmit/failure clock (REQUIRED -- the retransmit path is
+        // dead without tick()). Both are cheap no-ops when there is no traffic.
+        radio.pump();
+        meshPtr->tick(now);
+
         lv_tick_inc(now - lastTick);
         lastTick = now;
 
@@ -168,8 +239,10 @@ int main(int /*argc*/, char** /*argv*/) {
             bus.publish({"time.tick", clockHHMM()});
         }
 
-        // Draw the face, then let LVGL flush into the board framebuffer.
+        // Draw the active screen (the mesh list covers the face when visible), then let
+        // LVGL flush into the board framebuffer. The crown scrollY drives whichever is up.
         shell.render(face.model(), scrollY);
+        if (meshScreen.visible()) meshScreen.render(meshModel, scrollY);
         lv_timer_handler();
 
         // Present the RGB565 framebuffer through SDL.
