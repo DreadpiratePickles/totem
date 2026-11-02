@@ -1,1 +1,6 @@
 .DS_Store
+
+# derived exports (regenerate with kicad-cli; see hardware/README.md)
+hardware/export/
+hardware/**/gerbers/
+__pycache__/
