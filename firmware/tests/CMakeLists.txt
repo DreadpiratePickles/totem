@@ -46,6 +46,7 @@ add_executable(totem_tests
     wellness/test_readiness.cpp
     wellness/test_fall_gait.cpp
     security/test_trust_machine.cpp
+    security/test_confirmation.cpp
 )
 target_link_libraries(totem_tests PRIVATE totem_core GTest::gtest_main)
 gtest_discover_tests(totem_tests)
