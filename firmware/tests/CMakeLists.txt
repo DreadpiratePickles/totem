@@ -12,14 +12,28 @@ add_executable(totem_tests
     services/test_mesh_service_rx.cpp
     services/test_mesh_service_tx.cpp
     services/test_mesh_service_trust.cpp
+    services/test_armory_service.cpp
+    services/test_armory_service_security.cpp
     ui/test_watch_face.cpp
     ui/test_mesh_screen_model.cpp
+    ui/test_armory_screen_model.cpp
     mesh/test_identity.cpp
     mesh/test_contact_store.cpp
     mesh/test_conversation_store.cpp
     mesh/test_wire.cpp
     mesh/test_contact_card.cpp
     mesh/test_sim_mesh_adapter.cpp
+    armory/test_sim_scan_source.cpp
+    armory/test_signature_db.cpp
+    armory/test_watchlist.cpp
+    armory/test_submode_ble.cpp
+    armory/test_detection_table.cpp
+    armory/test_flockwatch.cpp
+    armory/test_odid.cpp
+    armory/test_dronewatch.cpp
+    armory/test_foxhunter.cpp
+    armory/test_sentinel.cpp
+    armory/test_scan_scheduler.cpp
 )
 target_link_libraries(totem_tests PRIVATE totem_core GTest::gtest_main)
 gtest_discover_tests(totem_tests)

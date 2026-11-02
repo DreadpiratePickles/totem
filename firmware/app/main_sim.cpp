@@ -18,6 +18,11 @@
 #include <vector>
 
 #include "boards/sim/sim_board.hpp"
+#include "core/armory/observation.hpp"
+#include "core/armory/signature_db.hpp"
+#include "core/armory/sim_scan_source.hpp"
+#include "core/armory/submode.hpp"
+#include "core/armory/watchlist.hpp"
 #include "core/bus/bus.hpp"
 #include "core/hal/input_source.hpp"
 #include "core/mesh/contact_card.hpp"
@@ -27,11 +32,14 @@
 #include "core/mesh/radio_arbiter.hpp"
 #include "core/mesh/sim_mesh_adapter.hpp"
 #include "core/mesh/wire.hpp"
+#include "core/services/armory_service.hpp"
 #include "core/services/container.hpp"
 #include "core/services/input_service.hpp"
 #include "core/services/mesh_service.hpp"
 #include "core/services/power_service.hpp"
 #include "core/services/service.hpp"
+#include "core/ui/armory_screen_lvgl.hpp"
+#include "core/ui/armory_screen_model.hpp"
 #include "core/ui/mesh_screen_lvgl.hpp"
 #include "core/ui/mesh_screen_model.hpp"
 #include "core/ui/shell_lvgl.hpp"
@@ -108,10 +116,22 @@ int main(int /*argc*/, char** /*argv*/) {
     auto meshSvc = std::make_unique<totem::MeshService>(self, contactStore, convStore, radio);
     totem::MeshService* meshPtr = meshSvc.get();
 
+    // --- Armory wiring --------------------------------------------------------------
+    // A radio-less scan source (demo keys inject advs/frames), the seeded vendor signature
+    // DB and an empty watchlist. All three are owned here and outlive ArmoryService, which
+    // holds them by reference. Declared before `services` so they are destroyed after it.
+    totem::armory::SimScanSource armoryScan;
+    totem::armory::SignatureDb armoryDb = totem::armory::SignatureDb::seeded();
+    totem::armory::Watchlist armoryWatchlist;
+    auto armorySvcOwned =
+        std::make_unique<totem::ArmoryService>(armoryScan, armoryDb, armoryWatchlist);
+    totem::ArmoryService* armorySvc = armorySvcOwned.get();
+
     totem::ServiceContainer services;
     services.add(std::move(power));
     services.add(std::move(input));
     services.add(std::move(meshSvc));
+    services.add(std::move(armorySvcOwned));
     services.startAll(ctx);
 
     totem::ui::WatchFace face;
@@ -124,6 +144,13 @@ int main(int /*argc*/, char** /*argv*/) {
     totem::ui::MeshScreenModel meshModel;
     bus.subscribe("mesh.contact", [&](const ferrum::Event& e) { meshModel.onEvent(e); });
     bus.subscribe("mesh.message", [&](const ferrum::Event& e) { meshModel.onEvent(e); });
+
+    // The Armory screen folds armory.submode (toggle strip) + armory.detection /
+    // armory.proximity (feed) into tiles and rows.
+    totem::ui::ArmoryScreenModel armoryModel;
+    bus.subscribe("armory.submode", [&](const ferrum::Event& e) { armoryModel.onEvent(e); });
+    bus.subscribe("armory.detection", [&](const ferrum::Event& e) { armoryModel.onEvent(e); });
+    bus.subscribe("armory.proximity", [&](const ferrum::Event& e) { armoryModel.onEvent(e); });
 
     // Crown rotation -> vertical scroll of the face.
     int scrollY = 0;
@@ -154,6 +181,16 @@ int main(int /*argc*/, char** /*argv*/) {
     totem::ui::ShellLvgl shell(board);
     // The mesh screen is an opaque layer over the face; starts hidden ('t' toggles it).
     totem::ui::MeshScreenLvgl meshScreen;
+    // The Armory screen is another opaque layer (above mesh); 't' cycles face -> mesh -> armory.
+    totem::ui::ArmoryScreenLvgl armoryScreen;
+    enum class Screen { Face, Mesh, Armory };
+    Screen screen = Screen::Face;
+    auto applyScreen = [&] {
+        meshScreen.setVisible(screen == Screen::Mesh);
+        armoryScreen.setVisible(screen == Screen::Armory);
+    };
+    // Cursor for the 's' key: which submode it toggles next (advances after each press).
+    size_t submodeCursor = 0;
 
     // Monotonic id for demo-injected inbound frames (a fresh id each tap avoids Rx dedup).
     uint64_t injectId = 1000;
@@ -185,9 +222,57 @@ int main(int /*argc*/, char** /*argv*/) {
                         case SDLK_3: powerPtr->setProfile(totem::Profile::Sentinel); publishPower(); break;
                         case SDLK_4: powerPtr->setProfile(totem::Profile::Sleep); publishPower(); break;
                         case SDLK_t:
-                            // Toggle between the watch face and the mesh conversation list.
-                            meshScreen.setVisible(!meshScreen.visible());
+                            // Cycle the visible screen: face -> mesh -> armory -> face.
+                            screen = screen == Screen::Face   ? Screen::Mesh
+                                     : screen == Screen::Mesh ? Screen::Armory
+                                                              : Screen::Face;
+                            applyScreen();
                             break;
+                        case SDLK_d: {
+                            // Inject a DJI drone BLE advertisement (seeded OUI 60:60:1F).
+                            // Needs Watchlist enabled to produce a detection.
+                            totem::armory::BleAdv adv;
+                            adv.addr = {0x60, 0x60, 0x1F, 0xAA, 0xBB, 0xCC};
+                            adv.rssi = -58;
+                            adv.name = "DJI Mavic";
+                            armoryScan.injectBle(adv, board.clock().now_ms());
+                            break;
+                        }
+                        case SDLK_a: {
+                            // Inject an Axon bodycam BLE advertisement (seeded OUI 00:25:DF).
+                            totem::armory::BleAdv adv;
+                            adv.addr = {0x00, 0x25, 0xDF, 0x01, 0x02, 0x03};
+                            adv.rssi = -72;
+                            adv.name = "Axon Body";
+                            armoryScan.injectBle(adv, board.clock().now_ms());
+                            break;
+                        }
+                        case SDLK_f: {
+                            // Inject a Flock Wi-Fi probe request (SSID carries the "deflock"
+                            // probe marker). Needs FlockWatch enabled.
+                            totem::armory::WifiFrame fr;
+                            fr.addr2 = {0x02, 0xF1, 0x0C, 0x00, 0x00, 0x01};
+                            fr.rssi = -64;
+                            fr.channel = 6;
+                            fr.type = totem::armory::WifiType::ProbeReq;
+                            const std::string ssid = "DeFlock-Joplin";
+                            fr.ssid.assign(ssid.begin(), ssid.end());
+                            armoryScan.injectWifi(fr, board.clock().now_ms());
+                            break;
+                        }
+                        case SDLK_s: {
+                            // Toggle one submode (tile turns brass when on), then advance the
+                            // cursor to the next of the six.
+                            const auto m = static_cast<totem::armory::Submode>(submodeCursor);
+                            if (armorySvc->enabled(m))
+                                armorySvc->disable(m);
+                            else
+                                armorySvc->enable(m);
+                            submodeCursor = (submodeCursor + 1) % 6;
+                            break;
+                        }
+                        case SDLK_e: armorySvc->enableAll(); break;
+                        case SDLK_x: armorySvc->disableAll(); break;
                         case SDLK_i: {
                             // Inject an inbound text from the demo peer. Encodes a real wire
                             // Frame and drops it into the sim radio; it is delivered on the
@@ -231,6 +316,9 @@ int main(int /*argc*/, char** /*argv*/) {
         // Use the board HAL clock -- the SAME time base MeshService::send() stamps
         // last_send_ms with -- NOT SDL_GetTicks(), which is a different epoch.
         meshPtr->tick(board.clock().now_ms());
+        // Armory: schedules the radio bands, polls the sim scan source, routes observations
+        // to the enabled submodes and publishes armory.* events. Same HAL clock as above.
+        armorySvc->tick(board.clock().now_ms());
 
         lv_tick_inc(now - lastTick);
         lastTick = now;
@@ -245,6 +333,7 @@ int main(int /*argc*/, char** /*argv*/) {
         // LVGL flush into the board framebuffer. The crown scrollY drives whichever is up.
         shell.render(face.model(), scrollY);
         if (meshScreen.visible()) meshScreen.render(meshModel, scrollY);
+        if (armoryScreen.visible()) armoryScreen.render(armoryModel, scrollY);
         lv_timer_handler();
 
         // Present the RGB565 framebuffer through SDL.

@@ -1,0 +1,30 @@
+#include "core/armory/watchlist.hpp"
+
+#include <utility>
+
+#include "core/armory/match_fields.hpp"
+
+namespace totem::armory {
+
+namespace {
+
+bool entryHits(const WatchEntry& e, const BleAdv& adv) {
+    if (e.oui && ouiHits(adv.addr, *e.oui)) return true;
+    if (e.mac && adv.addr == *e.mac) return true;  // no shared predicate for full MAC
+    if (e.name && nameHits(adv.name, *e.name)) return true;
+    if (e.uuid && uuidHits(adv.serviceUuids, *e.uuid)) return true;
+    if (e.companyId && companyHits(adv.companyId, *e.companyId)) return true;
+    return false;
+}
+
+}  // namespace
+
+void Watchlist::add(WatchEntry e) { entries_.push_back(std::move(e)); }
+
+std::optional<std::string> Watchlist::matches(const BleAdv& adv) const {
+    for (const WatchEntry& e : entries_)
+        if (entryHits(e, adv)) return e.tag;
+    return std::nullopt;
+}
+
+}  // namespace totem::armory
