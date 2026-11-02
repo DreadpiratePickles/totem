@@ -25,6 +25,17 @@
 // band = armory::Band value (Ble=1, Wifi24=2); submode = armory::Submode value;
 // category = armory::Category value.
 //
+// Bus commands (registered in start(); args are a Value::Map; submode = int, Mac = Bytes[6]):
+//   armory.enable / armory.disable {submode:int}   T1  -> 0, or kBadArgs (400) on bad/out-of-range submode
+//   armory.enable_all / armory.disable_all {}      T1  -> 0
+//   armory.watchlist.add {oui?:Bytes[3], mac?:Bytes[6], name?:str, uuid?:int, companyId?:int, tag?:str}
+//                                                  T1  -> 0, or 400 if any present key is malformed or
+//                                                         none of oui/mac/name/uuid/companyId is given
+//   armory.foxhunter.lock {addr:Bytes[6]}          T1  -> 0, or 400
+//   armory.self_test {...}                         T3  -> 202 from the bus gate; handler body is inert
+// Security: nothing in the tick/observation path calls bus.dispatch; a received observation
+// only ever yields events + haptics. External sources can never run >= T2 (bus gate).
+//
 // Haptics (IHaptics::buzz(uint8_t effect) is the only haptic API, so cadence is encoded in
 // the effect byte). Effect ids are disjoint from MeshService's (1, 2):
 //   kHapticDetect = 0x10   one confirm buzz, only the FIRST time a given addr is detected
@@ -59,11 +70,15 @@ public:
     static constexpr uint8_t kHapticFoxBase = 0x40;
     static constexpr uint8_t kHapticSentryBase = 0x80;
     static constexpr size_t kMaxBuzzedAddrs = 512;
+    // Command result for malformed/missing/out-of-range args (nothing is changed).
+    static constexpr int kBadArgs = 400;
+    // armory.self_test is T3: the bus answers 202 before the (inert) handler could run.
+    static constexpr int kSelfTestChallenge = 202;
 
     ArmoryService(armory::IScanSource& scan, armory::SignatureDb& db, armory::Watchlist& wl);
 
     const char* name() override { return "armory"; }
-    // Stores bus + board, builds the six engines (none enabled). Task 11 registers commands here.
+    // Stores bus + board, builds the six engines (none enabled). Registers the armory.* command handlers.
     void start(ServiceContext& ctx) override;
 
     // Toggles. Each call publishes one armory.submode event (also when already in that state).
