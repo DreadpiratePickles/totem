@@ -1,5 +1,7 @@
 #include "core/services/mesh_service.hpp"
 
+#include <algorithm>
+#include <cstddef>
 #include <string>
 #include <utility>
 #include <vector>
@@ -34,6 +36,104 @@ void MeshService::start(ServiceContext& ctx) {
     bus_ = &ctx.bus;
     clock_ = &ctx.board.clock();
     radio_.current().setOnReceive([this](const mesh::MeshPacket& p) { onReceive_(p); });
+
+    bus_->registerHandler("mesh.send", ferrum::Tier::T1, [this](const ferrum::Command& cmd) {
+        const ferrum::Value* peerV = cmd.args.get("peer");
+        const ferrum::Value* bodyV = cmd.args.get("body");
+        if (!peerV || !bodyV || !peerV->is<ferrum::Value::Bytes>() || !bodyV->is<std::string>())
+            return ferrum::CommandResult{kSendBadArgs, {}};
+        const auto& pb = peerV->as<ferrum::Value::Bytes>();
+        mesh::PeerId peer{};
+        if (pb.size() != peer.size()) return ferrum::CommandResult{kSendBadArgs, {}};
+        std::copy(pb.begin(), pb.end(), peer.begin());
+        mesh::MsgId id = 0;
+        int code = send(peer, bodyV->as<std::string>(), &id);
+        if (code != kSendOk) return ferrum::CommandResult{code, {}};
+        return ferrum::CommandResult{
+            kSendOk, ferrum::Value(ferrum::Value::Map{{"id", ferrum::Value(static_cast<int64_t>(id))}})};
+    });
+}
+
+mesh::MsgId MeshService::allocId_() {
+    // Monotonic, and never an id already present in the conversation log (a peer-chosen
+    // inbound id, or one persisted from before a restart) - Rx drops id collisions.
+    auto all = conversations_.all();
+    for (;;) {
+        mesh::MsgId id = nextId_++;
+        bool used = false;
+        for (const mesh::Message& m : all) {
+            if (m.id == id) {
+                used = true;
+                break;
+            }
+        }
+        if (!used) return id;
+    }
+}
+
+void MeshService::setDelivery_(mesh::MsgId id, mesh::Delivery d) {
+    if (conversations_.setDelivery(id, d)) {
+        publish_("mesh.delivery", {{"id", ferrum::Value(static_cast<int64_t>(id))},
+                                   {"delivery", ferrum::Value(static_cast<int64_t>(d))}});
+    }
+}
+
+int MeshService::send(const mesh::PeerId& peer, const std::string& body, mesh::MsgId* out_id) {
+    if (body.size() > mesh::kMaxBody) return kSendBodyTooLong;  // nothing stored, nothing sent
+
+    const uint64_t now = clock_ ? clock_->now_ms() : 0;
+    mesh::Message m;
+    m.id = allocId_();
+    m.peer = peer;
+    m.dir = mesh::Dir::Out;
+    m.body = body;
+    m.ts_ms = now;
+    m.delivery = mesh::Delivery::Queued;
+    conversations_.append(m);
+    publish_("mesh.message", {{"peer", peerValue(m.peer)},
+                              {"body", ferrum::Value(m.body)},
+                              {"dir", ferrum::Value(static_cast<int64_t>(m.dir))},
+                              {"delivery", ferrum::Value(static_cast<int64_t>(m.delivery))}});
+
+    pending_.push_back(Pending{m.id, peer, body, now, 0});
+    if (sendFrame_(mesh::FrameType::Text, m.id, peer, body)) setDelivery_(m.id, mesh::Delivery::Sent);
+    // else: stays Queued; tick() retries it.
+    if (out_id) *out_id = m.id;
+    return kSendOk;
+}
+
+void MeshService::tick(uint64_t now_ms) {
+    // Index loop over a snapshot of the size: setDelivery_ publishes to subscribers, which
+    // could (in principle) call send() and grow pending_ re-entrantly.
+    for (size_t i = 0; i < pending_.size();) {
+        Pending& p = pending_[i];
+        if (now_ms < p.last_send_ms || now_ms - p.last_send_ms < kAckTimeoutMs) {
+            ++i;
+            continue;
+        }
+        if (p.retries >= kMaxRetries) {
+            const mesh::MsgId id = p.id;
+            pending_.erase(pending_.begin() + static_cast<std::ptrdiff_t>(i));
+            setDelivery_(id, mesh::Delivery::Failed);
+            continue;  // do not advance: erase shifted the next entry into slot i
+        }
+        p.retries++;
+        p.last_send_ms = now_ms;
+        const mesh::MsgId id = p.id;
+        const mesh::PeerId peer = p.peer;
+        const std::string body = p.body;
+        if (sendFrame_(mesh::FrameType::Text, id, peer, body)) {
+            // Promotes a message whose first transmit was refused (Queued) to Sent; a no-op
+            // for an already-Sent one (setDelivery_ would re-publish, so check first).
+            for (const mesh::Message& m : conversations_.all()) {
+                if (m.id == id) {
+                    if (m.delivery == mesh::Delivery::Queued) setDelivery_(id, mesh::Delivery::Sent);
+                    break;
+                }
+            }
+        }
+        ++i;
+    }
 }
 
 void MeshService::publish_(const char* topic, ferrum::Value::Map data) {
@@ -113,10 +213,14 @@ void MeshService::onAck_(const mesh::Frame& f) {
         if (m.id != f.id) continue;
         if (m.dir != mesh::Dir::Out || m.peer != f.from) return;
         if (m.delivery == mesh::Delivery::Acked) return;
-        if (conversations_.setDelivery(f.id, mesh::Delivery::Acked)) {
-            publish_("mesh.delivery", {{"id", ferrum::Value(static_cast<int64_t>(f.id))},
-                                       {"delivery", ferrum::Value(static_cast<int64_t>(mesh::Delivery::Acked))}});
+        // Acked: no longer pending, so tick() stops retransmitting it.
+        for (size_t i = 0; i < pending_.size(); ++i) {
+            if (pending_[i].id == f.id) {
+                pending_.erase(pending_.begin() + static_cast<std::ptrdiff_t>(i));
+                break;
+            }
         }
+        setDelivery_(f.id, mesh::Delivery::Acked);
         return;
     }
 }

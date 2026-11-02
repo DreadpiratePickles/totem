@@ -1,5 +1,5 @@
 #pragma once
-// MeshService - the mesh/comms bus service (Task 8: RECEIVE path only).
+// MeshService - the mesh/comms bus service (Task 8: receive path; Task 9: send path + delivery).
 //
 // Owns no storage and no radio: contacts, conversations and the active IMeshStack are
 // injected by reference (the caller / simulator owns them). Talks to the rest of the OS
@@ -46,12 +46,32 @@
 // cannot be observed on this path; the guard is structural: inbound frames never write to an
 // existing contact.
 //
-// Extension points for Tasks 9/10 (same class): an outbound-pending table (id -> peer,
-// retries) next to the stores, a send(peer, body) entry point using sendFrame_(), and
-// onNfcCard() using contacts_ / identity_.
+// ---------------------------------------------------------------------------------------
+// Send path + delivery state machine (Task 9)
+//
+//   Command "mesh.send" (Tier::T1), args Value::Map:
+//       { "peer": Bytes[6]  (same representation as the events above),
+//         "body": string    (<= mesh::kMaxBody bytes) }
+//   Result codes (CommandResult.code):
+//       kSendOk          =   0  accepted; result data = Map{"id": int64 MsgId}
+//       kSendBadArgs     = 400  args not a Map / peer not Bytes[6] / body not a string; nothing stored/sent
+//       kSendBodyTooLong = 413  body > mesh::kMaxBody; nothing stored/sent
+//   Note: kSendOk means ACCEPTED. If the radio refuses the frame the message stays Queued and
+//   is retried by tick() like any unacked message (a refused attempt consumes a retry).
+//
+//   State machine per outbound message:
+//       Queued --transmit--> Sent --ack--> Acked
+//                              |--(no ack for kAckTimeoutMs)--> re-send, up to kMaxRetries times
+//                              `--(still no ack kAckTimeoutMs after the last re-send)--> Failed
+//   Publishes mesh.message (Queued) at append, mesh.delivery on every later state change.
+//   Time is injected: tick(now_ms) is the only retransmit clock; nothing sleeps.
+//
+// Extension point for Task 10: onNfcCard() using contacts_ / identity_.
+// ---------------------------------------------------------------------------------------
 
 #include <cstdint>
 #include <string>
+#include <vector>
 
 #include "core/bus/bus.hpp"
 #include "core/hal/hal.hpp"
@@ -76,7 +96,33 @@ public:
     // Precondition: radio.setStack() was already called with a non-null stack.
     void start(ServiceContext& ctx) override;
 
+    // --- send path (Task 9) ---
+    // mesh.send result codes (see the block comment above).
+    static constexpr int kSendOk = 0;
+    static constexpr int kSendBadArgs = 400;
+    static constexpr int kSendBodyTooLong = 413;
+    // An outbound message with no ack after this long is re-sent (and finally failed).
+    static constexpr uint64_t kAckTimeoutMs = 5000;
+    // Re-sends after the initial transmit; the message fails kAckTimeoutMs after the last one.
+    static constexpr int kMaxRetries = 3;
+
+    // Queue + transmit a text message. Returns a kSend* code; on kSendOk *out_id (if given)
+    // receives the allocated MsgId. Same logic the mesh.send handler runs.
+    int send(const mesh::PeerId& peer, const std::string& body, mesh::MsgId* out_id = nullptr);
+    // Drive retransmits / failures from the injected clock. Call periodically.
+    void tick(uint64_t now_ms);
+
 private:
+    struct Pending {
+        mesh::MsgId id;
+        mesh::PeerId peer;
+        std::string body;
+        uint64_t last_send_ms;
+        int retries;  // re-sends performed so far (0 = only the initial transmit)
+    };
+    mesh::MsgId allocId_();
+    void setDelivery_(mesh::MsgId id, mesh::Delivery d);
+
     void onReceive_(const mesh::MeshPacket& pkt);
     void onText_(const mesh::Frame& f);
     void onAck_(const mesh::Frame& f);
@@ -90,6 +136,8 @@ private:
     mesh::RadioArbiter& radio_;
     ferrum::Bus* bus_ = nullptr;
     hal::IClock* clock_ = nullptr;
+    mesh::MsgId nextId_ = 1;
+    std::vector<Pending> pending_;  // outbound messages awaiting an ack, in send order
 };
 
 }  // namespace totem
