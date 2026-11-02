@@ -35,6 +35,7 @@ add_executable(totem_tests
     armory/test_sentinel.cpp
     armory/test_scan_scheduler.cpp
     wellness/test_sim_sensor_source.cpp
+    wellness/test_vitals_window.cpp
 )
 target_link_libraries(totem_tests PRIVATE totem_core GTest::gtest_main)
 gtest_discover_tests(totem_tests)
