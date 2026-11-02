@@ -35,4 +35,22 @@ void Bus::publish(const Event& e) {
     }
 }
 
+void Bus::registerHandler(std::string action, Tier required, Handler handler) {
+    handlers_.insert_or_assign(std::move(action), Registration{required, std::move(handler)});
+}
+
+CommandResult Bus::dispatch(const Command& cmd) {
+    auto it = handlers_.find(cmd.action);
+    if (it == handlers_.end()) return {404, std::monostate{}};
+
+    // T3 never auto-executes: answer with a challenge before the handler can run.
+    if (cmd.tier == Tier::T3) return {202, std::monostate{}};
+
+    // Copy so the handler may re-entrantly (re)register handlers without destroying
+    // the std::function it is running from.
+    const Handler handler = it->second.handler;
+    if (!handler) return {404, std::monostate{}};
+    return handler(cmd);
+}
+
 }  // namespace ferrum

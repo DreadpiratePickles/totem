@@ -1,7 +1,6 @@
 #pragma once
 
-// ferrum::Bus - the service bus. This file covers event pub/sub; request/response
-// is added by a later task.
+// ferrum::Bus - the service bus: event pub/sub plus command dispatch.
 //
 // Delivery is synchronous, on the publisher's stack, in subscription order.
 // Single-threaded by design for Phase 0: there is no locking, so all calls must come
@@ -14,6 +13,7 @@
 #include <string>
 #include <vector>
 
+#include "core/bus/command.hpp"
 #include "core/bus/event.hpp"
 
 namespace ferrum {
@@ -37,6 +37,23 @@ public:
     // publish are not called for it.
     void publish(const Event& e);
 
+    using Handler = std::function<CommandResult(const Command&)>;
+
+    // Registers the handler for `action`, replacing any previous one. `required` is the
+    // tier the action demands; it is stored but not yet enforced (Phase 0 has no caller
+    // identity, so there is nothing to check it against).
+    void registerHandler(std::string action, Tier required, Handler handler);
+
+    // Command arbiter, in this order:
+    //   1. No handler for cmd.action        -> {404, null}; the tier is not consulted.
+    //   2. cmd.tier == Tier::T3             -> {202, null}; the handler is NEVER invoked.
+    //      Security invariant: a T3 command must not auto-execute. In Phase 0 the
+    //      challenge is the end of the line (the physical confirmation that would
+    //      complete it does not exist yet).
+    //   3. Otherwise                        -> the handler's result.
+    // Rate limiting (429) and HMAC/nonce verification arrive in a later phase.
+    CommandResult dispatch(const Command& cmd);
+
 private:
     struct Subscriber {
         SubscriptionId id;
@@ -47,6 +64,12 @@ private:
 
     SubscriptionId next_id_ = 1;
     std::map<std::string, std::vector<Subscriber>> subs_;
+
+    struct Registration {
+        Tier required;
+        Handler handler;
+    };
+    std::map<std::string, Registration> handlers_;
 };
 
 }  // namespace ferrum
