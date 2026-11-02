@@ -52,6 +52,7 @@ target_sources(totem_core INTERFACE
     ${CMAKE_CURRENT_SOURCE_DIR}/core/wellness/vitals_window.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core/wellness/baseline.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core/wellness/illness_radar.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/core/wellness/thermal_strain.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/boards/sim/sim_board.cpp
 )
 
