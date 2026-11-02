@@ -1,0 +1,187 @@
+#include "core/services/wellness_service.hpp"
+
+#include <algorithm>
+#include <cmath>
+
+namespace totem {
+
+using wellness::IllnessState;
+using wellness::SensorChannel;
+
+namespace {
+
+bool isVitalsChannel(SensorChannel c) {
+    switch (c) {
+        case SensorChannel::HeartRate:
+        case SensorChannel::RrInterval:
+        case SensorChannel::Spo2:
+        case SensorChannel::Respiration:
+        case SensorChannel::SkinTempC: return true;
+        default: return false;
+    }
+}
+
+ferrum::Value i64(int v) { return ferrum::Value(static_cast<int64_t>(v)); }
+
+}  // namespace
+
+WellnessService::WellnessService(wellness::ISensorSource& sensor) : sensor_(sensor) {}
+
+void WellnessService::start(ServiceContext& ctx) {
+    bus_ = &ctx.bus;
+    haptics_ = &ctx.board.haptics();
+    resetState_();
+}
+
+void WellnessService::resetState_() {
+    baseline_ = wellness::PersonalBaseline{};
+    vitals_ = wellness::VitalsWindow{};
+    illness_ = wellness::IllnessRadar{};
+    thermal_ = wellness::ThermalStrain{};
+    fall_ = wellness::FallGait{};
+    accel_.clear();
+    accelSum_ = 0;
+    newestT_ = 0;
+    skinTempC_.reset();
+    skinT_ = 0;
+    lastStrainMs_.reset();
+    lastVitalsMs_.reset();
+    snap_ = Snapshot{};
+    emittedReadiness_.reset();
+    emittedIllness_.reset();
+    emittedStrain_.reset();
+    prevIllness_ = IllnessState::Normal;
+    strainStarted_ = false;
+    buf_.clear();
+}
+
+void WellnessService::resetBaseline() {
+    baseline_.reset();
+    thermal_.setBaselines(wellness::ThermalStrain::kDefaultCt0, wellness::ThermalStrain::kDefaultRestingHr);
+    illness_.update(baseline_, 0, 0, 0, 0);  // unready baseline => 0 / Normal
+    snap_.readiness = wellness::ReadinessScore::kWarmingUp;
+    snap_.illnessScore = illness_.score();
+    snap_.illnessState = illness_.state();
+    prevIllness_ = IllnessState::Normal;  // re-arm the Elevated buzz
+}
+
+bool WellnessService::resting_() const {
+    if (accel_.empty()) return false;
+    return accelSum_ < static_cast<int64_t>(kRestingMeanMilliG) * static_cast<int64_t>(accel_.size());
+}
+
+void WellnessService::onFall_(int32_t accelMilliG) {
+    publish_("wellness.fall", {{"accelMilliG", i64(accelMilliG)}});
+    if (haptics_) haptics_->buzz(kHapticFall);
+}
+
+void WellnessService::tick(uint64_t now_ms) {
+    // 1. Poll and route.
+    buf_.clear();
+    sensor_.poll(buf_);
+    bool freshVitals = false;
+    for (const wellness::SensorSample& s : buf_) {
+        newestT_ = std::max(newestT_, s.t_ms);
+        if (s.channel == SensorChannel::SkinTempC) {
+            skinTempC_ = s.value;
+            skinT_ = s.t_ms;
+        } else if (s.channel == SensorChannel::AccelMagMilliG) {
+            accel_.emplace_back(s.t_ms, s.value);
+            accelSum_ += s.value;
+        }
+        if (isVitalsChannel(s.channel)) freshVitals = true;
+        vitals_.onSample(s);
+        fall_.onSample(s);
+        if (fall_.fallDetected()) {  // rising edge: cleared right away
+            onFall_(s.value);
+            fall_.clearFall();
+        }
+    }
+
+    // Age the accel window (relative to the newest sample time).
+    const uint64_t cutoff = newestT_ > kRestingWindowMs ? newestT_ - kRestingWindowMs : 0;
+    std::erase_if(accel_, [&](const auto& p) {
+        if (p.first >= cutoff) return false;
+        accelSum_ -= p.second;
+        return true;
+    });
+
+    // Current vitals.
+    const std::optional<int> hr = vitals_.hr();
+    const std::optional<int> spo2 = vitals_.spo2();
+    const std::optional<int> resp = vitals_.respiration();
+    const std::optional<int> rmssd = vitals_.rmssd();
+    std::optional<int> skin;
+    if (skinTempC_ && skinT_ + wellness::VitalsWindow::kVitalsSpanMs >= newestT_) skin = skinTempC_;
+
+    snap_.hr = hr.value_or(0);
+    snap_.spo2 = spo2.value_or(0);
+    snap_.resp = resp.value_or(0);
+    snap_.rmssd = rmssd.value_or(0);
+    snap_.skinTempC = skin.value_or(0);
+
+    // 3. Baseline: only on a tick with fresh vitals, and only the resting flag lets it move.
+    if (freshVitals && (hr || rmssd || skin || resp)) baseline_.update(resting_(), hr, rmssd, skin, resp);
+
+    if (!hr) return;  // nothing to derive or emit without a heart rate
+
+    // 4. ECTemp, decimated to ~1 HR sample per minute.
+    if (!lastStrainMs_ || now_ms - *lastStrainMs_ >= kStrainIntervalMs) {
+        if (baseline_.ready() && baseline_.restingHr() != wellness::PersonalBaseline::kNotReady)
+            thermal_.setBaselines(wellness::ThermalStrain::kDefaultCt0, baseline_.restingHr());
+        thermal_.updateHr(*hr);
+        lastStrainMs_ = now_ms;
+        strainStarted_ = true;
+    }
+    snap_.coreTempC = thermal_.coreTempC();
+    snap_.psi = thermal_.psi();
+
+    // 5. Illness + readiness against the baseline.
+    if (!baseline_.ready()) {
+        illness_.update(baseline_, 0, 0, 0, 0);  // score 0 / Normal
+        snap_.readiness = wellness::ReadinessScore::kWarmingUp;
+    } else {
+        if (rmssd && skin && resp) illness_.update(baseline_, *hr, *rmssd, *skin, *resp);
+        if (rmssd && skin) snap_.readiness = readiness_.compute(baseline_, *hr, *rmssd, *skin);
+    }
+    snap_.illnessScore = illness_.score();
+    snap_.illnessState = illness_.state();
+
+    // 6. Events.
+    if (freshVitals && (!lastVitalsMs_ || now_ms - *lastVitalsMs_ >= kVitalsMinIntervalMs)) {
+        publish_("wellness.vitals", {{"hr", i64(snap_.hr)},
+                                     {"spo2", i64(snap_.spo2)},
+                                     {"resp", i64(snap_.resp)},
+                                     {"rmssd", i64(snap_.rmssd)},
+                                     {"skinTempC", i64(snap_.skinTempC)}});
+        lastVitalsMs_ = now_ms;
+    }
+    if (!emittedReadiness_ || *emittedReadiness_ != snap_.readiness) {
+        emittedReadiness_ = snap_.readiness;
+        publish_("wellness.readiness", {{"score", i64(snap_.readiness)}});
+    }
+    const std::pair<int, int> ill{snap_.illnessScore, static_cast<int>(snap_.illnessState)};
+    if (!emittedIllness_ || *emittedIllness_ != ill) {
+        emittedIllness_ = ill;
+        publish_("wellness.illness", {{"score", i64(ill.first)}, {"state", i64(ill.second)}});
+    }
+    if (strainStarted_) {
+        const std::pair<int, int> st{static_cast<int>(std::lround(snap_.coreTempC * 100.0)),
+                                     static_cast<int>(std::lround(snap_.psi * 10.0))};
+        if (!emittedStrain_ || *emittedStrain_ != st) {
+            emittedStrain_ = st;
+            publish_("wellness.strain", {{"coreTempC", i64(st.first)}, {"psi", i64(st.second)}});
+        }
+    }
+
+    // 7. Illness rising into Elevated: one buzz per transition.
+    if (snap_.illnessState == IllnessState::Elevated && prevIllness_ != IllnessState::Elevated && haptics_)
+        haptics_->buzz(kHapticIllness);
+    prevIllness_ = snap_.illnessState;
+}
+
+void WellnessService::publish_(const char* topic, ferrum::Value::Map data) {
+    if (bus_) bus_->publish(ferrum::Event{topic, ferrum::Value(std::move(data))});
+}
+
+}  // namespace totem

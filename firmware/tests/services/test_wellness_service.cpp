@@ -1,0 +1,221 @@
+#include <gtest/gtest.h>
+
+#include <vector>
+
+#include "boards/sim/sim_board.hpp"
+#include "core/bus/bus.hpp"
+#include "core/services/wellness_service.hpp"
+#include "core/wellness/sim_sensor_source.hpp"
+
+namespace {
+using namespace totem;
+using wellness::SensorChannel;
+
+// SimBoard wrapper that records every buzz() effect id, in order.
+struct CountingBoard : hal::IBoard {
+    boards::SimBoard inner;
+    struct H final : hal::IHaptics {
+        std::vector<uint8_t> buzzes;
+        void buzz(uint8_t e) override { buzzes.push_back(e); }
+    } h;
+    hal::IClock& clock() override { return inner.clock(); }
+    hal::IDisplay& display() override { return inner.display(); }
+    hal::ITouch& touch() override { return inner.touch(); }
+    hal::ICrown& crown() override { return inner.crown(); }
+    hal::IHaptics& haptics() override { return h; }
+
+    int count(uint8_t id) const {
+        int n = 0;
+        for (uint8_t b : h.buzzes) n += (b == id);
+        return n;
+    }
+};
+
+struct Rig {
+    ferrum::Bus bus;
+    CountingBoard board;
+    ServiceContext ctx{bus, board};
+    wellness::SimSensorSource src;
+    WellnessService svc{src};
+    std::vector<ferrum::Event> vitals, readiness, illness, strain, fall;
+
+    Rig() {
+        svc.start(ctx);
+        bus.subscribe("wellness.vitals", [this](const ferrum::Event& e) { vitals.push_back(e); });
+        bus.subscribe("wellness.readiness", [this](const ferrum::Event& e) { readiness.push_back(e); });
+        bus.subscribe("wellness.illness", [this](const ferrum::Event& e) { illness.push_back(e); });
+        bus.subscribe("wellness.strain", [this](const ferrum::Event& e) { strain.push_back(e); });
+        bus.subscribe("wellness.fall", [this](const ferrum::Event& e) { fall.push_back(e); });
+    }
+
+    // One tick's worth of vitals at time t. rrLo/rrHi alternate so RMSSD = |rrHi - rrLo|.
+    void vitalsAt(uint64_t t, int hr, int temp, int resp, int rrLo, int rrHi, int accel) {
+        src.inject(SensorChannel::HeartRate, hr, t);
+        src.inject(SensorChannel::Spo2, 98, t);
+        src.inject(SensorChannel::Respiration, resp, t);
+        src.inject(SensorChannel::SkinTempC, temp, t);
+        src.inject(SensorChannel::RrInterval, rrLo, t);
+        src.inject(SensorChannel::RrInterval, rrHi, t);
+        src.inject(SensorChannel::AccelMagMilliG, accel, t);
+    }
+    void nominalAt(uint64_t t, int accel = 1000) { vitalsAt(t, 60, 3650, 14, 800, 840, accel); }
+    void adverseAt(uint64_t t, int accel = 1600) { vitalsAt(t, 80, 3750, 24, 800, 810, accel); }
+
+    void warm(int n = 25) {
+        for (int i = 0; i < n; ++i) {
+            nominalAt(1000 + static_cast<uint64_t>(i) * 1000);
+            svc.tick(1000 + static_cast<uint64_t>(i) * 1000);
+        }
+    }
+};
+
+int64_t intOf(const ferrum::Value& m, const char* k) { return m.get(k)->as<int64_t>(); }
+
+}  // namespace
+
+TEST(WellnessService, Name) {
+    Rig r;
+    EXPECT_STREQ(r.svc.name(), "wellness");
+}
+
+TEST(WellnessService, EmitsVitalsFromSamples) {
+    Rig r;
+    r.nominalAt(1000);
+    r.svc.tick(1000);
+
+    ASSERT_EQ(r.vitals.size(), 1u);
+    const ferrum::Value& v = r.vitals[0].data;
+    EXPECT_EQ(intOf(v, "hr"), 60);
+    EXPECT_EQ(intOf(v, "spo2"), 98);
+    EXPECT_EQ(intOf(v, "resp"), 14);
+    EXPECT_EQ(intOf(v, "skinTempC"), 3650);
+    ASSERT_NE(v.get("rmssd"), nullptr);  // present (0 until 5 RR intervals are in)
+    EXPECT_EQ(intOf(v, "rmssd"), 0);
+}
+
+TEST(WellnessService, NoSamplesNoEvents) {
+    Rig r;
+    r.svc.tick(1000);
+    EXPECT_TRUE(r.vitals.empty());
+    EXPECT_TRUE(r.readiness.empty());
+    EXPECT_TRUE(r.illness.empty());
+    EXPECT_TRUE(r.strain.empty());
+    EXPECT_TRUE(r.fall.empty());
+    EXPECT_TRUE(r.board.h.buzzes.empty());
+}
+
+TEST(WellnessService, FallBuzzesDistinct) {
+    Rig r;
+    r.src.inject(SensorChannel::AccelMagMilliG, 300, 1000);
+    r.src.inject(SensorChannel::AccelMagMilliG, 3000, 1500);
+    r.svc.tick(2000);
+
+    ASSERT_EQ(r.fall.size(), 1u);
+    EXPECT_EQ(intOf(r.fall[0].data, "accelMilliG"), 3000);
+    EXPECT_EQ(r.board.count(WellnessService::kHapticFall), 1);
+    EXPECT_NE(WellnessService::kHapticFall, WellnessService::kHapticIllness);
+
+    // The latch is cleared: a later quiet tick does not re-emit.
+    r.src.inject(SensorChannel::AccelMagMilliG, 1000, 3000);
+    r.svc.tick(3000);
+    EXPECT_EQ(r.fall.size(), 1u);
+    EXPECT_EQ(r.board.count(WellnessService::kHapticFall), 1);
+}
+
+TEST(WellnessService, IllnessElevatedBuzzesOncePerTransition) {
+    Rig r;
+    r.warm();
+    ASSERT_TRUE(r.svc.baseline().ready());
+    EXPECT_EQ(r.board.count(WellnessService::kHapticIllness), 0);
+
+    // Adverse burst, far enough later that the old vitals windows have aged out.
+    const uint64_t t0 = 1000000;
+    for (int i = 0; i < 5; ++i) {
+        r.adverseAt(t0 + static_cast<uint64_t>(i) * 1000);
+        r.svc.tick(t0 + static_cast<uint64_t>(i) * 1000);
+    }
+    EXPECT_EQ(r.svc.illnessState(), wellness::IllnessState::Elevated);
+    EXPECT_EQ(r.board.count(WellnessService::kHapticIllness), 1);  // once, not per tick
+    ASSERT_FALSE(r.illness.empty());
+    EXPECT_EQ(intOf(r.illness.back().data, "state"), 2);
+
+    // Recover, then go adverse again: a second transition buzzes a second time.
+    const uint64_t t1 = 2000000;
+    for (int i = 0; i < 3; ++i) {
+        r.nominalAt(t1 + static_cast<uint64_t>(i) * 1000);
+        r.svc.tick(t1 + static_cast<uint64_t>(i) * 1000);
+    }
+    EXPECT_NE(r.svc.illnessState(), wellness::IllnessState::Elevated);
+    const uint64_t t2 = 3000000;
+    for (int i = 0; i < 3; ++i) {
+        r.adverseAt(t2 + static_cast<uint64_t>(i) * 1000);
+        r.svc.tick(t2 + static_cast<uint64_t>(i) * 1000);
+    }
+    EXPECT_EQ(r.board.count(WellnessService::kHapticIllness), 2);
+    EXPECT_EQ(r.board.count(WellnessService::kHapticFall), 0);
+}
+
+TEST(WellnessService, RestingFlagGatesBaseline) {
+    Rig r;
+    for (int i = 0; i < 40; ++i) {
+        const uint64_t t = 1000 + static_cast<uint64_t>(i) * 1000;
+        r.nominalAt(t, 3000);  // high accel mean: moving, not resting
+        r.svc.tick(t);
+    }
+    EXPECT_FALSE(r.svc.baseline().ready());
+
+    // Same vitals at rest: the baseline now advances to ready.
+    Rig rest;
+    rest.warm(40);
+    EXPECT_TRUE(rest.svc.baseline().ready());
+}
+
+TEST(WellnessService, ReadinessAndIllnessEventsOnChangeOnly) {
+    Rig r;
+    r.nominalAt(1000);
+    r.svc.tick(1000);
+    ASSERT_EQ(r.readiness.size(), 1u);
+    EXPECT_EQ(intOf(r.readiness[0].data, "score"), -1);  // warming up
+    ASSERT_EQ(r.illness.size(), 1u);
+    EXPECT_EQ(intOf(r.illness[0].data, "score"), 0);
+    EXPECT_EQ(intOf(r.illness[0].data, "state"), 0);
+
+    r.nominalAt(2000);
+    r.svc.tick(2000);  // nothing changed
+    EXPECT_EQ(r.readiness.size(), 1u);
+    EXPECT_EQ(r.illness.size(), 1u);
+}
+
+TEST(WellnessService, StrainDecimatedToOncePerMinute) {
+    Rig r;
+    r.nominalAt(1000);
+    r.svc.tick(1000);
+    ASSERT_EQ(r.strain.size(), 1u);
+    const ferrum::Value& s = r.strain[0].data;
+    EXPECT_NE(s.get("coreTempC"), nullptr);
+    EXPECT_NE(s.get("psi"), nullptr);
+
+    // Rising HR inside the 60 s decimation interval must not advance ECTemp.
+    const double ct = r.svc.coreTempC();
+    for (int i = 1; i <= 5; ++i) {
+        r.vitalsAt(1000 + static_cast<uint64_t>(i) * 1000, 150, 3650, 14, 800, 840, 1000);
+        r.svc.tick(1000 + static_cast<uint64_t>(i) * 1000);
+    }
+    EXPECT_EQ(r.svc.coreTempC(), ct);
+    EXPECT_EQ(r.strain.size(), 1u);
+
+    // After >= 60 s since the last update a new HR observation is fed in.
+    r.vitalsAt(62000, 150, 3650, 14, 800, 840, 1000);
+    r.svc.tick(62000);
+    EXPECT_GT(r.svc.coreTempC(), ct);
+    EXPECT_EQ(r.strain.size(), 2u);
+}
+
+TEST(WellnessService, ResetBaselineReturnsToWarmingUp) {
+    Rig r;
+    r.warm();
+    ASSERT_TRUE(r.svc.baseline().ready());
+    r.svc.resetBaseline();
+    EXPECT_FALSE(r.svc.baseline().ready());
+    EXPECT_EQ(r.svc.readiness(), -1);
+}
