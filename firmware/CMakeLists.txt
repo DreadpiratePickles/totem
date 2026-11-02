@@ -62,6 +62,7 @@ target_sources(totem_core INTERFACE
     ${CMAKE_CURRENT_SOURCE_DIR}/core/security/config_lock.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core/security/sim_sealer.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core/security/sealed_log.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/core/services/security_service.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/boards/sim/sim_board.cpp
 )
 
