@@ -228,7 +228,9 @@ int main(int /*argc*/, char** /*argv*/) {
         // and tick() runs the retransmit/failure clock (REQUIRED -- the retransmit path is
         // dead without tick()). Both are cheap no-ops when there is no traffic.
         radio.pump();
-        meshPtr->tick(now);
+        // Use the board HAL clock -- the SAME time base MeshService::send() stamps
+        // last_send_ms with -- NOT SDL_GetTicks(), which is a different epoch.
+        meshPtr->tick(board.clock().now_ms());
 
         lv_tick_inc(now - lastTick);
         lastTick = now;

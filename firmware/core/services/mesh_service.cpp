@@ -154,8 +154,9 @@ int MeshService::send(const mesh::PeerId& peer, const std::string& body, mesh::M
 }
 
 void MeshService::tick(uint64_t now_ms) {
-    // Index loop over a snapshot of the size: setDelivery_ publishes to subscribers, which
-    // could (in principle) call send() and grow pending_ re-entrantly.
+    // Iterate by index and re-read pending_.size() each pass (no cached size/iterators):
+    // entries are erased mid-loop, and setDelivery_ publishes to subscribers which could
+    // (in principle) call send() and grow pending_ re-entrantly.
     for (size_t i = 0; i < pending_.size();) {
         Pending& p = pending_[i];
         if (now_ms < p.last_send_ms || now_ms - p.last_send_ms < kAckTimeoutMs) {
