@@ -37,6 +37,7 @@ add_executable(totem_tests
     wellness/test_sim_sensor_source.cpp
     wellness/test_vitals_window.cpp
     wellness/test_baseline.cpp
+    wellness/test_illness_radar.cpp
 )
 target_link_libraries(totem_tests PRIVATE totem_core GTest::gtest_main)
 gtest_discover_tests(totem_tests)
