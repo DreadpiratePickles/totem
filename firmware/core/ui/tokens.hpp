@@ -21,6 +21,7 @@ inline constexpr uint32_t kBg = 0x000000;      // deep black field
 inline constexpr uint32_t kAccent = 0xC8A15A;  // warm brass -- the one metallic accent
 inline constexpr uint32_t kTextHi = 0xF2F2EF;  // near-white: primary readout (time)
 inline constexpr uint32_t kTextLo = 0x8A8A86;  // muted grey: secondary readouts
+inline constexpr uint32_t kWarn = 0xD0503C;    // muted alert red -- reserved for warnings/alerts only
 
 // --- Type ramp (point sizes; map to the nearest built-in font at the LVGL boundary) --
 inline constexpr int kSizeDisplay = 48;  // the time -- hero element

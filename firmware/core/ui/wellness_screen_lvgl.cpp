@@ -35,7 +35,7 @@ lv_obj_t* makeBox(lv_obj_t* parent) {
 
 // Warn accent for the illness chip / fall banner: a warm red, deliberately outside the brass
 // token set so "something is wrong" never reads as a mode marker. Local to this screen.
-constexpr uint32_t kWarn = 0xD0503C;
+// Alert colour now lives in the shared design tokens (tk::kWarn).
 
 constexpr int kScreenW = 410;
 constexpr int kRingSize = 168;
@@ -136,7 +136,7 @@ WellnessScreenLvgl::WellnessScreenLvgl() {
     banner_ = makeBox(root_);
     lv_obj_set_size(banner_, lv_pct(100), tk::kSpaceUnit * 5);
     lv_obj_align(banner_, LV_ALIGN_TOP_LEFT, 0, 0);
-    lv_obj_set_style_bg_color(banner_, lv_color_hex(kWarn), 0);
+    lv_obj_set_style_bg_color(banner_, lv_color_hex(tk::kWarn), 0);
     lv_obj_set_style_bg_opa(banner_, LV_OPA_COVER, 0);
     bannerLbl_ = makeLabel(banner_, tk::kSizeBody, tk::kTextHi);
     lv_label_set_text(bannerLbl_, LV_SYMBOL_WARNING "  FALL DETECTED");
@@ -181,7 +181,7 @@ void WellnessScreenLvgl::render(const WellnessScreenModel& m, int scrollY) {
 
     // Illness chip: muted at Normal, brass at Watch, warn accent at Elevated.
     const char* chipText = v.illnessState >= 2 ? "ELEVATED" : v.illnessState == 1 ? "WATCH" : "ILLNESS: OK";
-    const uint32_t chipColor = v.illnessState >= 2 ? kWarn : v.illnessState == 1 ? tk::kAccent : tk::kTextLo;
+    const uint32_t chipColor = v.illnessState >= 2 ? tk::kWarn : v.illnessState == 1 ? tk::kAccent : tk::kTextLo;
     lv_obj_set_style_border_color(chip_, lv_color_hex(chipColor), 0);
     lv_obj_set_style_text_color(chipLbl_, lv_color_hex(chipColor), 0);
     if (v.illnessState >= 1) {
