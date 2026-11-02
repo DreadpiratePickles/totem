@@ -30,7 +30,7 @@ Keybindings:
 | `2` | Switch to the **Expedition** power profile |
 | `3` | Switch to the **Sentinel** power profile |
 | `4` | Switch to the **Sleep** power profile |
-| `t` | Cycle the visible screen: watch face -> **mesh** list -> **Armory** -> watch face |
+| `t` | Cycle the visible screen: watch face -> **mesh** list -> **Armory** -> **Wellness** -> watch face |
 | `i` | Inject an inbound mesh text message from the demo peer "Ada" |
 | `n` | Simulate an NFC tap of the demo peer's contact card (verifies it → brass) |
 | `s` | Armory: toggle one submode (tile turns brass when on), then advance to the next of the six (Watchlist, Foxhunter, FlockWatch, DroneWatch, BleSurvey, Sentinel) |
@@ -38,6 +38,11 @@ Keybindings:
 | `d` | Armory: inject a DJI drone BLE advertisement (shows under **Watchlist**) |
 | `a` | Armory: inject an Axon bodycam BLE advertisement (**Watchlist**; warn glyph) |
 | `f` | Armory: inject a Flock Wi-Fi probe request (**FlockWatch**; warn glyph) |
+| `h` | Wellness: healthy burst (25 resting ticks; warms the baseline, readiness ring fills) |
+| `l` | Wellness: illness burst (warms first if needed, then raised HR/temp/resp + lowered HRV; chip goes to ELEVATED) |
+| `r` | Wellness: heat burst (rising HR under load; core-temp estimate + PSI climb) |
+| `g` | Wellness: trigger a fall (free-fall dip then impact; red fall banner) |
+| `c` | Wellness: dismiss the fall banner |
 | `Esc` or `Q`, or close the window | Quit |
 
 Pressing `1`–`4` calls `PowerService::setProfile(...)`, which publishes `power.profile`;
@@ -58,6 +63,21 @@ Enabled tiles are filled brass; Camera / Bodycam detections (Axon, Flock) get a 
 glyph; each row shows an rssi bar. The main loop calls `ArmoryService::tick(now)` every frame.
 Injected observations only appear when the scan scheduler has the matching band (BLE / Wi-Fi)
 active, so allow a moment (dwell time) for the Wi-Fi `f` frame to show up.
+
+### Wellness screen
+
+`t` (three times from the face) shows the Wellness screen: a brass **readiness ring** (the
+hero; "--" and an empty ring while the personal baseline warms up), HR / SpO2 / RESP / HRV
+tiles, an **illness chip** (muted at Normal, brass at Watch, red at Elevated), a **strain**
+readout (core temp in deg C marked "est." plus PSI) and a red **fall banner**. It renders
+`WellnessScreenModel`, which folds the `wellness.vitals` / `.readiness` / `.illness` /
+`.strain` / `.fall` bus events published by `WellnessService` into one `WellnessView`.
+
+The sim has no body sensors: `WellnessDemo` feeds a `SimSensorSource` with scripted bursts
+(keys `h`, `l`, `r`, `g`). The bursts run on a virtual clock (one step per frame, so a 25-tick
+warm-up takes well under a second of wall time) and `WellnessService::tick` is driven with that
+same clock. Press `h` first to warm the baseline (readiness needs ~20 resting ticks); `l`
+warms automatically if you have not. Wellness is sense-only: nothing here transmits or exports.
 
 ### Mesh conversation list
 
@@ -86,8 +106,8 @@ without opening a window.
   paths are rooted at `firmware/` (`#include "core/bus/bus.hpp"`). **Has no LVGL
   dependency**, so the test target links without a display.
 - `totem_ui`: static library with the LVGL rendering (`core/ui/shell_lvgl.cpp`,
-  `core/ui/mesh_screen_lvgl.cpp`, `core/ui/armory_screen_lvgl.cpp`). This is the **only** target that links `lvgl::lvgl`. The
-  LVGL-free presentation models (`watch_face`, `mesh_screen_model`, `armory_screen_model`) live in `totem_core`.
+  `core/ui/mesh_screen_lvgl.cpp`, `core/ui/armory_screen_lvgl.cpp`, `core/ui/wellness_screen_lvgl.cpp`). This is the **only** target that links `lvgl::lvgl`. The
+  LVGL-free presentation models (`watch_face`, `mesh_screen_model`, `armory_screen_model`, `wellness_screen_model`) live in `totem_core`.
 - `totem_sim`: host executable (`app/main_sim.cpp`), links `totem_ui` (→ `totem_core` +
   LVGL) and SDL2.
 - `totem_tests`: GoogleTest binary (`tests/`), links `totem_core` only (no LVGL, no

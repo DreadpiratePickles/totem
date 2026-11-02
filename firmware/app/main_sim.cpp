@@ -38,12 +38,17 @@
 #include "core/services/mesh_service.hpp"
 #include "core/services/power_service.hpp"
 #include "core/services/service.hpp"
+#include "core/services/wellness_service.hpp"
 #include "core/ui/armory_screen_lvgl.hpp"
 #include "core/ui/armory_screen_model.hpp"
 #include "core/ui/mesh_screen_lvgl.hpp"
 #include "core/ui/mesh_screen_model.hpp"
 #include "core/ui/shell_lvgl.hpp"
 #include "core/ui/watch_face.hpp"
+#include "core/ui/wellness_screen_lvgl.hpp"
+#include "core/ui/wellness_screen_model.hpp"
+#include "core/wellness/sim_sensor_source.hpp"
+#include "core/wellness/wellness_demo.hpp"
 
 namespace {
 
@@ -127,11 +132,22 @@ int main(int /*argc*/, char** /*argv*/) {
         std::make_unique<totem::ArmoryService>(armoryScan, armoryDb, armoryWatchlist);
     totem::ArmoryService* armorySvc = armorySvcOwned.get();
 
+    // --- Wellness wiring ------------------------------------------------------------
+    // A hardware-free sensor source fed by the WellnessDemo scenarios (demo keys). Both are
+    // owned here and outlive WellnessService, which holds the source by reference. The demo
+    // runs on its OWN virtual clock; WellnessService is ticked with that clock (not the board
+    // clock) so sample time and tick time share one timebase.
+    totem::wellness::SimSensorSource wellnessSensor;
+    totem::wellness::WellnessDemo wellnessDemo{wellnessSensor};
+    auto wellnessSvcOwned = std::make_unique<totem::WellnessService>(wellnessSensor);
+    totem::WellnessService* wellnessSvc = wellnessSvcOwned.get();
+
     totem::ServiceContainer services;
     services.add(std::move(power));
     services.add(std::move(input));
     services.add(std::move(meshSvc));
     services.add(std::move(armorySvcOwned));
+    services.add(std::move(wellnessSvcOwned));
     services.startAll(ctx);
 
     totem::ui::WatchFace face;
@@ -151,6 +167,12 @@ int main(int /*argc*/, char** /*argv*/) {
     bus.subscribe("armory.submode", [&](const ferrum::Event& e) { armoryModel.onEvent(e); });
     bus.subscribe("armory.detection", [&](const ferrum::Event& e) { armoryModel.onEvent(e); });
     bus.subscribe("armory.proximity", [&](const ferrum::Event& e) { armoryModel.onEvent(e); });
+
+    // The Wellness screen folds the five wellness.* topics into one WellnessView.
+    totem::ui::WellnessScreenModel wellnessModel;
+    for (const char* topic : {"wellness.vitals", "wellness.readiness", "wellness.illness",
+                              "wellness.strain", "wellness.fall"})
+        bus.subscribe(topic, [&](const ferrum::Event& e) { wellnessModel.onEvent(e); });
 
     // Crown rotation -> vertical scroll of the face.
     int scrollY = 0;
@@ -183,11 +205,14 @@ int main(int /*argc*/, char** /*argv*/) {
     totem::ui::MeshScreenLvgl meshScreen;
     // The Armory screen is another opaque layer (above mesh); 't' cycles face -> mesh -> armory.
     totem::ui::ArmoryScreenLvgl armoryScreen;
-    enum class Screen { Face, Mesh, Armory };
+    // The Wellness screen is a fourth opaque layer; 't' cycles face -> mesh -> armory -> wellness.
+    totem::ui::WellnessScreenLvgl wellnessScreen;
+    enum class Screen { Face, Mesh, Armory, Wellness };
     Screen screen = Screen::Face;
     auto applyScreen = [&] {
         meshScreen.setVisible(screen == Screen::Mesh);
         armoryScreen.setVisible(screen == Screen::Armory);
+        wellnessScreen.setVisible(screen == Screen::Wellness);
     };
     // Cursor for the 's' key: which submode it toggles next (advances after each press).
     size_t submodeCursor = 0;
@@ -222,10 +247,11 @@ int main(int /*argc*/, char** /*argv*/) {
                         case SDLK_3: powerPtr->setProfile(totem::Profile::Sentinel); publishPower(); break;
                         case SDLK_4: powerPtr->setProfile(totem::Profile::Sleep); publishPower(); break;
                         case SDLK_t:
-                            // Cycle the visible screen: face -> mesh -> armory -> face.
-                            screen = screen == Screen::Face   ? Screen::Mesh
-                                     : screen == Screen::Mesh ? Screen::Armory
-                                                              : Screen::Face;
+                            // Cycle the visible screen: face -> mesh -> armory -> wellness -> face.
+                            screen = screen == Screen::Face     ? Screen::Mesh
+                                     : screen == Screen::Mesh   ? Screen::Armory
+                                     : screen == Screen::Armory ? Screen::Wellness
+                                                                : Screen::Face;
                             applyScreen();
                             break;
                         case SDLK_d: {
@@ -271,6 +297,24 @@ int main(int /*argc*/, char** /*argv*/) {
                             submodeCursor = (submodeCursor + 1) % 6;
                             break;
                         }
+                        // Wellness demo scenarios (queued; played one step per frame below).
+                        case SDLK_h:
+                            wellnessDemo.start(totem::wellness::DemoScenario::Healthy,
+                                               wellnessSvc->baseline().ready());
+                            break;
+                        case SDLK_l:
+                            wellnessDemo.start(totem::wellness::DemoScenario::Illness,
+                                               wellnessSvc->baseline().ready());
+                            break;
+                        case SDLK_r:
+                            wellnessDemo.start(totem::wellness::DemoScenario::Heat,
+                                               wellnessSvc->baseline().ready());
+                            break;
+                        case SDLK_g:
+                            wellnessDemo.start(totem::wellness::DemoScenario::Fall,
+                                               wellnessSvc->baseline().ready());
+                            break;
+                        case SDLK_c: wellnessModel.clearFall(); break;
                         case SDLK_e: armorySvc->enableAll(); break;
                         case SDLK_x: armorySvc->disableAll(); break;
                         case SDLK_i: {
@@ -319,6 +363,10 @@ int main(int /*argc*/, char** /*argv*/) {
         // Armory: schedules the radio bands, polls the sim scan source, routes observations
         // to the enabled submodes and publishes armory.* events. Same HAL clock as above.
         armorySvc->tick(board.clock().now_ms());
+        // Wellness: play one queued demo step (if any) into the sensor source, then tick the
+        // service on the demo's virtual clock so it polls, analyses and publishes wellness.*.
+        wellnessDemo.step();
+        wellnessSvc->tick(wellnessDemo.now());
 
         lv_tick_inc(now - lastTick);
         lastTick = now;
@@ -334,6 +382,7 @@ int main(int /*argc*/, char** /*argv*/) {
         shell.render(face.model(), scrollY);
         if (meshScreen.visible()) meshScreen.render(meshModel, scrollY);
         if (armoryScreen.visible()) armoryScreen.render(armoryModel, scrollY);
+        if (wellnessScreen.visible()) wellnessScreen.render(wellnessModel, scrollY);
         lv_timer_handler();
 
         // Present the RGB565 framebuffer through SDL.
