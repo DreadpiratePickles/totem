@@ -85,6 +85,7 @@ void WellnessService::resetState_() {
     skinT_ = 0;
     lastStrainMs_.reset();
     lastVitalsMs_.reset();
+    lastHrMs_.reset();
     snap_ = Snapshot{};
     emittedReadiness_.reset();
     emittedIllness_.reset();
@@ -119,6 +120,7 @@ void WellnessService::tick(uint64_t now_ms) {
     buf_.clear();
     sensor_.poll(buf_);
     bool freshVitals = false;
+    bool freshHr = false;
     for (const wellness::SensorSample& s : buf_) {
         newestT_ = std::max(newestT_, s.t_ms);
         if (s.channel == SensorChannel::SkinTempC) {
@@ -129,6 +131,7 @@ void WellnessService::tick(uint64_t now_ms) {
             accelSum_ += s.value;
         }
         if (isVitalsChannel(s.channel)) freshVitals = true;
+        if (s.channel == SensorChannel::HeartRate) freshHr = true;
         vitals_.onSample(s);
         fall_.onSample(s);
         if (fall_.fallDetected()) {  // rising edge: cleared right away
@@ -162,7 +165,21 @@ void WellnessService::tick(uint64_t now_ms) {
     // 3. Baseline: only on a tick with fresh vitals, and only the resting flag lets it move.
     if (freshVitals && (hr || rmssd || skin || resp)) baseline_.update(resting_(), hr, rmssd, skin, resp);
 
-    if (!hr) return;  // nothing to derive or emit without a heart rate
+    if (freshHr) lastHrMs_ = now_ms;
+    const bool hrStale = !lastHrMs_ || now_ms - *lastHrMs_ >= kHrStaleMs;
+    if (!hr || hrStale) {
+        // No usable heart rate. Within the stale window keep the last values (no churn); once stale,
+        // decay illness/readiness and re-arm the Elevated buzz. Strain stays at its last value.
+        if (hrStale) {
+            illness_ = wellness::IllnessRadar{};  // 0 / Normal (NOT update(): zeros vs a ready baseline score >0)
+            snap_.readiness = wellness::ReadinessScore::kWarmingUp;
+            snap_.illnessScore = illness_.score();
+            snap_.illnessState = illness_.state();
+            prevIllness_ = IllnessState::Normal;
+            emitReadinessIllness_(true);
+        }
+        return;
+    }
 
     // 4. ECTemp, decimated to ~1 HR sample per minute.
     if (!lastStrainMs_ || now_ms - *lastStrainMs_ >= kStrainIntervalMs) {
@@ -195,15 +212,7 @@ void WellnessService::tick(uint64_t now_ms) {
                                      {"skinTempC", i64(snap_.skinTempC)}});
         lastVitalsMs_ = now_ms;
     }
-    if (!emittedReadiness_ || *emittedReadiness_ != snap_.readiness) {
-        emittedReadiness_ = snap_.readiness;
-        publish_("wellness.readiness", {{"score", i64(snap_.readiness)}});
-    }
-    const std::pair<int, int> ill{snap_.illnessScore, static_cast<int>(snap_.illnessState)};
-    if (!emittedIllness_ || *emittedIllness_ != ill) {
-        emittedIllness_ = ill;
-        publish_("wellness.illness", {{"score", i64(ill.first)}, {"state", i64(ill.second)}});
-    }
+    emitReadinessIllness_(false);
     if (strainStarted_) {
         const std::pair<int, int> st{static_cast<int>(std::lround(snap_.coreTempC * 100.0)),
                                      static_cast<int>(std::lround(snap_.psi * 10.0))};
@@ -217,6 +226,18 @@ void WellnessService::tick(uint64_t now_ms) {
     if (snap_.illnessState == IllnessState::Elevated && prevIllness_ != IllnessState::Elevated && haptics_)
         haptics_->buzz(kHapticIllness);
     prevIllness_ = snap_.illnessState;
+}
+
+void WellnessService::emitReadinessIllness_(bool onlyIfPublished) {
+    if (emittedReadiness_ ? *emittedReadiness_ != snap_.readiness : !onlyIfPublished) {
+        emittedReadiness_ = snap_.readiness;
+        publish_("wellness.readiness", {{"score", i64(snap_.readiness)}});
+    }
+    const std::pair<int, int> ill{snap_.illnessScore, static_cast<int>(snap_.illnessState)};
+    if (emittedIllness_ ? *emittedIllness_ != ill : !onlyIfPublished) {
+        emittedIllness_ = ill;
+        publish_("wellness.illness", {{"score", i64(ill.first)}, {"state", i64(ill.second)}});
+    }
 }
 
 void WellnessService::publish_(const char* topic, ferrum::Value::Map data) {

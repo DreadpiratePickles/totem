@@ -29,6 +29,10 @@
 //      So the baseline step is the tick cadence: tick at ~1 Hz. Idle ticks never advance warm-up.
 //      skinTempC is the latest SkinTempC sample if within kVitalsSpanMs (60 s) of the newest
 //      sample time, else absent.
+//      Staleness: no usable HR (hr() absent, or no HeartRate sample for kHrStaleMs = 120 s of now_ms)
+//      => return before steps 4-7 (strain frozen, no vitals event). Once stale, illness decays to
+//      0/Normal, readiness to -1, the Elevated buzz is re-armed, and those two changes are published
+//      on change (no buzz). Within the stale window the last values are kept.
 //   4. ECTemp: when hr() is available and (never updated || now_ms - lastUpdate >= kStrainIntervalMs
 //      (60000 ms)), thermal.setBaselines(kDefaultCt0, baseline resting HR if ready) then
 //      thermal.updateHr(hr). Decimates HR to ~1/min as ThermalStrain requires.
@@ -93,6 +97,11 @@ public:
     static constexpr uint64_t kRestingWindowMs = 10000;
     static constexpr uint64_t kStrainIntervalMs = 60000;
     static constexpr uint64_t kVitalsMinIntervalMs = 1000;
+    // HR is "stale" once no HeartRate sample has arrived for this long (now_ms based, so it also
+    // works when the whole sensor stream stops and the sample-time windows never age out). On
+    // staleness illness decays to 0/Normal, readiness to -1, and the Elevated buzz is re-armed;
+    // the changes are published (on change) with no buzz. Strain is left at its last value.
+    static constexpr uint64_t kHrStaleMs = 120000;
 
     // Latest values the service holds (0 for a channel with no current value). For Task 9's snapshot.
     struct Snapshot {
@@ -129,6 +138,9 @@ private:
     void resetState_();
     void publish_(const char* topic, ferrum::Value::Map data);
     void onFall_(int32_t accelMilliG);
+    // Publishes wellness.readiness / wellness.illness when changed. With onlyIfPublished, a topic that
+    // has never been published stays silent (decay with nothing ever reported emits nothing).
+    void emitReadinessIllness_(bool onlyIfPublished);
     bool resting_() const;
 
     wellness::ISensorSource& sensor_;
@@ -150,6 +162,7 @@ private:
     uint64_t skinT_ = 0;                  // its t_ms
     std::optional<uint64_t> lastStrainMs_;  // now_ms of the last ECTemp update
     std::optional<uint64_t> lastVitalsMs_;  // now_ms of the last wellness.vitals event
+    std::optional<uint64_t> lastHrMs_;      // now_ms of the last tick that polled a HeartRate sample
 
     Snapshot snap_;
     // Last-emitted values for change detection.

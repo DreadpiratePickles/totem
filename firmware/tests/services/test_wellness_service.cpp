@@ -219,3 +219,52 @@ TEST(WellnessService, ResetBaselineReturnsToWarmingUp) {
     EXPECT_FALSE(r.svc.baseline().ready());
     EXPECT_EQ(r.svc.readiness(), -1);
 }
+
+TEST(WellnessService, StaleHrDecaysIllnessAndReadiness) {
+    Rig r;
+    r.warm();
+    ASSERT_TRUE(r.svc.baseline().ready());
+
+    const uint64_t t0 = 1000000;
+    for (int i = 0; i < 3; ++i) {
+        r.adverseAt(t0 + static_cast<uint64_t>(i) * 1000);
+        r.svc.tick(t0 + static_cast<uint64_t>(i) * 1000);
+    }
+    ASSERT_EQ(r.svc.illnessState(), wellness::IllnessState::Elevated);
+    ASSERT_FALSE(r.illness.empty());
+    EXPECT_EQ(intOf(r.illness.back().data, "state"), 2);
+    EXPECT_EQ(r.board.count(WellnessService::kHapticIllness), 1);
+    const size_t illnessEvents = r.illness.size();
+    const size_t readinessEvents = r.readiness.size();
+    const size_t vitalsEvents = r.vitals.size();
+
+    // No HR samples; inside the stale window nothing churns.
+    r.svc.tick(t0 + 2000 + WellnessService::kHrStaleMs - 1);
+    EXPECT_EQ(r.illness.size(), illnessEvents);
+    EXPECT_EQ(r.svc.illnessState(), wellness::IllnessState::Elevated);
+
+    // Past the stale window: decay to Normal / warming-up, published on change, no buzz, no vitals.
+    r.svc.tick(t0 + 2000 + WellnessService::kHrStaleMs);
+    EXPECT_EQ(r.svc.illnessState(), wellness::IllnessState::Normal);
+    EXPECT_EQ(r.svc.readiness(), -1);
+    ASSERT_EQ(r.illness.size(), illnessEvents + 1);
+    EXPECT_EQ(intOf(r.illness.back().data, "state"), 0);
+    EXPECT_EQ(intOf(r.illness.back().data, "score"), 0);
+    ASSERT_EQ(r.readiness.size(), readinessEvents + 1);
+    EXPECT_EQ(intOf(r.readiness.back().data, "score"), -1);
+    EXPECT_EQ(r.vitals.size(), vitalsEvents);
+    EXPECT_EQ(r.board.count(WellnessService::kHapticIllness), 1);
+
+    // Further stale ticks do not re-emit.
+    r.svc.tick(t0 + 3000 + WellnessService::kHrStaleMs);
+    EXPECT_EQ(r.illness.size(), illnessEvents + 1);
+
+    // A genuine return to Elevated buzzes again (transition re-armed).
+    const uint64_t t1 = 3000000;
+    for (int i = 0; i < 3; ++i) {
+        r.adverseAt(t1 + static_cast<uint64_t>(i) * 1000);
+        r.svc.tick(t1 + static_cast<uint64_t>(i) * 1000);
+    }
+    EXPECT_EQ(r.svc.illnessState(), wellness::IllnessState::Elevated);
+    EXPECT_EQ(r.board.count(WellnessService::kHapticIllness), 2);
+}
