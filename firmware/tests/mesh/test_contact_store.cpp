@@ -32,6 +32,23 @@ TEST(ContactStore, SetTrustIsExplicitAndBidirectional) {
     EXPECT_EQ(s.get(id)->trust, totem::mesh::Trust::Unverified);
 }
 
+TEST(ContactStore, BindIsAuthoritativeUpsert) {
+    totem::mesh::MemContactStore s;
+    const totem::mesh::PeerId id{{4, 4, 4, 4, 4, 4}};
+    totem::mesh::PublicKey oldPub{}, newPub{};
+    oldPub[0] = 1;
+    newPub[0] = 2;
+    s.bind({newPub, id, "N", totem::mesh::Trust::Verified});  // insert
+    ASSERT_NE(s.get(id), nullptr);
+    EXPECT_EQ(s.get(id)->trust, totem::mesh::Trust::Verified);
+    s.add({oldPub, id, "O", totem::mesh::Trust::Unverified});  // add() never rebinds pub
+    EXPECT_EQ(s.get(id)->pub, newPub);
+    s.bind({oldPub, id, "O2", totem::mesh::Trust::Verified});  // bind() does
+    EXPECT_EQ(s.get(id)->pub, oldPub);
+    EXPECT_EQ(s.get(id)->name, "O2");
+    EXPECT_EQ(s.list().size(), 1u);
+}
+
 TEST(ContactStore, UnknownPeerHandling) {
     totem::mesh::MemContactStore s;
     const totem::mesh::PeerId id{{1, 1, 1, 1, 1, 1}};

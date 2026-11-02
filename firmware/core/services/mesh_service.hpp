@@ -24,6 +24,7 @@
 //         "name":  string
 //         "trust": int64         mesh::Trust (0 = Unverified, 1 = Verified) }
 //       Receive path publishes this only when a NEW contact is first seen (always trust 0).
+//       Task 10 also publishes it (trust 1) when a tapped card or contact.verify verifies a contact.
 //
 //   "mesh.delivery" an outbound message's delivery state changed.
 //       { "id":       int64      mesh::MsgId (uint64 cast to int64)
@@ -66,7 +67,23 @@
 //   Publishes mesh.message (Queued) at append, mesh.delivery on every later state change.
 //   Time is injected: tick(now_ms) is the only retransmit clock; nothing sleeps.
 //
-// Extension point for Task 10: onNfcCard() using contacts_ / identity_.
+// Tap-to-trust + identity reset (Task 10)
+//
+//   onNfcCard(bytes): the ONLY non-command way a contact becomes Verified. decodeCard() already
+//   guarantees id == peerIdOf(pub), so the card is authoritative: the stored contact is
+//   overwritten (store.bind) with the card's exact pub/id/name and Verified - a Verified flag is
+//   never attached to a pub other than the one on the tapped card. Emits mesh.contact and buzzes
+//   kHapticConfirm. A card that fails to decode changes nothing, emits nothing, and buzzes
+//   kHapticBadCard.
+//
+//   Command "contact.verify" (Tier::T2), args { "peer": Bytes[6] } - explicit user confirmation
+//   of an existing contact that already has a bound key. Result codes:
+//       kVerifyOk = 0, kVerifyBadArgs = 400, kVerifyUnknown = 404,
+//       kVerifyNoKey = 409 (contact still has the all-zero TOFU placeholder pub: there is no key
+//       to verify; tap its card instead). Emits mesh.contact on success.
+//
+//   Command "mesh.identity.reset" (Tier::T3): dispatch never runs a T3 handler in Phase 0 (it
+//   answers 202). The handler is registered so the action exists/is tiered, and is itself inert.
 // ---------------------------------------------------------------------------------------
 
 #include <cstdint>
@@ -112,6 +129,23 @@ public:
     // Drive retransmits / failures from the injected clock. Call periodically.
     void tick(uint64_t now_ms);
 
+    // --- tap-to-trust + identity reset (Task 10) ---
+    // Haptic effect ids passed to board.haptics().buzz(). Distinct, and non-zero (0 = none).
+    static constexpr uint8_t kHapticConfirm = 1;  // card accepted, contact Verified
+    static constexpr uint8_t kHapticBadCard = 2;  // card rejected, nothing changed
+    // contact.verify result codes.
+    static constexpr int kVerifyOk = 0;
+    static constexpr int kVerifyBadArgs = 400;
+    static constexpr int kVerifyUnknown = 404;
+    static constexpr int kVerifyNoKey = 409;
+    // mesh.identity.reset: the handler never wipes anything in Phase 0; it answers "challenge".
+    static constexpr int kIdentityResetChallenge = 202;
+
+    // Handle a tapped NFC contact card (NDEF message bytes). See the block comment above.
+    void onNfcCard(const std::vector<uint8_t>& cardBytes);
+    // This node's identity (read-only; reset is Tier-3 and inert in Phase 0).
+    const mesh::Identity& identity() const { return identity_; }
+
 private:
     struct Pending {
         mesh::MsgId id;
@@ -129,6 +163,7 @@ private:
     // Encode + transmit a frame on the current stack (always stamps kCurrentVersion).
     bool sendFrame_(mesh::FrameType type, mesh::MsgId id, const mesh::PeerId& to, const std::string& body);
     void publish_(const char* topic, ferrum::Value::Map data);
+    void publishContact_(const mesh::Contact& c);
 
     mesh::Identity identity_;
     mesh::IContactStore& contacts_;
@@ -136,6 +171,7 @@ private:
     mesh::RadioArbiter& radio_;
     ferrum::Bus* bus_ = nullptr;
     hal::IClock* clock_ = nullptr;
+    hal::IHaptics* haptics_ = nullptr;
     mesh::MsgId nextId_ = 1;
     std::vector<Pending> pending_;  // outbound messages awaiting an ack, in send order
 };

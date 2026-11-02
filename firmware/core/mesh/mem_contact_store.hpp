@@ -13,6 +13,7 @@ public:
     const Contact* get(const PeerId& id) const override;
     std::vector<Contact> list() const override;
     void setTrust(const PeerId& id, Trust t) override;
+    void bind(const Contact& c) override;
 
 private:
     std::map<PeerId, Contact> contacts_;

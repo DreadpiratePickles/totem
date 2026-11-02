@@ -30,4 +30,6 @@ void MemContactStore::setTrust(const PeerId& id, Trust t) {
     if (it != contacts_.end()) it->second.trust = t;
 }
 
+void MemContactStore::bind(const Contact& c) { contacts_.insert_or_assign(c.id, c); }
+
 }  // namespace totem::mesh

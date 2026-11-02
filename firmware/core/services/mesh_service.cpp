@@ -6,6 +6,8 @@
 #include <utility>
 #include <vector>
 
+#include "core/mesh/contact_card.hpp"
+
 namespace totem {
 
 namespace {
@@ -35,6 +37,7 @@ MeshService::MeshService(mesh::Identity self, mesh::IContactStore& contacts,
 void MeshService::start(ServiceContext& ctx) {
     bus_ = &ctx.bus;
     clock_ = &ctx.board.clock();
+    haptics_ = &ctx.board.haptics();
     radio_.current().setOnReceive([this](const mesh::MeshPacket& p) { onReceive_(p); });
 
     bus_->registerHandler("mesh.send", ferrum::Tier::T1, [this](const ferrum::Command& cmd) {
@@ -52,6 +55,54 @@ void MeshService::start(ServiceContext& ctx) {
         return ferrum::CommandResult{
             kSendOk, ferrum::Value(ferrum::Value::Map{{"id", ferrum::Value(static_cast<int64_t>(id))}})};
     });
+
+    // T2: explicit user confirmation of an existing, key-bound contact. Dispatch already
+    // refuses External-sourced callers for >= T2, so an over-the-air frame can never get here.
+    bus_->registerHandler("contact.verify", ferrum::Tier::T2, [this](const ferrum::Command& cmd) {
+        const ferrum::Value* peerV = cmd.args.get("peer");
+        if (!peerV || !peerV->is<ferrum::Value::Bytes>()) return ferrum::CommandResult{kVerifyBadArgs, {}};
+        const auto& pb = peerV->as<ferrum::Value::Bytes>();
+        mesh::PeerId peer{};
+        if (pb.size() != peer.size()) return ferrum::CommandResult{kVerifyBadArgs, {}};
+        std::copy(pb.begin(), pb.end(), peer.begin());
+        const mesh::Contact* c = contacts_.get(peer);
+        if (!c) return ferrum::CommandResult{kVerifyUnknown, {}};
+        // A TOFU contact carries an all-zero placeholder pub: there is no key to vouch for.
+        if (c->pub == mesh::PublicKey{}) return ferrum::CommandResult{kVerifyNoKey, {}};
+        contacts_.setTrust(peer, mesh::Trust::Verified);
+        publishContact_(*contacts_.get(peer));
+        return ferrum::CommandResult{kVerifyOk, {}};
+    });
+
+    // T3: never invoked by Bus::dispatch in Phase 0 (it answers 202 first). Inert on purpose:
+    // if a future confirmation path ever reaches it, it still must not wipe anything until the
+    // real reset (key regeneration + store wipe) is implemented behind that confirmation.
+    bus_->registerHandler("mesh.identity.reset", ferrum::Tier::T3, [](const ferrum::Command&) {
+        return ferrum::CommandResult{kIdentityResetChallenge, {}};
+    });
+}
+
+void MeshService::publishContact_(const mesh::Contact& c) {
+    publish_("mesh.contact", {{"peer", peerValue(c.id)},
+                              {"name", ferrum::Value(c.name)},
+                              {"trust", ferrum::Value(static_cast<int64_t>(c.trust))}});
+}
+
+void MeshService::onNfcCard(const std::vector<uint8_t>& cardBytes) {
+    // decodeCard rejects anything malformed AND any card whose embedded id != peerIdOf(pub),
+    // so on success the (pub, id) pair is self-consistent and physically presented by the user.
+    auto card = mesh::decodeCard(cardBytes);
+    if (!card) {
+        if (haptics_) haptics_->buzz(kHapticBadCard);
+        return;  // no contact change, no event
+    }
+    // Authoritative bind: overwrite whatever is stored under this id with the card's exact
+    // pub/id/name, Verified. A stored contact is never marked Verified while keeping a pub
+    // that differs from the card's.
+    card->trust = mesh::Trust::Verified;
+    contacts_.bind(*card);
+    publishContact_(*card);
+    if (haptics_) haptics_->buzz(kHapticConfirm);
 }
 
 mesh::MsgId MeshService::allocId_() {

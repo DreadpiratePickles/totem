@@ -17,6 +17,11 @@ struct IContactStore {
     virtual std::vector<Contact> list() const = 0;
     // Explicit trust change (either direction). No-op for an unknown PeerId.
     virtual void setTrust(const PeerId& id, Trust t) = 0;
+    // Authoritative upsert for a user-confirmed contact (tap-to-trust): inserts, or OVERWRITES
+    // pub, name and trust of the existing entry with the same PeerId. Unlike add() it may rebind
+    // a stored pub and may carry Verified. Only the NFC-card ceremony should call this; the
+    // caller guarantees c.id == peerIdOf(c.pub).
+    virtual void bind(const Contact& c) = 0;
     virtual ~IContactStore() = default;
 };
 
