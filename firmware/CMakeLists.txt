@@ -31,6 +31,8 @@ target_sources(totem_core INTERFACE
     ${CMAKE_CURRENT_SOURCE_DIR}/core/mesh/mem_conversation_store.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core/mesh/contact_card.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core/mesh/wire.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/core/mesh/sim_mesh_adapter.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/core/mesh/radio_arbiter.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/boards/sim/sim_board.cpp
 )
 
