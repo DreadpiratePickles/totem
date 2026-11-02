@@ -58,7 +58,7 @@ int main(int /*argc*/, char** /*argv*/) {
 
     SDL_Window* window = SDL_CreateWindow("TOTEM sim", SDL_WINDOWPOS_CENTERED,
                                           SDL_WINDOWPOS_CENTERED, W, H, SDL_WINDOW_SHOWN);
-    SDL_Renderer* renderer = window ? SDL_CreateRenderer(window, -1, SDL_RENDERER_ACCELERATED)
+    SDL_Renderer* renderer = window ? SDL_CreateRenderer(window, -1, 0)
                                     : nullptr;
     SDL_Texture* texture =
         renderer ? SDL_CreateTexture(renderer, SDL_PIXELFORMAT_RGB565,
@@ -97,6 +97,7 @@ int main(int /*argc*/, char** /*argv*/) {
         const ferrum::Value* kind = e.data.get("kind");
         const ferrum::Value* delta = e.data.get("delta");
         if (kind && delta && kind->is<int64_t>() &&
+            delta->is<int64_t>() &&
             kind->as<int64_t>() == totem::UiEvent::CrownRotate) {
             scrollY += static_cast<int>(delta->as<int64_t>()) * 12;  // px per tick
         }

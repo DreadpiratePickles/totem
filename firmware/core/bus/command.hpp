@@ -18,8 +18,8 @@ enum class Tier { T0, T1, T2, T3 };
 struct Command {
     std::string action;
     Value args;
-    Tier tier;
-    uint32_t nonce;  // Carried but not verified in Phase 0.
+    Tier tier = Tier::T3;  // Fail closed: a forgotten tier must never be least-restrictive.
+    uint32_t nonce = 0;    // Carried but not verified in Phase 0.
 };
 
 // Result codes.
@@ -28,7 +28,7 @@ struct Command {
 //   404 unknown action
 //   429 rate-limited (defined, unused in Phase 0)
 struct CommandResult {
-    int code;
+    int code = 0;
     Value data;
 };
 

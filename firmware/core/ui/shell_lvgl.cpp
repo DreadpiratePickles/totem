@@ -53,7 +53,7 @@ ShellLvgl::ShellLvgl(hal::IBoard& board) : board_(board) {
     // Sized for a max panel width of 512 px, so it covers the 410 px sim panel.
     static constexpr int kMaxWidth = 512;
     static constexpr int kBandRows = 120;
-    static uint8_t buf[kMaxWidth * kBandRows * 2];
+    alignas(4) static uint8_t buf[kMaxWidth * kBandRows * 2];
     lv_display_set_buffers(disp, buf, nullptr, sizeof(buf), LV_DISPLAY_RENDER_MODE_PARTIAL);
 
     // Luxe-tactical field: deep black, fully opaque.
