@@ -30,6 +30,7 @@ add_executable(totem_tests
     armory/test_dronewatch.cpp
     armory/test_foxhunter.cpp
     armory/test_sentinel.cpp
+    armory/test_scan_scheduler.cpp
 )
 target_link_libraries(totem_tests PRIVATE totem_core GTest::gtest_main)
 gtest_discover_tests(totem_tests)
