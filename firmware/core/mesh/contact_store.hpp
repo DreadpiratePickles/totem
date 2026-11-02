@@ -1,0 +1,23 @@
+#pragma once
+
+#include <vector>
+
+#include "core/mesh/contact.hpp"
+
+namespace totem::mesh {
+
+// Contact persistence boundary. Implementations MUST NOT downgrade trust in add():
+// a Verified contact re-sighted as Unverified stays Verified. Only setTrust() changes
+// trust explicitly, in either direction.
+struct IContactStore {
+    // Insert, or merge into an existing contact with the same PeerId (name updated, higher trust kept).
+    virtual void add(const Contact& c) = 0;
+    // nullptr if unknown. The pointer is invalidated by the next mutating call.
+    virtual const Contact* get(const PeerId& id) const = 0;
+    virtual std::vector<Contact> list() const = 0;
+    // Explicit trust change (either direction). No-op for an unknown PeerId.
+    virtual void setTrust(const PeerId& id, Trust t) = 0;
+    virtual ~IContactStore() = default;
+};
+
+}  // namespace totem::mesh

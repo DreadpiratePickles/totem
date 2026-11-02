@@ -11,6 +11,7 @@ add_executable(totem_tests
     services/test_input_service.cpp
     ui/test_watch_face.cpp
     mesh/test_identity.cpp
+    mesh/test_contact_store.cpp
 )
 target_link_libraries(totem_tests PRIVATE totem_core GTest::gtest_main)
 gtest_discover_tests(totem_tests)
