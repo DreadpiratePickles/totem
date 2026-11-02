@@ -5,6 +5,7 @@ add_executable(totem_tests
     bus/test_value.cpp
     bus/test_bus_events.cpp
     bus/test_bus_commands.cpp
+    bus/test_bus_confirmed.cpp
     hal/test_sim_board.cpp
     services/test_container.cpp
     services/test_power_service.cpp

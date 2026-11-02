@@ -47,8 +47,11 @@ public:
     // Command arbiter, in this order:
     //   1. No handler for cmd.action        -> {404, null}; the tier is not consulted.
     //   2. effective tier = max(cmd.tier, registered required), by enum value.
-    //   3. effective tier == T3             -> {202, null}; the handler is NEVER invoked.
+    //   3. effective tier == T3 and cmd.source != Confirmed
+    //                                       -> {202, null}; the handler is NEVER invoked.
     //      Security invariant: a T3 command must not auto-execute (challenge only).
+    //      Only cmd.source == Confirmed (minted by the SecurityService after a physical
+    //      crown-hold confirmation) proceeds past this step.
     //   4. cmd.source == External and effective tier >= T2
     //                                       -> {403, null}; the handler is NEVER invoked.
     //      Security invariant: an externally-sourced command can never run a privileged
