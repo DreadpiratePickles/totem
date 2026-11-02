@@ -22,6 +22,7 @@ target_link_libraries(totem_core INTERFACE lvgl::lvgl)
 target_sources(totem_core INTERFACE
     ${CMAKE_CURRENT_SOURCE_DIR}/core/bus/value.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core/bus/bus.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/boards/sim/sim_board.cpp
 )
 
 add_executable(totem_sim app/main_sim.cpp)

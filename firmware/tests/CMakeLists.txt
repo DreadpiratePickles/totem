@@ -5,6 +5,7 @@ add_executable(totem_tests
     bus/test_value.cpp
     bus/test_bus_events.cpp
     bus/test_bus_commands.cpp
+    hal/test_sim_board.cpp
 )
 target_link_libraries(totem_tests PRIVATE totem_core GTest::gtest_main)
 gtest_discover_tests(totem_tests)
