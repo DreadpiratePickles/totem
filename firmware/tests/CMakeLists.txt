@@ -42,6 +42,7 @@ add_executable(totem_tests
     armory/test_sentinel.cpp
     armory/test_scan_scheduler.cpp
     capture/test_sim_capture_source.cpp
+    capture/test_pcap_writer.cpp
     wellness/test_sim_sensor_source.cpp
     wellness/test_vitals_window.cpp
     wellness/test_baseline.cpp

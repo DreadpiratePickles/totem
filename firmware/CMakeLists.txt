@@ -42,6 +42,7 @@ target_sources(totem_core INTERFACE
     ${CMAKE_CURRENT_SOURCE_DIR}/core/mesh/radio_arbiter.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core/armory/sim_scan_source.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core/capture/sim_capture_source.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/core/capture/pcap_writer.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core/armory/signature_db.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core/armory/watchlist.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core/armory/submodes/watchlist_submode.cpp
