@@ -15,6 +15,8 @@ add_executable(totem_tests
     services/test_mesh_service_trust.cpp
     services/test_armory_service.cpp
     services/test_armory_service_security.cpp
+    services/test_capture_service.cpp
+    services/test_capture_export.cpp
     services/test_security_service.cpp
     services/test_security_latch.cpp
     services/test_wellness_service.cpp
@@ -24,6 +26,7 @@ add_executable(totem_tests
     ui/test_armory_screen_model.cpp
     ui/test_wellness_screen_model.cpp
     ui/test_security_screen_model.cpp
+    ui/test_capture_screen_model.cpp
     mesh/test_identity.cpp
     mesh/test_contact_store.cpp
     mesh/test_conversation_store.cpp
@@ -41,6 +44,10 @@ add_executable(totem_tests
     armory/test_foxhunter.cpp
     armory/test_sentinel.cpp
     armory/test_scan_scheduler.cpp
+    capture/test_sim_capture_source.cpp
+    capture/test_pcap_writer.cpp
+    capture/test_framers.cpp
+    capture/test_capture_buffer.cpp
     wellness/test_sim_sensor_source.cpp
     wellness/test_vitals_window.cpp
     wellness/test_baseline.cpp

@@ -24,6 +24,8 @@
 #include "core/armory/submode.hpp"
 #include "core/armory/watchlist.hpp"
 #include "core/bus/bus.hpp"
+#include "core/capture/captured_frame.hpp"
+#include "core/capture/sim_capture_source.hpp"
 #include "core/hal/input_source.hpp"
 #include "core/mesh/contact_card.hpp"
 #include "core/mesh/identity.hpp"
@@ -33,6 +35,7 @@
 #include "core/mesh/sim_mesh_adapter.hpp"
 #include "core/mesh/wire.hpp"
 #include "core/services/armory_service.hpp"
+#include "core/services/capture_service.hpp"
 #include "core/services/container.hpp"
 #include "core/services/input_service.hpp"
 #include "core/services/mesh_service.hpp"
@@ -42,6 +45,8 @@
 #include "core/services/wellness_service.hpp"
 #include "core/ui/armory_screen_lvgl.hpp"
 #include "core/ui/armory_screen_model.hpp"
+#include "core/ui/capture_screen_lvgl.hpp"
+#include "core/ui/capture_screen_model.hpp"
 #include "core/ui/mesh_screen_lvgl.hpp"
 #include "core/ui/mesh_screen_model.hpp"
 #include "core/ui/security_screen_lvgl.hpp"
@@ -152,6 +157,15 @@ int main(int /*argc*/, char** /*argv*/) {
     auto securitySvcOwned = std::make_unique<totem::SecurityService>();
     totem::SecurityService* securitySvc = securitySvcOwned.get();
 
+    // --- Capture wiring -------------------------------------------------------------
+    // A radio-less capture source (demo keys inject raw frames) feeding CaptureService, which
+    // frames them (radiotap / BLE LL PHDR) into rolling 2 MB buffers. Owned here, outliving the
+    // service (which holds the source by reference). Exporting the pcap is Tier-3: it runs only
+    // through the Security-Vault latch (see the 'u' demo key).
+    totem::capture::SimCaptureSource captureSource;
+    auto captureSvcOwned = std::make_unique<totem::CaptureService>(captureSource);
+    totem::CaptureService* captureSvc = captureSvcOwned.get();
+
     totem::ServiceContainer services;
     services.add(std::move(power));
     services.add(std::move(input));
@@ -159,6 +173,7 @@ int main(int /*argc*/, char** /*argv*/) {
     services.add(std::move(armorySvcOwned));
     services.add(std::move(wellnessSvcOwned));
     services.add(std::move(securitySvcOwned));
+    services.add(std::move(captureSvcOwned));
     services.startAll(ctx);
 
     // A demo T3 action for the latch. Direct dispatch of a T3 gets 202 from the bus; it only
@@ -199,6 +214,20 @@ int main(int /*argc*/, char** /*argv*/) {
                               "security.rejected", "security.config", "security.sealed"})
         bus.subscribe(topic, [&](const ferrum::Event& e) { securityModel.onEvent(e); });
 
+    // The Capture screen folds capture.state (running/band/channel/frames/bytes) and
+    // capture.exported (export happened + pcap size) into one CaptureView.
+    totem::ui::CaptureScreenModel captureModel;
+    for (const char* topic : {"capture.state", "capture.exported"})
+        bus.subscribe(topic, [&](const ferrum::Event& e) { captureModel.onEvent(e); });
+    // Print the exported pcap's size + magic so the vault-gated export is visible on stdout.
+    bus.subscribe("capture.exported", [&](const ferrum::Event& e) {
+        const ferrum::Value* b = e.data.get("bytes");
+        const ferrum::Value* lt = e.data.get("linktype");
+        std::printf("[capture] pcap EXPORTED via vault: %lld bytes, linktype %lld\n",
+                    b && b->is<int64_t>() ? static_cast<long long>(b->as<int64_t>()) : -1LL,
+                    lt && lt->is<int64_t>() ? static_cast<long long>(lt->as<int64_t>()) : -1LL);
+    });
+
     // Dispatch a security command as a Source::Local sender (the sim's keys stand in for the
     // wrist sensor / physical crown-hold, the only things that are legitimately Local).
     uint32_t securityNonce = 1;
@@ -209,6 +238,12 @@ int main(int /*argc*/, char** /*argv*/) {
     };
     bool wristOn = false;           // 'w' toggles; starts off-wrist (Locked)
     uint32_t sealRecordSeq = 0;     // 'm' appends a distinct record each press
+
+    // Capture demo state: the band of the last capture start ('o' Wi-Fi / 'b' BLE), which 'p'
+    // injects frames for, plus a running microsecond timestamp for the injected frames.
+    totem::armory::Band captureBand = totem::armory::Band::Wifi24;
+    uint8_t captureChannel = 6;
+    uint64_t captureT_us = 1000000;
 
     // Crown rotation -> vertical scroll of the face.
     int scrollY = 0;
@@ -245,13 +280,16 @@ int main(int /*argc*/, char** /*argv*/) {
     totem::ui::WellnessScreenLvgl wellnessScreen;
     // The Security screen is a fifth opaque layer; 't' cycles ... -> wellness -> security -> face.
     totem::ui::SecurityScreenLvgl securityScreen;
-    enum class Screen { Face, Mesh, Armory, Wellness, Security };
+    // The Capture screen is a sixth opaque layer; 't' cycles ... -> security -> capture -> face.
+    totem::ui::CaptureScreenLvgl captureScreen;
+    enum class Screen { Face, Mesh, Armory, Wellness, Security, Capture };
     Screen screen = Screen::Face;
     auto applyScreen = [&] {
         meshScreen.setVisible(screen == Screen::Mesh);
         armoryScreen.setVisible(screen == Screen::Armory);
         wellnessScreen.setVisible(screen == Screen::Wellness);
         securityScreen.setVisible(screen == Screen::Security);
+        captureScreen.setVisible(screen == Screen::Capture);
     };
     // Cursor for the 's' key: which submode it toggles next (advances after each press).
     size_t submodeCursor = 0;
@@ -287,13 +325,75 @@ int main(int /*argc*/, char** /*argv*/) {
                         case SDLK_4: powerPtr->setProfile(totem::Profile::Sleep); publishPower(); break;
                         case SDLK_t:
                             // Cycle the visible screen:
-                            // face -> mesh -> armory -> wellness -> security -> face.
+                            // face -> mesh -> armory -> wellness -> security -> capture -> face.
                             screen = screen == Screen::Face       ? Screen::Mesh
                                      : screen == Screen::Mesh     ? Screen::Armory
                                      : screen == Screen::Armory   ? Screen::Wellness
                                      : screen == Screen::Wellness ? Screen::Security
+                                     : screen == Screen::Security ? Screen::Capture
                                                                   : Screen::Face;
                             applyScreen();
+                            break;
+                        // Capture demo keys.
+                        case SDLK_o:
+                            // Start a Wi-Fi 2.4 GHz capture on channel 6.
+                            captureBand = totem::armory::Band::Wifi24;
+                            captureChannel = 6;
+                            secDispatch("capture.start",
+                                        {{"band", ferrum::Value(static_cast<int64_t>(captureBand))},
+                                         {"channel", ferrum::Value(static_cast<int64_t>(captureChannel))}});
+                            break;
+                        case SDLK_b:
+                            // Start a BLE advertising-channel capture (channel 37).
+                            captureBand = totem::armory::Band::Ble;
+                            captureChannel = 37;
+                            secDispatch("capture.start",
+                                        {{"band", ferrum::Value(static_cast<int64_t>(captureBand))},
+                                         {"channel", ferrum::Value(static_cast<int64_t>(captureChannel))}});
+                            break;
+                        case SDLK_p: {
+                            // Inject one raw frame for the band of the last capture start. It is
+                            // buffered on the next CaptureService::tick (only while capturing).
+                            totem::capture::CapturedFrame fr;
+                            fr.band = captureBand;
+                            fr.channel = captureChannel;
+                            fr.rssi = -60;
+                            fr.t_us = captureT_us;
+                            captureT_us += 250000;
+                            if (captureBand == totem::armory::Band::Wifi24) {
+                                // Minimal 802.11 beacon-ish MPDU (24-byte header + 12 body bytes).
+                                fr.bytes.assign(36, 0x00);
+                                fr.bytes[0] = 0x80;
+                                for (int i = 4; i < 10; ++i) fr.bytes[i] = 0xFF;
+                            } else {
+                                // BLE LL advertising PDU: header + 6-byte AdvA + a few AD bytes.
+                                fr.bytes = {0x40, 0x0C, 0xAA, 0xBB, 0xCC, 0xDD, 0xEE, 0xFF,
+                                            0x02, 0x01, 0x06, 0x03, 0x03, 0x0F, 0x18};
+                            }
+                            captureSource.inject(fr);
+                            break;
+                        }
+                        case SDLK_u: {
+                            // Export the active band's pcap THROUGH THE VAULT: arm the latch for
+                            // armory.pcap.export, then confirm it as the Local crown-hold. A direct
+                            // dispatch would be answered 202 and export nothing. Needs the watch
+                            // Unlocked ('w' first); otherwise the request is rejected.
+                            const auto r = secDispatch(
+                                "security.request",
+                                {{"action", ferrum::Value(std::string("armory.pcap.export"))}});
+                            if (r.code == 0 && securityModel.view().challengeArmed &&
+                                securityModel.view().challengeAction == "armory.pcap.export") {
+                                secDispatch("security.confirm",
+                                            {{"token", ferrum::Value(securityModel.view().challengeToken)}});
+                            } else {
+                                std::printf("[capture] export request refused (code %d) -- press 'w' to unlock\n",
+                                            r.code);
+                            }
+                            break;
+                        }
+                        case SDLK_j:
+                            // Clear both capture buffers.
+                            secDispatch("capture.clear", {});
                             break;
                         // Security demo keys.
                         case SDLK_w:
@@ -440,6 +540,9 @@ int main(int /*argc*/, char** /*argv*/) {
         // Security: expires an armed challenge past its window (emits security.rejected{Expired}).
         // Same HAL clock the service stamps security.wrist / security.request with.
         securitySvc->tick(board.clock().now_ms());
+        // Capture: drains the sim capture source, frames + buffers while capturing and publishes
+        // capture.state on change.
+        captureSvc->tick(board.clock().now_ms());
 
         lv_tick_inc(now - lastTick);
         lastTick = now;
@@ -457,6 +560,7 @@ int main(int /*argc*/, char** /*argv*/) {
         if (armoryScreen.visible()) armoryScreen.render(armoryModel, scrollY);
         if (wellnessScreen.visible()) wellnessScreen.render(wellnessModel, scrollY);
         if (securityScreen.visible()) securityScreen.render(securityModel, scrollY);
+        if (captureScreen.visible()) captureScreen.render(captureModel, scrollY);
         lv_timer_handler();
 
         // Present the RGB565 framebuffer through SDL.

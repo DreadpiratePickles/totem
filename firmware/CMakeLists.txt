@@ -27,12 +27,14 @@ target_sources(totem_core INTERFACE
     ${CMAKE_CURRENT_SOURCE_DIR}/core/services/input_service.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core/services/mesh_service.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core/services/armory_service.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/core/services/capture_service.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core/services/wellness_service.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core/ui/watch_face.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core/ui/mesh_screen_model.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core/ui/armory_screen_model.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core/ui/wellness_screen_model.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core/ui/security_screen_model.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/core/ui/capture_screen_model.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core/mesh/identity.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core/mesh/mem_contact_store.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core/mesh/mem_conversation_store.cpp
@@ -41,6 +43,11 @@ target_sources(totem_core INTERFACE
     ${CMAKE_CURRENT_SOURCE_DIR}/core/mesh/sim_mesh_adapter.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core/mesh/radio_arbiter.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core/armory/sim_scan_source.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/core/capture/sim_capture_source.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/core/capture/pcap_writer.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/core/capture/radiotap.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/core/capture/ble_ll_phdr.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/core/capture/capture_buffer.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core/armory/signature_db.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core/armory/watchlist.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core/armory/submodes/watchlist_submode.cpp
@@ -72,7 +79,7 @@ target_sources(totem_core INTERFACE
 # Task-1 cleanup: the test target no longer drags in LVGL.
 add_library(totem_ui STATIC core/ui/shell_lvgl.cpp core/ui/mesh_screen_lvgl.cpp
     core/ui/armory_screen_lvgl.cpp core/ui/wellness_screen_lvgl.cpp
-    core/ui/security_screen_lvgl.cpp)
+    core/ui/security_screen_lvgl.cpp core/ui/capture_screen_lvgl.cpp)
 target_link_libraries(totem_ui PUBLIC totem_core lvgl::lvgl)
 
 add_executable(totem_sim app/main_sim.cpp)

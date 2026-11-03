@@ -1,0 +1,45 @@
+#pragma once
+
+#include <cstddef>
+#include <cstdint>
+#include <deque>
+#include <vector>
+
+namespace totem::capture {
+
+// Rolling, byte-bounded store of already-framed packets (radiotap / BLE LL
+// PHDR wrapped) for one linktype. When an append would push byteCount() past
+// maxBytes, the OLDEST whole records are evicted until the new one fits; a
+// partial record is never stored. exportPcap() renders the retained records,
+// in arrival order, as a complete libpcap file.
+class CaptureBuffer {
+public:
+    explicit CaptureBuffer(uint32_t linktype, size_t maxBytes = 2u * 1024 * 1024);
+
+    // Appends a framed packet. If framedPacket.size() > maxBytes on its own it
+    // is dropped (not stored) and nothing existing is evicted.
+    void append(uint64_t t_us, std::vector<uint8_t> framedPacket);
+
+    size_t frameCount() const { return records_.size(); }
+    // Sum of retained framedPacket sizes (payload only; excludes the 16-byte
+    // pcap record headers, which the budget does not model).
+    size_t byteCount() const { return bytes_; }
+
+    // PcapWriter(linktype) over the retained records, oldest first.
+    std::vector<uint8_t> exportPcap() const;
+
+    void clear();
+
+private:
+    struct Record {
+        uint64_t t_us;
+        std::vector<uint8_t> packet;
+    };
+
+    uint32_t linktype_;
+    size_t maxBytes_;
+    size_t bytes_ = 0;
+    std::deque<Record> records_;
+};
+
+}  // namespace totem::capture

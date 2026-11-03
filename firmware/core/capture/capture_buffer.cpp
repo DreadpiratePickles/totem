@@ -1,0 +1,35 @@
+#include "core/capture/capture_buffer.hpp"
+
+#include <utility>
+
+#include "core/capture/pcap_writer.hpp"
+
+namespace totem::capture {
+
+CaptureBuffer::CaptureBuffer(uint32_t linktype, size_t maxBytes)
+    : linktype_(linktype), maxBytes_(maxBytes) {}
+
+void CaptureBuffer::append(uint64_t t_us, std::vector<uint8_t> framedPacket) {
+    const size_t n = framedPacket.size();
+    if (n > maxBytes_) return;  // can never fit; don't disturb retained records
+
+    while (!records_.empty() && bytes_ + n > maxBytes_) {
+        bytes_ -= records_.front().packet.size();
+        records_.pop_front();
+    }
+    bytes_ += n;
+    records_.push_back(Record{t_us, std::move(framedPacket)});
+}
+
+std::vector<uint8_t> CaptureBuffer::exportPcap() const {
+    PcapWriter w(linktype_);
+    for (const auto& r : records_) w.append(r.t_us, r.packet);
+    return w.bytes();
+}
+
+void CaptureBuffer::clear() {
+    records_.clear();
+    bytes_ = 0;
+}
+
+}  // namespace totem::capture
