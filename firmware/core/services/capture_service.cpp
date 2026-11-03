@@ -77,6 +77,23 @@ void CaptureService::start(ServiceContext& ctx) {
         publishState_(true);
         return ferrum::CommandResult{0, {}};
     });
+
+    // KEYSTONE: exporting captured traffic off-device is sensitive, so it is Tier-3. A direct
+    // dispatch is answered 202 by the bus and never reaches this lambda; it runs only when the
+    // Security-Vault re-dispatches it as Source::Confirmed after a Local crown-hold security.confirm.
+    // The sole side effect is the capture.exported event (the active band's libpcap blob).
+    bus_->registerHandler("armory.pcap.export", ferrum::Tier::T3, [this](const ferrum::Command&) {
+        const uint32_t linktype =
+            band_ == armory::Band::Ble ? capture::kLinktypeBleLlPhdr : capture::kLinktypeRadiotap;
+        std::vector<uint8_t> blob = activeBuffer().exportPcap();
+        const int64_t size = static_cast<int64_t>(blob.size());
+        bus_->publish(ferrum::Event{
+            "capture.exported",
+            ferrum::Value(ferrum::Value::Map{{"linktype", ferrum::Value(static_cast<int64_t>(linktype))},
+                                             {"bytes", ferrum::Value(size)},
+                                             {"pcap", ferrum::Value(std::move(blob))}})});
+        return ferrum::CommandResult{0, {}};
+    });
 }
 
 void CaptureService::tick(uint64_t /*now_ms*/) {

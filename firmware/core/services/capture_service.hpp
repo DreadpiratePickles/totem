@@ -29,7 +29,16 @@
 //   capture.hop   {on:bool}                T1 -> 0, or 400; records hop-vs-locked-channel flag
 //                                             (sim: flag only; hardware phase acts on it)
 //   capture.clear {}                       T1 -> 0; clears BOTH buffers
-// Every command publishes one capture.state (also when nothing changed).
+//   armory.pcap.export {}                  T3 -> 0. KEYSTONE: executes ONLY when the Security-Vault
+//                                             re-dispatches it as Source::Confirmed after
+//                                             security.request + a Local security.confirm; a direct
+//                                             dispatch is answered 202 by the bus and exports nothing.
+//                                             Exports the ACTIVE band's buffer (band of the last
+//                                             capture.start; Wifi24 by default).
+// Every capture.* command publishes one capture.state (also when nothing changed).
+//
+// Bus event: capture.exported {linktype:int (127 radiotap | 256 BLE LL PHDR), bytes:int,
+//                              pcap:Bytes (complete libpcap file, magic D4 C3 B2 A1)}
 
 #include <cstddef>
 #include <cstdint>
