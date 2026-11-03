@@ -27,6 +27,7 @@ add_executable(totem_tests
     ui/test_wellness_screen_model.cpp
     ui/test_security_screen_model.cpp
     ui/test_capture_screen_model.cpp
+    ui/test_tokens.cpp
     mesh/test_identity.cpp
     mesh/test_contact_store.cpp
     mesh/test_conversation_store.cpp

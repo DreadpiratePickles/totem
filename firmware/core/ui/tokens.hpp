@@ -22,13 +22,65 @@ inline constexpr uint32_t kAccent = 0xC8A15A;  // warm brass -- the one metallic
 inline constexpr uint32_t kTextHi = 0xF2F2EF;  // near-white: primary readout (time)
 inline constexpr uint32_t kTextLo = 0x8A8A86;  // muted grey: secondary readouts
 inline constexpr uint32_t kWarn = 0xD0503C;    // muted alert red -- reserved for warnings/alerts only
+inline constexpr uint32_t kSurface = 0x141412;  // raised surface / card fill
+inline constexpr uint32_t kTrack = 0x2A2A28;    // gauge/arc track + dividers
+inline constexpr uint32_t kTextMut = 0x55554F;  // muted / disabled text
+
+// --- Screen geometry (the 410x502 AMOLED panel) ---------------------------------------
+inline constexpr int kScreenW = 410;
+inline constexpr int kScreenH = 502;
 
 // --- Type ramp (point sizes; map to the nearest built-in font at the LVGL boundary) --
-inline constexpr int kSizeDisplay = 48;  // the time -- hero element
-inline constexpr int kSizeBody = 20;     // battery / hours-left readouts
-inline constexpr int kSizeLabel = 14;    // the small profile label / captions
+inline constexpr int kTypeDisplay = 48;  // the time -- hero element
+inline constexpr int kTypeTitle = 28;    // screen titles
+inline constexpr int kTypeBody = 20;     // battery / hours-left readouts
+inline constexpr int kTypeLabel = 14;    // the small profile label / captions
+inline constexpr int kTypeCaption = 12;  // finest print: units, footnotes
+
+// Legacy names, kept as aliases of the role names above (do not remove).
+inline constexpr int kSizeDisplay = kTypeDisplay;
+inline constexpr int kSizeBody = kTypeBody;
+inline constexpr int kSizeLabel = kTypeLabel;
+
+// --- Shape ---------------------------------------------------------------------------
+inline constexpr int kRadiusCard = 12;
+inline constexpr int kRadiusChip = 8;
+inline constexpr int kStrokeThin = 2;
+inline constexpr int kStrokeThick = 4;
 
 // --- Spacing -------------------------------------------------------------------------
 inline constexpr int kSpaceUnit = 8;  // base rhythm; multiply for larger gaps
+
+// --- Semantic resolvers --------------------------------------------------------------
+enum class Severity : uint8_t { Neutral, Info, Caution, Alert };
+
+// Severity -> colour:
+//   Alert   -> kWarn     (the only use of red: something needs attention now)
+//   Caution -> kAccent   (brass)
+//   Info    -> kAccent   (brass)
+//   Neutral -> kTextLo   (muted grey; also the fallback for unknown values)
+constexpr uint32_t severityColor(Severity s) {
+    switch (s) {
+        case Severity::Alert: return kWarn;
+        case Severity::Caution: return kAccent;
+        case Severity::Info: return kAccent;
+        default: return kTextLo;
+    }
+}
+
+// armory::Category (as its underlying int, to keep this header dependency-free) -> colour.
+// Values matched (see core/armory/signature.hpp): Tracker=0, Camera=1, Bodycam=2, Drone=3,
+// Glasses=4, Unknown=5.
+//   Camera(1), Bodycam(2) -> kWarn   (surveillance hardware)
+//   Drone(3)              -> kAccent (airborne, notable but not hostile by default)
+//   everything else       -> kTextLo (Tracker, Glasses, Unknown, out-of-range)
+constexpr uint32_t categoryColor(int category) {
+    switch (category) {
+        case 1:
+        case 2: return kWarn;
+        case 3: return kAccent;
+        default: return kTextLo;
+    }
+}
 
 }  // namespace totem::ui::tokens
