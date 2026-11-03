@@ -27,6 +27,7 @@ target_sources(totem_core INTERFACE
     ${CMAKE_CURRENT_SOURCE_DIR}/core/services/input_service.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core/services/mesh_service.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core/services/armory_service.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/core/services/capture_service.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core/services/wellness_service.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core/ui/watch_face.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core/ui/mesh_screen_model.cpp

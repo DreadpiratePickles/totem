@@ -15,6 +15,7 @@ add_executable(totem_tests
     services/test_mesh_service_trust.cpp
     services/test_armory_service.cpp
     services/test_armory_service_security.cpp
+    services/test_capture_service.cpp
     services/test_security_service.cpp
     services/test_security_latch.cpp
     services/test_wellness_service.cpp
