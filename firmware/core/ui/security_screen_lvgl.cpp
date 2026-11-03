@@ -39,7 +39,7 @@ constexpr int kLockBodyW = 64;
 constexpr int kLockBodyH = 48;
 constexpr int kShackle = 44;
 constexpr int kCardTop = kLockTop + 150;
-constexpr int kCardH = 128;
+constexpr int kCardH = 144;  // fits the "EXPIRES IN" caption + countdown + action label without crowding
 constexpr int kCardW = tk::kScreenW - tk::kSpaceUnit * 5;  // 370
 
 }  // namespace
