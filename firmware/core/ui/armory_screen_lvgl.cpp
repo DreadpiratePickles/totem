@@ -5,6 +5,7 @@
 #include <algorithm>
 #include <cstdio>
 
+#include "core/ui/layout.hpp"
 #include "core/ui/tokens.hpp"
 
 namespace totem::ui {
@@ -14,8 +15,8 @@ namespace tk = totem::ui::tokens;
 
 // Same font ramp as mesh_screen_lvgl.cpp (14 / 20 / 48 are enabled in lv_conf.h).
 const lv_font_t* fontFor(int size) {
-    if (size >= tk::kSizeDisplay) return &lv_font_montserrat_48;
-    if (size >= tk::kSizeBody) return &lv_font_montserrat_20;
+    if (size >= tk::kTypeDisplay) return &lv_font_montserrat_48;
+    if (size >= tk::kTypeBody) return &lv_font_montserrat_20;
     return &lv_font_montserrat_14;
 }
 
@@ -58,14 +59,15 @@ ArmoryScreenLvgl::ArmoryScreenLvgl() {
     lv_obj_set_size(content_, lv_pct(100), lv_pct(100));
     lv_obj_align(content_, LV_ALIGN_TOP_LEFT, 0, 0);
 
-    title_ = makeLabel(content_, tk::kSizeBody, tk::kAccent);
+    title_ = makeLabel(content_, tk::kTypeBody, tk::kAccent);
     lv_label_set_text(title_, "ARMORY");
     lv_obj_align(title_, LV_ALIGN_TOP_MID, 0, tk::kSpaceUnit * 2);
 
     // Toggle strip: 2 rows x 3 columns of submode tiles below the title.
     const int margin = tk::kSpaceUnit * 2;
     const int gap = tk::kSpaceUnit;
-    const int tileW = (410 - 2 * margin - (kTileCols - 1) * gap) / kTileCols;
+    const auto cells = gridCells(tk::kScreenW, margin, gap, kTileCols);
+    const int tileW = cells[0].w;
     const int tileH = tk::kSpaceUnit * 5;
     const int tilesTop = tk::kSpaceUnit * 7;
     for (int i = 0; i < 6; ++i) {
@@ -73,19 +75,18 @@ ArmoryScreenLvgl::ArmoryScreenLvgl() {
         const int row = i / kTileCols;
         lv_obj_t* box = makeBox(content_);
         lv_obj_set_size(box, tileW, tileH);
-        lv_obj_align(box, LV_ALIGN_TOP_LEFT, margin + col * (tileW + gap),
-                     tilesTop + row * (tileH + gap));
+        lv_obj_align(box, LV_ALIGN_TOP_LEFT, cells[col].x, tilesTop + row * (tileH + gap));
         lv_obj_set_style_radius(box, 6, 0);
         lv_obj_set_style_border_width(box, 1, 0);
         lv_obj_set_style_bg_opa(box, LV_OPA_COVER, 0);
         tileBox_[i] = box;
 
-        lv_obj_t* lbl = makeLabel(box, tk::kSizeLabel, tk::kTextLo);
+        lv_obj_t* lbl = makeLabel(box, tk::kTypeLabel, tk::kTextLo);
         lv_obj_center(lbl);
         tileLbl_[i] = lbl;
     }
 
-    empty_ = makeLabel(content_, tk::kSizeLabel, tk::kTextLo);
+    empty_ = makeLabel(content_, tk::kTypeLabel, tk::kTextLo);
     lv_label_set_text(empty_, "no detections");
     lv_obj_align(empty_, LV_ALIGN_TOP_MID, 0, tk::kSpaceUnit * 20);
 }
@@ -119,11 +120,11 @@ void ArmoryScreenLvgl::render(const ArmoryScreenModel& m, int scrollY) {
 
     while (feed_.size() < rows.size()) {
         FeedRow fr;
-        fr.glyph = makeLabel(content_, tk::kSizeLabel, tk::kTextLo);  // muted warn glyph
+        fr.glyph = makeLabel(content_, tk::kTypeLabel, tk::kTextLo);  // muted warn glyph
         lv_label_set_text(fr.glyph, LV_SYMBOL_WARNING);
-        fr.label = makeLabel(content_, tk::kSizeLabel, tk::kTextHi);
+        fr.label = makeLabel(content_, tk::kTypeLabel, tk::kTextHi);
         lv_label_set_long_mode(fr.label, LV_LABEL_LONG_DOT);
-        lv_obj_set_width(fr.label, 410 - tk::kSpaceUnit * 2 * 2 - kBarMaxW - tk::kSpaceUnit * 3);
+        lv_obj_set_width(fr.label, tk::kScreenW - tk::kSpaceUnit * 2 * 2 - kBarMaxW - tk::kSpaceUnit * 3);
         fr.bar = makeBox(content_);
         lv_obj_set_height(fr.bar, 6);
         lv_obj_set_style_radius(fr.bar, 3, 0);
@@ -147,7 +148,7 @@ void ArmoryScreenLvgl::render(const ArmoryScreenModel& m, int scrollY) {
         const DetectRow& r = rows[i];
 
         // Camera / Bodycam (surveillance) hits get a muted warn glyph; others leave it hidden.
-        const bool warn = r.cat == armory::Category::Camera || r.cat == armory::Category::Bodycam;
+        const bool warn = tk::categoryColor(static_cast<int>(r.cat)) == tk::kWarn;
         char buf[96];
         std::snprintf(buf, sizeof(buf), "%s  x%u", r.label.c_str(), static_cast<unsigned>(r.hits));
         lv_label_set_text(fr.label, buf);
@@ -161,7 +162,7 @@ void ArmoryScreenLvgl::render(const ArmoryScreenModel& m, int scrollY) {
 
         // rssi bar: width ~ signal strength, brass when strong, muted otherwise.
         const int pct = rssiPct(r.rssi);
-        lv_obj_set_width(fr.bar, std::max(2, kBarMaxW * pct / 100));
+        lv_obj_set_width(fr.bar, std::max(2, barFillPx(static_cast<uint64_t>(pct), 100, kBarMaxW)));
         lv_obj_set_style_bg_color(fr.bar, lv_color_hex(pct >= 60 ? tk::kAccent : tk::kTextLo), 0);
         lv_obj_align(fr.bar, LV_ALIGN_TOP_RIGHT, -margin, y + 5);
     }

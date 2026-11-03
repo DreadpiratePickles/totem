@@ -5,6 +5,7 @@
 #include <algorithm>
 #include <cstdio>
 
+#include "core/ui/layout.hpp"
 #include "core/ui/tokens.hpp"
 
 namespace totem::ui {
@@ -14,8 +15,8 @@ namespace tk = totem::ui::tokens;
 
 // Same font ramp as mesh/armory (14 / 20 / 48 are enabled in lv_conf.h).
 const lv_font_t* fontFor(int size) {
-    if (size >= tk::kSizeDisplay) return &lv_font_montserrat_48;
-    if (size >= tk::kSizeBody) return &lv_font_montserrat_20;
+    if (size >= tk::kTypeDisplay) return &lv_font_montserrat_48;
+    if (size >= tk::kTypeBody) return &lv_font_montserrat_20;
     return &lv_font_montserrat_14;
 }
 
@@ -37,7 +38,6 @@ lv_obj_t* makeBox(lv_obj_t* parent) {
 // token set so "something is wrong" never reads as a mode marker. Local to this screen.
 // Alert colour now lives in the shared design tokens (tk::kWarn).
 
-constexpr int kScreenW = 410;
 constexpr int kRingSize = 168;
 constexpr int kRingTop = tk::kSpaceUnit * 6;
 constexpr int kTileCols = 2;
@@ -63,7 +63,7 @@ WellnessScreenLvgl::WellnessScreenLvgl() {
     lv_obj_set_size(content_, lv_pct(100), lv_pct(100));
     lv_obj_align(content_, LV_ALIGN_TOP_LEFT, 0, 0);
 
-    title_ = makeLabel(content_, tk::kSizeBody, tk::kAccent);
+    title_ = makeLabel(content_, tk::kTypeBody, tk::kAccent);
     lv_label_set_text(title_, "WELLNESS");
     lv_obj_align(title_, LV_ALIGN_TOP_MID, 0, tk::kSpaceUnit * 2);
 
@@ -79,22 +79,23 @@ WellnessScreenLvgl::WellnessScreenLvgl() {
     lv_obj_clear_flag(ring_, LV_OBJ_FLAG_CLICKABLE);
     lv_obj_set_style_arc_width(ring_, 12, LV_PART_MAIN);
     lv_obj_set_style_arc_width(ring_, 12, LV_PART_INDICATOR);
-    lv_obj_set_style_arc_color(ring_, lv_color_hex(0x2A2A28), LV_PART_MAIN);
+    lv_obj_set_style_arc_color(ring_, lv_color_hex(tk::kTrack), LV_PART_MAIN);
     lv_obj_set_style_arc_color(ring_, lv_color_hex(tk::kAccent), LV_PART_INDICATOR);
     lv_obj_set_style_arc_rounded(ring_, true, LV_PART_INDICATOR);
 
-    ringVal_ = makeLabel(content_, tk::kSizeDisplay, tk::kTextHi);
+    ringVal_ = makeLabel(content_, tk::kTypeDisplay, tk::kTextHi);
     lv_label_set_text(ringVal_, "--");
     lv_obj_align(ringVal_, LV_ALIGN_TOP_MID, 0, kRingTop + kRingSize / 2 - 30);
 
-    ringCap_ = makeLabel(content_, tk::kSizeLabel, tk::kTextLo);
+    ringCap_ = makeLabel(content_, tk::kTypeLabel, tk::kTextLo);
     lv_label_set_text(ringCap_, "READINESS");
     lv_obj_align(ringCap_, LV_ALIGN_TOP_MID, 0, kRingTop + kRingSize - 34);
 
     // Vitals tiles: 2x2 grid below the ring.
     const int margin = tk::kSpaceUnit * 2;
     const int gap = tk::kSpaceUnit;
-    const int tileW = (kScreenW - 2 * margin - (kTileCols - 1) * gap) / kTileCols;
+    const auto cells = gridCells(tk::kScreenW, margin, gap, kTileCols);
+    const int tileW = cells[0].w;
     const int tileH = tk::kSpaceUnit * 7;
     const int tilesTop = kRingTop + kRingSize + tk::kSpaceUnit * 2;
     for (int i = 0; i < 4; ++i) {
@@ -102,18 +103,18 @@ WellnessScreenLvgl::WellnessScreenLvgl() {
         const int row = i / kTileCols;
         lv_obj_t* box = makeBox(content_);
         lv_obj_set_size(box, tileW, tileH);
-        lv_obj_align(box, LV_ALIGN_TOP_LEFT, margin + col * (tileW + gap), tilesTop + row * (tileH + gap));
+        lv_obj_align(box, LV_ALIGN_TOP_LEFT, cells[col].x, tilesTop + row * (tileH + gap));
         lv_obj_set_style_radius(box, 6, 0);
         lv_obj_set_style_border_width(box, 1, 0);
         lv_obj_set_style_border_color(box, lv_color_hex(tk::kTextLo), 0);
         lv_obj_set_style_bg_opa(box, LV_OPA_TRANSP, 0);
         tileBox_[i] = box;
 
-        tileCap_[i] = makeLabel(box, tk::kSizeLabel, tk::kTextLo);
+        tileCap_[i] = makeLabel(box, tk::kTypeLabel, tk::kTextLo);
         lv_label_set_text(tileCap_[i], kTileCaps[i]);
         lv_obj_align(tileCap_[i], LV_ALIGN_TOP_LEFT, tk::kSpaceUnit, tk::kSpaceUnit - 2);
 
-        tileVal_[i] = makeLabel(box, tk::kSizeBody, tk::kTextHi);
+        tileVal_[i] = makeLabel(box, tk::kTypeBody, tk::kTextHi);
         lv_label_set_text(tileVal_[i], "--");
         lv_obj_align(tileVal_[i], LV_ALIGN_BOTTOM_LEFT, tk::kSpaceUnit, -(tk::kSpaceUnit - 2));
     }
@@ -126,10 +127,10 @@ WellnessScreenLvgl::WellnessScreenLvgl() {
     lv_obj_set_style_radius(chip_, tk::kSpaceUnit * 2, 0);
     lv_obj_set_style_border_width(chip_, 1, 0);
     lv_obj_set_style_bg_opa(chip_, LV_OPA_TRANSP, 0);
-    chipLbl_ = makeLabel(chip_, tk::kSizeLabel, tk::kTextLo);
+    chipLbl_ = makeLabel(chip_, tk::kTypeLabel, tk::kTextLo);
     lv_obj_center(chipLbl_);
 
-    strain_ = makeLabel(content_, tk::kSizeLabel, tk::kTextHi);
+    strain_ = makeLabel(content_, tk::kTypeLabel, tk::kTextHi);
     lv_obj_align(strain_, LV_ALIGN_TOP_LEFT, margin, chipTop + tk::kSpaceUnit * 5);
 
     // Fall banner: pinned to the top of the (unscrolled) root so it is never scrolled away.
@@ -138,7 +139,7 @@ WellnessScreenLvgl::WellnessScreenLvgl() {
     lv_obj_align(banner_, LV_ALIGN_TOP_LEFT, 0, 0);
     lv_obj_set_style_bg_color(banner_, lv_color_hex(tk::kWarn), 0);
     lv_obj_set_style_bg_opa(banner_, LV_OPA_COVER, 0);
-    bannerLbl_ = makeLabel(banner_, tk::kSizeBody, tk::kTextHi);
+    bannerLbl_ = makeLabel(banner_, tk::kTypeBody, tk::kTextHi);
     lv_label_set_text(bannerLbl_, LV_SYMBOL_WARNING "  FALL DETECTED");
     lv_obj_center(bannerLbl_);
     lv_obj_add_flag(banner_, LV_OBJ_FLAG_HIDDEN);
@@ -181,7 +182,10 @@ void WellnessScreenLvgl::render(const WellnessScreenModel& m, int scrollY) {
 
     // Illness chip: muted at Normal, brass at Watch, warn accent at Elevated.
     const char* chipText = v.illnessState >= 2 ? "ELEVATED" : v.illnessState == 1 ? "WATCH" : "ILLNESS: OK";
-    const uint32_t chipColor = v.illnessState >= 2 ? tk::kWarn : v.illnessState == 1 ? tk::kAccent : tk::kTextLo;
+    const tk::Severity chipSeverity = v.illnessState >= 2   ? tk::Severity::Alert
+                                      : v.illnessState == 1 ? tk::Severity::Caution
+                                                            : tk::Severity::Neutral;
+    const uint32_t chipColor = tk::severityColor(chipSeverity);
     lv_obj_set_style_border_color(chip_, lv_color_hex(chipColor), 0);
     lv_obj_set_style_text_color(chipLbl_, lv_color_hex(chipColor), 0);
     if (v.illnessState >= 1) {
