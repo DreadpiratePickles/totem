@@ -24,8 +24,8 @@ void flushCb(lv_display_t* disp, const lv_area_t* area, uint8_t* px_map) {
 
 // Map a token point-size to the nearest enabled built-in Montserrat font.
 const lv_font_t* fontFor(int size) {
-    if (size >= tk::kSizeDisplay) return &lv_font_montserrat_48;
-    if (size >= tk::kSizeBody) return &lv_font_montserrat_20;
+    if (size >= tk::kTypeDisplay) return &lv_font_montserrat_48;
+    if (size >= tk::kTypeBody) return &lv_font_montserrat_20;
     return &lv_font_montserrat_14;
 }
 
@@ -50,8 +50,9 @@ ShellLvgl::ShellLvgl(hal::IBoard& board) : board_(board) {
     lv_display_set_flush_cb(disp, flushCb);
 
     // Partial render buffer: a horizontal band of the panel (RGB565 = 2 bytes/px).
-    // Sized for a max panel width of 512 px, so it covers the 410 px sim panel.
-    static constexpr int kMaxWidth = 512;
+    // Sized for the design-system panel width (tokens::kScreenW, the 410 px AMOLED), so the
+    // band always holds at least one full-width row of the panel.
+    static constexpr int kMaxWidth = tk::kScreenW;
     static constexpr int kBandRows = 120;
     alignas(4) static uint8_t buf[kMaxWidth * kBandRows * 2];
     lv_display_set_buffers(disp, buf, nullptr, sizeof(buf), LV_DISPLAY_RENDER_MODE_PARTIAL);
@@ -70,16 +71,16 @@ ShellLvgl::ShellLvgl(hal::IBoard& board) : board_(board) {
     lv_obj_clear_flag(content_, LV_OBJ_FLAG_SCROLLABLE);
 
     // Static layout; render() only mutates the text and the vertical offset.
-    profileLabel_ = makeLabel(content_, tk::kSizeLabel, tk::kAccent);
+    profileLabel_ = makeLabel(content_, tk::kTypeLabel, tk::kAccent);
     lv_obj_align(profileLabel_, LV_ALIGN_CENTER, 0, -(tk::kSpaceUnit * 10));
 
-    timeLabel_ = makeLabel(content_, tk::kSizeDisplay, tk::kTextHi);
+    timeLabel_ = makeLabel(content_, tk::kTypeDisplay, tk::kTextHi);
     lv_obj_align(timeLabel_, LV_ALIGN_CENTER, 0, -(tk::kSpaceUnit * 2));
 
-    hoursLabel_ = makeLabel(content_, tk::kSizeBody, tk::kTextLo);
+    hoursLabel_ = makeLabel(content_, tk::kTypeBody, tk::kTextLo);
     lv_obj_align(hoursLabel_, LV_ALIGN_CENTER, 0, tk::kSpaceUnit * 7);
 
-    batteryLabel_ = makeLabel(content_, tk::kSizeBody, tk::kTextLo);
+    batteryLabel_ = makeLabel(content_, tk::kTypeBody, tk::kTextLo);
     lv_obj_align(batteryLabel_, LV_ALIGN_TOP_MID, 0, tk::kSpaceUnit * 6);
 }
 
