@@ -41,7 +41,8 @@ private:
     _lv_obj_t* lockShackle_ = nullptr;
     _lv_obj_t* trustLbl_ = nullptr;  // LOCKED / UNLOCKED
     _lv_obj_t* card_ = nullptr;      // armed-challenge card (hidden unless challengeArmed)
-    _lv_obj_t* cardCount_ = nullptr; // countdown seconds
+    _lv_obj_t* cardCountBox_ = nullptr; // countdown readout container (caption + value)
+    _lv_obj_t* cardCount_ = nullptr; // countdown seconds (the readout's value label)
     _lv_obj_t* cardPrompt_ = nullptr;
     _lv_obj_t* cardAction_ = nullptr;
     _lv_obj_t* cfgLbl_ = nullptr;

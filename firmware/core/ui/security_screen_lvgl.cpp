@@ -5,6 +5,7 @@
 #include <algorithm>
 #include <cstdio>
 
+#include "core/ui/components.hpp"
 #include "core/ui/tokens.hpp"
 
 namespace totem::ui {
@@ -38,7 +39,8 @@ constexpr int kLockBodyW = 64;
 constexpr int kLockBodyH = 48;
 constexpr int kShackle = 44;
 constexpr int kCardTop = kLockTop + 150;
-constexpr int kCardH = 128;
+constexpr int kCardH = 144;  // fits the "EXPIRES IN" caption + countdown + action label without crowding
+constexpr int kCardW = tk::kScreenW - tk::kSpaceUnit * 5;  // 370
 
 }  // namespace
 
@@ -47,7 +49,7 @@ SecurityScreenLvgl::SecurityScreenLvgl() {
 
     root_ = lv_obj_create(scr);
     lv_obj_remove_style_all(root_);
-    lv_obj_set_size(root_, lv_pct(100), lv_pct(100));
+    lv_obj_set_size(root_, tk::kScreenW, tk::kScreenH);
     lv_obj_align(root_, LV_ALIGN_TOP_LEFT, 0, 0);
     lv_obj_set_style_bg_color(root_, lv_color_hex(tk::kBg), 0);
     lv_obj_set_style_bg_opa(root_, LV_OPA_COVER, 0);  // opaque: fully covers the screens below
@@ -56,7 +58,7 @@ SecurityScreenLvgl::SecurityScreenLvgl() {
     lv_obj_add_flag(root_, LV_OBJ_FLAG_HIDDEN);  // starts hidden; face is the default view
 
     content_ = makeBox(root_);
-    lv_obj_set_size(content_, lv_pct(100), lv_pct(100));
+    lv_obj_set_size(content_, tk::kScreenW, tk::kScreenH);
     lv_obj_align(content_, LV_ALIGN_TOP_LEFT, 0, 0);
 
     title_ = makeLabel(content_, tk::kSizeBody, tk::kAccent);
@@ -87,13 +89,7 @@ SecurityScreenLvgl::SecurityScreenLvgl() {
     lv_obj_align(trustLbl_, LV_ALIGN_TOP_MID, 0, kLockTop + kShackle / 2 + 8 + kLockBodyH + 10);
 
     // Armed-challenge card (hidden until a challenge is armed).
-    card_ = makeBox(content_);
-    lv_obj_set_size(card_, 370, kCardH);
-    lv_obj_align(card_, LV_ALIGN_TOP_MID, 0, kCardTop);
-    lv_obj_set_style_radius(card_, 8, 0);
-    lv_obj_set_style_border_width(card_, 2, 0);
-    lv_obj_set_style_border_color(card_, lv_color_hex(tk::kAccent), 0);
-    lv_obj_set_style_bg_opa(card_, LV_OPA_TRANSP, 0);
+    card_ = tile(content_, (tk::kScreenW - kCardW) / 2, kCardTop, kCardW, kCardH, /*active=*/true);
 
     cardPrompt_ = makeLabel(card_, tk::kSizeLabel, tk::kAccent);
     lv_label_set_text(cardPrompt_, "HOLD CROWN TO CONFIRM");
@@ -101,14 +97,16 @@ SecurityScreenLvgl::SecurityScreenLvgl() {
 
     cardAction_ = makeLabel(card_, tk::kSizeBody, tk::kTextHi);
     lv_label_set_long_mode(cardAction_, LV_LABEL_LONG_DOT);
-    lv_obj_set_width(cardAction_, 340);
+    lv_obj_set_width(cardAction_, kCardW - tk::kSpaceUnit * 4);
     lv_obj_set_style_text_align(cardAction_, LV_TEXT_ALIGN_CENTER, 0);
     lv_label_set_text(cardAction_, "");
     lv_obj_align(cardAction_, LV_ALIGN_TOP_MID, 0, tk::kSpaceUnit * 4);
 
-    cardCount_ = makeLabel(card_, tk::kSizeDisplay, tk::kAccent);
-    lv_label_set_text(cardCount_, "0s");
-    lv_obj_align(cardCount_, LV_ALIGN_BOTTOM_MID, 0, -tk::kSpaceUnit);
+    // Countdown readout (caption over the big seconds value); the value is child 1.
+    cardCountBox_ = readout(card_, "EXPIRES IN", "0s", tk::kTypeDisplay);
+    lv_obj_set_flex_align(cardCountBox_, LV_FLEX_ALIGN_START, LV_FLEX_ALIGN_CENTER, LV_FLEX_ALIGN_CENTER);
+    lv_obj_align(cardCountBox_, LV_ALIGN_BOTTOM_MID, 0, -tk::kSpaceUnit / 2);
+    cardCount_ = lv_obj_get_child(cardCountBox_, 1);
     lv_obj_add_flag(card_, LV_OBJ_FLAG_HIDDEN);
 
     // Status rows below the card.
@@ -119,7 +117,7 @@ SecurityScreenLvgl::SecurityScreenLvgl() {
     lv_obj_align(sealedLbl_, LV_ALIGN_TOP_MID, 0, rowsTop + tk::kSpaceUnit * 4);
     resultLbl_ = makeLabel(content_, tk::kSizeLabel, tk::kTextLo);
     lv_label_set_long_mode(resultLbl_, LV_LABEL_LONG_DOT);
-    lv_obj_set_width(resultLbl_, 370);
+    lv_obj_set_width(resultLbl_, kCardW);
     lv_obj_set_style_text_align(resultLbl_, LV_TEXT_ALIGN_CENTER, 0);
     lv_obj_align(resultLbl_, LV_ALIGN_TOP_MID, 0, rowsTop + tk::kSpaceUnit * 8);
 }
@@ -159,7 +157,6 @@ void SecurityScreenLvgl::render(const SecurityScreenModel& m, int scrollY) {
         const long long remainMs = std::max<long long>(0, static_cast<long long>(v.ttlMs) - elapsed);
         std::snprintf(buf, sizeof(buf), "%lld.%llds", remainMs / 1000, (remainMs % 1000) / 100);
         lv_label_set_text(cardCount_, buf);
-        lv_obj_align(cardCount_, LV_ALIGN_BOTTOM_MID, 0, -tk::kSpaceUnit);
         lv_label_set_text(cardAction_, v.challengeAction.c_str());
         lv_obj_align(cardAction_, LV_ALIGN_TOP_MID, 0, tk::kSpaceUnit * 4);
         lv_obj_clear_flag(card_, LV_OBJ_FLAG_HIDDEN);

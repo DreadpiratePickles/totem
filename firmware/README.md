@@ -123,7 +123,7 @@ request is refused and nothing is exported.
 
 ### Mesh conversation list
 
-`t` cycles to the mesh screen (watch face -> mesh -> Armory -> face; an opaque layer over the
+`t` cycles to the mesh screen (face -> mesh -> armory -> wellness -> security -> capture -> face; an opaque layer over the
 watch face). It renders `MeshScreenModel`, which folds the `mesh.contact` / `mesh.message` bus events published by
 `MeshService` into one row per peer (name, last message body, unread count, verified flag).
 

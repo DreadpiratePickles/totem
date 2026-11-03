@@ -14,7 +14,11 @@ namespace totem::capture {
 // in arrival order, as a complete libpcap file.
 class CaptureBuffer {
 public:
-    explicit CaptureBuffer(uint32_t linktype, size_t maxBytes = 2u * 1024 * 1024);
+    // Default byte budget (2 MiB). Public so the UI can size its buffer-fill bar against the
+    // same single source of truth instead of repeating the literal.
+    static constexpr size_t kDefaultMaxBytes = 2u * 1024 * 1024;
+
+    explicit CaptureBuffer(uint32_t linktype, size_t maxBytes = kDefaultMaxBytes);
 
     // Appends a framed packet. If framedPacket.size() > maxBytes on its own it
     // is dropped (not stored) and nothing existing is evicted.
