@@ -30,7 +30,7 @@ Keybindings:
 | `2` | Switch to the **Expedition** power profile |
 | `3` | Switch to the **Sentinel** power profile |
 | `4` | Switch to the **Sleep** power profile |
-| `t` | Cycle the visible screen: watch face -> **mesh** list -> **Armory** -> **Wellness** -> **Security** -> watch face |
+| `t` | Cycle the visible screen: watch face -> **mesh** list -> **Armory** -> **Wellness** -> **Security** -> **Capture** -> watch face |
 | `i` | Inject an inbound mesh text message from the demo peer "Ada" |
 | `n` | Simulate an NFC tap of the demo peer's contact card (verifies it → brass) |
 | `s` | Armory: toggle one submode (tile turns brass when on), then advance to the next of the six (Watchlist, Foxhunter, FlockWatch, DroneWatch, BleSurvey, Sentinel) |
@@ -48,6 +48,11 @@ Keybindings:
 | `y` | Security: the crown-hold -- confirm the armed challenge as `Source::Local` (runs the action) |
 | `z` | Security: `config.seal` -- one-way config seal (no software unseal) |
 | `m` | Security: append a record to the sealed log (bumps the sealed count) |
+| `o` | Capture: start a Wi-Fi 2.4 GHz capture (channel 6) |
+| `b` | Capture: start a BLE advertising capture (channel 37) |
+| `p` | Capture: inject one raw frame for the band of the last start (buffered only while capturing) |
+| `u` | Capture: export the pcap **through the vault** -- `security.request{armory.pcap.export}` then the Local `security.confirm` (needs `w` first) |
+| `j` | Capture: clear both capture buffers |
 | `Esc` or `Q`, or close the window | Quit |
 
 Pressing `1`–`4` calls `PowerService::setProfile(...)`, which publishes `power.profile`;
@@ -100,6 +105,22 @@ armed challenge past its 10 s window). Demo flow: `w` (put the watch on -> UNLOC
 card clears). Pressing `k` while Locked, or `y` after the window expires, shows a `rejected:` result instead;
 `w` mid-challenge re-locks and silently disarms the card. `z` seals the config and `m` appends sealed-log records.
 
+### Capture screen
+
+`t` (five times from the face) shows the Capture screen: a state header (brass **CAPTURING** /
+muted **IDLE**), the active band + channel, the buffered **frame count**, a **buffer-fill bar** (bytes
+vs the 2 MB `CaptureBuffer` budget; warn-red above 90%) and an **"EXPORT: hold crown"** hint.
+It renders `CaptureScreenModel`, which folds `capture.state` (`capturing`, `band`, `channel`,
+`frames`, `bytes`) and `capture.exported` (`linktype`, `bytes`, `pcap`; the model keeps only that an
+export happened and its size) published by `CaptureService` into one `CaptureView`.
+
+`CaptureService` is fed by a radio-less `SimCaptureSource` and ticked every frame. Demo flow: `o`
+(start Wi-Fi capture; the header goes brass), `p` a few times (frame count and bar grow), `b` then
+`p` (BLE capture; the active band's buffer is shown), `j` (clear). Exporting is Tier-3: press `w`
+(Unlocked), then `u`, which arms `armory.pcap.export` through the Security-Vault latch and confirms it
+as the Local crown-hold; the pcap size is printed on stdout and shown on screen. Without `w` the
+request is refused and nothing is exported.
+
 ### Mesh conversation list
 
 `t` cycles to the mesh screen (watch face -> mesh -> Armory -> face; an opaque layer over the
@@ -127,8 +148,8 @@ without opening a window.
   paths are rooted at `firmware/` (`#include "core/bus/bus.hpp"`). **Has no LVGL
   dependency**, so the test target links without a display.
 - `totem_ui`: static library with the LVGL rendering (`core/ui/shell_lvgl.cpp`,
-  `core/ui/mesh_screen_lvgl.cpp`, `core/ui/armory_screen_lvgl.cpp`, `core/ui/wellness_screen_lvgl.cpp`, `core/ui/security_screen_lvgl.cpp`). This is the **only** target that links `lvgl::lvgl`. The
-  LVGL-free presentation models (`watch_face`, `mesh_screen_model`, `armory_screen_model`, `wellness_screen_model`, `security_screen_model`) live in `totem_core`.
+  `core/ui/mesh_screen_lvgl.cpp`, `core/ui/armory_screen_lvgl.cpp`, `core/ui/wellness_screen_lvgl.cpp`, `core/ui/security_screen_lvgl.cpp`, `core/ui/capture_screen_lvgl.cpp`). This is the **only** target that links `lvgl::lvgl`. The
+  LVGL-free presentation models (`watch_face`, `mesh_screen_model`, `armory_screen_model`, `wellness_screen_model`, `security_screen_model`, `capture_screen_model`) live in `totem_core`.
 - `totem_sim`: host executable (`app/main_sim.cpp`), links `totem_ui` (→ `totem_core` +
   LVGL) and SDL2.
 - `totem_tests`: GoogleTest binary (`tests/`), links `totem_core` only (no LVGL, no
