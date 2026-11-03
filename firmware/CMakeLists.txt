@@ -81,7 +81,8 @@ target_sources(totem_core INTERFACE
 # Task-1 cleanup: the test target no longer drags in LVGL.
 add_library(totem_ui STATIC core/ui/shell_lvgl.cpp core/ui/mesh_screen_lvgl.cpp
     core/ui/armory_screen_lvgl.cpp core/ui/wellness_screen_lvgl.cpp
-    core/ui/security_screen_lvgl.cpp core/ui/capture_screen_lvgl.cpp)
+    core/ui/security_screen_lvgl.cpp core/ui/capture_screen_lvgl.cpp
+    core/ui/components.cpp)
 target_link_libraries(totem_ui PUBLIC totem_core lvgl::lvgl)
 
 add_executable(totem_sim app/main_sim.cpp)
