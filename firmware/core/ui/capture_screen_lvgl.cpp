@@ -5,7 +5,12 @@
 #include <algorithm>
 #include <cstdint>
 #include <cstdio>
+#include <string>
 
+#include "core/capture/capture_buffer.hpp"
+#include "core/ui/components.hpp"
+#include "core/ui/format.hpp"
+#include "core/ui/layout.hpp"
 #include "core/ui/tokens.hpp"
 
 namespace totem::ui {
@@ -34,7 +39,6 @@ lv_obj_t* makeBox(lv_obj_t* parent) {
     return o;
 }
 
-constexpr long long kBudgetBytes = 2LL * 1024 * 1024;  // CaptureBuffer's default byte budget
 constexpr int kBarW = 340;
 constexpr int kBarH = 14;
 constexpr int kStateTop = tk::kSpaceUnit * 6;
@@ -48,7 +52,7 @@ CaptureScreenLvgl::CaptureScreenLvgl() {
 
     root_ = lv_obj_create(scr);
     lv_obj_remove_style_all(root_);
-    lv_obj_set_size(root_, lv_pct(100), lv_pct(100));
+    lv_obj_set_size(root_, tk::kScreenW, tk::kScreenH);
     lv_obj_align(root_, LV_ALIGN_TOP_LEFT, 0, 0);
     lv_obj_set_style_bg_color(root_, lv_color_hex(tk::kBg), 0);
     lv_obj_set_style_bg_opa(root_, LV_OPA_COVER, 0);  // opaque: fully covers the screens below
@@ -57,7 +61,7 @@ CaptureScreenLvgl::CaptureScreenLvgl() {
     lv_obj_add_flag(root_, LV_OBJ_FLAG_HIDDEN);  // starts hidden; face is the default view
 
     content_ = makeBox(root_);
-    lv_obj_set_size(content_, lv_pct(100), lv_pct(100));
+    lv_obj_set_size(content_, tk::kScreenW, tk::kScreenH);
     lv_obj_align(content_, LV_ALIGN_TOP_LEFT, 0, 0);
 
     title_ = makeLabel(content_, tk::kSizeBody, tk::kAccent);
@@ -79,21 +83,10 @@ CaptureScreenLvgl::CaptureScreenLvgl() {
     lv_label_set_text(framesCap_, "FRAMES");
     lv_obj_align(framesCap_, LV_ALIGN_TOP_MID, 0, kFramesTop + tk::kSpaceUnit * 9);
 
-    // Buffer-fill bar: an outlined track with a left-anchored fill whose width is scaled in render().
-    barTrack_ = makeBox(content_);
-    lv_obj_set_size(barTrack_, kBarW, kBarH);
-    lv_obj_align(barTrack_, LV_ALIGN_TOP_MID, 0, kBarTop);
-    lv_obj_set_style_radius(barTrack_, kBarH / 2, 0);
-    lv_obj_set_style_border_width(barTrack_, 1, 0);
-    lv_obj_set_style_border_color(barTrack_, lv_color_hex(tk::kTextLo), 0);
-    lv_obj_set_style_bg_opa(barTrack_, LV_OPA_TRANSP, 0);
-
-    barFill_ = makeBox(barTrack_);
-    lv_obj_set_size(barFill_, 0, kBarH - 2);
-    lv_obj_align(barFill_, LV_ALIGN_LEFT_MID, 0, 0);
-    lv_obj_set_style_radius(barFill_, (kBarH - 2) / 2, 0);
-    lv_obj_set_style_bg_color(barFill_, lv_color_hex(tk::kAccent), 0);
-    lv_obj_set_style_bg_opa(barFill_, LV_OPA_COVER, 0);
+    // Buffer-fill bar: design-system bar (track + left-anchored fill); the fill width/colour are
+    // updated in render().
+    barTrack_ = bar(content_, (tk::kScreenW - kBarW) / 2, kBarTop, kBarW, kBarH, 0, false);
+    barFill_ = lv_obj_get_child(barTrack_, 0);
 
     bufLbl_ = makeLabel(content_, tk::kSizeLabel, tk::kTextLo);
     lv_label_set_text(bufLbl_, "");
@@ -141,20 +134,23 @@ void CaptureScreenLvgl::render(const CaptureScreenModel& m, int scrollY) {
     lv_label_set_text(framesLbl_, buf);
     lv_obj_align(framesLbl_, LV_ALIGN_TOP_MID, 0, kFramesTop + tk::kSpaceUnit * 2);
 
-    // Buffer fill vs the 2 MB budget; warn-red when nearly full (oldest records start evicting).
-    const long long bytes = std::min<long long>(v.bytes, kBudgetBytes);
-    const int fillW = static_cast<int>(bytes * (kBarW - 2) / kBudgetBytes);
+    // Buffer fill vs the default CaptureBuffer budget; warn-red when nearly full (oldest records
+    // start evicting).
+    constexpr uint64_t kBudget = totem::capture::CaptureBuffer::kDefaultMaxBytes;
+    const uint64_t rawBytes = static_cast<uint64_t>(std::max(0, v.bytes));
+    const uint64_t bytes = std::min<uint64_t>(rawBytes, kBudget);
+    const int fillW = barFillPx(bytes, kBudget, kBarW);
     lv_obj_set_width(barFill_, std::max(v.bytes > 0 ? 2 : 0, fillW));
-    const bool nearFull = v.bytes * 10LL >= kBudgetBytes * 9;
+    const bool nearFull = rawBytes * 10 >= kBudget * 9;
     lv_obj_set_style_bg_color(barFill_, lv_color_hex(nearFull ? tk::kWarn : tk::kAccent), 0);
-    std::snprintf(buf, sizeof(buf), "%lld KB / %lld KB", bytes / 1024, kBudgetBytes / 1024);
-    lv_label_set_text(bufLbl_, buf);
+    const std::string bufText = formatBytes(bytes) + " / " + formatBytes(kBudget);
+    lv_label_set_text(bufLbl_, bufText.c_str());
     lv_obj_align(bufLbl_, LV_ALIGN_TOP_MID, 0, kBarTop + kBarH + tk::kSpaceUnit);
 
     // Last export (the pcap is delivered on the bus as capture.exported; the vault gated it).
     if (v.exported) {
-        std::snprintf(buf, sizeof(buf), "exported %d B", v.lastPcapBytes);
-        lv_label_set_text(exportLbl_, buf);
+        const std::string exportText = "exported " + formatBytes(static_cast<uint64_t>(std::max(0, v.lastPcapBytes)));
+        lv_label_set_text(exportLbl_, exportText.c_str());
     } else {
         lv_label_set_text(exportLbl_, "");
     }
