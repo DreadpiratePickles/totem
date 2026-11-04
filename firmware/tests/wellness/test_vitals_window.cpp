@@ -119,3 +119,20 @@ TEST(VitalsWindow, IdenticalRrGivesZeroHrv) {
     EXPECT_EQ(*w.rmssd(), 0);
     EXPECT_EQ(*w.sdnn(), 0);
 }
+
+// A dropout (lost contact / motion) leaves two RR samples far apart in time that are NOT
+// consecutive beats. Differencing across that gap used to corrupt RMSSD; it must be skipped.
+// Here every genuine consecutive pair has diff 0 (steady 800 ms, then steady 500 ms after a
+// 90 s dropout), so a correct RMSSD is 0. The old code differenced 800 -> 500 across the gap
+// and reported ~113.
+TEST(VitalsWindow, RmssdSkipsDifferenceAcrossDropoutGap) {
+    VitalsWindow w;
+    // Clean resting run: 800 ms intervals, arriving ~1 s apart (opens the >=5 gate).
+    for (int i = 0; i < 5; ++i) w.onSample(s(SensorChannel::RrInterval, 800, i * 1000u));
+    // 90 s gap with no RR, then a clean higher-HR run: 500 ms intervals ~600 ms apart.
+    w.onSample(s(SensorChannel::RrInterval, 500, 94000));  // gap pair: skipped
+    w.onSample(s(SensorChannel::RrInterval, 500, 94600));
+    w.onSample(s(SensorChannel::RrInterval, 500, 95200));
+    ASSERT_TRUE(w.rmssd().has_value());
+    EXPECT_EQ(*w.rmssd(), 0);
+}

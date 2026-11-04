@@ -12,6 +12,11 @@
 // HRV statistics are gated: rmssd()/sdnn() return nullopt until the RR window holds at
 // least kMinRr = 5 intervals. Means return nullopt on an empty window. All statistics are
 // computed in double and rounded to int at the boundary.
+//
+// RMSSD differences only genuinely consecutive beats: a successive RR pair whose arrival-time
+// gap exceeds kRrGapFactor x the interval spans a dropped beat (motion / lost contact), so
+// differencing across it would corrupt the value; such a pair is skipped. rmssd() returns
+// nullopt if the gate is open but no consecutive-beat pair survives.
 
 #include <cstddef>
 #include <cstdint>
@@ -27,6 +32,9 @@ public:
     static constexpr uint64_t kVitalsSpanMs = 60000;
     static constexpr uint64_t kRrSpanMs = 300000;
     static constexpr std::size_t kMinRr = 5;
+    // A successive RR pair counts as consecutive beats only while its arrival-time gap stays
+    // within this multiple of the interval; beyond it a beat was dropped (see rmssd()).
+    static constexpr double kRrGapFactor = 1.5;
 
     void onSample(const SensorSample&);
 
