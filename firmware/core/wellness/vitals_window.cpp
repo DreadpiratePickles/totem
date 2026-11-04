@@ -52,15 +52,22 @@ std::optional<int> VitalsWindow::spo2() const { return meanOf(spo2_); }
 std::optional<int> VitalsWindow::respiration() const { return meanOf(resp_); }
 
 std::optional<int> VitalsWindow::rmssd() const {
-    // Gate guarantees n >= kMinRr >= 2, so the (n - 1) divisor below is never zero.
     if (rr_.size() < kMinRr) return std::nullopt;
     double sumSq = 0.0;
+    std::size_t pairs = 0;
     for (std::size_t i = 1; i < rr_.size(); ++i) {
+        // Difference genuinely consecutive beats only. If the arrival-time gap between two RR
+        // samples is far larger than one interval, a beat was dropped (motion, lost contact):
+        // the pair is not beat-to-beat variability, and differencing across it inflates RMSSD.
+        if (rr_[i].t_ms < rr_[i - 1].t_ms) continue;  // out of order: not consecutive
+        const double dt = static_cast<double>(rr_[i].t_ms - rr_[i - 1].t_ms);
+        if (dt > kRrGapFactor * static_cast<double>(rr_[i].value)) continue;
         const double d = static_cast<double>(rr_[i].value) - static_cast<double>(rr_[i - 1].value);
         sumSq += d * d;
+        ++pairs;
     }
-    const double meanSq = sumSq / static_cast<double>(rr_.size() - 1);
-    return static_cast<int>(std::llround(std::sqrt(meanSq)));
+    if (pairs == 0) return std::nullopt;  // gate open but every pair spans a dropout
+    return static_cast<int>(std::llround(std::sqrt(sumSq / static_cast<double>(pairs))));
 }
 
 std::optional<int> VitalsWindow::sdnn() const {
