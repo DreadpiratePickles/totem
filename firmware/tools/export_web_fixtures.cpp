@@ -24,6 +24,7 @@
 #include "core/crypto/primitives.hpp"
 #include "core/security/real_sealer.hpp"
 #include "core/security/sealed_log.hpp"
+#include "core/ui/layout.hpp"
 
 namespace {
 
@@ -120,6 +121,39 @@ int main(int argc, char** argv) {
     m += "  \"wifi\": " + pcapEntry("wifi.pcap", totem::capture::kLinktypeRadiotap, wifiPkts) + "\n";
     m += "}\n";
     writeFile(outDir + "/manifest.json", std::vector<uint8_t>(m.begin(), m.end()));
+
+    // --- Layout golden coordinates (web companion face editor parity, R8b) ---
+    struct GridCase { int screenW, margin, gap, cols; };
+    const std::vector<GridCase> gridCases = {
+        {410, 16, 8, 3}, {410, 16, 8, 2}, {410, 16, 8, 4}, {10, 16, 8, 3}, {410, 0, 0, 5}};
+    struct BarCase { uint64_t value, max; int trackPx; };
+    const std::vector<BarCase> barCases = {{0, 100, 200},  {50, 100, 200}, {100, 100, 200},
+                                           {150, 100, 200}, {1, 3, 100},    {2, 3, 100},
+                                           {5, 0, 200}};
+    std::string L = "{\n  \"gridCells\": [\n";
+    for (size_t i = 0; i < gridCases.size(); ++i) {
+        const auto& g = gridCases[i];
+        const auto cells = totem::ui::gridCells(g.screenW, g.margin, g.gap, g.cols);
+        L += "    { \"screenW\": " + std::to_string(g.screenW) + ", \"margin\": " +
+             std::to_string(g.margin) + ", \"gap\": " + std::to_string(g.gap) + ", \"cols\": " +
+             std::to_string(g.cols) + ", \"cells\": [";
+        for (size_t j = 0; j < cells.size(); ++j) {
+            L += (j ? ", " : "");
+            L += "{ \"x\": " + std::to_string(cells[j].x) + ", \"w\": " + std::to_string(cells[j].w) + " }";
+        }
+        L += "] }";
+        L += (i + 1 < gridCases.size() ? ",\n" : "\n");
+    }
+    L += "  ],\n  \"barFillPx\": [\n";
+    for (size_t i = 0; i < barCases.size(); ++i) {
+        const auto& b = barCases[i];
+        const int fill = totem::ui::barFillPx(b.value, b.max, b.trackPx);
+        L += "    { \"value\": " + std::to_string(b.value) + ", \"max\": " + std::to_string(b.max) +
+             ", \"trackPx\": " + std::to_string(b.trackPx) + ", \"fill\": " + std::to_string(fill) + " }";
+        L += (i + 1 < barCases.size() ? ",\n" : "\n");
+    }
+    L += "  ]\n}\n";
+    writeFile(outDir + "/layout.json", std::vector<uint8_t>(L.begin(), L.end()));
 
     std::printf("wrote fixtures to %s (tsl1=%zu bytes)\n", outDir.c_str(), tsl1.size());
     return 0;

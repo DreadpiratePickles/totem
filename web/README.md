@@ -1,13 +1,14 @@
 # TOTEM Web Companion
 
 Browser companion for the TOTEM watch — see `docs/firmware-web-companion-spec.md` for the full design.
-Built in phases as stacked PRs; this is **R8a — the codec core**.
+Built in phases as stacked PRs; **R8a (codec core)** and **R8b (face/settings)** have landed.
 
-## What's here (R8a)
+## What's here
 
-Pure, host-tested byte-format codecs, with **no DOM and no Web APIs**, so every format rule is testable
-under Node and reused unchanged in the browser UI later:
+Pure, host-tested logic, with **no DOM and no Web APIs**, so every rule is testable under Node and
+reused unchanged in the browser UI later:
 
+**R8a — byte-format codecs**
 - `codec/sealed_log.js` — parse the firmware's signed sealed-log export (`TSL1`), verify the device
   **Ed25519** signature and the **BLAKE2b** hash chain, and decrypt each record with the owner's
   **X25519** secret key via **XChaCha20-Poly1305**. The owner key never touches the watch.
@@ -15,6 +16,15 @@ under Node and reused unchanged in the browser UI later:
 - `codec/hex.js` — byte helpers.
 
 Crypto is **libsodium-wrappers** (exact-pinned), which runs identically in Node and the browser.
+
+**R8b — face layout + settings**
+- `codec/face_config.js` — `gridCells` / `barFillPx` ported byte-for-byte from `core/ui/layout.cpp`
+  (pinned by `fixtures/layout.json`), the face presentation model, `layoutFace` placement, and
+  `applyFaceEvent` (the WatchFace bus binding).
+- `codec/settings.js` — builders + validation for the config-bearing bus commands, with bounds that
+  mirror the firmware decoders (submode 0..6, band Ble/Wifi24, channel u16).
+- `transport/mock_link.js` — a no-I/O transport stand-in (records commands, replays events) with the
+  same shape the real Web Serial / Web Bluetooth links will have in R8c.
 
 ## Parity is pinned to the firmware, mechanically
 
@@ -46,7 +56,7 @@ cmake --build build --target export_web_fixtures
 
 ## Coming in later phases
 
-- **R8b** — watch-face editor + settings over a mock transport (`face_config.js` layout parity).
 - **R8c** — Web Serial / Web Bluetooth transport + the Ferrum bus `value`/`frame` codec (designed
-  together with the firmware's transport serialization, which does not exist yet).
+  together with the firmware's transport serialization, which does not exist yet). The real links
+  slot in behind the `MockLink` interface.
 - **R8d** — firmware flashing (esptool-js).
