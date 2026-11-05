@@ -8,6 +8,7 @@ import { encodeValue, decodeValue, WireError } from '../codec/value.js';
 import {
   encodeCommand, decodeCommand, encodeEvent, decodeEvent, frameMessage, FrameReader, TIER, SOURCE,
 } from '../codec/frame.js';
+import { WireError as WE } from '../codec/value.js';
 import { hexToBytes, bytesToHex } from '../codec/hex.js';
 
 const fx = join(dirname(fileURLToPath(import.meta.url)), '..', 'fixtures');
@@ -73,6 +74,32 @@ test('decodeCommand rejects an out-of-range tier/source', () => {
   const badTier = bytes.slice();
   badTier[5] = 9; // tier byte after u32 action-len(4) + "x"(1)
   assert.throws(() => decodeCommand(badTier), WireError);
+});
+
+test('decode rejects non-canonical maps (duplicate or mis-ordered keys), matching firmware', () => {
+  const val = (n) => Uint8Array.of(2, n, 0, 0, 0, 0, 0, 0, 0); // int64 n
+  const key = (c) => Uint8Array.of(1, 0, 0, 0, c.charCodeAt(0)); // 1-char string
+  const map = (...entries) => {
+    const body = [6, entries.length, 0, 0, 0];
+    for (const [k, v] of entries) body.push(...key(k), ...v);
+    return Uint8Array.from(body);
+  };
+  // "a" twice -> would be first-wins (C++) vs last-wins (JS); both must reject.
+  assert.throws(() => decodeValue(map(['a', val(1)], ['a', val(2)])), WE);
+  // "b" before "a": out of order.
+  assert.throws(() => decodeValue(map(['b', val(1)], ['a', val(2)])), WE);
+  // sorted + unique is accepted.
+  assert.deepEqual(decodeValue(map(['a', val(1)], ['b', val(2)])), { a: 1n, b: 2n });
+});
+
+test('decode rejects invalid UTF-8 in a string, matching firmware', () => {
+  assert.throws(() => decodeValue(Uint8Array.of(4, 2, 0, 0, 0, 0xff, 0xfe)), WE);
+  assert.deepEqual(decodeValue(Uint8Array.of(4, 2, 0, 0, 0, 0xc3, 0xa9)), 'é'); // valid U+00E9
+});
+
+test('FrameReader rejects a length prefix beyond the cap instead of buffering forever', () => {
+  const small = new FrameReader(16); // tiny cap for the test
+  assert.throws(() => small.push(Uint8Array.of(0xff, 0xff, 0xff, 0xff)), WE);
 });
 
 test('stream framing: FrameReader reassembles across arbitrary chunk splits', () => {

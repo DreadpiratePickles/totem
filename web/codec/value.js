@@ -7,7 +7,9 @@
 // decode produces the same shapes (int64 -> BigInt, map -> plain object, bytes -> Uint8Array).
 
 const UTF8 = new TextEncoder();
-const UTF8DEC = new TextDecoder('utf-8', { fatal: false });
+// Strict: ill-formed UTF-8 throws, so the companion rejects the same bytes the firmware rejects
+// (rather than silently substituting U+FFFD and diverging).
+const UTF8DEC = new TextDecoder('utf-8', { fatal: true });
 export const MAX_DEPTH = 32; // matches ferrum::wire::kMaxDepth
 
 const TAG = { NULL: 0, BOOL: 1, INT: 2, DOUBLE: 3, STRING: 4, BYTES: 5, MAP: 6, ARRAY: 7 };
@@ -74,7 +76,12 @@ export class Reader {
   str() {
     const n = this.u32();
     this._need(n);
-    const s = UTF8DEC.decode(this.b.subarray(this.i, this.i + n));
+    let s;
+    try {
+      s = UTF8DEC.decode(this.b.subarray(this.i, this.i + n));
+    } catch {
+      throw new WireError('invalid UTF-8 in string');
+    }
     this.i += n;
     return s;
   }
@@ -118,8 +125,15 @@ export function decodeValueFrom(r, depth = 0) {
     case TAG.MAP: {
       const count = r.u32();
       const obj = {};
+      let prevKey = null;
       for (let k = 0; k < count; k++) {
         const key = r.str();
+        // Require strictly-increasing keys (canonical form); rejects duplicates and mis-ordering so
+        // the firmware and companion never disagree on a non-canonical map.
+        if (prevKey !== null && byteCompare(prevKey, key) >= 0) {
+          throw new WireError('map keys not strictly increasing');
+        }
+        prevKey = key;
         obj[key] = decodeValueFrom(r, depth + 1);
       }
       return obj;

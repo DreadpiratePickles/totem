@@ -1,12 +1,52 @@
 #include "core/bus/wire_codec.hpp"
 
+#include <bit>
 #include <cstring>
 
 namespace ferrum::wire {
 
+// The double path copies the host's native bytes; the wire (and the JS companion's little-endian
+// DataView) are little-endian. Fail to compile on a big-endian target rather than silently swap.
+static_assert(std::endian::native == std::endian::little,
+              "wire_codec double encoding assumes a little-endian host");
+
 namespace {
 
 enum Tag : uint8_t { kNull = 0, kBool, kInt, kDouble, kString, kBytes, kMap, kArray };
+
+// Minimal UTF-8 well-formedness check (rejects overlong forms, surrogates, > U+10FFFF). Wire
+// strings are UTF-8 text; rejecting invalid bytes keeps the firmware and the companion (whose
+// TextDecoder is strict) from decoding the same bytes to different strings.
+bool isValidUtf8(const uint8_t* p, size_t n) {
+    size_t i = 0;
+    while (i < n) {
+        const uint8_t c = p[i];
+        size_t extra;
+        uint32_t cp;
+        uint32_t min;
+        if (c < 0x80) {
+            ++i;
+            continue;
+        } else if ((c & 0xE0) == 0xC0) {
+            extra = 1; cp = c & 0x1F; min = 0x80;
+        } else if ((c & 0xF0) == 0xE0) {
+            extra = 2; cp = c & 0x0F; min = 0x800;
+        } else if ((c & 0xF8) == 0xF0) {
+            extra = 3; cp = c & 0x07; min = 0x10000;
+        } else {
+            return false;
+        }
+        if (n - i - 1 < extra) return false;  // i < n, so n-i-1 >= 0; no overflow
+        for (size_t k = 1; k <= extra; ++k) {
+            const uint8_t cc = p[i + k];
+            if ((cc & 0xC0) != 0x80) return false;
+            cp = (cp << 6) | (cc & 0x3F);
+        }
+        if (cp < min || cp > 0x10FFFF || (cp >= 0xD800 && cp <= 0xDFFF)) return false;  // overlong/surrogate/range
+        i += 1 + extra;
+    }
+    return true;
+}
 
 void putU32(std::vector<uint8_t>& out, uint32_t v) {
     for (int i = 0; i < 4; ++i) out.push_back(static_cast<uint8_t>((v >> (8 * i)) & 0xFF));
@@ -27,27 +67,30 @@ struct Cursor {
     const uint8_t* p;
     size_t n;
     size_t i = 0;
+    // All guards compare against the remaining bytes (n - i) WITHOUT adding to i. The invariant
+    // i <= n always holds, so n - i never underflows; and len (an attacker-controlled u32) is never
+    // added to i, so there is no 32-bit size_t overflow that could defeat the check on-device.
     bool u8(uint8_t& out) {
-        if (i + 1 > n) return false;
+        if (n - i < 1) return false;
         out = p[i++];
         return true;
     }
     bool u32(uint32_t& out) {
-        if (i + 4 > n) return false;
+        if (n - i < 4) return false;
         out = static_cast<uint32_t>(p[i]) | (static_cast<uint32_t>(p[i + 1]) << 8) |
               (static_cast<uint32_t>(p[i + 2]) << 16) | (static_cast<uint32_t>(p[i + 3]) << 24);
         i += 4;
         return true;
     }
     bool u64(uint64_t& out) {
-        if (i + 8 > n) return false;
+        if (n - i < 8) return false;
         out = 0;
         for (int k = 0; k < 8; ++k) out |= static_cast<uint64_t>(p[i + k]) << (8 * k);
         i += 8;
         return true;
     }
     bool take(size_t len, const uint8_t*& out) {
-        if (i + len > n) return false;
+        if (len > n - i) return false;
         out = p + i;
         i += len;
         return true;
@@ -58,6 +101,7 @@ bool decStr(Cursor& c, std::string& out) {
     uint32_t len;
     const uint8_t* p;
     if (!c.u32(len) || !c.take(len, p)) return false;
+    if (!isValidUtf8(p, len)) return false;  // wire strings are UTF-8 text; match the companion
     out.assign(reinterpret_cast<const char*>(p), len);
     return true;
 }
@@ -107,10 +151,19 @@ bool decValue(Cursor& c, Value& out, int depth) {
             uint32_t count;
             if (!c.u32(count)) return false;
             Value::Map m;
+            bool first = true;
+            std::string prevKey;
             for (uint32_t k = 0; k < count; ++k) {
                 std::string key;
                 Value val;
-                if (!decStr(c, key) || !decValue(c, val, depth + 1)) return false;
+                if (!decStr(c, key)) return false;
+                // Require strictly-increasing keys: canonical form, and it rejects duplicates. Both
+                // stacks reject non-canonical maps identically (a duplicate key otherwise decodes to
+                // first-wins in C++ but last-wins in JS).
+                if (!first && !(prevKey < key)) return false;
+                if (!decValue(c, val, depth + 1)) return false;
+                prevKey = key;
+                first = false;
                 m.emplace(std::move(key), std::move(val));
             }
             out = std::move(m);

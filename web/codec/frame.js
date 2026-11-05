@@ -53,11 +53,17 @@ export function frameMessage(payload) {
   return out;
 }
 
-// Accumulates bytes from a stream and yields complete payloads as they arrive. A single malformed
-// giant length never allocates: we only slice once the bytes are actually present.
+// 16 MiB: comfortably above the largest real message (a full pcap pull is bounded by the watch's
+// ~8 MB PSRAM) and far below what would let a rogue peer exhaust the tab.
+export const MAX_FRAME = 16 * 1024 * 1024;
+
+// Accumulates bytes from a stream and yields complete payloads as they arrive. A length prefix
+// larger than MAX_FRAME is rejected immediately (throws) instead of buffering forever: the stream
+// is desynced and the caller should drop the link, not wait for gigabytes that never come.
 export class FrameReader {
-  constructor() {
+  constructor(maxFrame = MAX_FRAME) {
     this._buf = new Uint8Array(0);
+    this._max = maxFrame;
   }
   push(chunk) {
     const merged = new Uint8Array(this._buf.length + chunk.length);
@@ -68,6 +74,7 @@ export class FrameReader {
     for (;;) {
       if (this._buf.length < 4) break;
       const len = new DataView(this._buf.buffer, this._buf.byteOffset, this._buf.byteLength).getUint32(0, true);
+      if (len > this._max) throw new WireError(`frame length ${len} exceeds max ${this._max}`);
       if (this._buf.length < 4 + len) break;
       out.push(this._buf.slice(4, 4 + len));
       this._buf = this._buf.slice(4 + len);

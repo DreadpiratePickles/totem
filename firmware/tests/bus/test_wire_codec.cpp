@@ -106,6 +106,39 @@ TEST(WireCodec, RejectsTooDeeplyNested) {
     EXPECT_FALSE(wire::decodeValue(deep).has_value());
 }
 
+TEST(WireCodec, RejectsHugeLengthWithoutOverflow) {
+    // A bytes value claiming 0xFFFFFFFF bytes in a 5-byte buffer. The bounds check must reject it;
+    // on a 32-bit size_t target (ESP32) the old `i + len > n` wrapped and passed -> OOB read.
+    EXPECT_FALSE(wire::decodeValue({0x05, 0xFF, 0xFF, 0xFF, 0xFF}).has_value());
+    EXPECT_FALSE(wire::decodeValue({0x04, 0xFF, 0xFF, 0xFF, 0xFF}).has_value());  // string
+}
+
+TEST(WireCodec, RejectsNonCanonicalMapKeys) {
+    // map, count 2, key "a" twice -> not strictly increasing -> rejected (would be first-wins in C++
+    // but last-wins in JS, so both stacks must reject it).
+    std::vector<uint8_t> dup = {0x06, 0x02, 0x00, 0x00, 0x00,
+                                0x01, 0x00, 0x00, 0x00, 'a', 0x02, 1, 0, 0, 0, 0, 0, 0, 0,
+                                0x01, 0x00, 0x00, 0x00, 'a', 0x02, 2, 0, 0, 0, 0, 0, 0, 0};
+    EXPECT_FALSE(wire::decodeValue(dup).has_value());
+    // keys "b" then "a": out of order -> rejected.
+    std::vector<uint8_t> unordered = {0x06, 0x02, 0x00, 0x00, 0x00,
+                                      0x01, 0x00, 0x00, 0x00, 'b', 0x00,
+                                      0x01, 0x00, 0x00, 0x00, 'a', 0x00};
+    EXPECT_FALSE(wire::decodeValue(unordered).has_value());
+    // sorted, unique -> accepted.
+    std::vector<uint8_t> ok = {0x06, 0x02, 0x00, 0x00, 0x00,
+                               0x01, 0x00, 0x00, 0x00, 'a', 0x00,
+                               0x01, 0x00, 0x00, 0x00, 'b', 0x00};
+    EXPECT_TRUE(wire::decodeValue(ok).has_value());
+}
+
+TEST(WireCodec, RejectsInvalidUtf8String) {
+    // string, len 2, bytes 0xFF 0xFE -> not valid UTF-8 -> rejected (JS TextDecoder is strict too).
+    EXPECT_FALSE(wire::decodeValue({0x04, 0x02, 0x00, 0x00, 0x00, 0xFF, 0xFE}).has_value());
+    // a valid 2-byte UTF-8 sequence (U+00E9 = C3 A9) is accepted.
+    EXPECT_TRUE(wire::decodeValue({0x04, 0x02, 0x00, 0x00, 0x00, 0xC3, 0xA9}).has_value());
+}
+
 TEST(WireCodec, DecodeCommandRejectsBadTierAndSource) {
     Command c;
     c.action = "x";
