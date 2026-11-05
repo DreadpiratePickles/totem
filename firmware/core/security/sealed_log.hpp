@@ -1,9 +1,11 @@
 #pragma once
 
+#include <array>
 #include <cstddef>
 #include <cstdint>
 #include <vector>
 
+#include "core/crypto/primitives.hpp"
 #include "core/security/sealer.hpp"
 
 namespace totem::security {
@@ -24,10 +26,19 @@ public:
     // so they are separable off-device.
     std::vector<uint8_t> exportBlob() const;
 
+    // Authenticated export: "TSL1" || u32 count || [u32 len || sealed blob]* ||
+    // chainHead(32) || Ed25519 sig(64). The chain is H_i = BLAKE2b(H_{i-1} || blob_i)
+    // from a fixed genesis; the device signs (magic || count || chainHead) with its Ed25519
+    // key (deviceSeed). An off-device verifier holding the device PUBLIC key recomputes the
+    // chain and checks the signature, so tampering, reordering, and truncation are all
+    // detectable. This adds authentication/integrity only -- the device still never decrypts.
+    std::vector<uint8_t> exportSignedBlob(const crypto::Key32& deviceSeed) const;
+
 private:
     ISealer& sealer_;
     std::vector<uint8_t> ownerPubKey_;
     std::vector<SealedRecord> records_;
+    std::array<uint8_t, 32> chainHead_{};  // running H_i over the sealed blobs
 };
 
 }  // namespace totem::security
