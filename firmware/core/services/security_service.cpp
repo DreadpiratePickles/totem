@@ -200,8 +200,14 @@ void SecurityService::start(ServiceContext& ctx) {
 // SOLE Source::Confirmed mint site. Reached only from the security.confirm handler, after a
 // Source::Local confirm, an Unlocked re-check, and broker_.confirm()==Committed.
 ferrum::CommandResult SecurityService::confirmCommitted_(const security::Challenge& c) {
-    const ferrum::CommandResult res = bus_->dispatch(
-        ferrum::Command{c.action, c.args, ferrum::Tier::T3, nonce_++, ferrum::Source::Confirmed});
+    // Mint the one-shot ConfirmTicket here -- the sole mint site, enforced by the type system: the
+    // ticket's constructor is private and friends only SecurityService -- and consume it via
+    // dispatchConfirmed. The Source::Confirmed below is only a label for handlers; the authority is
+    // the ticket, so a forged Confirmed Command on the bus can never reach a T3 handler.
+    ferrum::ConfirmTicket ticket;
+    const ferrum::CommandResult res = bus_->dispatchConfirmed(
+        ferrum::Command{c.action, c.args, ferrum::Tier::T3, nonce_++, ferrum::Source::Confirmed},
+        std::move(ticket));
     if (res.code != 0) {
         reject_(kReasonDispatchFailed);
         return res;

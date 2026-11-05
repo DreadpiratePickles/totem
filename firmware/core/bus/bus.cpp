@@ -47,21 +47,27 @@ CommandResult Bus::dispatch(const Command& cmd) {
     // registered. A caller can never lower the requirement by underclaiming.
     const Tier effective = std::max(cmd.tier, it->second.required);
 
-    // T3 never auto-executes: answer with a challenge before the handler can run, unless
-    // the command was physically confirmed (Source::Confirmed), which falls through.
-    if (effective == Tier::T3) {
-        if (cmd.source == Source::Confirmed) {
-            // physically confirmed: fall through to run the handler below
-        } else {
-            return {202, std::monostate{}};  // challenge required (Local/External)
-        }
-    }
+    // T3 never auto-executes via plain dispatch: answer with a challenge. The confirmed path is
+    // dispatchConfirmed() with a ConfirmTicket; a forged Source::Confirmed is NOT honored here.
+    if (effective == Tier::T3) return {202, std::monostate{}};
 
-    // Externally-sourced commands can never run a privileged (>= T2) action.
-    if (cmd.source == Source::External && effective >= Tier::T2) return {403, std::monostate{}};
+    // Only a genuine on-device Local source runs a privileged (>= T2) action via plain dispatch.
+    // External is refused, and a forged Source::Confirmed is not Local, so it is refused too.
+    if (effective >= Tier::T2 && cmd.source != Source::Local) return {403, std::monostate{}};
 
     // Copy so the handler may re-entrantly (re)register handlers without destroying
     // the std::function it is running from.
+    const Handler handler = it->second.handler;
+    if (!handler) return {404, std::monostate{}};
+    return handler(cmd);
+}
+
+CommandResult Bus::dispatchConfirmed(const Command& cmd, ConfirmTicket&& /*ticket*/) {
+    // The ticket is the proof of a physical crown-hold confirmation (it exists only because
+    // SecurityService minted it), so run the handler regardless of tier. The ticket is consumed
+    // by value-move and cannot be reused. A missing handler is still 404.
+    auto it = handlers_.find(cmd.action);
+    if (it == handlers_.end()) return {404, std::monostate{}};
     const Handler handler = it->second.handler;
     if (!handler) return {404, std::monostate{}};
     return handler(cmd);

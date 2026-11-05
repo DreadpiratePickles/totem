@@ -15,10 +15,12 @@ namespace ferrum {
 // Capability tier. T3 is the highest: it must never auto-execute (see Bus::dispatch).
 enum class Tier { T0, T1, T2, T3 };
 
-// Where a command came from. External = received over a link (e.g. mesh frame) and is
-// the least trusted; it can never run a >= T2 action (see Bus::dispatch).
-// Confirmed = a Tier-3 action physically confirmed via the crown-hold latch; only the
-// SecurityService mints it, never a transport. Appended last so Local/External keep 0/1.
+// Where a command came from. External = received over a link (e.g. mesh frame) and is the least
+// trusted; via plain Bus::dispatch it can never run a >= T2 action. Local = originated on-device.
+// Confirmed is only a LABEL on a command re-dispatched after a crown-hold confirmation -- it carries
+// NO authority by itself: plain dispatch() never honors it (a forged Source::Confirmed runs
+// nothing). The authority to run a confirmed command is a ferrum::ConfirmTicket passed to
+// Bus::dispatchConfirmed, minted only by SecurityService. Appended last so Local/External keep 0/1.
 enum class Source : uint8_t { Local, External, Confirmed };
 
 struct Command {
@@ -31,7 +33,7 @@ struct Command {
 
 // Result codes.
 //   0   ok
-//   202 challenge required (T3 from a non-Confirmed source: needs a physical confirmation)
+//   202 challenge required (a T3 command via plain dispatch(): needs a ConfirmTicket / crown-hold)
 //   403 refused: externally-sourced command for a privileged (>= T2) action
 //   404 unknown action
 //   429 rate-limited (defined, unused in Phase 0)

@@ -14,6 +14,7 @@
 #include <vector>
 
 #include "core/bus/command.hpp"
+#include "core/bus/confirm_ticket.hpp"
 #include "core/bus/event.hpp"
 
 namespace ferrum {
@@ -47,18 +48,23 @@ public:
     // Command arbiter, in this order:
     //   1. No handler for cmd.action        -> {404, null}; the tier is not consulted.
     //   2. effective tier = max(cmd.tier, registered required), by enum value.
-    //   3. effective tier == T3 and cmd.source != Confirmed
-    //                                       -> {202, null}; the handler is NEVER invoked.
-    //      Security invariant: a T3 command must not auto-execute (challenge only).
-    //      Only cmd.source == Confirmed (minted by the SecurityService after a physical
-    //      crown-hold confirmation) proceeds past this step.
-    //   4. cmd.source == External and effective tier >= T2
+    //   3. effective tier == T3            -> {202, null}; the handler is NEVER invoked.
+    //      Security invariant: a T3 command must not auto-execute via plain dispatch (challenge
+    //      only). A forged Source::Confirmed is NOT honored here; the confirmed path is
+    //      dispatchConfirmed() with a ConfirmTicket.
+    //   4. effective tier >= T2 and cmd.source != Local
     //                                       -> {403, null}; the handler is NEVER invoked.
-    //      Security invariant: an externally-sourced command can never run a privileged
-    //      action.
+    //      Security invariant: only a genuine on-device Local source runs a privileged action via
+    //      plain dispatch; External and a forged Confirmed are both refused.
     //   5. Otherwise                        -> the handler's result.
     // Rate limiting (429) and HMAC/nonce verification arrive in a later phase.
     CommandResult dispatch(const Command& cmd);
+
+    // Runs a physically-confirmed command past the T3 / privileged gates. The ConfirmTicket --
+    // minted ONLY by SecurityService after a crown-hold confirmation, move-only and consumed here
+    // -- is the authority; there is no way to reach this through plain dispatch() with a forged
+    // Source::Confirmed. 404 if no handler is registered; otherwise the handler's result.
+    CommandResult dispatchConfirmed(const Command& cmd, ConfirmTicket&& ticket);
 
 private:
     struct Subscriber {

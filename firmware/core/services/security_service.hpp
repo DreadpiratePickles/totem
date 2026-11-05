@@ -11,8 +11,9 @@
 // runs only if (1) security.request{action,args} armed a challenge while Unlocked, then (2) a
 // security.confirm{token} arrived as Source::Local (the physical crown-hold) inside the window
 // while STILL Unlocked, and the broker returned Committed. Only then does this service re-dispatch
-// the action as Source::Confirmed. That re-dispatch (confirmCommitted_) is the ONLY place in the
-// codebase a Source::Confirmed Command is constructed.
+// the action via Bus::dispatchConfirmed with a freshly-minted ConfirmTicket. confirmCommitted_ is
+// the ONLY place a ConfirmTicket is minted (its private ctor friends only SecurityService), so a
+// forged Source::Confirmed Command on the bus can never run a T3 action.
 //
 // Clock: security.wrist is stamped with board.clock().now_ms() (the SimBoard/IClock), captured
 // as a pointer in start(). tick(now_ms) is the injected-time pipeline for the broker.
@@ -113,7 +114,8 @@ public:
 private:
     void publish_(const char* topic, ferrum::Value::Map data);
     void reject_(int reason);
-    // Re-dispatches a committed challenge as Source::Confirmed. The sole Confirmed mint site.
+    // Re-dispatches a committed challenge via Bus::dispatchConfirmed with a freshly-minted
+    // ConfirmTicket. The sole ConfirmTicket mint site (its ctor friends only this class).
     ferrum::CommandResult confirmCommitted_(const security::Challenge& c);
 
     ferrum::Bus* bus_ = nullptr;
