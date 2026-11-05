@@ -8,8 +8,10 @@ namespace totem::armory {
 namespace {
 
 constexpr size_t kMsgLen = 25;
-constexpr size_t kSerialOff = 1;
+constexpr size_t kSerialOff = 2;  // UAS-ID starts at byte 2 (byte 1 is the ID/UA type)
 constexpr size_t kSerialLen = 20;
+constexpr size_t kLatOff = 5;  // Location lat_e7 at bytes [5,9), lon_e7 at [9,13)
+constexpr size_t kLonOff = 9;
 constexpr uint8_t kTypeBasicId = 0x0;
 constexpr uint8_t kTypeLocation = 0x1;
 
@@ -44,13 +46,19 @@ std::optional<OdidMessage> parseOdid(const std::vector<uint8_t>& payload) {
             out.basic = std::move(id);
         } else if (type == kTypeLocation) {
             if (out.loc) continue;  // first wins
-            out.loc = OdidLocation{readLe32(m + 1), readLe32(m + 5)};
+            out.loc = OdidLocation{readLe32(m + kLatOff), readLe32(m + kLonOff)};
         }
         // any other type: skipped
     }
 
     if (!out.basic && !out.loc) return std::nullopt;
     return out;
+}
+
+std::optional<OdidMessage> parseOdidServiceData(const std::vector<uint8_t>& serviceData) {
+    // BLE carrier: [app code 0x0D][message counter][message(s)...]. Need at least the 2-byte header.
+    if (serviceData.size() < 2 || serviceData[0] != kOdidAppCode) return std::nullopt;
+    return parseOdid(std::vector<uint8_t>(serviceData.begin() + 2, serviceData.end()));
 }
 
 }  // namespace totem::armory

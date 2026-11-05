@@ -3,6 +3,7 @@
 #include <map>
 
 #include "core/armory/detection.hpp"
+#include "core/armory/odid.hpp"
 #include "core/armory/submode.hpp"
 #include "core/armory/submodes/dronewatch_submode.hpp"
 
@@ -24,26 +25,33 @@ constexpr Mac kDrone{0x60, 0x60, 0x1F, 0x01, 0x02, 0x03};
 
 std::vector<uint8_t> pack(const std::string& serial, bool withLoc) {
     std::vector<uint8_t> p(25, 0);
-    p[0] = 0x00;
-    for (size_t i = 0; i < serial.size() && i < 20; ++i) p[1 + i] = static_cast<uint8_t>(serial[i]);
+    p[0] = 0x00;  // Basic ID; byte 1 = ID/UA type; UAS-ID at [2,22)
+    for (size_t i = 0; i < serial.size() && i < 20; ++i) p[2 + i] = static_cast<uint8_t>(serial[i]);
     if (withLoc) {
         std::vector<uint8_t> l(25, 0);
-        l[0] = 0x10;
+        l[0] = 0x10;  // Location; lat at [5,9), lon at [9,13)
         const int32_t lat = 377749000, lon = -1224194000;
         for (int i = 0; i < 4; ++i) {
-            l[1 + i] = (static_cast<uint32_t>(lat) >> (8 * i)) & 0xFF;
-            l[5 + i] = (static_cast<uint32_t>(lon) >> (8 * i)) & 0xFF;
+            l[5 + i] = (static_cast<uint32_t>(lat) >> (8 * i)) & 0xFF;
+            l[9 + i] = (static_cast<uint32_t>(lon) >> (8 * i)) & 0xFF;
         }
         p.insert(p.end(), l.begin(), l.end());
     }
     return p;
 }
 
-Observation bleObs(std::vector<uint8_t> mfr, uint64_t t = 100) {
+// Wrap ODID messages in the real BLE Service-Data AD payload: [0x0D app code][counter][messages].
+std::vector<uint8_t> odidSd(std::vector<uint8_t> messages) {
+    std::vector<uint8_t> sd = {0x0D, 0x01};
+    sd.insert(sd.end(), messages.begin(), messages.end());
+    return sd;
+}
+
+Observation bleObs(std::vector<uint8_t> messages, uint64_t t = 100) {
     BleAdv a;
     a.addr = kDrone;
     a.rssi = -60;
-    a.mfrData = std::move(mfr);
+    a.serviceData.push_back(ServiceData{kOdidBleServiceUuid, odidSd(std::move(messages))});
     return Observation{Band::Ble, t, a};
 }
 
@@ -87,13 +95,17 @@ TEST(DroneWatch, EmitsDetectionFromBleAndWifi) {
     EXPECT_NE(w.label.find("WIFIDRONE1"), std::string::npos);
 }
 
-TEST(DroneWatch, GarbageMfrDataNoDetection) {
+TEST(DroneWatch, GarbageServiceDataNoDetection) {
     DroneWatchSubmode m;
     RecSink sink;
-    m.onObservation(bleObs({0x4C, 0x00, 0x12, 0x19, 0x00}), sink);  // short garbage
-    m.onObservation(bleObs(std::vector<uint8_t>(25, 0xFF)), sink);  // unknown type
-    m.onObservation(bleObs({}), sink);
+    m.onObservation(bleObs({0x4C, 0x00, 0x12, 0x19, 0x00}), sink);  // short garbage in 0xFFFA
+    m.onObservation(bleObs(std::vector<uint8_t>(25, 0xFF)), sink);  // unknown message type
+    m.onObservation(bleObs({}), sink);                             // empty
     m.onObservation(wifiObs({0xDD, 0x05}), sink);
+    // A BLE adv with no ODID service data at all is also ignored.
+    BleAdv bare;
+    bare.addr = kDrone;
+    m.onObservation(Observation{Band::Ble, 100, bare}, sink);
     EXPECT_EQ(sink.detectionCalls, 0);
 }
 

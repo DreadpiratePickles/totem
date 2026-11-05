@@ -1,5 +1,6 @@
 #include "core/armory/submodes/dronewatch_submode.hpp"
 
+#include <optional>
 #include <string>
 #include <variant>
 
@@ -11,23 +12,28 @@ void DroneWatchSubmode::onObservation(const Observation& obs, DetectSink& sink) 
     const Mac* addr = nullptr;
     int8_t rssi = 0;
     Band band = obs.band;
-    const std::vector<uint8_t>* payload = nullptr;
+    std::optional<OdidMessage> msg;
 
     if (const auto* adv = std::get_if<BleAdv>(&obs.data)) {
         addr = &adv->addr;
         rssi = adv->rssi;
         band = Band::Ble;
-        payload = &adv->mfrData;
+        // BLE Remote ID rides in the Service-Data AD, UUID 0xFFFA (not manufacturer data).
+        for (const auto& sd : adv->serviceData) {
+            if (sd.uuid == kOdidBleServiceUuid) {
+                msg = parseOdidServiceData(sd.bytes);
+                break;
+            }
+        }
     } else if (const auto* f = std::get_if<WifiFrame>(&obs.data)) {
         addr = &f->addr2;
         rssi = f->rssi;
         band = Band::Wifi24;
-        payload = &f->vendorIe;
+        msg = parseOdid(f->vendorIe);  // Wi-Fi sim subset: raw message sequence in the vendor IE
     } else {
         return;
     }
 
-    auto msg = parseOdid(*payload);
     if (!msg || !msg->basic) return;
 
     std::string label = msg->basic->serial;
