@@ -55,9 +55,18 @@ TEST(RadioArbiter, PumpPollsCurrentStack) {
     int n = 0;
     a.setOnReceive([&](const totem::mesh::MeshPacket&){ ++n; });
     totem::mesh::RadioArbiter arb;
+    EXPECT_FALSE(arb.hasCurrent());
     arb.setStack(&a);
+    EXPECT_TRUE(arb.hasCurrent());
     EXPECT_EQ(&arb.current(), &a);
     a.injectInbound({{2,2,2,2,2,2}}, {7});
     arb.pump();
     EXPECT_EQ(n, 1);
+}
+
+TEST(RadioArbiter, PumpWithNoStackIsSafe) {
+    totem::mesh::RadioArbiter arb;  // no stack attached
+    EXPECT_FALSE(arb.hasCurrent());
+    arb.pump();  // must not dereference a null stack
+    SUCCEED();
 }

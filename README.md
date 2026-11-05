@@ -15,8 +15,10 @@ is the design and research phase.
 
 ## What it is
 
-1. **Off-grid comms.** LoRa mesh over an SX1262 radio running Meshtastic: encrypted
-   text and position with no cell network, miles of range.
+1. **Off-grid comms.** LoRa mesh over an SX1262 radio running **MeshCore** (MIT-licensed),
+   with **Reticulum/LXMF** reachable by putting the watch in RNode-modem mode for a paired
+   phone: encrypted text and position with no cell network, miles of range. (Not on the
+   Meshtastic network — see `docs/adr/0001-mesh-stack.md`.)
 2. **Connected comms.** WiFi and BLE from an ESP32-S3.
 3. **Wellness watch.** Heart rate and SpO2, accelerometer + gyroscope, skin
    temperature, barometric altimeter, ambient light, optional single-lead ECG.
@@ -66,7 +68,7 @@ software pipeline runs on a dev machine. No hardware has been built.
 **Phase 1 — Core watch**
 1. Prototype on dev boards per `docs/prototype-bom.md`.
 2. Lay out the custom tonneau PCB per `docs/pcb-design-spec.md`.
-3. Machine the RM-size tonneau case; assemble; bring up firmware; LoRa + Meshtastic
+3. Machine the RM-size tonneau case; assemble; bring up firmware; LoRa + MeshCore mesh
    first.
 
 **Phase 2 — Neuromotor interface**

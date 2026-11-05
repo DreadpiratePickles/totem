@@ -3,7 +3,7 @@
 namespace totem::mesh {
 
 void RadioArbiter::pump() {
-    current().poll();
+    if (stack_) stack_->poll();  // no-op until a stack is attached (safe every loop tick)
 }
 
 }  // namespace totem::mesh

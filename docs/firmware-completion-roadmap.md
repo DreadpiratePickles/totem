@@ -8,7 +8,8 @@
 
 ## 0. The vision, stated plainly
 A wrist device that:
-- **Runs off-grid** — long-range **LoRa/Meshtastic** mesh + **GPS**, no cloud dependency.
+- **Runs off-grid** — long-range **LoRa mesh (MeshCore, MIT; Reticulum via RNode)** + **GPS**, no
+  cloud dependency. Not Meshtastic — see `docs/adr/0001-mesh-stack.md`.
 - **Senses wellness** — HR/HRV, core-temp & thermal strain, readiness, illness, fall/gait — on-device,
   private, explicitly non-medical.
 - **Does RF situational awareness** (Armory / OUI-Spy) — passive detection of trackers, drones,
@@ -31,7 +32,7 @@ The user set the finish line for *this* effort:
   and D (industrial design) are **out of my scope**; the Rev C/enclosure work is theirs. I keep the
   HAL seams clean so their hardware can drop in.
 - Corollary: Workstream B ("make placeholders real") is in scope **only where it runs and is tested in
-  the desktop sim** (e.g. real age/X25519 crypto, the Meshtastic codec). Anything needing silicon
+  the desktop sim** (e.g. real age/X25519 crypto, the mesh wire codec). Anything needing silicon
   (eFuse/secure-boot/DS-peripheral provisioning, real radios/sensors) is hardware = out of this scope.
 
 ---
@@ -56,8 +57,10 @@ The current track. Gets the firmware **feature-complete and SOTA in simulation**
   fall-detection v2, cadence.
 - **R5** armory SOTA — TrackerWatch (DULT/FMDN/Find My), real Flock signatures, MAC-rand
   fingerprinting, correct ODID (offsets+carrier), pcap framer fix + pcapng.
-- **R6** Meshtastic interop — ADR + clean-room **MIT** `MeshtasticAdapter` (sync word, header, protobuf,
-  AES-CTR + PKC, managed-flood router), NodeDb, PositionService. **(vision gate: licence/trademark)**
+- **R6** mesh direction — **RESOLVED (2026-11-05, `docs/adr/0001-mesh-stack.md`): keep MeshCore (MIT)
+  + Reticulum via RNode, NOT Meshtastic.** Deliverable is the ADR + README/doc reconciliation + making
+  `RadioArbiter` real (on-watch radio-mode arbitration), all sim-testable. The Meshtastic OTA codec is
+  explicitly out of scope (GPL-3 + trademark).
 - **R7** hardware/BOM reconciliation — Rev C part upgrades reflected in specs.
 - **Web companion** (the last original feature spec) — Web BLE/Serial app: settings, face editor,
   decrypt sealed logs, download pcaps, flashing. **(vision gate: in scope?)**
@@ -67,8 +70,8 @@ Replace labeled stand-ins with real implementations, unit-tested on the desktop 
 - **Real crypto**: sealer = X25519 + XChaCha20-Poly1305, age-compatible, hybrid ML-KEM
   (monocypher + mlkem-native); real Ed25519/X25519 identity from the TRNG; Noise-IK sessions + hash
   ratchet for mesh E2E. Replaces `SimSealer`, the FNV/splitmix peer-id, deterministic keys.
-- **Real Meshtastic codec**: the protobuf/header/crypto/router from R6's design, with golden vectors
-  from a real stock-node capture.
+- **Real MeshCore adapter**: the `MeshCoreAdapter` behind `IMeshStack` on the SX1262 (hardware phase),
+  per `docs/adr/0001-mesh-stack.md`. (No Meshtastic codec — superseded by that ADR.)
 - **Real algorithms on real data shapes**: wire R4/R5's algorithms to the widened seams.
 
 ## 4. Workstream C — Hardware bring-up (Phase 1 T-Watch Ultra → Rev C)
@@ -117,8 +120,8 @@ research → spec → plan → build arc: EMG sensing + signal processing + gest
 2. **EMG / neuromotor** (§6): part of v1, or a clearly-labeled "v2 after the rest ships"? It's the
    namesake but also the largest research unknown.
 3. **Web companion** (§2): in scope for complete, or optional?
-4. **Meshtastic** (R6): confirm the clean-room MIT direction and that a licence/trademark opinion before
-   shipping closed code is acceptable as a note, not a blocker.
+4. **Mesh stack** (R6): **RESOLVED 2026-11-05** — keep MeshCore (MIT) + Reticulum via RNode, not
+   Meshtastic (`docs/adr/0001-mesh-stack.md`).
 5. **Hardware fabrication** (§5): are you driving the PCB/enclosure/manufacturing, or is my scope the
    firmware + its HAL drivers, stopping at "runs on real silicon"?
 
