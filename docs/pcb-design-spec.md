@@ -1,5 +1,10 @@
 # WRAITH Watch — PCB Design Specification (Rev A)
 
+> **Dev-board vs this design:** this Rev-A custom board uses discrete sensors (BMI270, MAX86141, …).
+> The **Phase-1 dev board (T-Watch Ultra)** differs — see `docs/hardware-bom-reconciliation.md` for
+> its real BOM (BHI260AP, MIA-M10Q, 1100 mAh, no onboard biosensors) and the ranked Rev-C
+> part-upgrade candidates pending owner decision.
+
 This is the **engineering design** for the custom board: the electrical design,
 RF and power architecture, layer stackup, floorplan, production BOM, and fab
 rules. It is complete enough to capture as a schematic and route in KiCad.

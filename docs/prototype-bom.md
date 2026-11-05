@@ -1,5 +1,10 @@
 # WRAITH Watch — Prototype Shopping List
 
+> **Alternative to this breakout list:** the **LilyGo T-Watch Ultra** (ESP32-S3R8) is the Phase-1
+> dev board the firmware targets; its real BOM (BHI260AP IMU, MIA-M10Q GNSS, 1100 mAh, no onboard
+> PPG/temp/ALS/crown → add I²C biosensor breakouts, virtual crown) is in
+> `docs/hardware-bom-reconciliation.md`. Use this breakout list if you prototype without that board.
+
 A breadboard / dev-board parts list to get the whole system working before you
 commit to a custom PCB. Everything here is a **breakout board with headers or a
 Qwiic/STEMMA QT connector**, so most of it chains together over I2C with almost

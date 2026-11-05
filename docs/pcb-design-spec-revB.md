@@ -4,6 +4,10 @@
 `hardware/main-board/` and `hardware/sensor-flex/`; regenerate with `python hardware/gen/build.py`.
 The design intent is the code in `hardware/gen/design_totem.py`; this document is the narrative.*
 
+> **BOM reconciliation:** the Phase-1 dev board (T-Watch Ultra) and the ranked **Rev-C** part-upgrade
+> candidates (IMU BHI360/385, PPG MAX86178, GNSS u-blox F11, PMU nPM1300, …) are tracked in
+> `docs/hardware-bom-reconciliation.md`. The Rev-C selections are pending the owner's priorities.
+
 ## 0. What is verified and what is not
 
 | | status |

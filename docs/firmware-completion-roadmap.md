@@ -61,9 +61,12 @@ The current track. Gets the firmware **feature-complete and SOTA in simulation**
   + Reticulum via RNode, NOT Meshtastic.** Deliverable is the ADR + README/doc reconciliation + making
   `RadioArbiter` real (on-watch radio-mode arbitration), all sim-testable. The Meshtastic OTA codec is
   explicitly out of scope (GPL-3 + trademark).
-- **R7** hardware/BOM reconciliation — Rev C part upgrades reflected in specs.
-- **Web companion** (the last original feature spec) — Web BLE/Serial app: settings, face editor,
-  decrypt sealed logs, download pcaps, flashing. **(vision gate: in scope?)**
+- **R7** hardware/BOM reconciliation — **DONE (2026-11-05): `docs/hardware-bom-reconciliation.md`**
+  distinguishes the three hardware targets, records the confirmed T-Watch-Ultra dev-board facts
+  (BHI260AP, MIA-M10Q, 1100 mAh, no onboard biosensors), and lists the ranked Rev-C part-upgrade
+  candidates **pending the owner's priorities** (hardware is owner-driven). No firmware/sim change.
+- **R8 Web companion** (the last original feature spec) — Web BLE/Serial app: settings, face editor,
+  decrypt sealed logs, download pcaps, flashing. **In scope (owner-confirmed).**
 
 ## 3. Workstream B — Make the placeholders real (still host-testable)
 Replace labeled stand-ins with real implementations, unit-tested on the desktop before hardware.

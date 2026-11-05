@@ -53,7 +53,7 @@ software pipeline runs on a dev machine. No hardware has been built.
 | Compute | ESP32-S3-MINI-1 (2.4GHz WiFi/BLE, in-module antenna) |
 | Radios | LoRa SX1262 + ESP32-S3 2.4GHz only (NFC and sub-GHz CC1101 dropped) |
 | Antennas | No external antennas: 2.4GHz in-module, LoRa on an integrated chip antenna |
-| Sensors | BMI270 (accel+gyro), MAX86141 (HR/SpO2), MAX30208 (temp), BMP390 (altimeter), VEML7700 (light), optional ECG |
+| Sensors | BMI270 (accel+gyro), MAX86141 (HR/SpO2), MAX30208 (temp), BMP390 (altimeter), VEML7700 (light), optional ECG — custom-board intent; the T-Watch Ultra dev board differs, and Rev-C upgrades are tracked in `docs/hardware-bom-reconciliation.md` |
 | Storage | microSD + RTC |
 | Display | ~2.0" 410×502 QSPI AMOLED, rectangular panel masked into a tonneau aperture |
 | Case | Richard-Mille-65-01 size tonneau, ~44.5 × 50 × 16 mm, always-on display |
