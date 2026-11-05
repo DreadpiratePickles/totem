@@ -66,6 +66,21 @@ TEST(Readiness, TempDeviationEitherDirectionLowers) {
     EXPECT_LT(r.compute(b, 60, 40, 3600), neutral);  // -0.5 C
 }
 
+// A high-variability baseline makes the same absolute HR rise cost LESS readiness (personal-SD) --
+// the SOTA improvement. A flat baseline (SD 0) still reproduces the old raw-unit gains exactly, as
+// AtBaselineIsNeutral and the adverse/favourable tests above pin.
+TEST(Readiness, HighVariabilityBaselineIsMoreTolerant) {
+    PersonalBaseline varied;
+    for (int i = 0; i < 120; ++i) varied.update(true, (i % 2 == 0) ? 55 : 65, 40, 3650, 14);
+    ASSERT_TRUE(varied.ready());
+    ASSERT_GT(varied.restingHrSd(), ReadinessScore::kFloorHr);
+    ReadinessScore r;
+    const int variedScore = r.compute(varied, varied.restingHr() + 10, 40, 3650);  // +10 bpm
+    auto flat = warmBaseline();
+    const int flatScore = r.compute(flat, flat.restingHr() + 10, 40, 3650);  // +10 bpm, flat baseline
+    EXPECT_GT(variedScore, flatScore);  // variability -> HR rise penalised less -> higher readiness
+}
+
 TEST(Readiness, AlwaysClamped) {
     PersonalBaseline b = warmBaseline();
     ReadinessScore r;
