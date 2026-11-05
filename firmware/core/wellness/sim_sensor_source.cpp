@@ -2,8 +2,9 @@
 
 namespace totem::wellness {
 
-void SimSensorSource::inject(SensorChannel channel, int32_t value, uint64_t t_ms) {
-    pending_.push_back(SensorSample{channel, value, t_ms});
+void SimSensorSource::inject(SensorChannel channel, int32_t value, uint64_t t_ms,
+                             SampleQuality quality) {
+    pending_.push_back(SensorSample{channel, value, t_ms, quality});
 }
 
 void SimSensorSource::poll(std::vector<SensorSample>& out) {

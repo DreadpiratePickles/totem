@@ -13,7 +13,8 @@ namespace totem::wellness {
 
 class SimSensorSource : public ISensorSource {
 public:
-    void inject(SensorChannel channel, int32_t value, uint64_t t_ms);
+    void inject(SensorChannel channel, int32_t value, uint64_t t_ms,
+                SampleQuality quality = SampleQuality::Unknown);
     void poll(std::vector<SensorSample>& out) override;
 
 private:

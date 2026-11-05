@@ -61,6 +61,7 @@ target_sources(totem_core INTERFACE
     ${CMAKE_CURRENT_SOURCE_DIR}/core/armory/submodes/sentinel_submode.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core/armory/scan_scheduler.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core/wellness/sim_sensor_source.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/core/hal/sim_motion_hub.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core/wellness/vitals_window.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core/wellness/baseline.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core/wellness/illness_radar.cpp

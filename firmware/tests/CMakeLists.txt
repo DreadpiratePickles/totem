@@ -7,6 +7,7 @@ add_executable(totem_tests
     bus/test_bus_commands.cpp
     bus/test_bus_confirmed.cpp
     hal/test_sim_board.cpp
+    hal/test_sim_motion_hub.cpp
     services/test_container.cpp
     services/test_power_service.cpp
     services/test_input_service.cpp

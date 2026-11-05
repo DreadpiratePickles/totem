@@ -29,3 +29,18 @@ TEST(SimSensorSource, InjectsAndDrainsFifo) {
     src.poll(again);
     EXPECT_TRUE(again.empty());
 }
+
+TEST(SimSensorSource, CarriesQualityAndDefaultsUnknown) {
+    SimSensorSource src;
+    src.inject(SensorChannel::HeartRate, 72, 1);                          // 3-arg: default quality
+    src.inject(SensorChannel::RrInterval, 800, 2, SampleQuality::Good);   // 4-arg
+    src.inject(SensorChannel::PpgPerfusionIndex, 150, 3, SampleQuality::Poor);
+
+    std::vector<SensorSample> out;
+    src.poll(out);
+    ASSERT_EQ(out.size(), 3u);
+    EXPECT_EQ(out[0].quality, SampleQuality::Unknown);
+    EXPECT_EQ(out[1].quality, SampleQuality::Good);
+    EXPECT_EQ(out[2].channel, SensorChannel::PpgPerfusionIndex);
+    EXPECT_EQ(out[2].quality, SampleQuality::Poor);
+}
