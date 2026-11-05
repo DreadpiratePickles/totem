@@ -7,7 +7,7 @@
 //
 // ECTemp model (applied once per updateHr; the service decimates HR to roughly 1 sample/min)
 //   observation  HR = a*CT^2 + b*CT + c      a = -4.5714, b = 384.4286, c = -7887.1
-//   state init   CT = 37.1, variance v = 0
+//   state init   CT = 37.0, variance v = 0.02   (de Korte et al. 2022 elite-athlete validation)
 //   predict      CT_pred = CT;  v_pred = v + gamma             gamma  = 0.000484
 //   linearize    H = 2*a*CT_pred + b
 //   gain         K = (v_pred*H) / (H*H*v_pred + sigma2)        sigma2 = 18.88
@@ -40,12 +40,17 @@ public:
     // Moran PSI, clamped to [0, 10].
     double psi() const;
 
-    static constexpr double kDefaultCt0 = 37.1;
+    static constexpr double kDefaultCt0 = 37.1;  // PSI resting core-temp reference
     static constexpr int kDefaultRestingHr = 60;
+    // EKF initial state, per the de Korte et al. 2022 elite-athlete validation (distinct from the
+    // PSI resting reference kDefaultCt0 above). The previous 37.1 / v=0 made the filter trust its
+    // prior absolutely at start; 37.0 / v=0.02 is the validated initialisation.
+    static constexpr double kInitCt = 37.0;
+    static constexpr double kInitVar = 0.02;
 
 private:
-    double ct_ = kDefaultCt0;
-    double v_ = 0.0;
+    double ct_ = kInitCt;
+    double v_ = kInitVar;
     double ct0_ = kDefaultCt0;
     int hr0_ = kDefaultRestingHr;
     int hrLast_ = kDefaultRestingHr;
