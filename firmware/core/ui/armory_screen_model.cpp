@@ -20,7 +20,7 @@ std::optional<int64_t> getInt(const ferrum::Event& e, const char* key) {
 
 std::optional<Submode> getSubmode(const ferrum::Event& e) {
     auto n = getInt(e, "submode");
-    if (!n || *n < 0 || *n > static_cast<int64_t>(Submode::Sentinel)) return std::nullopt;
+    if (!n || *n < 0 || *n > static_cast<int64_t>(Submode::TrackerWatch)) return std::nullopt;
     return static_cast<Submode>(*n);
 }
 
@@ -44,7 +44,8 @@ ArmoryScreenModel::ArmoryScreenModel()
               {Submode::FlockWatch, "FlockWatch", false},
               {Submode::DroneWatch, "DroneWatch", false},
               {Submode::BleSurvey, "BleSurvey", false},
-              {Submode::Sentinel, "Sentinel", false}}} {}
+              {Submode::Sentinel, "Sentinel", false},
+              {Submode::TrackerWatch, "TrackerWatch", false}}} {}
 
 void ArmoryScreenModel::onEvent(const ferrum::Event& e) {
     if (!e.data.is<ferrum::Value::Map>()) return;

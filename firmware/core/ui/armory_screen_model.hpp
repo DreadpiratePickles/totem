@@ -62,15 +62,15 @@ public:
     ArmoryScreenModel();
 
     void onEvent(const ferrum::Event& e);
-    // Indexed by static_cast<size_t>(armory::Submode): Watchlist .. Sentinel.
-    const std::array<SubmodeTile, 6>& tiles() const { return tiles_; }
+    // Indexed by static_cast<size_t>(armory::Submode): Watchlist .. TrackerWatch.
+    const std::array<SubmodeTile, 7>& tiles() const { return tiles_; }
     // Most-recent-first.
     const std::vector<DetectRow>& rows() const { return rows_; }
 
 private:
     using Key = std::pair<armory::Submode, armory::Mac>;
 
-    std::array<SubmodeTile, 6> tiles_;
+    std::array<SubmodeTile, 7> tiles_;
     std::vector<Key> keys_;  // parallel to rows_
     std::vector<DetectRow> rows_;
 };

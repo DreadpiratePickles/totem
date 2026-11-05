@@ -38,6 +38,7 @@ lv_obj_t* makeBox(lv_obj_t* parent) {
 int rssiPct(int rssi) { return std::clamp((rssi + 100) * 100 / 70, 0, 100); }
 
 constexpr int kTileCols = 3;
+constexpr int kTileCount = 7;  // submode tiles; must match ArmoryScreenModel::tiles().size()
 constexpr int kBarMaxW = 56;
 
 }  // namespace
@@ -63,14 +64,14 @@ ArmoryScreenLvgl::ArmoryScreenLvgl() {
     lv_label_set_text(title_, "ARMORY");
     lv_obj_align(title_, LV_ALIGN_TOP_MID, 0, tk::kSpaceUnit * 2);
 
-    // Toggle strip: 2 rows x 3 columns of submode tiles below the title.
+    // Toggle strip: 3 rows x 3 columns of submode tiles below the title (7 tiles; last row has one).
     const int margin = tk::kSpaceUnit * 2;
     const int gap = tk::kSpaceUnit;
     const auto cells = gridCells(tk::kScreenW, margin, gap, kTileCols);
     const int tileW = cells[0].w;
     const int tileH = tk::kSpaceUnit * 5;
     const int tilesTop = tk::kSpaceUnit * 7;
-    for (int i = 0; i < 6; ++i) {
+    for (int i = 0; i < kTileCount; ++i) {
         const int col = i % kTileCols;
         const int row = i / kTileCols;
         lv_obj_t* box = makeBox(content_);

@@ -91,8 +91,9 @@ TEST(ArmoryScreenModel, BuildsTilesAndRowsFromBusEvents) {
 
 TEST(ArmoryScreenModel, TilesStartDisabledWithLabelsAndToggleBack) {
     totem::ui::ArmoryScreenModel model;
-    const char* labels[] = {"Watchlist", "Foxhunter", "FlockWatch", "DroneWatch", "BleSurvey", "Sentinel"};
-    for (size_t i = 0; i < 6; ++i) {
+    const char* labels[] = {"Watchlist", "Foxhunter", "FlockWatch", "DroneWatch",
+                            "BleSurvey", "Sentinel",  "TrackerWatch"};
+    for (size_t i = 0; i < 7; ++i) {
         EXPECT_EQ(model.tiles()[i].id, static_cast<Submode>(i));
         EXPECT_STREQ(model.tiles()[i].label, labels[i]);
         EXPECT_FALSE(model.tiles()[i].enabled);

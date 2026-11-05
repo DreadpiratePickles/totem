@@ -10,6 +10,7 @@
 #include "core/armory/submodes/dronewatch_submode.hpp"
 #include "core/armory/submodes/flockwatch_submode.hpp"
 #include "core/armory/submodes/sentinel_submode.hpp"
+#include "core/armory/submodes/trackerwatch_submode.hpp"
 #include "core/armory/submodes/watchlist_submode.hpp"
 
 namespace totem {
@@ -27,7 +28,7 @@ std::optional<Submode> decodeSubmode(const ferrum::Value& args) {
     const ferrum::Value* v = args.get("submode");
     if (!v || !v->is<int64_t>()) return std::nullopt;
     const int64_t n = v->as<int64_t>();
-    if (n < 0 || n > static_cast<int64_t>(Submode::Sentinel)) return std::nullopt;
+    if (n < 0 || n > static_cast<int64_t>(Submode::TrackerWatch)) return std::nullopt;
     return static_cast<Submode>(n);
 }
 
@@ -50,8 +51,9 @@ bool decodeU16(const ferrum::Value& args, const char* key, uint16_t& out) {
     return true;
 }
 
-constexpr Submode kAll[] = {Submode::Watchlist, Submode::Foxhunter, Submode::FlockWatch,
-                            Submode::DroneWatch, Submode::BleSurvey, Submode::Sentinel};
+constexpr Submode kAll[] = {Submode::Watchlist, Submode::Foxhunter,  Submode::FlockWatch,
+                            Submode::DroneWatch, Submode::BleSurvey,  Submode::Sentinel,
+                            Submode::TrackerWatch};
 
 }  // namespace
 
@@ -72,6 +74,7 @@ void ArmoryService::start(ServiceContext& ctx) {
     engines_.push_back(std::make_unique<armory::DroneWatchSubmode>());
     engines_.push_back(std::make_unique<armory::BleSurveySubmode>(db_));
     engines_.push_back(std::make_unique<armory::SentinelSubmode>(db_));
+    engines_.push_back(std::make_unique<armory::TrackerWatchSubmode>());
 
     // Enabling / configuring the passive detector is an ordinary user action: T1. Dispatch's
     // effective tier is max(cmd.tier, registered), so a caller cannot lower these.

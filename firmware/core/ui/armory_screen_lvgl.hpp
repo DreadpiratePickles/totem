@@ -42,8 +42,8 @@ private:
     _lv_obj_t* content_ = nullptr;  // title + tiles + feed; translated by scrollY
     _lv_obj_t* title_ = nullptr;    // "ARMORY" header in brass
     _lv_obj_t* empty_ = nullptr;    // shown when the feed is empty
-    _lv_obj_t* tileBox_[6] = {};    // one cell per submode
-    _lv_obj_t* tileLbl_[6] = {};
+    _lv_obj_t* tileBox_[7] = {};    // one cell per submode
+    _lv_obj_t* tileLbl_[7] = {};
     std::vector<FeedRow> feed_;     // grown as needed, reused across frames
     bool visible_ = false;
 };

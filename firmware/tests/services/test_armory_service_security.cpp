@@ -25,8 +25,9 @@ constexpr Mac kTarget{0x02, 0x11, 0x22, 0x33, 0x44, 0x55};
 constexpr Mac kFlock{0x02, 0xF1, 0x0C, 0x00, 0x00, 0x01};
 constexpr Mac kPlain{0x02, 0x99, 0x88, 0x77, 0x66, 0x55};
 
-constexpr Submode kAllModes[] = {Submode::Watchlist, Submode::Foxhunter, Submode::FlockWatch,
-                                 Submode::DroneWatch, Submode::BleSurvey, Submode::Sentinel};
+constexpr Submode kAllModes[] = {Submode::Watchlist, Submode::Foxhunter,  Submode::FlockWatch,
+                                 Submode::DroneWatch, Submode::BleSurvey,  Submode::Sentinel,
+                                 Submode::TrackerWatch};
 
 struct Rig {
     ferrum::Bus bus;
@@ -193,7 +194,7 @@ TEST(ArmorySec, GarbageArgsAreRejectedSafely) {
     EXPECT_EQ(r.local("armory.enable", Value(Value::Map{{"submode", Value(std::string("0"))}})).code, bad);
     EXPECT_EQ(r.local("armory.enable", Value(Value::Map{{"submode", Value(int64_t{99})}})).code, bad);
     EXPECT_EQ(r.local("armory.enable", Value(Value::Map{{"submode", Value(int64_t{-1})}})).code, bad);
-    EXPECT_EQ(r.local("armory.disable", Value(Value::Map{{"submode", Value(int64_t{6})}})).code, bad);
+    EXPECT_EQ(r.local("armory.disable", Value(Value::Map{{"submode", Value(int64_t{7})}})).code, bad);
     EXPECT_EQ(r.local("armory.foxhunter.lock", Value(Value::Map{{"addr", Value(Value::Bytes{1, 2})}})).code, bad);
     EXPECT_EQ(r.local("armory.foxhunter.lock", Value(Value::Map{{"addr", Value(int64_t{5})}})).code, bad);
     EXPECT_EQ(r.local("armory.foxhunter.lock", Value()).code, bad);

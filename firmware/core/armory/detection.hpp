@@ -11,7 +11,15 @@
 
 namespace totem::armory {
 
-enum class Submode : uint8_t { Watchlist, Foxhunter, FlockWatch, DroneWatch, BleSurvey, Sentinel };
+enum class Submode : uint8_t {
+    Watchlist,
+    Foxhunter,
+    FlockWatch,
+    DroneWatch,
+    BleSurvey,
+    Sentinel,
+    TrackerWatch
+};
 
 struct Detection {
     Band band;

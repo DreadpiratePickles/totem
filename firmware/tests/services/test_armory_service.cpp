@@ -122,7 +122,7 @@ TEST(ArmoryService, BleSurveyDetectionDoesNotBuzz) {
 TEST(ArmoryService, EnableAllRoutesBothBands) {
     Rig r;
     r.svc.enableAll();
-    EXPECT_EQ(r.submodes.size(), 6u);
+    EXPECT_EQ(r.submodes.size(), 7u);
     for (const auto& e : r.submodes) EXPECT_TRUE(e.data.get("enabled")->as<bool>());
 
     r.bleAdv(kDji, -50);
@@ -178,7 +178,7 @@ TEST(ArmoryService, DisableAllStopsEverything) {
     r.svc.enableAll();
     r.svc.disableAll();
     for (auto m : {Submode::Watchlist, Submode::Foxhunter, Submode::FlockWatch, Submode::DroneWatch,
-                   Submode::BleSurvey, Submode::Sentinel})
+                   Submode::BleSurvey, Submode::Sentinel, Submode::TrackerWatch})
         EXPECT_FALSE(r.svc.enabled(m));
     r.bleAdv(kDji, -50);
     r.svc.tick(0);
