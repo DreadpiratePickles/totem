@@ -17,6 +17,13 @@
 // above the threshold is therefore ONE step, not one per sample.
 // cadence() = steps whose timestamp lies within the last kCadenceWindowMs of the most
 // recent accel sample, scaled to steps/min.
+//
+// NOTE (R4, deferred): the SOTA upgrade is a frequency-domain cadence (autocorrelation/FFT of the
+// accel magnitude, gated by a locomotion classifier), more robust in free living. It is deferred
+// because it needs the uniformly-sampled high-rate (>= 25 Hz) accel stream from the BHI260/360 hub
+// -- the sim feeds sparse, irregular magnitude -- and that smart hub itself provides on-chip
+// step/cadence, which supersedes an MCU-side estimator. The crossing counter is correct for the
+// current sampling; this is a hardware-fed refinement, not fragile sim code.
 
 #include <array>
 #include <cstddef>
