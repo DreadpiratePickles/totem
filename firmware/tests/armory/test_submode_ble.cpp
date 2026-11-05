@@ -142,3 +142,36 @@ TEST(BleSurveySubmode, IgnoresNonBleObservations) {
     EXPECT_EQ(sink.detectionCalls, 0);
     EXPECT_TRUE(sink.prox.empty());
 }
+
+TEST(BleSurveySubmode, RandomUnknownGetsFingerprintTagPublicDoesNot) {
+    SignatureDb db = SignatureDb::seeded();  // no match for these adverts
+    BleSurveySubmode sm(db);
+    RecSink sink;
+
+    auto adv = [](const Mac& addr, BleAddrType t) {
+        BleAdv a;
+        a.addr = addr;
+        a.rssi = -55;
+        a.serviceUuids = {0x180F, 0x1812};  // generic Battery/HID; not in the seeded DB
+        a.companyId = 0x00E0;               // not a seeded vendor
+        a.addrType = t;
+        return a;
+    };
+
+    // Public unknown: plain "unknown" (its address is a stable handle already).
+    Mac pub{0x02, 0x00, 0x00, 0x00, 0x00, 0x01};
+    sm.onObservation(Observation{Band::Ble, 10, adv(pub, BleAddrType::Public)}, sink);
+    EXPECT_EQ(sink.rows.at(pub).label, "unknown");
+
+    // Two DIFFERENT random addresses with the SAME advertising shape (a device that rotated its
+    // MAC): both get the same fingerprint tag, so they are correlatable despite distinct addresses.
+    Mac r1{0x7A, 0x11, 0x22, 0x33, 0x44, 0x55};
+    Mac r2{0x4B, 0x66, 0x77, 0x88, 0x99, 0xAA};
+    sm.onObservation(Observation{Band::Ble, 20, adv(r1, BleAddrType::RandomResolvable)}, sink);
+    sm.onObservation(Observation{Band::Ble, 30, adv(r2, BleAddrType::RandomResolvable)}, sink);
+    const std::string& l1 = sink.rows.at(r1).label;
+    const std::string& l2 = sink.rows.at(r2).label;
+    EXPECT_EQ(l1.rfind("unknown ~", 0), 0u);  // starts with the tagged form
+    EXPECT_EQ(l1, l2);                         // same shape -> same tag
+    EXPECT_NE(l1, "unknown");
+}

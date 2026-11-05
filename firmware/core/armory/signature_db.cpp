@@ -51,7 +51,11 @@ void SignatureDb::add(Signature s) { sigs_.push_back(std::move(s)); }
 
 std::optional<Match> SignatureDb::match(const BleAdv& adv) const {
     Probe p;
-    p.macs = {adv.addr};
+    // An OUI only identifies a PUBLIC address. A random/private address (the default for phones,
+    // trackers and most modern peripherals) randomizes the top address bits, so an OUI "hit" there
+    // is a false positive -- skip the OUI path for it. The payload fields (companyId / serviceUuid /
+    // name) are address-independent and matched regardless of address type.
+    if (adv.addrType == BleAddrType::Public) p.macs = {adv.addr};
     p.companyId = adv.companyId;
     p.uuids = &adv.serviceUuids;
     p.name = &adv.name;

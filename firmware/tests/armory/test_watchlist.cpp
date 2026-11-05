@@ -133,3 +133,25 @@ TEST(Watchlist, SharesMatcherWithSignatureDb) {
     EXPECT_TRUE(db2.match(nadv).has_value());
     EXPECT_TRUE(w2.matches(nadv).has_value());
 }
+
+TEST(Watchlist, OuiTargetMatchesOnlyPublicButFullMacMatchesAnyType) {
+    Watchlist w;
+    WatchEntry oui;
+    oui.oui = std::array<uint8_t, 3>{0x60, 0x60, 0x1F};
+    oui.tag = "oui";
+    w.add(oui);
+    WatchEntry mac;
+    mac.mac = Mac{0x60, 0x60, 0x1F, 0x0A, 0x0B, 0x0C};
+    mac.tag = "mac";
+    w.add(mac);
+
+    BleAdv adv;
+    adv.addr = {0x60, 0x60, 0x1F, 0x0A, 0x0B, 0x0C};
+
+    adv.addrType = BleAddrType::Public;
+    EXPECT_EQ(w.matches(adv), "oui");  // OUI entry wins (inserted first) on a public address
+
+    // Random address: the OUI target no longer applies, but the exact full-MAC target still does.
+    adv.addrType = BleAddrType::RandomResolvable;
+    EXPECT_EQ(w.matches(adv), "mac");
+}

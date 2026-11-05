@@ -199,3 +199,27 @@ TEST(SignatureDb, SeededContainsResearchVendors) {
     wf.addr2 = {0x60, 0x60, 0x1F, 1, 2, 3};
     EXPECT_EQ(db.match(wf)->vendor, "DJI");
 }
+
+TEST(SignatureDb, OuiMatchesOnlyOnPublicAddress) {
+    SignatureDb db;
+    db.add(dji());
+
+    BleAdv adv;
+    adv.addr = {0x60, 0x60, 0x1F, 0x01, 0x02, 0x03};  // DJI OUI in the address bytes
+
+    // Public: the OUI identifies the vendor.
+    adv.addrType = BleAddrType::Public;
+    ASSERT_TRUE(db.match(adv).has_value());
+    EXPECT_EQ(db.match(adv)->vendor, "DJI");
+
+    // Random: the top address bits are randomized, so an OUI "hit" is a false positive -- skipped.
+    for (auto t : {BleAddrType::RandomStatic, BleAddrType::RandomResolvable,
+                   BleAddrType::RandomNonResolvable}) {
+        adv.addrType = t;
+        EXPECT_FALSE(db.match(adv).has_value());
+    }
+
+    // Payload fields still identify a random-address device: company id hits regardless of type.
+    adv.companyId = 0x1234;
+    EXPECT_EQ(db.match(adv)->vendor, "DJI");
+}

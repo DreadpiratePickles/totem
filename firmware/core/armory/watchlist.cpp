@@ -9,7 +9,9 @@ namespace totem::armory {
 namespace {
 
 bool entryHits(const WatchEntry& e, const BleAdv& adv) {
-    if (e.oui && ouiHits(adv.addr, *e.oui)) return true;
+    // An OUI target only applies to a PUBLIC address (a random/private address has no real OUI);
+    // the full-MAC target is an exact value the user typed, so it matches any address type.
+    if (e.oui && adv.addrType == BleAddrType::Public && ouiHits(adv.addr, *e.oui)) return true;
     if (e.mac && adv.addr == *e.mac) return true;  // no shared predicate for full MAC
     if (e.name && nameHits(adv.name, *e.name)) return true;
     if (e.uuid && uuidHits(adv.serviceUuids, *e.uuid)) return true;
