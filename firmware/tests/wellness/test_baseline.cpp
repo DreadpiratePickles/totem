@@ -75,8 +75,44 @@ TEST(Baseline, Reset) {
     b.reset();
     EXPECT_FALSE(b.ready());
     EXPECT_EQ(b.restingHr(), PersonalBaseline::kNotReady);
+    EXPECT_EQ(b.restingHrSd(), PersonalBaseline::kNotReadySd);
     // reseeds from fresh values, not the old baseline
     for (int i = 0; i < PersonalBaseline::kWarmup; ++i) b.update(true, 90, 20, 3700, 18);
     EXPECT_EQ(b.restingHr(), 90);
     EXPECT_EQ(b.hrv(), 20);
+}
+
+// ---- Per-channel EWMA standard deviation (for z-score anomaly detection) --------------------
+
+TEST(Baseline, SdSentinelBeforeReady) {
+    PersonalBaseline b;
+    EXPECT_EQ(b.restingHrSd(), PersonalBaseline::kNotReadySd);
+    b.update(true, 60, 40, 3650, 14);  // seeded, not warmed up
+    EXPECT_EQ(b.restingHrSd(), PersonalBaseline::kNotReadySd);
+}
+
+TEST(Baseline, ConstantInputHasNearZeroSd) {
+    PersonalBaseline b;
+    for (int i = 0; i < 60; ++i) b.update(true, 60, 40, 3650, 14);
+    ASSERT_TRUE(b.ready());
+    EXPECT_NEAR(b.restingHrSd(), 0.0, 0.5);
+    EXPECT_NEAR(b.hrvSd(), 0.0, 0.5);
+}
+
+TEST(Baseline, VariableInputHasPositiveSd) {
+    PersonalBaseline b;
+    // Alternate HR +/-5 around 60; EWMA SD settles near sqrt((1-alpha)*25) ~ 4.9 bpm.
+    for (int i = 0; i < 120; ++i) b.update(true, (i % 2 == 0) ? 55 : 65, 40, 3650, 14);
+    ASSERT_TRUE(b.ready());
+    EXPECT_GT(b.restingHrSd(), 2.0);
+    EXPECT_LT(b.restingHrSd(), 8.0);
+    EXPECT_NEAR(b.hrvSd(), 0.0, 0.5);  // HRV was held constant
+}
+
+TEST(Baseline, UnseededChannelSdIsSentinel) {
+    PersonalBaseline b;
+    for (int i = 0; i < PersonalBaseline::kWarmup; ++i)
+        b.update(true, 60, std::nullopt, std::nullopt, std::nullopt);
+    ASSERT_TRUE(b.ready());
+    EXPECT_EQ(b.hrvSd(), PersonalBaseline::kNotReadySd);  // never seeded
 }

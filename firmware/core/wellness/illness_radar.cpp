@@ -13,10 +13,16 @@ double ramp(double x, double full) {
     return std::min(1.0, x / full);
 }
 
-// Adverse-up delta contribution; 0 if either side is invalid.
-double upContribution(int baseline, int live, double full) {
-    if (baseline == PersonalBaseline::kNotReady || live < 0) return 0.0;
-    return ramp(static_cast<double>(live - baseline), full);
+// Effective SD: the wearer's own baseline SD when it exceeds the physiological floor, else the
+// floor (which also covers the kNotReadySd sentinel and prevents division blow-up).
+double effectiveSd(double sd, double floor) { return (sd > floor) ? sd : floor; }
+
+// Adverse z-score contribution. `deviation` is the adverse drift (positive = worse); 0 if the
+// baseline channel was never seeded or the live value is invalid.
+double zContribution(int baseline, double deviation, double sd, double floor, double zFull) {
+    if (baseline == PersonalBaseline::kNotReady) return 0.0;
+    const double z = deviation / effectiveSd(sd, floor);
+    return ramp(z, zFull);
 }
 
 }  // namespace
@@ -28,16 +34,21 @@ void IllnessRadar::update(const PersonalBaseline& baseline, int hr, int rmssd, i
         return;
     }
 
-    const double cHr = upContribution(baseline.restingHr(), hr, 10.0);
-    const double cTemp = upContribution(baseline.skinTempC(), skinTempC, 60.0);
-    const double cResp = upContribution(baseline.respiration(), respiration, 6.0);
-
-    double cHrv = 0.0;
-    const int baseHrv = baseline.hrv();
-    if (baseHrv != PersonalBaseline::kNotReady && baseHrv > 0 && rmssd >= 0) {
-        const double drop = static_cast<double>(baseHrv - rmssd) / static_cast<double>(baseHrv);
-        cHrv = ramp(drop, 0.40);
-    }
+    // Adverse direction: HR / temp / respiration rising, HRV falling. Negative live = invalid -> 0.
+    const double cHr = hr < 0 ? 0.0
+                              : zContribution(baseline.restingHr(), hr - baseline.restingHr(),
+                                              baseline.restingHrSd(), kFloorHr, kZFull);
+    const double cTemp =
+        skinTempC < 0 ? 0.0
+                      : zContribution(baseline.skinTempC(), skinTempC - baseline.skinTempC(),
+                                      baseline.skinTempSd(), kFloorTemp, kZFull);
+    const double cResp =
+        respiration < 0 ? 0.0
+                        : zContribution(baseline.respiration(), respiration - baseline.respiration(),
+                                        baseline.respirationSd(), kFloorResp, kZFull);
+    const double cHrv = rmssd < 0 ? 0.0
+                                  : zContribution(baseline.hrv(), baseline.hrv() - rmssd,
+                                                  baseline.hrvSd(), kFloorHrv, kZFull);
 
     const double mean =
         kWeightHr * cHr + kWeightHrv * cHrv + kWeightTemp * cTemp + kWeightResp * cResp;

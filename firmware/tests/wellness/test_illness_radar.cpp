@@ -133,3 +133,24 @@ TEST(IllnessRadar, UnseededChannelContributesZero) {
     r.update(b, 60, 5, 3650, 14);
     EXPECT_EQ(r.score(), 0);
 }
+
+// A HIGH-variability baseline (real HR SD above the floor) makes the same absolute HR rise LESS
+// alarming than it is for a flat baseline -- the SOTA improvement over fixed thresholds. (A flat
+// baseline, SD 0, still reproduces the old +10 bpm -> 25 exactly, which every test above pins.)
+TEST(IllnessRadar, HighVariabilityBaselineIsMoreTolerant) {
+    PersonalBaseline varied;
+    for (int i = 0; i < 120; ++i) varied.update(true, (i % 2 == 0) ? 55 : 65, 40, 3650, 14);
+    ASSERT_TRUE(varied.ready());
+    ASSERT_GT(varied.restingHrSd(), IllnessRadar::kFloorHr);  // real SD exceeds the floor
+
+    IllnessRadar rVaried;
+    rVaried.update(varied, varied.restingHr() + 10, 40, 3650, 14);  // +10 bpm
+
+    IllnessRadar rFlat;
+    auto flat = readyBaseline();
+    rFlat.update(flat, flat.restingHr() + 10, 40, 3650, 14);  // +10 bpm, flat baseline -> z=3 -> 25
+
+    EXPECT_EQ(rFlat.score(), 25);
+    EXPECT_LT(rVaried.score(), rFlat.score());  // adaptive: high variability -> lower alarm
+    EXPECT_GT(rVaried.score(), 0);
+}
