@@ -1,6 +1,10 @@
 #include "core/mesh/identity.hpp"
 
 #include <cstddef>
+#include <string>
+#include <vector>
+
+#include "core/crypto/primitives.hpp"
 
 namespace totem::mesh {
 
@@ -28,21 +32,32 @@ void fill(Key& out, uint64_t& state) {
 }  // namespace
 
 PeerId peerIdOf(const PublicKey& pub) {
-    // NON-cryptographic: FNV-1a over the key, then a splitmix64 finalizer so all
-    // input bits influence the 6 output bytes. A real cryptographic hash and
-    // MeshCore's on-air crypto replace this in the hardware phase.
-    uint64_t h = 0xCBF29CE484222325ULL;
-    for (uint8_t byte : pub) {
-        h ^= byte;
-        h *= 0x100000001B3ULL;
-    }
-    const uint64_t mixed = splitmix64(h);
-
+    // Short routing/display handle = first 6 bytes of BLAKE2b(pub). The 32-byte public key
+    // stays the real identity (see Contact and the contact store); this 48-bit id is NOT a
+    // security identifier and must never be trusted alone to bind a key.
+    const crypto::Hash64 h = crypto::blake2b(std::vector<uint8_t>(pub.begin(), pub.end()));
     PeerId id{};
-    for (size_t i = 0; i < id.size(); ++i) {
-        id[i] = static_cast<uint8_t>(mixed >> (8 * i));
-    }
+    for (size_t i = 0; i < id.size(); ++i) id[i] = h[i];
     return id;
+}
+
+std::string safetyNumber(const PublicKey& a, const PublicKey& b) {
+    // Order-independent: hash the two keys sorted lexicographically, so both parties agree.
+    const bool aFirst = !(b < a);  // a <= b
+    const PublicKey& lo = aFirst ? a : b;
+    const PublicKey& hi = aFirst ? b : a;
+    std::vector<uint8_t> in(lo.begin(), lo.end());
+    in.insert(in.end(), hi.begin(), hi.end());
+    const crypto::Hash64 h = crypto::blake2b(in);
+    uint64_t v = 0;
+    for (int i = 0; i < 6; ++i) v = (v << 8) | static_cast<uint64_t>(h[i]);
+    v %= 1000000000000ULL;  // 12 decimal digits
+    std::string d(12, '0');
+    for (int i = 11; i >= 0; --i) {
+        d[static_cast<size_t>(i)] = static_cast<char>('0' + v % 10);
+        v /= 10;
+    }
+    return d.substr(0, 4) + " " + d.substr(4, 4) + " " + d.substr(8, 4);
 }
 
 Identity Identity::deterministic(uint64_t seed) {

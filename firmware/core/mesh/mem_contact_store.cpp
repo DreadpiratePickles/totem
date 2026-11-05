@@ -2,15 +2,35 @@
 
 namespace totem::mesh {
 
-void MemContactStore::add(const Contact& c) {
-    auto [it, inserted] = contacts_.try_emplace(c.id, c);
-    if (inserted) return;
-    // Existing contact: refresh the name, keep the HIGHER trust. Never downgrade
-    // Verified -> Unverified here (an over-the-air re-sighting must not erase a user
-    // verification); only setTrust() may do that. Upgrade Unverified -> Verified is allowed.
+namespace {
+// All-zero public key = no real key bound yet (a routing-only / TOFU placeholder).
+bool isPlaceholder(const PublicKey& p) {
+    for (uint8_t b : p)
+        if (b != 0) return false;
+    return true;
+}
+}  // namespace
+
+AddResult MemContactStore::add(const Contact& c) {
+    auto it = contacts_.find(c.id);
+    if (it == contacts_.end()) {
+        contacts_.emplace(c.id, c);
+        return AddResult::Inserted;
+    }
     Contact& cur = it->second;
+    const bool curHasKey = !isPlaceholder(cur.pub);
+    const bool incHasKey = !isPlaceholder(c.pub);
+    // An established key that a re-sighting would rebind is a conflict: change nothing, so a
+    // hash collision or an attacker cannot poison a known contact's key, name or trust.
+    if (curHasKey && incHasKey && cur.pub != c.pub) return AddResult::KeyConflict;
+    // Bind a first real key onto a placeholder entry (TOFU: first key wins).
+    if (!curHasKey && incHasKey) cur.pub = c.pub;
+    // Same (or still-unknown) key: refresh the name, keep the HIGHER trust. Never downgrade
+    // Verified -> Unverified here (an over-the-air re-sighting must not erase a user
+    // verification); only setTrust() may do that.
     cur.name = c.name;
     if (c.trust == Trust::Verified) cur.trust = Trust::Verified;
+    return AddResult::Updated;
 }
 
 const Contact* MemContactStore::get(const PeerId& id) const {

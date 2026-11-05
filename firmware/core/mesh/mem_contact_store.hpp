@@ -9,7 +9,7 @@ namespace totem::mesh {
 // In-memory IContactStore keyed by PeerId (list() is therefore ordered by PeerId).
 class MemContactStore : public IContactStore {
 public:
-    void add(const Contact& c) override;
+    AddResult add(const Contact& c) override;
     const Contact* get(const PeerId& id) const override;
     std::vector<Contact> list() const override;
     void setTrust(const PeerId& id, Trust t) override;

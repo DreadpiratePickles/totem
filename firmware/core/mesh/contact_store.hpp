@@ -6,12 +6,23 @@
 
 namespace totem::mesh {
 
+// Outcome of add(): a brand-new contact, a merge into an existing one, or a key conflict (a known
+// id presented a DIFFERENT established public key -- a hash collision or an attacker rebinding).
+enum class AddResult { Inserted, Updated, KeyConflict };
+
 // Contact persistence boundary. Implementations MUST NOT downgrade trust in add():
 // a Verified contact re-sighted as Unverified stays Verified. Only setTrust() changes
 // trust explicitly, in either direction.
+//
+// TOFU key binding: the first non-placeholder public key seen for an id is authoritative. A later
+// add() carrying a DIFFERENT established key for that id is a KeyConflict -- the stored contact is
+// left UNCHANGED (key, name and trust) and the caller should alert the user. Only bind() (the
+// user-confirmed NFC ceremony) may rebind an established key.
 struct IContactStore {
-    // Insert, or merge into an existing contact with the same PeerId (name updated, higher trust kept).
-    virtual void add(const Contact& c) = 0;
+    // Insert, or merge into an existing contact with the same PeerId and SAME key (name updated,
+    // higher trust kept). Binds a first real key onto a placeholder entry. Returns KeyConflict and
+    // changes nothing when an established key would be rebound. The return value may be ignored.
+    virtual AddResult add(const Contact& c) = 0;
     // nullptr if unknown. The pointer is invalidated by the next mutating call.
     virtual const Contact* get(const PeerId& id) const = 0;
     virtual std::vector<Contact> list() const = 0;
