@@ -62,6 +62,15 @@ cmake --build build --target export_web_fixtures
 - `transport/serial_link.js`, `transport/ble_link.js` — Web Serial / Web Bluetooth links with the same
   `send`/`onEvent` interface as `MockLink` (browser-only; all framing/codec they use is host-tested).
 
-## Coming in later phases
+**R8d — firmware flashing**
+- `codec/flash_manifest.js` — host-tested flash-plan validation (sector-aligned offsets, within the
+  16 MB flash, no overlapping regions) and the progress-tracker math. A bad layout is rejected before
+  a byte reaches the device.
+- `transport/flasher.js` — Web Serial flasher over **esptool-js** (exact-pinned); browser-only thin
+  shell that validates the layout via `flash_manifest.js`, then writes. Hardware-phase to exercise
+  end to end.
 
-- **R8d** — firmware flashing (esptool-js).
+**The companion is feature-complete** for the simulator milestone: sealed-log decrypt, pcap, face
+layout, settings, the bus wire codec + Serial/BLE transports, and flashing. Real device I/O (Serial/
+BLE connect, flashing a live chip) is the only hardware-phase piece; all byte-format and validation
+logic is host-tested.

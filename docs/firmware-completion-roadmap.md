@@ -66,7 +66,15 @@ The current track. Gets the firmware **feature-complete and SOTA in simulation**
   (BHI260AP, MIA-M10Q, 1100 mAh, no onboard biosensors), and lists the ranked Rev-C part-upgrade
   candidates **pending the owner's priorities** (hardware is owner-driven). No firmware/sim change.
 - **R8 Web companion** (the last original feature spec) — Web BLE/Serial app: settings, face editor,
-  decrypt sealed logs, download pcaps, flashing. **In scope (owner-confirmed).**
+  decrypt sealed logs, download pcaps, flashing. **DONE** — shipped as R8a (codec core), R8b (face +
+  settings), R8c (bus wire codec + Serial/BLE transports), R8d (esptool-js flashing). Host-tested
+  (Node 37/37); real device I/O is the only hardware-phase piece. See `web/` and
+  `docs/firmware-web-companion-spec.md`.
+
+> **Simulator milestone COMPLETE (2026-11-05).** Workstream A (simulator feature-complete + 2026-SOTA)
+> is done: R1–R7 remediation + the full web companion, plus a whole-codebase security audit. C++
+> 462/462, Node 37/37, all on `dalia`; `main` remains at `2f87f3f` pending the owner's go-ahead to
+> promote. Remaining is owner-driven: the Rev-C hardware part selections (R7) and physical bring-up.
 
 ## 3. Workstream B — Make the placeholders real (still host-testable)
 Replace labeled stand-ins with real implementations, unit-tested on the desktop before hardware.

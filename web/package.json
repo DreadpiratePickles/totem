@@ -8,6 +8,7 @@
     "test": "node --test"
   },
   "dependencies": {
+    "esptool-js": "0.7.1",
     "libsodium-wrappers": "0.7.15"
   }
 }
