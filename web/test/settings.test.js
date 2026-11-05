@@ -6,10 +6,11 @@ import { MockLink } from '../transport/mock_link.js';
 import { applyFaceEvent, DEFAULT_FACE } from '../codec/face_config.js';
 
 test('command builders produce the right topic/args', () => {
-  assert.deepEqual(s.armoryEnable(6), { topic: 'armory.enable', args: { submode: 6 } });
-  assert.deepEqual(s.armoryDisable(0), { topic: 'armory.disable', args: { submode: 0 } });
+  // Integer args are BigInt so they serialize as ferrum int64.
+  assert.deepEqual(s.armoryEnable(6), { topic: 'armory.enable', args: { submode: 6n } });
+  assert.deepEqual(s.armoryDisable(0), { topic: 'armory.disable', args: { submode: 0n } });
   assert.deepEqual(s.armoryEnableAll(), { topic: 'armory.enable_all', args: {} });
-  assert.deepEqual(s.captureStart(s.BAND.Ble, 37), { topic: 'capture.start', args: { band: 1, channel: 37 } });
+  assert.deepEqual(s.captureStart(s.BAND.Ble, 37), { topic: 'capture.start', args: { band: 1n, channel: 37n } });
   assert.deepEqual(s.captureStop(), { topic: 'capture.stop', args: {} });
   assert.deepEqual(s.wellnessSnapshot(), { topic: 'wellness.snapshot', args: {} });
 });
@@ -38,7 +39,7 @@ test('MockLink records sent commands and replays events', () => {
   link.send(s.armoryEnable(3));
   link.send(s.captureStart(s.BAND.Ble, 37));
   assert.equal(link.sent.length, 2);
-  assert.deepEqual(link.lastSent(), { topic: 'capture.start', args: { band: 1, channel: 37 } });
+  assert.deepEqual(link.lastSent(), { topic: 'capture.start', args: { band: 1n, channel: 37n } });
 
   link.deliver({ topic: 'armory.detection', data: { addr: 'x' } });
   assert.equal(received.length, 1);

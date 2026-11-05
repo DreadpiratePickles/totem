@@ -2,8 +2,8 @@
 // taken from the firmware service handlers (armory_service.cpp decodeSubmode/decodeU16,
 // capture_service.cpp band check, etc.), so a command the companion builds is one the watch accepts.
 //
-// These produce plain { topic, args } objects. Turning them into bytes over a real link is R8c: the
-// firmware has no ferrum::Value wire format yet, so there is nothing to serialize against today.
+// These produce plain { topic, args } objects ready for the R8c wire codec: integer arguments are
+// BigInt so they serialize as ferrum int64 (the firmware decoders read int64), never as double.
 
 export const SUBMODES = Object.freeze([
   'Watchlist', 'Foxhunter', 'FlockWatch', 'DroneWatch', 'BleSurvey', 'Sentinel', 'TrackerWatch',
@@ -23,11 +23,11 @@ function requireSubmode(submode) {
 
 export function armoryEnable(submode) {
   requireSubmode(submode);
-  return cmd('armory.enable', { submode });
+  return cmd('armory.enable', { submode: BigInt(submode) });
 }
 export function armoryDisable(submode) {
   requireSubmode(submode);
-  return cmd('armory.disable', { submode });
+  return cmd('armory.disable', { submode: BigInt(submode) });
 }
 export function armoryEnableAll() {
   return cmd('armory.enable_all');
@@ -41,7 +41,7 @@ export function captureStart(band, channel) {
   if (!Number.isInteger(channel) || channel < 0 || channel > 0xffff) {
     throw new Error('channel must be a u16'); // mirrors decodeU16
   }
-  return cmd('capture.start', { band, channel });
+  return cmd('capture.start', { band: BigInt(band), channel: BigInt(channel) });
 }
 export function captureStop() {
   return cmd('capture.stop');

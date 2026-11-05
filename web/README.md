@@ -54,9 +54,14 @@ cmake --build build --target export_web_fixtures
 ./build/export_web_fixtures ../web/fixtures
 ```
 
+**R8c — bus wire codec + transport**
+- `codec/value.js` — `ferrum::Value` codec, byte-compatible with the new `firmware/core/bus/wire_codec.cpp`
+  (int64 ↔ BigInt, double ↔ number, bytes ↔ Uint8Array, map keys sorted by UTF-8 bytes). Pinned by
+  `fixtures/bus.json`.
+- `codec/frame.js` — `Command`/`Event` codec + length-prefixed stream framing (`FrameReader`).
+- `transport/serial_link.js`, `transport/ble_link.js` — Web Serial / Web Bluetooth links with the same
+  `send`/`onEvent` interface as `MockLink` (browser-only; all framing/codec they use is host-tested).
+
 ## Coming in later phases
 
-- **R8c** — Web Serial / Web Bluetooth transport + the Ferrum bus `value`/`frame` codec (designed
-  together with the firmware's transport serialization, which does not exist yet). The real links
-  slot in behind the `MockLink` interface.
 - **R8d** — firmware flashing (esptool-js).

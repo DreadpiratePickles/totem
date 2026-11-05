@@ -20,6 +20,7 @@
 #include <string>
 #include <vector>
 
+#include "core/bus/wire_codec.hpp"
 #include "core/capture/pcap_writer.hpp"
 #include "core/crypto/primitives.hpp"
 #include "core/security/real_sealer.hpp"
@@ -154,6 +155,52 @@ int main(int argc, char** argv) {
     }
     L += "  ]\n}\n";
     writeFile(outDir + "/layout.json", std::vector<uint8_t>(L.begin(), L.end()));
+
+    // --- Bus wire codec golden vectors (R8c) ---
+    auto valHex = [](const ferrum::Value& v) {
+        std::vector<uint8_t> out;
+        ferrum::wire::encodeValue(out, v);
+        return toHex(out);
+    };
+    ferrum::Value::Map argMap;
+    argMap.emplace("submode", ferrum::Value(int64_t{3}));
+    ferrum::Value::Map evMap;
+    evMap.emplace("linktype", ferrum::Value(int64_t{256}));
+    evMap.emplace("bytes", ferrum::Value(int64_t{41}));
+    ferrum::Value::Map mixedMap;
+    mixedMap.emplace("submode", ferrum::Value(int64_t{6}));
+    mixedMap.emplace("name", ferrum::Value(std::string("tracker")));
+
+    ferrum::Command cmd;
+    cmd.action = "armory.enable";
+    cmd.tier = ferrum::Tier::T1;
+    cmd.nonce = 0xABCDEF01u;
+    cmd.source = ferrum::Source::Local;
+    cmd.args = ferrum::Value(argMap);
+    ferrum::Event ev;
+    ev.topic = "capture.exported";
+    ev.data = ferrum::Value(evMap);
+
+    std::string B = "{\n";
+    B += "  \"values\": {\n";
+    B += "    \"null\": \"" + valHex(ferrum::Value()) + "\",\n";
+    B += "    \"boolTrue\": \"" + valHex(ferrum::Value(true)) + "\",\n";
+    B += "    \"boolFalse\": \"" + valHex(ferrum::Value(false)) + "\",\n";
+    B += "    \"intSix\": \"" + valHex(ferrum::Value(int64_t{6})) + "\",\n";
+    B += "    \"intNeg\": \"" + valHex(ferrum::Value(int64_t{-123456789012345LL})) + "\",\n";
+    B += "    \"intMax\": \"" + valHex(ferrum::Value(int64_t{0x7FFFFFFFFFFFFFFFLL})) + "\",\n";
+    B += "    \"double\": \"" + valHex(ferrum::Value(3.141592653589793)) + "\",\n";
+    B += "    \"string\": \"" + valHex(ferrum::Value(std::string("tracker"))) + "\",\n";
+    B += "    \"bytes\": \"" + valHex(ferrum::Value(ferrum::Value::Bytes{0xDE, 0xAD})) + "\",\n";
+    B += "    \"array\": \"" +
+         valHex(ferrum::Value(ferrum::Value::Array{ferrum::Value(true), ferrum::Value(int64_t{2}),
+                                                   ferrum::Value(std::string("x"))})) + "\",\n";
+    B += "    \"map\": \"" + valHex(ferrum::Value(mixedMap)) + "\"\n";
+    B += "  },\n";
+    B += "  \"command\": \"" + toHex(ferrum::wire::encodeCommand(cmd)) + "\",\n";
+    B += "  \"event\": \"" + toHex(ferrum::wire::encodeEvent(ev)) + "\"\n";
+    B += "}\n";
+    writeFile(outDir + "/bus.json", std::vector<uint8_t>(B.begin(), B.end()));
 
     std::printf("wrote fixtures to %s (tsl1=%zu bytes)\n", outDir.c_str(), tsl1.size());
     return 0;
