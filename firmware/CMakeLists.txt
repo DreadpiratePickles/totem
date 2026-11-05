@@ -96,6 +96,11 @@ target_link_libraries(totem_ui PUBLIC totem_core lvgl::lvgl)
 add_executable(totem_sim app/main_sim.cpp)
 target_link_libraries(totem_sim PRIVATE totem_ui SDL2::SDL2)
 
+# Golden-vector exporter for the web companion (R8a). Built on demand; links only totem_core
+# (no LVGL/SDL), so it builds without the display stack. See tools/export_web_fixtures.cpp.
+add_executable(export_web_fixtures tools/export_web_fixtures.cpp)
+target_link_libraries(export_web_fixtures PRIVATE totem_core)
+
 if(TOTEM_TESTS)
     enable_testing()
     add_subdirectory(tests)

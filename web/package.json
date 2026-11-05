@@ -1,0 +1,13 @@
+{
+  "name": "totem-web-companion",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "TOTEM watch web companion — codec core (R8a): sealed-log decrypt/verify and pcap parse, pinned to firmware golden vectors.",
+  "scripts": {
+    "test": "node --test"
+  },
+  "dependencies": {
+    "libsodium-wrappers": "0.7.15"
+  }
+}

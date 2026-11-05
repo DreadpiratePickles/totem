@@ -1,0 +1,14 @@
+{
+  "note": "Golden vectors emitted by firmware/tools/export_web_fixtures.cpp. Regenerate with the export_web_fixtures target; do not hand-edit.",
+  "ownerSkHex": "1112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f30",
+  "ownerPubHex": "4d27bcee3135c4944b28d27dd809b07be10c35160d20131caa7e85575498d07c",
+  "deviceSeedHex": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebf",
+  "devicePubHex": "4fd099ccd47d7893dfe9ec24414ecb0d9b5420232aad30d91c465be33cbe65c4",
+  "sealedLog": {
+    "file": "sealed_log.tsl1.bin",
+    "count": 3,
+    "plaintexts": ["746f74656d207365616c6564207265636f72642030", "7365636f6e6420656e747279", "74686520746869726420616e642066696e616c207265636f7264"]
+  },
+  "ble": { "file": "ble.pcap", "linktype": 256, "packets": [{ "tsUs": 1000, "dataHex": "01020304" }, { "tsUs": 2500000, "dataHex": "aabb" }] },
+  "wifi": { "file": "wifi.pcap", "linktype": 127, "packets": [{ "tsUs": 42, "dataHex": "deadbeef" }] }
+}

@@ -1,0 +1,92 @@
+// TOTEM sealed-log codec (companion side). Parses the firmware's signed export, verifies the
+// device Ed25519 signature and the BLAKE2b hash chain, and decrypts each record with the OWNER's
+// X25519 secret key -- which lives only here, never on the watch.
+//
+// Formats are pinned to firmware source:
+//   envelope  firmware/core/security/sealed_log.cpp  (exportSignedBlob):
+//             "TSL1" || u32LE count || [ u32LE len || blob ]* || chainHead[32] || Ed25519 sig[64]
+//             chain:  H0 = BLAKE2b("TOTEM-sealed-log/v1")[0:32];  Hi = BLAKE2b(H{i-1} || blob_i)[0:32]
+//             signed: BLAKE2b-free region = magic(4) || count(4) || chainHead(32)
+//   record    firmware/core/security/real_sealer.cpp:
+//             blob = ephPub[32] || nonce[24] || mac[16] || ciphertext[N]
+//             shared = X25519(ownerSk, ephPub);  key = BLAKE2b(shared||ephPub||ownerPub)[0:32]
+//             nonce  = BLAKE2b(ephPub||ownerPub)[0:24];  AEAD = XChaCha20-Poly1305 (detached, no AAD)
+//
+// Crypto via libsodium-wrappers so the exact same code runs in Node tests and the browser UI.
+
+import _sodium from 'libsodium-wrappers';
+
+import { concatBytes, bytesEqual } from './hex.js';
+
+export const GENESIS_LABEL = new TextEncoder().encode('TOTEM-sealed-log/v1');
+const MAGIC = Uint8Array.from([0x54, 0x53, 0x4c, 0x31]); // "TSL1"
+
+let readyPromise = null;
+export async function sodium() {
+  if (!readyPromise) readyPromise = _sodium.ready.then(() => _sodium);
+  return readyPromise;
+}
+
+function readU32LE(b, o) {
+  return (b[o] | (b[o + 1] << 8) | (b[o + 2] << 16) | (b[o + 3] << 24)) >>> 0;
+}
+
+// Structural parse only (no crypto). Throws on any malformed/truncated input, never reads OOB.
+export function parseSignedLog(bytes) {
+  if (bytes.length < 8) throw new Error('sealed log: too short for header');
+  for (let i = 0; i < 4; i++) if (bytes[i] !== MAGIC[i]) throw new Error('sealed log: bad magic');
+  const count = readU32LE(bytes, 4);
+  let off = 8;
+  const records = [];
+  for (let i = 0; i < count; i++) {
+    if (off + 4 > bytes.length) throw new Error('sealed log: truncated record length');
+    const len = readU32LE(bytes, off);
+    off += 4;
+    if (off + len > bytes.length) throw new Error('sealed log: truncated record body');
+    records.push(bytes.subarray(off, off + len));
+    off += len;
+  }
+  if (off + 32 + 64 > bytes.length) throw new Error('sealed log: missing chainHead/signature');
+  const chainHead = bytes.subarray(off, off + 32);
+  const signature = bytes.subarray(off + 32, off + 32 + 64);
+  const signedRegion = concatBytes(bytes.subarray(0, 8), chainHead); // magic(4)||count(4)||chainHead(32)
+  return { count, records, chainHead, signature, signedRegion };
+}
+
+function blake2b(s, input, outLen) {
+  return s.crypto_generichash(64, input).subarray(0, outLen);
+}
+
+// Recompute the hash chain over the (already-parsed) record blobs and compare to chainHead.
+export function verifyChain(s, parsed) {
+  let h = blake2b(s, GENESIS_LABEL, 32);
+  for (const blob of parsed.records) h = blake2b(s, concatBytes(h, blob), 32);
+  return bytesEqual(h, parsed.chainHead);
+}
+
+// Decrypt one record blob with the owner secret key. Throws on a MAC failure (tamper/wrong key).
+export function decryptRecord(s, blob, ownerSk, ownerPub) {
+  if (blob.length < 32 + 24 + 16) throw new Error('sealed log: record shorter than header');
+  const ephPub = blob.subarray(0, 32);
+  const nonce = blob.subarray(32, 56);
+  const mac = blob.subarray(56, 72);
+  const cipher = blob.subarray(72);
+
+  const shared = s.crypto_scalarmult(ownerSk, ephPub); // X25519(ownerSk, ephPub)
+  const key = blake2b(s, concatBytes(shared, ephPub, ownerPub), 32);
+  // XChaCha20-Poly1305, detached MAC, no additional data.
+  return s.crypto_aead_xchacha20poly1305_ietf_decrypt_detached(null, cipher, mac, null, nonce, key);
+}
+
+// Full verify + decrypt. Always returns { count, plaintexts, sigOk, chainOk }; the only throw path
+// is a record that fails authentication (MAC) -- a confidentiality failure, distinct from the
+// integrity flags. A UI must refuse to trust plaintexts unless sigOk && chainOk.
+export async function verifyAndDecrypt(bytes, ownerSk, devicePub) {
+  const s = await sodium();
+  const parsed = parseSignedLog(bytes);
+  const sigOk = s.crypto_sign_verify_detached(parsed.signature, parsed.signedRegion, devicePub);
+  const chainOk = verifyChain(s, parsed);
+  const ownerPub = s.crypto_scalarmult_base(ownerSk);
+  const plaintexts = parsed.records.map((blob) => decryptRecord(s, blob, ownerSk, ownerPub));
+  return { count: parsed.count, plaintexts, sigOk, chainOk };
+}

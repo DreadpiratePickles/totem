@@ -1,0 +1,52 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { dirname, join } from 'node:path';
+
+import { verifyAndDecrypt, parseSignedLog } from '../codec/sealed_log.js';
+import { hexToBytes, bytesToHex } from '../codec/hex.js';
+
+const fx = join(dirname(fileURLToPath(import.meta.url)), '..', 'fixtures');
+const manifest = JSON.parse(readFileSync(join(fx, 'manifest.json'), 'utf8'));
+const blob = new Uint8Array(readFileSync(join(fx, manifest.sealedLog.file)));
+const ownerSk = hexToBytes(manifest.ownerSkHex);
+const devicePub = hexToBytes(manifest.devicePubHex);
+
+// The headline parity test: the companion (libsodium) must open what the firmware (Monocypher)
+// sealed, proving X25519 + BLAKE2b + XChaCha20-Poly1305 + Ed25519 are byte-compatible across stacks.
+test('decrypts the firmware sealed log to the known plaintexts; sig + chain verify', async () => {
+  const r = await verifyAndDecrypt(blob, ownerSk, devicePub);
+  assert.equal(r.count, manifest.sealedLog.count);
+  assert.equal(r.sigOk, true, 'Ed25519 signature should verify');
+  assert.equal(r.chainOk, true, 'BLAKE2b hash chain should match');
+  assert.deepEqual(r.plaintexts.map(bytesToHex), manifest.sealedLog.plaintexts);
+});
+
+test('rejects a tampered ciphertext (MAC failure throws)', async () => {
+  const bad = blob.slice();
+  // First record body starts at offset 8 (header) + 4 (its length field); its ciphertext begins
+  // after ephPub(32)+nonce(24)+mac(16) = 72 bytes in.
+  bad[8 + 4 + 72] ^= 0x01;
+  await assert.rejects(() => verifyAndDecrypt(bad, ownerSk, devicePub));
+});
+
+test('a tampered chainHead fails the signature (integrity flag, no throw)', async () => {
+  const bad = blob.slice();
+  bad[bad.length - 64 - 1] ^= 0x01; // last byte of chainHead, just before the 64-byte signature
+  const r = await verifyAndDecrypt(bad, ownerSk, devicePub);
+  assert.equal(r.sigOk, false);
+});
+
+test('the wrong owner key does not decrypt', async () => {
+  const wrong = ownerSk.slice();
+  // Flip a middle byte: X25519 clamping clears the low bits of byte 0 and masks byte 31, so a flip
+  // there would be erased and still decrypt. A middle byte changes the scalar for real.
+  wrong[16] ^= 0x01;
+  await assert.rejects(() => verifyAndDecrypt(blob, wrong, devicePub));
+});
+
+test('parseSignedLog rejects bad magic and truncation without reading out of bounds', () => {
+  assert.throws(() => parseSignedLog(Uint8Array.from([0, 1, 2, 3, 4, 5, 6, 7])));
+  assert.throws(() => parseSignedLog(blob.subarray(0, 10)));
+});
