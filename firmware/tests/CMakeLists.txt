@@ -2,6 +2,7 @@ include(GoogleTest)
 
 add_executable(totem_tests
     test_smoke.cpp
+    crypto/test_primitives.cpp
     bus/test_value.cpp
     bus/test_bus_events.cpp
     bus/test_bus_commands.cpp

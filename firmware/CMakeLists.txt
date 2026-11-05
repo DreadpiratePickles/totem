@@ -21,6 +21,7 @@ target_compile_features(totem_core INTERFACE cxx_std_20)
 # INTERFACE target_sources).
 target_sources(totem_core INTERFACE
     ${CMAKE_CURRENT_SOURCE_DIR}/core/bus/value.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/core/crypto/primitives.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core/bus/bus.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core/services/container.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core/services/power_service.cpp
@@ -76,6 +77,7 @@ target_sources(totem_core INTERFACE
     ${CMAKE_CURRENT_SOURCE_DIR}/core/services/security_service.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/boards/sim/sim_board.cpp
 )
+target_link_libraries(totem_core INTERFACE monocypher)
 
 # totem_ui: the ONLY target that depends on LVGL. Holds the LVGL rendering of the face.
 # Keeping lvgl::lvgl here (instead of on totem_core, as Task 1 left it) is the deferred

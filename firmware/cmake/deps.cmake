@@ -25,6 +25,22 @@ if(NOT TARGET lvgl::lvgl)
     add_library(lvgl::lvgl ALIAS lvgl)
 endif()
 
+# --- Monocypher 4.0.2: crypto primitives (CC0-1.0 / BSD-2). Single C file; the repo ships
+# no CMake, so fetch the sources and build a small static lib here. ----------------
+FetchContent_Declare(monocypher
+    GIT_REPOSITORY https://github.com/LoupVaillant/Monocypher.git
+    GIT_TAG        4.0.2
+    GIT_SHALLOW    TRUE)
+FetchContent_MakeAvailable(monocypher)
+if(NOT TARGET monocypher)
+    add_library(monocypher STATIC
+        ${monocypher_SOURCE_DIR}/src/monocypher.c
+        ${monocypher_SOURCE_DIR}/src/optional/monocypher-ed25519.c)
+    target_include_directories(monocypher PUBLIC
+        ${monocypher_SOURCE_DIR}/src
+        ${monocypher_SOURCE_DIR}/src/optional)
+endif()
+
 # --- GoogleTest v1.15.2 (only when tests are requested) ---------------------------
 if(TOTEM_TESTS)
     set(INSTALL_GTEST OFF CACHE BOOL "" FORCE)
