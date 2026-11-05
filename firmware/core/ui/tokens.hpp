@@ -71,11 +71,15 @@ constexpr uint32_t severityColor(Severity s) {
 // armory::Category (as its underlying int, to keep this header dependency-free) -> colour.
 // Values matched (see core/armory/signature.hpp): Tracker=0, Camera=1, Bodycam=2, Drone=3,
 // Glasses=4, Unknown=5.
-//   Camera(1), Bodycam(2) -> kWarn   (surveillance hardware)
-//   Drone(3)              -> kAccent (airborne, notable but not hostile by default)
-//   everything else       -> kTextLo (Tracker, Glasses, Unknown, out-of-range)
+//   Tracker(0), Camera(1), Bodycam(2) -> kWarn   (a surveillance/stalking threat to the wearer:
+//                                        TrackerWatch only emits Tracker for a SEPARATED tracker
+//                                        that may be following the user, so it warrants the alert
+//                                        glyph just as much as a surveillance camera does)
+//   Drone(3)                          -> kAccent (airborne, notable but not hostile by default)
+//   everything else                   -> kTextLo (Glasses, Unknown, out-of-range)
 constexpr uint32_t categoryColor(int category) {
     switch (category) {
+        case 0:
         case 1:
         case 2: return kWarn;
         case 3: return kAccent;

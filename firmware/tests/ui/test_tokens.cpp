@@ -34,7 +34,9 @@ TEST(Tokens, SeverityResolver) {
 TEST(Tokens, CategoryResolver) {
     EXPECT_EQ(t::categoryColor(static_cast<int>(Category::Camera)), t::kWarn);
     EXPECT_EQ(t::categoryColor(static_cast<int>(Category::Bodycam)), t::kWarn);
-    EXPECT_NE(t::categoryColor(static_cast<int>(Category::Tracker)), t::kWarn);
+    // A Tracker row means TrackerWatch saw a SEPARATED tracker that may be following the wearer --
+    // a stalking threat that must get the alert glyph, not muted text.
+    EXPECT_EQ(t::categoryColor(static_cast<int>(Category::Tracker)), t::kWarn);
     EXPECT_NE(t::categoryColor(static_cast<int>(Category::Unknown)), t::kWarn);
     EXPECT_EQ(t::categoryColor(static_cast<int>(Category::Drone)), t::kAccent);
     EXPECT_EQ(t::categoryColor(-1), t::kTextLo);
