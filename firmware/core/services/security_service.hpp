@@ -20,6 +20,11 @@
 // Bus commands (registered in start(); args are a Value::Map). Dispatch's effective tier is
 // max(cmd.tier, registered), so a caller can never lower these:
 //   security.wrist   {present:bool}  T1  -> 0, or kBadArgs (400) if `present` is missing / not a bool
+//   security.enroll  {credential:Bytes(32)}  T2  Local-only -> 0; sets the re-auth credential and
+//                                          relocks. kBadArgs if missing / not 32 bytes.
+//   security.authenticate {credential:Bytes(32)}  T1  Local-only -> 0 and emits security.trust{1}
+//                                          on unlock; kRejected (security.rejected 7/8/9) on bad
+//                                          credential / rate-limit / unavailable; kBadArgs on bad arg.
 //   security.seal_log {data:Bytes}   T1  -> 0, or kBadArgs (400) if `data` is missing / not Bytes /
 //                                          longer than kMaxLogRecord
 //   config.seal      {}              T2  -> 0   (Source::External is refused 403 by the bus gate)
@@ -53,6 +58,7 @@
 //     once, and for a confirm of the just-expired     or a request while Locked)
 //     token)                                    6 DispatchFailed (committed, but the
 //                                                 re-dispatched action returned non-zero)
+//   7 AuthBadCredential   8 AuthRateLimited   9 AuthUnavailable (not present / not enrolled)
 
 #include <cstddef>
 #include <cstdint>
@@ -75,6 +81,10 @@ public:
     static constexpr int kRejected = 403;
     // security.rejected reason for "committed but the re-dispatched action failed" (> ConfirmResult).
     static constexpr int kReasonDispatchFailed = 6;
+    // security.rejected reasons for re-auth failures.
+    static constexpr int kReasonAuthBadCredential = 7;
+    static constexpr int kReasonAuthRateLimited = 8;
+    static constexpr int kReasonAuthUnavailable = 9;  // not present / not enrolled
     // Upper bound on one security.seal_log record (bounds memory from a bus caller).
     static constexpr size_t kMaxLogRecord = 4096;
     // Fixed sim owner PUBLIC key (32 bytes). The device never holds the matching private key.

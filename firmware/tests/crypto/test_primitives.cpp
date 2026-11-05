@@ -65,3 +65,12 @@ TEST(Crypto, Ed25519SignCheckRoundTrip) {
     tampered[0] ^= 0x01;
     EXPECT_FALSE(ed25519Check(pk, sig, tampered));
 }
+
+TEST(Crypto, Equal32ConstantTimeCompare) {
+    Key32 a{};
+    a.fill(0x5A);
+    Key32 b = a;
+    EXPECT_TRUE(equal32(a, b));
+    b[31] ^= 0x01;
+    EXPECT_FALSE(equal32(a, b));
+}

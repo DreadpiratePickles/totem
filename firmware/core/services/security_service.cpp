@@ -49,6 +49,53 @@ void SecurityService::start(ServiceContext& ctx) {
         return ferrum::CommandResult{0, {}};
     });
 
+    // Enroll the re-auth credential (a PIN/chord digest). Local-only physical setup; T2. Enrolling
+    // relocks, so the credential is required before the next unlock.
+    bus_->registerHandler("security.enroll", ferrum::Tier::T2, [this](const ferrum::Command& cmd) {
+        if (cmd.source != ferrum::Source::Local) return ferrum::CommandResult{kRejected, {}};
+        const ferrum::Value* v = cmd.args.get("credential");
+        if (!v || !v->is<ferrum::Value::Bytes>()) return ferrum::CommandResult{kBadArgs, {}};
+        const auto& b = v->as<ferrum::Value::Bytes>();
+        if (b.size() != 32) return ferrum::CommandResult{kBadArgs, {}};
+        std::array<uint8_t, 32> digest{};
+        for (size_t i = 0; i < 32; ++i) digest[i] = b[i];
+        const security::Trust before = trust_.state();
+        trust_.enrollCredential(digest);
+        if (before == security::Trust::Unlocked && trust_.state() == security::Trust::Locked) {
+            broker_.clear();
+            publish_("security.trust", {{"state", ferrum::Value(int64_t{0})}});
+        }
+        return ferrum::CommandResult{0, {}};
+    });
+
+    // Re-auth with the enrolled credential. Local-only (physical); T1. Emits security.trust{1} on
+    // unlock; a failure emits security.rejected with a re-auth reason and changes nothing.
+    bus_->registerHandler(
+        "security.authenticate", ferrum::Tier::T1, [this](const ferrum::Command& cmd) {
+            if (cmd.source != ferrum::Source::Local) return ferrum::CommandResult{kRejected, {}};
+            const ferrum::Value* v = cmd.args.get("credential");
+            if (!v || !v->is<ferrum::Value::Bytes>()) return ferrum::CommandResult{kBadArgs, {}};
+            const auto& b = v->as<ferrum::Value::Bytes>();
+            if (b.size() != 32) return ferrum::CommandResult{kBadArgs, {}};
+            std::array<uint8_t, 32> digest{};
+            for (size_t i = 0; i < 32; ++i) digest[i] = b[i];
+            const uint64_t now = clock_ ? clock_->now_ms() : 0;
+            const security::Trust before = trust_.state();
+            const security::AuthResult r = trust_.authenticate(digest, now);
+            if (r != security::AuthResult::Ok) {
+                int reason = kReasonAuthUnavailable;
+                if (r == security::AuthResult::BadCredential)
+                    reason = kReasonAuthBadCredential;
+                else if (r == security::AuthResult::RateLimited)
+                    reason = kReasonAuthRateLimited;
+                reject_(reason);
+                return ferrum::CommandResult{kRejected, {}};
+            }
+            if (before == security::Trust::Locked && trust_.state() == security::Trust::Unlocked)
+                publish_("security.trust", {{"state", ferrum::Value(int64_t{1})}});
+            return ferrum::CommandResult{0, {}};
+        });
+
     // Append-only; the device keeps only the sealed bytes. T1.
     bus_->registerHandler("security.seal_log", ferrum::Tier::T1, [this](const ferrum::Command& cmd) {
         const ferrum::Value* v = cmd.args.get("data");

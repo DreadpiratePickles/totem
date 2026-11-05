@@ -74,4 +74,6 @@ bool ed25519Check(const Key32& pub, const Sig64& sig, const std::vector<uint8_t>
                                 msg.size()) == 0;
 }
 
+bool equal32(const Key32& a, const Key32& b) { return crypto_verify32(a.data(), b.data()) == 0; }
+
 }  // namespace totem::crypto

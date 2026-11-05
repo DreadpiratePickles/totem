@@ -39,4 +39,7 @@ Key32 ed25519PublicKey(const Key32& seed);
 Sig64 ed25519Sign(const Key32& seed, const std::vector<uint8_t>& msg);
 bool ed25519Check(const Key32& pub, const Sig64& sig, const std::vector<uint8_t>& msg);
 
+// Constant-time equality of two 32-byte values (credential / tag compare, no early-out).
+bool equal32(const Key32& a, const Key32& b);
+
 }  // namespace totem::crypto

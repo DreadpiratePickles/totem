@@ -19,7 +19,7 @@ struct Rig {
     boards::SimBoard board;
     ServiceContext ctx{bus, board};
     SecurityService svc;
-    std::vector<ferrum::Event> trust, sealed, config;
+    std::vector<ferrum::Event> trust, sealed, config, rejected;
     uint32_t nonce = 1;
 
     Rig() {
@@ -27,6 +27,8 @@ struct Rig {
         bus.subscribe("security.trust", [this](const ferrum::Event& e) { trust.push_back(e); });
         bus.subscribe("security.sealed", [this](const ferrum::Event& e) { sealed.push_back(e); });
         bus.subscribe("security.config", [this](const ferrum::Event& e) { config.push_back(e); });
+        bus.subscribe("security.rejected",
+                      [this](const ferrum::Event& e) { rejected.push_back(e); });
     }
 
     ferrum::CommandResult send(const std::string& action, Value args, Tier tier = Tier::T1,
@@ -42,6 +44,9 @@ int64_t intField(const ferrum::Event& e, const char* key) {
 
 Value wristArg(bool present) { return Value(Value::Map{{"present", Value(present)}}); }
 Value dataArg(std::vector<uint8_t> b) { return Value(Value::Map{{"data", Value(std::move(b))}}); }
+Value credArg(uint8_t fill) {
+    return Value(Value::Map{{"credential", Value(std::vector<uint8_t>(32, fill))}});
+}
 
 }  // namespace
 
@@ -134,4 +139,70 @@ TEST(SecurityService, TickDelegatesToBrokerWithoutCrashing) {
     r.svc.tick(0);
     r.svc.tick(100000);
     EXPECT_FALSE(r.svc.broker().armed());
+}
+
+// ---- Re-authentication (defeats "on-wrist == owner") ----------------------------------------
+
+TEST(SecurityService, EnrollThenPresenceDoesNotUnlock) {
+    Rig r;
+    EXPECT_EQ(r.send("security.enroll", credArg(0x42), Tier::T2).code, 0);
+    EXPECT_EQ(r.send("security.wrist", wristArg(true)).code, 0);
+    EXPECT_EQ(r.svc.trust(), security::Trust::Locked);  // enrolled: presence no longer unlocks
+    EXPECT_TRUE(r.trust.empty());                       // no trust transition emitted
+}
+
+TEST(SecurityService, EnrollWristAuthenticateUnlocks) {
+    Rig r;
+    EXPECT_EQ(r.send("security.enroll", credArg(0x42), Tier::T2).code, 0);
+    EXPECT_EQ(r.send("security.wrist", wristArg(true)).code, 0);
+    EXPECT_EQ(r.send("security.authenticate", credArg(0x42)).code, 0);
+    EXPECT_EQ(r.svc.trust(), security::Trust::Unlocked);
+    ASSERT_EQ(r.trust.size(), 1u);
+    EXPECT_EQ(intField(r.trust[0], "state"), 1);
+}
+
+TEST(SecurityService, AuthenticateWrongCredentialRejected) {
+    Rig r;
+    EXPECT_EQ(r.send("security.enroll", credArg(0x42), Tier::T2).code, 0);
+    EXPECT_EQ(r.send("security.wrist", wristArg(true)).code, 0);
+    EXPECT_EQ(r.send("security.authenticate", credArg(0x43)).code, SecurityService::kRejected);
+    EXPECT_EQ(r.svc.trust(), security::Trust::Locked);
+    ASSERT_EQ(r.rejected.size(), 1u);
+    EXPECT_EQ(intField(r.rejected[0], "reason"), SecurityService::kReasonAuthBadCredential);
+}
+
+TEST(SecurityService, AuthenticateExternalRejected) {
+    Rig r;
+    EXPECT_EQ(r.send("security.enroll", credArg(0x42), Tier::T2).code, 0);
+    EXPECT_EQ(r.send("security.wrist", wristArg(true)).code, 0);
+    EXPECT_EQ(r.send("security.authenticate", credArg(0x42), Tier::T1, Source::External).code,
+              SecurityService::kRejected);
+    EXPECT_EQ(r.svc.trust(), security::Trust::Locked);
+}
+
+TEST(SecurityService, EnrollBadArgsRejected) {
+    Rig r;
+    EXPECT_EQ(r.send("security.enroll", Value(Value::Map{}), Tier::T2).code,
+              SecurityService::kBadArgs);
+    EXPECT_EQ(r.send("security.enroll",
+                     Value(Value::Map{{"credential", Value(std::vector<uint8_t>(16, 0x42))}}),
+                     Tier::T2)
+                  .code,
+              SecurityService::kBadArgs);
+}
+
+TEST(SecurityService, EnrollExternalRejected) {
+    Rig r;
+    EXPECT_EQ(r.send("security.enroll", credArg(0x42), Tier::T2, Source::External).code,
+              SecurityService::kRejected);
+}
+
+TEST(SecurityService, EnrollWhileUnlockedRelocksAndEmits) {
+    Rig r;
+    EXPECT_EQ(r.send("security.wrist", wristArg(true)).code, 0);  // unenrolled -> unlocked
+    ASSERT_EQ(r.trust.size(), 1u);
+    EXPECT_EQ(r.send("security.enroll", credArg(0x42), Tier::T2).code, 0);  // relocks
+    EXPECT_EQ(r.svc.trust(), security::Trust::Locked);
+    ASSERT_EQ(r.trust.size(), 2u);
+    EXPECT_EQ(intField(r.trust[1], "state"), 0);
 }
