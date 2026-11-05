@@ -26,11 +26,12 @@ public:
     // Inserting a NEW addr into a full table first evicts the row with the oldest lastSeen;
     // updating an existing addr never evicts.
     const Detection& upsert(Band band, const Mac& addr, int8_t rssi, uint64_t t_ms,
-                            std::string label, Category category = Category::Unknown) {
+                            std::string label, Category category = Category::Unknown,
+                            Confidence confidence = Confidence::Confirmed) {
         auto it = rows_.find(addr);
         if (it == rows_.end()) {
             if (rows_.size() >= kMaxRows) evictOldest();
-            Detection d{band, addr, rssi, std::move(label), source_, t_ms, t_ms, 1, category};
+            Detection d{band, addr, rssi, std::move(label), source_, t_ms, t_ms, 1, category, confidence};
             return rows_.emplace(addr, std::move(d)).first->second;
         }
         Detection& d = it->second;
@@ -39,6 +40,7 @@ public:
         d.rssi = rssi;
         d.label = std::move(label);
         d.category = category;
+        d.confidence = confidence;
         return d;
     }
 

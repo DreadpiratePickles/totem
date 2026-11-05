@@ -188,7 +188,8 @@ TEST(ArmoryScreenModel, ConsumesRealArmoryServiceEvents) {
     bool sawDji = false, sawFlock = false;
     for (const auto& r : model.rows()) {
         if (r.label == "DJI" && r.cat == Category::Drone && r.source == Submode::Watchlist) sawDji = true;
-        if (r.label == "Flock Safety" && r.cat == Category::Camera && r.source == Submode::FlockWatch)
+        // "deflock" probe is a Possible-tier lead -> honest "Flock Safety?" label.
+        if (r.label == "Flock Safety?" && r.cat == Category::Camera && r.source == Submode::FlockWatch)
             sawFlock = true;
     }
     EXPECT_TRUE(sawDji);

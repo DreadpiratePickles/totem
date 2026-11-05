@@ -44,6 +44,7 @@ add_executable(totem_tests
     armory/test_submode_ble.cpp
     armory/test_detection_table.cpp
     armory/test_flockwatch.cpp
+    armory/test_flock_signatures.cpp
     armory/test_odid.cpp
     armory/test_dronewatch.cpp
     armory/test_foxhunter.cpp

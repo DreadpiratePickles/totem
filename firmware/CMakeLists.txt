@@ -56,6 +56,7 @@ target_sources(totem_core INTERFACE
     ${CMAKE_CURRENT_SOURCE_DIR}/core/armory/submodes/watchlist_submode.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core/armory/submodes/blesurvey_submode.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core/armory/submodes/flockwatch_submode.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/core/armory/flock_signatures.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core/armory/odid.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core/armory/submodes/dronewatch_submode.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core/armory/submodes/foxhunter_submode.cpp

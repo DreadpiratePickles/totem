@@ -21,6 +21,13 @@ enum class Submode : uint8_t {
     TrackerWatch
 };
 
+// How sure the submode is that this row is what its label says. Deterministic detectors
+// (watchlist OUI, drone serial, a tracker's standard service UUID) are Confirmed; heuristic
+// matches (a Flock SSID marker, a shared/spoofable vendor OUI) surface a weaker tier so the UI
+// can say "possible" rather than assert. Ordered weakest..strongest, so std::max combines two
+// pieces of evidence into the stronger one.
+enum class Confidence : uint8_t { Possible, Likely, Confirmed };
+
 struct Detection {
     Band band;
     Mac addr;
@@ -29,7 +36,8 @@ struct Detection {
     Submode source;
     uint64_t firstSeen, lastSeen;
     uint32_t hits;
-    Category category{Category::Unknown};  // for UI glyphing (surveillance categories)
+    Category category{Category::Unknown};       // for UI glyphing (surveillance categories)
+    Confidence confidence{Confidence::Confirmed};  // deterministic detectors are Confirmed
 };
 
 struct Proximity {

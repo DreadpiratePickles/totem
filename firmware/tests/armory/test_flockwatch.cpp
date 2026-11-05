@@ -65,6 +65,7 @@ TEST(FlockWatch, MatchesFlockByAddrOui) {
     const Detection& d = sink.rows.at(kFlockMac);
     EXPECT_EQ(d.category, Category::Camera);
     EXPECT_EQ(d.label, "Flock Safety");
+    EXPECT_EQ(d.confidence, Confidence::Likely);  // OUI vendor match: strong but spoofable
     EXPECT_EQ(d.source, Submode::FlockWatch);
     EXPECT_EQ(d.band, Band::Wifi24);
     EXPECT_EQ(d.hits, 1u);
@@ -102,7 +103,8 @@ TEST(FlockWatch, MatchesFlockByProbeSignature) {
     ASSERT_EQ(sink.rows.size(), 1u);
     const Detection& d = sink.rows.at(kOther);
     EXPECT_EQ(d.category, Category::Camera);
-    EXPECT_EQ(d.label, "Flock Safety");
+    EXPECT_EQ(d.label, "Flock Safety?");  // SSID marker is an unverified lead -> Possible
+    EXPECT_EQ(d.confidence, Confidence::Possible);
     EXPECT_EQ(d.addr, kOther);
 
     // Unrelated Wi-Fi frames: none.
@@ -114,6 +116,19 @@ TEST(FlockWatch, MatchesFlockByProbeSignature) {
     sm2.onObservation(wifiObs(kOther, WifiType::Beacon, bytes("deflock")), sink2);
     EXPECT_TRUE(sink2.rows.empty());
     EXPECT_EQ(sink2.detectionCalls, 0);
+}
+
+TEST(FlockWatch, CombinedEvidenceTakesStrongerConfidence) {
+    // A ProbeReq from a Flock OUI (Likely) that ALSO carries the "deflock" marker (Possible)
+    // reports the stronger tier, Likely, with the plain label.
+    SignatureDb db = flockOuiDb();
+    FlockWatchSubmode sm(db);
+    RecSink sink;
+    sm.onObservation(wifiObs(kFlockMac, WifiType::ProbeReq, bytes("deflock"), 100), sink);
+    ASSERT_EQ(sink.rows.size(), 1u);
+    const Detection& d = sink.rows.at(kFlockMac);
+    EXPECT_EQ(d.confidence, Confidence::Likely);
+    EXPECT_EQ(d.label, "Flock Safety");
 }
 
 TEST(FlockWatch, TruncatedSsidDoesNotOverread) {
