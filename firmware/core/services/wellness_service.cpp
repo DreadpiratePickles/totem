@@ -135,7 +135,7 @@ void WellnessService::tick(uint64_t now_ms) {
         vitals_.onSample(s);
         fall_.onSample(s);
         if (fall_.fallDetected()) {  // rising edge: cleared right away
-            onFall_(s.value);
+            onFall_(fall_.lastImpactMilliG());  // report the impact peak, not the confirming sample
             fall_.clearFall();
         }
     }

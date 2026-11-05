@@ -4,10 +4,13 @@
 // Only SensorChannel::AccelMagMilliG samples are used; all timing comes from the sample's
 // t_ms (injected clock, no wall clock).
 //
-// Fall rule: a sample < kFreeFallMilliG records a free-fall time. A later sample
-// > kImpactMilliG with (t - freeFallTime) <= kImpactWindowMs latches fallDetected().
-// A lone dip, a lone impact, an impact before the dip, or an impact after the window
-// (the free-fall record expires) is NOT a fall. The latch stays until clearFall().
+// Fall rule (v2, with post-impact confirmation): a sample < kFreeFallMilliG records a free-fall
+// time; a later sample > kImpactMilliG within kImpactWindowMs opens a fall CANDIDATE (it does NOT
+// latch immediately). The candidate is CONFIRMED -- fallDetected() -> true -- only after the wearer
+// stays inactive (|a - kRestMilliG| <= kActivityDeltaMilliG) for kConfirmMs past the impact. Any
+// post-impact motion beyond that band cancels the candidate (they got up / it was a false hit), so a
+// lone slap-then-move no longer trips a fall. A lone dip, a lone impact, or an impact before the dip
+// is still not even a candidate. The latch stays until clearFall().
 //
 // Gait rule: a step is a below->above CROSSING of kStepThresholdMilliG (a sample
 // > threshold while the previous accel sample was <= threshold). A sustained plateau
@@ -30,12 +33,17 @@ public:
     static constexpr uint64_t kImpactWindowMs = 2000;      // max dip->impact gap for a fall
     static constexpr int32_t kStepThresholdMilliG = 1500;  // peak threshold for a step
     static constexpr uint64_t kCadenceWindowMs = 10000;    // cadence averaging window
+    static constexpr int32_t kRestMilliG = 1000;           // |a| at rest (1 g)
+    static constexpr int32_t kActivityDeltaMilliG = 300;   // |a - rest| above this = motion
+    static constexpr uint64_t kConfirmMs = 5000;           // post-impact inactivity to confirm a fall
 
     void onSample(const SensorSample& s);
     bool fallDetected() const { return fall_; }
     void clearFall() { fall_ = false; }
     int cadence() const;  // steps per minute over the recent window
     uint32_t steps() const { return steps_; }
+    // Peak impact magnitude (milli-g) of the most recent fall candidate (what onFall should report).
+    int32_t lastImpactMilliG() const { return impactMag_; }
 
 private:
     static constexpr std::size_t kRing = 64;
@@ -43,6 +51,9 @@ private:
     bool fall_ = false;
     bool haveDip_ = false;
     uint64_t dipT_ = 0;
+    bool candidate_ = false;  // impact seen after a dip, awaiting post-impact confirmation
+    uint64_t impactT_ = 0;
+    int32_t impactMag_ = 0;  // peak |a| of the candidate's impact
     bool above_ = false;  // previous accel sample was above the step threshold
     uint32_t steps_ = 0;
     uint64_t lastT_ = 0;

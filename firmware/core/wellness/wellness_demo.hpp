@@ -12,6 +12,7 @@
 #include <cstdint>
 #include <deque>
 
+#include "core/wellness/fall_gait.hpp"
 #include "core/wellness/sim_sensor_source.hpp"
 
 namespace totem::wellness {
@@ -84,8 +85,11 @@ inline bool WellnessDemo::step() {
     now_ += st.dt;
     if (st.fall) {
         src_.inject(SensorChannel::AccelMagMilliG, 300, now_);         // free-fall dip (< 400)
-        src_.inject(SensorChannel::AccelMagMilliG, 3200, now_ + 300);  // impact (> 2500) in window
-        now_ += 300;
+        src_.inject(SensorChannel::AccelMagMilliG, 3200, now_ + 300);  // impact (> 2500) -> candidate
+        // Post-impact: lying still through the v2 confirmation window confirms the fall.
+        src_.inject(SensorChannel::AccelMagMilliG, 1000, now_ + 1300);
+        src_.inject(SensorChannel::AccelMagMilliG, 1000, now_ + 300 + FallGait::kConfirmMs);
+        now_ += 300 + FallGait::kConfirmMs;
         return true;
     }
     src_.inject(SensorChannel::HeartRate, st.hr, now_);

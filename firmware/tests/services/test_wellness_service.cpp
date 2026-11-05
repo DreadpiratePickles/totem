@@ -106,18 +106,23 @@ TEST(WellnessService, NoSamplesNoEvents) {
 
 TEST(WellnessService, FallBuzzesDistinct) {
     Rig r;
-    r.src.inject(SensorChannel::AccelMagMilliG, 300, 1000);
-    r.src.inject(SensorChannel::AccelMagMilliG, 3000, 1500);
+    r.src.inject(SensorChannel::AccelMagMilliG, 300, 1000);   // free-fall dip
+    r.src.inject(SensorChannel::AccelMagMilliG, 3000, 1500);  // impact -> candidate (not yet a fall)
     r.svc.tick(2000);
+    EXPECT_EQ(r.fall.size(), 0u);  // v2: awaiting post-impact confirmation
 
+    // Lying still through the confirmation window confirms the fall.
+    const uint64_t confirmT = 1500 + totem::wellness::FallGait::kConfirmMs;
+    r.src.inject(SensorChannel::AccelMagMilliG, 1000, confirmT);
+    r.svc.tick(confirmT + 100);
     ASSERT_EQ(r.fall.size(), 1u);
-    EXPECT_EQ(intOf(r.fall[0].data, "accelMilliG"), 3000);
+    EXPECT_EQ(intOf(r.fall[0].data, "accelMilliG"), 3000);  // the IMPACT peak, not the still sample
     EXPECT_EQ(r.board.count(WellnessService::kHapticFall), 1);
     EXPECT_NE(WellnessService::kHapticFall, WellnessService::kHapticIllness);
 
     // The latch is cleared: a later quiet tick does not re-emit.
-    r.src.inject(SensorChannel::AccelMagMilliG, 1000, 3000);
-    r.svc.tick(3000);
+    r.src.inject(SensorChannel::AccelMagMilliG, 1000, confirmT + 1000);
+    r.svc.tick(confirmT + 2000);
     EXPECT_EQ(r.fall.size(), 1u);
     EXPECT_EQ(r.board.count(WellnessService::kHapticFall), 1);
 }

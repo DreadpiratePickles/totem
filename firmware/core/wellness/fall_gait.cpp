@@ -6,13 +6,30 @@ void FallGait::onSample(const SensorSample& s) {
     if (s.channel != SensorChannel::AccelMagMilliG) return;
     lastT_ = s.t_ms;
 
-    // Fall: dip then impact within the window.
+    // Fall v2: post-impact confirmation. A pending candidate confirms after sustained inactivity,
+    // or is cancelled by any post-impact motion. Only samples strictly after the impact count.
+    if (candidate_ && s.t_ms > impactT_) {
+        const int32_t dev = s.value - kRestMilliG;
+        const bool inactive = dev >= -kActivityDeltaMilliG && dev <= kActivityDeltaMilliG;
+        if (!inactive) {
+            candidate_ = false;  // motion after impact -> not an incapacitating fall
+        } else if (s.t_ms - impactT_ >= kConfirmMs) {
+            fall_ = true;
+            candidate_ = false;  // confirmed
+        }
+    }
+
+    // Dip then impact opens a CANDIDATE (it does NOT latch a fall immediately).
     if (s.value < kFreeFallMilliG) {
         haveDip_ = true;
         dipT_ = s.t_ms;
     } else if (s.value > kImpactMilliG && haveDip_) {
-        if (s.t_ms >= dipT_ && s.t_ms - dipT_ <= kImpactWindowMs) fall_ = true;
-        haveDip_ = false;  // consumed (or expired); a new dip is needed for another fall
+        if (s.t_ms >= dipT_ && s.t_ms - dipT_ <= kImpactWindowMs) {
+            candidate_ = true;
+            impactT_ = s.t_ms;
+            impactMag_ = s.value;
+        }
+        haveDip_ = false;  // consumed (or expired); a new dip is needed for another candidate
     }
     if (haveDip_ && s.t_ms > dipT_ && s.t_ms - dipT_ > kImpactWindowMs) haveDip_ = false;
 

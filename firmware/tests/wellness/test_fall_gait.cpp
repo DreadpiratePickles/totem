@@ -8,13 +8,26 @@ static SensorSample accel(int32_t mg, uint64_t t) {
     return SensorSample{SensorChannel::AccelMagMilliG, mg, t};
 }
 
-TEST(FallGait, DipThenImpactIsFall) {
+TEST(FallGait, DipImpactThenInactivityConfirmsFall) {
     FallGait g;
-    g.onSample(accel(300, 0));
+    g.onSample(accel(300, 0));     // free-fall dip
+    g.onSample(accel(3000, 500));  // impact -> CANDIDATE, not yet a fall
     EXPECT_FALSE(g.fallDetected());
-    g.onSample(accel(3000, 500));
+    g.onSample(accel(1000, 1000));  // lying still, but not enough time yet
+    EXPECT_FALSE(g.fallDetected());
+    g.onSample(accel(1020, 500 + FallGait::kConfirmMs));  // inactive for kConfirmMs past impact
     EXPECT_TRUE(g.fallDetected());
     g.clearFall();
+    EXPECT_FALSE(g.fallDetected());
+}
+
+TEST(FallGait, PostImpactActivityCancelsFall) {
+    FallGait g;
+    g.onSample(accel(300, 0));
+    g.onSample(accel(3000, 500));   // candidate
+    g.onSample(accel(1800, 1000));  // |a - 1g| = 800 mg of motion -> they moved -> cancelled
+    // Later inactivity does not resurrect the cancelled candidate.
+    g.onSample(accel(1000, 500 + FallGait::kConfirmMs + 100));
     EXPECT_FALSE(g.fallDetected());
 }
 
@@ -39,10 +52,12 @@ TEST(FallGait, ImpactAfterWindowIsNotFall) {
     EXPECT_FALSE(g.fallDetected());
 }
 
-TEST(FallGait, ImpactExactlyAtWindowEdgeIsFall) {
+TEST(FallGait, ImpactExactlyAtWindowEdgeConfirmsAfterInactivity) {
     FallGait g;
     g.onSample(accel(300, 0));
-    g.onSample(accel(3000, FallGait::kImpactWindowMs));
+    g.onSample(accel(3000, FallGait::kImpactWindowMs));  // candidate at the window edge
+    EXPECT_FALSE(g.fallDetected());
+    g.onSample(accel(1000, FallGait::kImpactWindowMs + FallGait::kConfirmMs));
     EXPECT_TRUE(g.fallDetected());
 }
 
