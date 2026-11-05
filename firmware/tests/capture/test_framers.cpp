@@ -49,19 +49,29 @@ TEST(Radiotap, Channel14UsesSpecialFrequency) {
     EXPECT_EQ(rdU16(out, 10), 2484u);
 }
 
-TEST(BleLlPhdr, TenBytePrefixThenFrame) {
-    const auto out = wrapBleLlPhdr(ble(37, -60, {0x01}));
-    ASSERT_EQ(out.size(), 11u);
+TEST(BleLlPhdr, PhdrThenAccessAddressPduAndCrc) {
+    const std::vector<uint8_t> pdu = {0x01, 0x02, 0x03};
+    const auto out = wrapBleLlPhdr(ble(37, -60, pdu));
+    // 10 PHDR + 4 AA + len(PDU) + 3 CRC.
+    ASSERT_EQ(out.size(), 10u + 4u + pdu.size() + 3u);
     EXPECT_EQ(out[0], 0);     // adv ch 37 -> RF channel 0
     EXPECT_EQ(out[1], 0xC4);  // signal -60
     EXPECT_EQ(out[2], 0);     // noise
     EXPECT_EQ(out[3], 0);     // AA offenses
-    EXPECT_EQ(out[4], 0xD6);
-    EXPECT_EQ(out[5], 0xBE);
-    EXPECT_EQ(out[6], 0x89);
-    EXPECT_EQ(out[7], 0x8E);
-    EXPECT_EQ(rdU16(out, 8), 0u);
-    EXPECT_EQ(out[10], 0x01);
+    EXPECT_EQ(rdU32(out, 4), 0x8E89BED6u);  // reference AA
+    // Flags: dewhitened | signal-power-valid | reference-AA-valid. CRC-valid bit NOT set.
+    EXPECT_EQ(rdU16(out, 8), 0x0013u);
+
+    // LE packet: AA (little-endian D6 BE 89 8E), then the PDU, then the CRC.
+    EXPECT_EQ(rdU32(out, 10), 0x8E89BED6u);
+    EXPECT_EQ(out[14], 0x01);
+    EXPECT_EQ(out[15], 0x02);
+    EXPECT_EQ(out[16], 0x03);
+    // The trailing 3 bytes are exactly bleAdvCrc24(pdu), little-endian.
+    const uint32_t crc = bleAdvCrc24(pdu);
+    EXPECT_EQ(out[17], crc & 0xFF);
+    EXPECT_EQ(out[18], (crc >> 8) & 0xFF);
+    EXPECT_EQ(out[19], (crc >> 16) & 0xFF);
 }
 
 TEST(BleLlPhdr, AdvChannelsMapToRfChannelIndex) {
@@ -70,10 +80,22 @@ TEST(BleLlPhdr, AdvChannelsMapToRfChannelIndex) {
     EXPECT_EQ(wrapBleLlPhdr(ble(39, 0, {}))[0], 39);
 }
 
+TEST(BleLlPhdr, Crc24IsDeterministicAnd24Bit) {
+    const std::vector<uint8_t> pdu = {0x42, 0x00, 0xAA, 0xBB, 0xCC};
+    const uint32_t a = bleAdvCrc24(pdu);
+    EXPECT_EQ(a, bleAdvCrc24(pdu));          // deterministic
+    EXPECT_EQ(a & 0xFF000000u, 0u);          // fits in 24 bits
+    // A single-bit change in the PDU changes the CRC (basic sanity of the LFSR).
+    std::vector<uint8_t> flipped = pdu;
+    flipped[0] ^= 0x01;
+    EXPECT_NE(bleAdvCrc24(flipped), a);
+}
+
 TEST(Framers, EmptyFrameIsSafe) {
     const auto rt = wrapRadiotap(wifi(1, -80, {}));
     EXPECT_EQ(rt.size(), rdU16(rt, 2));
     EXPECT_EQ(rt[0], 0);
+    // Empty PDU still yields PHDR(10) + AA(4) + CRC(3).
     const auto ll = wrapBleLlPhdr(ble(38, -80, {}));
-    EXPECT_EQ(ll.size(), 10u);
+    EXPECT_EQ(ll.size(), 17u);
 }

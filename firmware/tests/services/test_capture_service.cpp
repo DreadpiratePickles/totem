@@ -78,7 +78,7 @@ TEST(CaptureService, BleBandRoutesToBleBuffer) {
     EXPECT_EQ(r.svc.wifiBuffer().frameCount(), 0u);
     EXPECT_EQ(r.svc.activeBand(), Band::Ble);
     EXPECT_EQ(&r.svc.activeBuffer(), &r.svc.bleBuffer());
-    EXPECT_EQ(intOf(r.states.back().data, "bytes"), 10 + 24);  // PHDR + frame
+    EXPECT_EQ(intOf(r.states.back().data, "bytes"), 10 + 4 + 24 + 3);  // PHDR + AA + frame + CRC
 }
 
 TEST(CaptureService, NotCapturingBeforeStart) {
