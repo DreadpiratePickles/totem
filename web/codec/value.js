@@ -134,7 +134,11 @@ export function decodeValueFrom(r, depth = 0) {
           throw new WireError('map keys not strictly increasing');
         }
         prevKey = key;
-        obj[key] = decodeValueFrom(r, depth + 1);
+        const val = decodeValueFrom(r, depth + 1);
+        // defineProperty (not obj[key]=) so a key like "__proto__" is stored as a literal own data
+        // property instead of invoking the prototype setter -- no prototype manipulation, and the
+        // key survives as data exactly as the firmware's std::map keeps it (parity).
+        Object.defineProperty(obj, key, { value: val, writable: true, enumerable: true, configurable: true });
       }
       return obj;
     }

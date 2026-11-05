@@ -11,9 +11,22 @@ bool isPlaceholder(const PublicKey& p) {
 }
 }  // namespace
 
+bool MemContactStore::evictOneUnverified() {
+    for (auto it = contacts_.begin(); it != contacts_.end(); ++it) {
+        if (it->second.trust != Trust::Verified) {
+            contacts_.erase(it);
+            return true;
+        }
+    }
+    return false;
+}
+
 AddResult MemContactStore::add(const Contact& c) {
     auto it = contacts_.find(c.id);
     if (it == contacts_.end()) {
+        // Bound the map: at the cap, make room by dropping one unverified entry; refuse only when
+        // every contact is Verified (a flood of TOFU placeholders can never reach that state).
+        if (contacts_.size() >= kMaxContacts && !evictOneUnverified()) return AddResult::Rejected;
         contacts_.emplace(c.id, c);
         return AddResult::Inserted;
     }

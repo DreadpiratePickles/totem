@@ -1,5 +1,7 @@
 #include "core/capture/capture_buffer.hpp"
 
+#include <algorithm>
+#include <cstdint>
 #include <utility>
 
 #include "core/capture/pcap_writer.hpp"
@@ -7,7 +9,10 @@
 namespace totem::capture {
 
 CaptureBuffer::CaptureBuffer(uint32_t linktype, size_t maxBytes)
-    : linktype_(linktype), maxBytes_(maxBytes) {}
+    // Defense-in-depth: the append() invariant keeps bytes_ <= maxBytes_, so bytes_ + n stays <=
+    // 2*maxBytes_. Clamping the budget to SIZE_MAX/2 guarantees that sum can never wrap size_t on
+    // the 32-bit target, no matter what budget a caller passes. The shipped budget is 2 MiB.
+    : linktype_(linktype), maxBytes_(std::min(maxBytes, SIZE_MAX / 2)) {}
 
 void CaptureBuffer::append(uint64_t t_us, std::vector<uint8_t> framedPacket) {
     const size_t n = framedPacket.size();

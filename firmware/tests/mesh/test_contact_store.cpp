@@ -99,3 +99,39 @@ TEST(ContactStore, FirstRealKeyBindsOntoPlaceholderThenResightKeepsIt) {
               totem::mesh::AddResult::Updated);
     EXPECT_EQ(s.get(id)->pub, real);
 }
+
+TEST(ContactStore, BoundedUnderTofuFlood) {
+    using namespace totem::mesh;
+    MemContactStore s;
+    const size_t over = MemContactStore::kMaxContacts + 50;
+    for (size_t i = 0; i < over; ++i) {
+        PeerId id{};
+        id[0] = static_cast<uint8_t>(i & 0xFF);
+        id[1] = static_cast<uint8_t>((i >> 8) & 0xFF);
+        s.add({{}, id, "n", Trust::Unverified});  // placeholder pub, TOFU auto-add
+    }
+    // A rotating-sender flood churns within the cap instead of growing without bound.
+    EXPECT_EQ(s.size(), MemContactStore::kMaxContacts);
+}
+
+TEST(ContactStore, VerifiedNotEvictedAndFullVerifiedRejectsNewAutoAdd) {
+    using namespace totem::mesh;
+    MemContactStore s;
+    for (size_t i = 0; i < MemContactStore::kMaxContacts; ++i) {
+        PublicKey pub{};
+        pub[0] = static_cast<uint8_t>(1 + (i & 0x7F));
+        pub[1] = static_cast<uint8_t>((i >> 7) + 1);
+        PeerId id{};
+        id[0] = static_cast<uint8_t>(i & 0xFF);
+        id[1] = static_cast<uint8_t>((i >> 8) & 0xFF);
+        s.add({pub, id, "v", Trust::Verified});
+    }
+    ASSERT_EQ(s.size(), MemContactStore::kMaxContacts);
+    // No unverified entry to evict -> a new TOFU auto-add is Rejected and changes nothing.
+    PeerId fresh{};
+    fresh[0] = 0xAB;
+    fresh[5] = 0xCD;
+    EXPECT_EQ(s.add({{}, fresh, "x", Trust::Unverified}), AddResult::Rejected);
+    EXPECT_EQ(s.size(), MemContactStore::kMaxContacts);
+    EXPECT_EQ(s.get(fresh), nullptr);
+}

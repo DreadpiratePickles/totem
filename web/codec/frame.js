@@ -60,25 +60,49 @@ export const MAX_FRAME = 16 * 1024 * 1024;
 // Accumulates bytes from a stream and yields complete payloads as they arrive. A length prefix
 // larger than MAX_FRAME is rejected immediately (throws) instead of buffering forever: the stream
 // is desynced and the caller should drop the link, not wait for gigabytes that never come.
+//
+// Uses a growable buffer with a consumed-offset (doubling on growth, compacting when the consumed
+// prefix is large), so feeding the stream in N tiny chunks is amortized O(total bytes) -- NOT the
+// O(n^2) of recopying the whole accumulator on every chunk. Memory stays ~2x the in-flight bytes,
+// itself bounded by MAX_FRAME.
 export class FrameReader {
   constructor(maxFrame = MAX_FRAME) {
-    this._buf = new Uint8Array(0);
+    this._buf = new Uint8Array(256);
+    this._start = 0; // first unconsumed byte
+    this._end = 0; // one past the last valid byte
     this._max = maxFrame;
   }
+  _ensure(extra) {
+    if (this._end + extra <= this._buf.length) return;
+    // Reclaim the consumed prefix first; it often makes room without growing.
+    if (this._start > 0) {
+      this._buf.copyWithin(0, this._start, this._end);
+      this._end -= this._start;
+      this._start = 0;
+      if (this._end + extra <= this._buf.length) return;
+    }
+    let cap = this._buf.length * 2;
+    while (cap < this._end + extra) cap *= 2;
+    const grown = new Uint8Array(cap);
+    grown.set(this._buf.subarray(0, this._end), 0);
+    this._buf = grown;
+  }
   push(chunk) {
-    const merged = new Uint8Array(this._buf.length + chunk.length);
-    merged.set(this._buf, 0);
-    merged.set(chunk, this._buf.length);
-    this._buf = merged;
+    this._ensure(chunk.length);
+    this._buf.set(chunk, this._end);
+    this._end += chunk.length;
     const out = [];
     for (;;) {
-      if (this._buf.length < 4) break;
-      const len = new DataView(this._buf.buffer, this._buf.byteOffset, this._buf.byteLength).getUint32(0, true);
+      const avail = this._end - this._start;
+      if (avail < 4) break;
+      const len = new DataView(this._buf.buffer, this._buf.byteOffset + this._start, 4).getUint32(0, true);
       if (len > this._max) throw new WireError(`frame length ${len} exceeds max ${this._max}`);
-      if (this._buf.length < 4 + len) break;
-      out.push(this._buf.slice(4, 4 + len));
-      this._buf = this._buf.slice(4 + len);
+      if (avail < 4 + len) break;
+      out.push(this._buf.slice(this._start + 4, this._start + 4 + len));
+      this._start += 4 + len;
     }
+    // Compact once the buffer is fully drained, so steady state keeps _start small.
+    if (this._start === this._end) this._start = this._end = 0;
     return out;
   }
 }

@@ -3,6 +3,9 @@
 namespace totem::mesh {
 
 void MemConversationStore::append(const Message& m) {
+    // Evict oldest-first so the working set stays bounded under an inbound flood. n is capped, so the
+    // erase-from-front cost is bounded too.
+    if (msgs_.size() >= kMaxMessages) msgs_.erase(msgs_.begin());
     msgs_.push_back(m);
 }
 

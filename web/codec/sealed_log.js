@@ -72,21 +72,35 @@ export function decryptRecord(s, blob, ownerSk, ownerPub) {
   const mac = blob.subarray(56, 72);
   const cipher = blob.subarray(72);
 
-  const shared = s.crypto_scalarmult(ownerSk, ephPub); // X25519(ownerSk, ephPub)
+  let shared;
+  try {
+    shared = s.crypto_scalarmult(ownerSk, ephPub); // X25519(ownerSk, ephPub)
+  } catch {
+    // libsodium rejects a low-order / all-zero-output point before any MAC check; surface it as a
+    // clean per-record rejection rather than an opaque unhandled throw.
+    throw new Error('sealed log: invalid ephemeral public key');
+  }
   const key = blake2b(s, concatBytes(shared, ephPub, ownerPub), 32);
   // XChaCha20-Poly1305, detached MAC, no additional data.
   return s.crypto_aead_xchacha20poly1305_ietf_decrypt_detached(null, cipher, mac, null, nonce, key);
 }
 
-// Full verify + decrypt. Always returns { count, plaintexts, sigOk, chainOk }; the only throw path
-// is a record that fails authentication (MAC) -- a confidentiality failure, distinct from the
-// integrity flags. A UI must refuse to trust plaintexts unless sigOk && chainOk.
+// Full verify + decrypt. Returns { count, verified, sigOk, chainOk, plaintexts }.
+//
+// Secure by default: the per-record AEAD is a sealed box whose shared secret (and therefore MAC) is
+// computable by ANYONE holding the public ownerPub, so a record's MAC proves nothing about
+// authorship. Authenticity rests ENTIRELY on the device Ed25519 signature and the BLAKE2b hash
+// chain. Therefore this does NOT decrypt or return any plaintext unless BOTH verify -- a caller
+// cannot accidentally trust attacker-authored records by reading `plaintexts`. When verified, a
+// record that still fails its AEAD (wrong owner key, truncated) throws.
 export async function verifyAndDecrypt(bytes, ownerSk, devicePub) {
   const s = await sodium();
   const parsed = parseSignedLog(bytes);
   const sigOk = s.crypto_sign_verify_detached(parsed.signature, parsed.signedRegion, devicePub);
   const chainOk = verifyChain(s, parsed);
+  const verified = sigOk && chainOk;
+  if (!verified) return { count: parsed.count, verified, sigOk, chainOk, plaintexts: [] };
   const ownerPub = s.crypto_scalarmult_base(ownerSk);
   const plaintexts = parsed.records.map((blob) => decryptRecord(s, blob, ownerSk, ownerPub));
-  return { count: parsed.count, plaintexts, sigOk, chainOk };
+  return { count: parsed.count, verified, sigOk, chainOk, plaintexts };
 }

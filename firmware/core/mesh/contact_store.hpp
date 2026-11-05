@@ -6,9 +6,11 @@
 
 namespace totem::mesh {
 
-// Outcome of add(): a brand-new contact, a merge into an existing one, or a key conflict (a known
-// id presented a DIFFERENT established public key -- a hash collision or an attacker rebinding).
-enum class AddResult { Inserted, Updated, KeyConflict };
+// Outcome of add(): a brand-new contact, a merge into an existing one, a key conflict (a known
+// id presented a DIFFERENT established public key -- a hash collision or an attacker rebinding), or
+// Rejected (the store is at its contact cap and holds no evictable unverified entry -- so an
+// inbound-frame flood of rotating sender ids cannot grow the contact map without bound).
+enum class AddResult { Inserted, Updated, KeyConflict, Rejected };
 
 // Contact persistence boundary. Implementations MUST NOT downgrade trust in add():
 // a Verified contact re-sighted as Unverified stays Verified. Only setTrust() changes

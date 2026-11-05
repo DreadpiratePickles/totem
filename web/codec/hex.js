@@ -2,11 +2,12 @@
 
 export function hexToBytes(hex) {
   if (hex.length % 2 !== 0) throw new Error('hex: odd length');
+  // Strict: validate every character up front. parseInt('1g',16) would silently return 1 (it stops
+  // at the first bad char), so reject any non-[0-9a-fA-F] rather than mis-parsing.
+  if (hex.length && !/^[0-9a-fA-F]+$/.test(hex)) throw new Error('hex: non-hex digit');
   const out = new Uint8Array(hex.length / 2);
   for (let i = 0; i < out.length; i++) {
-    const byte = parseInt(hex.substr(i * 2, 2), 16);
-    if (Number.isNaN(byte)) throw new Error('hex: non-hex digit');
-    out[i] = byte;
+    out[i] = parseInt(hex.substr(i * 2, 2), 16);
   }
   return out;
 }

@@ -1,6 +1,7 @@
 #include "core/ui/wellness_screen_model.hpp"
 
 #include <cstdint>
+#include <limits>
 #include <optional>
 
 namespace totem::ui {
@@ -10,7 +11,10 @@ namespace {
 std::optional<int> getInt(const ferrum::Event& e, const char* key) {
     const ferrum::Value* v = e.data.get(key);
     if (!v || !v->is<int64_t>()) return std::nullopt;
-    return static_cast<int>(v->as<int64_t>());
+    const int64_t n = v->as<int64_t>();
+    // Reject values that don't fit int rather than truncating (consistency with the other models).
+    if (n < std::numeric_limits<int>::min() || n > std::numeric_limits<int>::max()) return std::nullopt;
+    return static_cast<int>(n);
 }
 
 }  // namespace

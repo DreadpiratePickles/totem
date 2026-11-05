@@ -40,7 +40,16 @@ export class BleLink {
 
   _onChunk(dataView) {
     const chunk = new Uint8Array(dataView.buffer, dataView.byteOffset, dataView.byteLength);
-    for (const payload of this._frames.push(chunk)) {
+    let payloads;
+    try {
+      payloads = this._frames.push(chunk);
+    } catch {
+      // Length prefix beyond the frame cap => desynced stream; drop the link rather than throw out
+      // of the notification handler.
+      this.disconnect();
+      return;
+    }
+    for (const payload of payloads) {
       let event;
       try {
         event = decodeEvent(payload);

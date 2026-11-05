@@ -35,12 +35,20 @@ export class SerialLink {
         const { value, done } = await this._reader.read();
         if (done) break;
         if (!value) continue;
-        for (const payload of this._frames.push(value)) {
+        let payloads;
+        try {
+          payloads = this._frames.push(value);
+        } catch {
+          // A length prefix beyond the frame cap means the stream is desynced; drop the link
+          // cleanly rather than letting the error escape as an unhandled rejection.
+          break;
+        }
+        for (const payload of payloads) {
           let event;
           try {
             event = decodeEvent(payload);
           } catch {
-            continue; // drop a malformed frame rather than tear down the link
+            continue; // drop a single malformed frame, keep the link
           }
           for (const h of this._handlers) h(event);
         }

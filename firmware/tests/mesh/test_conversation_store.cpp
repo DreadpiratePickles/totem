@@ -35,3 +35,18 @@ TEST(ConversationStore, ForPeerFiltersAndAllPreserveInsertionOrder) {
     EXPECT_EQ(all[2].id, 12u);
     EXPECT_EQ(all[1].body, "b1");
 }
+
+TEST(ConversationStore, BoundedByCapEvictingOldest) {
+    using namespace totem::mesh;
+    MemConversationStore s;
+    PeerId p{{5, 5, 5, 5, 5, 5}};
+    const size_t over = MemConversationStore::kMaxMessages + 50;
+    for (size_t i = 0; i < over; ++i)
+        s.append({static_cast<MsgId>(i), p, Dir::In, "x", i, Delivery::Acked});
+    // A flood of inbound frames cannot grow the log past the cap; oldest are evicted first.
+    EXPECT_EQ(s.size(), MemConversationStore::kMaxMessages);
+    auto all = s.all();
+    ASSERT_EQ(all.size(), MemConversationStore::kMaxMessages);
+    EXPECT_EQ(all.front().id, static_cast<MsgId>(over - MemConversationStore::kMaxMessages));
+    EXPECT_EQ(all.back().id, static_cast<MsgId>(over - 1));
+}

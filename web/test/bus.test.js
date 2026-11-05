@@ -92,6 +92,20 @@ test('decode rejects non-canonical maps (duplicate or mis-ordered keys), matchin
   assert.deepEqual(decodeValue(map(['a', val(1)], ['b', val(2)])), { a: 1n, b: 2n });
 });
 
+test('a __proto__ map key is stored as literal data, not prototype manipulation', () => {
+  const keyBytes = new TextEncoder().encode('__proto__');
+  // map{count 1}: key "__proto__" (keys are raw u32-len strings, NOT tagged) -> int 7
+  const bytes = Uint8Array.from([
+    6, 1, 0, 0, 0,
+    keyBytes.length, 0, 0, 0, ...keyBytes,
+    2, 7, 0, 0, 0, 0, 0, 0, 0,
+  ]);
+  const obj = decodeValue(bytes);
+  // Prototype is untouched (no pollution), and the key is an OWN data property holding 7n.
+  assert.equal(Object.getPrototypeOf(obj), Object.prototype);
+  assert.equal(Object.getOwnPropertyDescriptor(obj, '__proto__').value, 7n);
+});
+
 test('decode rejects invalid UTF-8 in a string, matching firmware', () => {
   assert.throws(() => decodeValue(Uint8Array.of(4, 2, 0, 0, 0, 0xff, 0xfe)), WE);
   assert.deepEqual(decodeValue(Uint8Array.of(4, 2, 0, 0, 0, 0xc3, 0xa9)), 'é'); // valid U+00E9

@@ -20,22 +20,29 @@ test('decrypts the firmware sealed log to the known plaintexts; sig + chain veri
   assert.equal(r.count, manifest.sealedLog.count);
   assert.equal(r.sigOk, true, 'Ed25519 signature should verify');
   assert.equal(r.chainOk, true, 'BLAKE2b hash chain should match');
+  assert.equal(r.verified, true);
   assert.deepEqual(r.plaintexts.map(bytesToHex), manifest.sealedLog.plaintexts);
 });
 
-test('rejects a tampered ciphertext (MAC failure throws)', async () => {
+test('a tampered ciphertext breaks the chain and yields NO plaintext (secure by default)', async () => {
   const bad = blob.slice();
   // First record body starts at offset 8 (header) + 4 (its length field); its ciphertext begins
-  // after ephPub(32)+nonce(24)+mac(16) = 72 bytes in.
+  // after ephPub(32)+nonce(24)+mac(16) = 72 bytes in. Tampering it changes the record blob, so the
+  // recomputed hash chain no longer matches chainHead.
   bad[8 + 4 + 72] ^= 0x01;
-  await assert.rejects(() => verifyAndDecrypt(bad, ownerSk, devicePub));
+  const r = await verifyAndDecrypt(bad, ownerSk, devicePub);
+  assert.equal(r.chainOk, false);
+  assert.equal(r.verified, false);
+  assert.deepEqual(r.plaintexts, []); // not decrypted: unverified log is never trusted
 });
 
-test('a tampered chainHead fails the signature (integrity flag, no throw)', async () => {
+test('a tampered chainHead fails the signature and yields NO plaintext', async () => {
   const bad = blob.slice();
   bad[bad.length - 64 - 1] ^= 0x01; // last byte of chainHead, just before the 64-byte signature
   const r = await verifyAndDecrypt(bad, ownerSk, devicePub);
   assert.equal(r.sigOk, false);
+  assert.equal(r.verified, false);
+  assert.deepEqual(r.plaintexts, []);
 });
 
 test('the wrong owner key does not decrypt', async () => {
