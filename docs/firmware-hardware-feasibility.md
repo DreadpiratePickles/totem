@@ -13,9 +13,13 @@ run on hardware — nothing has.
 1. The firmware's **logic** is proven in the simulator (C++ 462/462 tests) and is cleanly
    seam-isolated: every hardware touchpoint is a pure interface with a sim-only fake behind it.
 2. **It cannot run on the Rev B board as drawn**, for two structural reasons, neither surprising:
-   - **[BLOCKING] Memory shortfall.** The board's module is **ESP32-S3-MINI-1-N4R2 = 2 MB PSRAM /
-     4 MB flash**. The firmware's two 2 MiB capture buffers need **4 MiB of PSRAM by themselves**,
-     and the architecture spec targets **8 MB**. 2 MB is not enough; this must be decided (§3).
+   - **[RESOLVED 2026-11-05] Memory.** The owner confirmed the target is **ESP32-S3R8 — 8 MB octal
+     PSRAM / 16 MB flash** (the Rev B netlist's N4R2 module is superseded). This matches the
+     firmware's own target, so the 2×2 MiB capture rings + framebuffer + LVGL heap fit. **Caveat:**
+     octal PSRAM reclaims **IO33–IO37**, where the Rev B design placed the PDM mic (IO33/34) and the
+     AFE control lines (AFE_INT IO36, AFE_CS IO37); those four pins must be reassigned and re-routed,
+     and the module changes from MINI-1 to a WROOM-1-N16R8-class part (or bare S3R8 + octal PSRAM).
+     See §3.
    - **[EXPECTED] The hardware driver layer does not exist.** Every seam (display, touch, haptics,
      IMU, sensors, scan, capture, LoRa, GNSS, NFC, power) has only a sim fake; GNSS/NFC/power have
      no interface yet. This is the documented Workstream C and is the bulk of bring-up (§2).
@@ -61,31 +65,25 @@ payoff of simulator-first is that these drop in behind the existing seams withou
 but none is written, so today the firmware cannot read a sensor, light a pixel, or send a packet on
 real hardware.
 
-## 3. Resource fit — the blocking memory decision
+## 3. Resource fit — RESOLVED, with a pin consequence
 
-Target vs. board: the architecture spec wants **8 MB PSRAM / 16 MB flash**; the Rev B module is
-**N4R2 = 2 MB / 4 MB**. The module choice was deliberate (quad-PSRAM frees IO33–37 for the PDM mic and
-the AFE control lines), so this is a real trade, not an oversight.
-
-PSRAM demand (all PSRAM-bound):
+The owner confirmed **ESP32-S3R8: 8 MB octal PSRAM, 16 MB flash** (2026-11-05), matching the
+firmware's architecture target. The demand now fits:
 - **Capture: 2 × 2 MiB = 4 MiB** (`CaptureService` owns a Wi-Fi and a BLE ring, `kDefaultMaxBytes =
-  2 MiB` each) — **already 2× the N4R2's whole PSRAM.**
-- LVGL heap 256 KiB + a not-yet-allocated ~412 KiB full framebuffer (410×502×2).
-- Detection tables (6 submodes × 256 rows), contact/conversation stores (256 each), dedup sets.
+  2 MiB` each) — comfortably within 8 MB.
+- LVGL heap 256 KiB + a ~412 KiB full framebuffer (410×502×2) + detection/contact/conversation state
+  (all 256-capped) — all fit in PSRAM.
+- 16 MB flash is comfortable for app + LVGL assets + dual-OTA + NVS + sealed-log/config partitions.
 
-**Conclusion: the firmware as-sized does not fit 2 MB PSRAM.** Resolve by either:
-- **(a) Bigger module** — an 8 MB-PSRAM part. Octal PSRAM needs IO33–37, which collide with the mic +
-  AFE lines, so this means a WROOM-1-class module (more pins, larger footprint) and a floorplan
-  rework, or a bare S3 + octal PSRAM. This is the path that matches the firmware's own spec.
-- **(b) Shrink the firmware to fit 2 MB** — one capture ring instead of two and/or a smaller cap
-  (e.g. 512 KiB), a banded framebuffer only (already the case), trimmed LVGL heap. Keeps the small
-  module but caps the capture feature.
+**Pin consequence of going octal:** the ESP32-S3's octal PSRAM/flash use **GPIO33–37** for the extra
+SPI data lines. The Rev B netlist (built around the quad-PSRAM N4R2, which left those free)
+deliberately put the **PDM mic on IO33/IO34** and the **sensor-flex AFE on IO36 (INT)/IO37 (CS)**.
+Those four signals must move to free GPIOs and be re-routed, and the module changes from the MINI-1
+to a **WROOM-1-N16R8-class** part (octal, larger land pattern) or a bare S3R8 + discrete octal PSRAM.
+Plenty of free GPIOs exist; this is a pin-map + floorplan edit, not a feature loss.
 
-Flash: 4 MB is tight for app + LVGL assets + dual-OTA + NVS + the sealed-log/config partitions; the
-16 MB target is the comfortable choice. The module decision above should settle flash too.
-
-SRAM (~512 KB internal) is the other pressure point — LVGL heap and driver DMA buffers compete here
-regardless of PSRAM size; only measurable once an ESP-IDF build exists.
+SRAM (~512 KB internal) remains the real pressure point — LVGL heap and driver DMA buffers compete
+there regardless of PSRAM size; only measurable once an ESP-IDF build exists.
 
 ## 4. Timing / real-time risks (only provable on silicon)
 
@@ -136,3 +134,28 @@ Owner-gated decisions first, then work:
 Steps 1–2 are decisions + hardware work (owner-driven); step 3 is where "simulator-first pays off."
 Until step 3 produces a measured ESP-IDF build, "the software runs on the hardware" remains unproven
 by construction — but nothing in the firmware's structure blocks it, and this document is the map.
+
+## 8. Owner component spec (2026-11-05) — reconciliation vs. Rev B
+
+The owner supplied an updated full component list. It resolves the memory question and fills the ALS
+gap, but diverges from the Rev B netlist in several places. ✅ = agreed/adopt · 🟡 = minor swap ·
+❓ = needs an owner decision (consequence noted).
+
+| Item | Owner spec | Rev B board | Note |
+|---|---|---|---|
+| MCU / memory | ESP32-S3R8, 8 MB octal PSRAM, 16 MB flash | MINI-1-N4R2 (2/4) | ✅ adopt; forces IO33–37 repin + module change (§3) |
+| Ambient light | ALS (auto-brightness) | **absent** | ✅ **add** — fills the gap §1 flagged |
+| Mesh stack | "LoRa (**Meshtastic**)" | MeshCore (ADR 0001) | ❓ **conflicts with ADR 0001**, which chose MeshCore (MIT) and rejected Meshtastic (GPL-3 + trademark). Confirm which stands before any mesh code is written. |
+| Charge / data port | **USB-C** + optional Qi | sealed **pogo dock**, no port | ❓ USB-C reintroduces a case penetration Rev B avoided for water resistance. USB-C vs pogo seal. |
+| IMU | BMI270 / LSM6DS-class (no hub) | BHI260AP (smart hub) | ❓ the firmware's fall/gait wants a hub streaming ≥25 Hz; BMI270 means the MCU samples raw (more load, no on-hub activity). Hub vs. raw IMU. |
+| PPG / biosensor | MAX30101-class (PPG only) | AFE4500 (PPG + ECG/EDA) | ❓ MAX30101 drops the ECG/EDA the firmware's `ISensorSource` anticipates. Keep ECG/EDA (AFE4500 / MAX86178) or PPG-only. |
+| microSD | removable slot | soldered SD-NAND | ❓ a slot is another seal penetration; soldered NAND keeps the case sealed. |
+| PMU | AXP2101-class | nPM1300 (placeholder) | 🟡 swap to AXP2101 (well-supported, ESP ecosystem) |
+| RTC | PCF8563 | PCF85063A | 🟡 part swap |
+| Battery | ~500 mAh+ | 400 mAh | 🟡 uprate (LoRa TX + GPS draw) |
+| GNSS | MAX-M10S (or L76K/ATGM336H) | MAX-M10S (stand-in for MIA-M10Q) | ✅ consistent; finalize part |
+| Barometer / magnetometer | optional (BMP5 / 3-axis) | absent | 🟡 optional adds |
+| Crown, buttons, haptics, NFC, display, LoRa SX1262 | encoder+push, 2 buttons, DRV2605L, NFC, QSPI AMOLED, SX1262 | same | ✅ aligned |
+
+The five ❓ rows are owner decisions; each changes the BOM and (for the mesh and IMU rows) touches
+firmware seams. The rest can be adopted into a Rev C BOM directly.
