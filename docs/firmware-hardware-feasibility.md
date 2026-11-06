@@ -146,10 +146,10 @@ gap, but diverges from the Rev B netlist in several places. ✅ = agreed/adopt �
 | MCU / memory | ESP32-S3R8, 8 MB octal PSRAM, 16 MB flash | MINI-1-N4R2 (2/4) | ✅ adopt; forces IO33–37 repin + module change (§3) |
 | Ambient light | ALS (auto-brightness) | **absent** | ✅ **add** — fills the gap §1 flagged |
 | Mesh stack | "LoRa (Meshtastic)" | MeshCore (ADR 0001) | ✅ **RESOLVED 2026-11-05: MeshCore stands** (ADR 0001 unchanged). The spec's "Meshtastic" was shorthand for the LoRa mesh; the stack is MeshCore (MIT) + Reticulum-via-RNode. |
-| Charge / data port | **USB-C** + optional Qi | sealed **pogo dock**, no port | ❓ USB-C reintroduces a case penetration Rev B avoided for water resistance. USB-C vs pogo seal. |
-| IMU | BMI270 / LSM6DS-class (no hub) | BHI260AP (smart hub) | ❓ the firmware's fall/gait wants a hub streaming ≥25 Hz; BMI270 means the MCU samples raw (more load, no on-hub activity). Hub vs. raw IMU. |
-| PPG / biosensor | MAX30101-class (PPG only) | AFE4500 (PPG + ECG/EDA) | ❓ MAX30101 drops the ECG/EDA the firmware's `ISensorSource` anticipates. Keep ECG/EDA (AFE4500 / MAX86178) or PPG-only. |
-| microSD | removable slot | soldered SD-NAND | ❓ a slot is another seal penetration; soldered NAND keeps the case sealed. |
+| Charge / data port | **USB-C** + optional Qi | sealed **pogo dock**, no port | ✅ **RESOLVED: keep the sealed pogo dock** (carries 5 V + USB D+/D−; no port penetration). Qi optional later. See `pcb-rev-c-bom.md`. |
+| IMU | BMI270 / LSM6DS-class (no hub) | BHI260AP (smart hub) | ✅ **RESOLVED: BHI260AP smart hub** — MCU sleeps, feeds fall/gait. |
+| PPG / biosensor | MAX30101-class (PPG only) | AFE4500 (PPG + ECG/EDA) | ✅ **RESOLVED: PPG-only (ADI MAX86141)** — rest/recovery focus; ECG/EDA dropped. Heat-flux ADS1220 now optional (see `pcb-rev-c-bom.md`). |
+| microSD | removable slot | soldered SD-NAND | ✅ **RESOLVED: soldered SD-NAND** — sealed; captures sync via the companion. |
 | PMU | AXP2101-class | nPM1300 (placeholder) | 🟡 swap to AXP2101 (well-supported, ESP ecosystem) |
 | RTC | PCF8563 | PCF85063A | 🟡 part swap |
 | Battery | ~500 mAh+ | 400 mAh | 🟡 uprate (LoRa TX + GPS draw) |
