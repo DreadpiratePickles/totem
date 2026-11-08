@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import copy
 import math
+import os
 import re
 import subprocess
 import uuid as _uuid
@@ -29,7 +30,9 @@ from kiutils.items.syitems import SyRect
 from kiutils.schematic import Schematic
 from kiutils.symbol import Symbol, SymbolLib, SymbolPin
 
-LIBDIR = Path("/usr/share/kicad/symbols")
+# KiCad's symbol library dir. Defaults to the Linux location; override with KICAD_SYMBOL_DIR
+# (e.g. macOS: /Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols).
+LIBDIR = Path(os.environ.get("KICAD_SYMBOL_DIR", "/usr/share/kicad/symbols"))
 GRID = 1.27
 STUB = 3.81           # wire stub length from pin to label
 SCH_VERSION = 20230121

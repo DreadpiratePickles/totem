@@ -10,6 +10,7 @@ from __future__ import annotations
 import copy
 import math
 import re
+import os
 import subprocess
 import uuid as _uuid
 from dataclasses import dataclass
@@ -25,7 +26,9 @@ from kiutils.items.zones import Hatch, KeepoutSettings, Zone, ZonePolygon
 
 from kigen import Design, Part, read_netlist
 
-FPDIR = Path("/usr/share/kicad/footprints")
+# KiCad's footprint library dir. Defaults to the Linux location; override with KICAD_FOOTPRINT_DIR
+# (e.g. macOS: /Applications/KiCad/KiCad.app/Contents/SharedSupport/footprints).
+FPDIR = Path(os.environ.get("KICAD_FOOTPRINT_DIR", "/usr/share/kicad/footprints"))
 ORIGIN = (100.0, 100.0)          # board frame origin in sheet coordinates (mm)
 _LAYER_SWAP = {"F.Cu": "B.Cu", "B.Cu": "F.Cu", "F.Paste": "B.Paste", "B.Paste": "F.Paste", "F.Mask": "B.Mask", "B.Mask": "F.Mask",
                "F.SilkS": "B.SilkS", "B.SilkS": "F.SilkS", "F.CrtYd": "B.CrtYd", "B.CrtYd": "F.CrtYd", "F.Fab": "B.Fab", "B.Fab": "F.Fab",
