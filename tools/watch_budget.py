@@ -10,6 +10,10 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 # --- Envelope -----------------------------------------------------------------------------------
+# NOTE (2026-11-08): the case pivoted from this custom tonneau to a SQUARE case sized to the 2.16"
+# 480x480 square AMOLED (see docs/display-square-panel-selection.md). The numbers below are the
+# ORIGINAL tonneau reference and are kept for comparison; a square re-run needs the measured panel
+# + case dimensions (outline [est.]: ~47-50 mm realistic width), which are not yet calipered.
 # Richard Mille RM 011-class tonneau: ~50 x 40 x 16 mm external. The curved tonneau outline and a
 # ~1.5 mm wall leave an inner rectangle of roughly 44 x 32 mm for rigid PCB, plus crescents for flex.
 ENVELOPE = {

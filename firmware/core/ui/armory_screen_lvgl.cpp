@@ -41,6 +41,14 @@ constexpr int kTileCols = 3;
 constexpr int kTileCount = 7;  // submode tiles; must match ArmoryScreenModel::tiles().size()
 constexpr int kBarMaxW = 56;
 
+constexpr int kTileH = tk::kSpaceUnit * 5;     // submode tile height
+constexpr int kTilesTop = tk::kSpaceUnit * 7;  // tile strip top (below the title)
+constexpr int kTileRows = (kTileCount + kTileCols - 1) / kTileCols;  // 3 rows for 7 tiles
+// The detection feed and the "no detections" label sit just below the tile strip. Derived from the
+// strip geometry so the last tile row (tile 6) no longer overlaps the feed -- was kSpaceUnit*20 (160),
+// which fell inside the 3rd tile row (152..192) at every panel width.
+constexpr int kFeedTop = kTilesTop + kTileRows * (kTileH + tk::kSpaceUnit);  // 200 = 8px below the strip
+
 }  // namespace
 
 ArmoryScreenLvgl::ArmoryScreenLvgl() {
@@ -69,8 +77,8 @@ ArmoryScreenLvgl::ArmoryScreenLvgl() {
     const int gap = tk::kSpaceUnit;
     const auto cells = gridCells(tk::kScreenW, margin, gap, kTileCols);
     const int tileW = cells[0].w;
-    const int tileH = tk::kSpaceUnit * 5;
-    const int tilesTop = tk::kSpaceUnit * 7;
+    const int tileH = kTileH;
+    const int tilesTop = kTilesTop;
     for (int i = 0; i < kTileCount; ++i) {
         const int col = i % kTileCols;
         const int row = i / kTileCols;
@@ -89,7 +97,7 @@ ArmoryScreenLvgl::ArmoryScreenLvgl() {
 
     empty_ = makeLabel(content_, tk::kTypeLabel, tk::kTextLo);
     lv_label_set_text(empty_, "no detections");
-    lv_obj_align(empty_, LV_ALIGN_TOP_MID, 0, tk::kSpaceUnit * 20);
+    lv_obj_align(empty_, LV_ALIGN_TOP_MID, 0, kFeedTop);
 }
 
 void ArmoryScreenLvgl::setVisible(bool on) {
@@ -134,7 +142,7 @@ void ArmoryScreenLvgl::render(const ArmoryScreenModel& m, int scrollY) {
     }
 
     const int rowStride = tk::kSpaceUnit * 3;
-    const int top = tk::kSpaceUnit * 20;  // below the tile strip
+    const int top = kFeedTop;  // below the 3-row tile strip (see kFeedTop)
     const int margin = tk::kSpaceUnit * 2;
     for (size_t i = 0; i < feed_.size(); ++i) {
         FeedRow& fr = feed_[i];

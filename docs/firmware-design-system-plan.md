@@ -1,5 +1,7 @@
 # TOTEM Design System Implementation Plan
 
+> Note: the canonical screen size is now **480×480 square** (see `docs/design-system.md` / `docs/display-square-panel-selection.md`); the 410×502 values below are the original design-system build and are kept as history.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development to
 > implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 

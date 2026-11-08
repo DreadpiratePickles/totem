@@ -20,7 +20,7 @@ Constexpr values only, no LVGL. Colours are `0xRRGGBB`; convert at the LVGL boun
 - **Palette** — `kBg` (black field), `kSurface` (card fill), `kTrack` (gauge track, dividers),
   `kAccent` (warm brass, the one accent), `kWarn` (alert red, warnings only), `kTextHi` / `kTextLo` /
   `kTextMut` (primary / secondary / disabled text).
-- **Dimensions** — `kScreenW` = 410, `kScreenH` = 502 (the AMOLED panel).
+- **Dimensions** — `kScreenW` = 480, `kScreenH` = 480 (the square AMOLED panel; see `docs/display-square-panel-selection.md`).
 - **Type ramp** — `kTypeDisplay` 48, `kTypeTitle` 28, `kTypeBody` 20, `kTypeLabel` 14,
   `kTypeCaption` 12 (point sizes; mapped to the nearest enabled built-in font — 14 / 20 / 48 — at the
   LVGL boundary).

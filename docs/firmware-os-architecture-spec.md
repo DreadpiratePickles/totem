@@ -24,7 +24,7 @@ specified here; the point of this document is the foundation they all stand on.*
 | Audience | **Open-source project** | Clean board abstraction, reproducible builds, documented licensing, contributor-friendly simulator. |
 | First-class target | **Desktop simulator** (LVGL + SDL, fake HAL) | UI and services run on macOS/Linux with no hardware; contributors without a watch can work. |
 | Dev hardware | **LilyGO T-Watch Ultra** (Stage 0) | Nearly the same silicon as the target; real bring-up months before the custom board. |
-| Target hardware | **TOTEM Rev C** custom tonneau board | Target of record; built after the platform is proven on sim + T-Watch Ultra. |
+| Target hardware | **TOTEM Rev C** custom board (square case, 480×480 panel) | Target of record; built after the platform is proven on sim + T-Watch Ultra. |
 | MCU | **Bare ESP32-S3R8** — 8 MB **octal** PSRAM, 16 MB external flash (Rev C) | More RAM than the Rev B `-N4R2`; dual OTA slots; octal PSRAM costs GPIO33–37 (pin rework). |
 | Input | **Rotary crown + touch** | Crown encoder (AS5600-class) + push; the push is the Ferrum hardware-latch for dangerous actions. |
 | Battery stance | **Mode-based; flag a bigger cell for Rev C** | Firmware hits ~2 days in *Daily* mode on 400 mAh via power profiles; spec recommends Rev C weigh a larger cell. |
@@ -64,8 +64,9 @@ specified here; the point of this document is the foundation they all stand on.*
   (b) use the Bosch `_aux_BMM150` image with a BMM150, or (c) ship without a stationary
   compass in v1 and rely on GNSS-course heading. Firmware abstracts "heading" so any choice
   works.
-- **Display:** **CO5300-class** QSPI AMOLED (410×502). *Not* SH8601 (that driver maxes at
-  480×480). Touch: CST9217 (community driver).
+- **Display:** **CO5300** QSPI AMOLED (480×480 square, 2.16"; see
+  `docs/display-square-panel-selection.md`). SH8601 is not the chosen driver. Touch: CST9220 (I²C;
+  driver port needed).
 - **PMIC (Rev C):** nPM1300 as in Rev B; ZSWatch uses the same part and is a reference.
 - **Battery:** 400 mAh baseline. **Spec recommendation:** Rev C should evaluate a larger cell;
   comfortable 2-day always-on is tight at 400 mAh even with aggressive power management.
@@ -163,7 +164,7 @@ other directly — only through bus events/commands — so any one can be tested
   face, restrained motion) is one token set, swappable.
 - **Render strategy decided by measurement:** octal PSRAM makes full double-buffering viable,
   but the CO5300 holds its own frame memory, so partial internal-SRAM buffers are the fallback.
-  Target a smooth 30 fps interactive; AOD runs far slower by design. (No measured 410×502 QSPI
+  Target a smooth 30 fps interactive; AOD runs far slower by design. (No measured 480×480 QSPI
   LVGL frame rate exists yet — a bench number is a Phase-1 deliverable.)
 - **Watch faces** are data-driven (a face = a layout + bound data sources) so the web companion
   can edit them and the EMG/scripting layers can add them later.
@@ -317,7 +318,7 @@ vault/log, (5) Web companion, (6) UI/design-system. Each references this platfor
 
 1. **Battery vs AOD on 400 mAh** — real draw unknown until Phase 1 PPK2 runs; may force the
    larger Rev C cell.
-2. **410×502 QSPI LVGL frame rate** — no published number; measure on T-Watch Ultra in Phase 1.
+2. **480×480 QSPI LVGL frame rate** — no published number; measure on T-Watch Ultra in Phase 1.
 3. **CO5300 whole-panel emission current** (full vs AOD) — unmeasured; PPK2 in Phase 1.
 4. **MeshCore shim effort** — adapting Arduino `Stream`/crypto deps to ESP-IDF is real work;
    spike it in Phase 1 before committing the mesh feature spec.

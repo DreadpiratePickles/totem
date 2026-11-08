@@ -1,5 +1,11 @@
 """TOTEM Rev B: netlist-level design of the tonneau main board and the caseback sensor flex.
 
+NOTE (2026-11-08): the case + display pivoted from the custom tonneau to a SQUARE case + a
+2.16" 480x480 square AMOLED (CO5300 + CST9220) — see `docs/display-square-panel-selection.md`
+and the Rev C targets in `docs/pcb-rev-c-bom.md`. The board outline must change tonneau->square
+and the display FPC must be repinned to the chosen panel. That is a KiCad regeneration + verify
+task for the Track-A machine; it is NOT done in this file yet (no KiCad here to render/verify it).
+
 Run `python build.py` (same folder) to generate the KiCad projects, netlists, PDFs and BOMs.
 
 Pin tables for library parts come from KiCad 7's symbol libraries and are therefore verified.

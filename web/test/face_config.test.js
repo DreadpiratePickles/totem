@@ -23,16 +23,16 @@ test('barFillPx matches firmware golden fills (incl round-half-up and the safe c
 });
 
 test('gridCells returns empty for cols <= 0', () => {
-  assert.deepEqual(gridCells(410, 16, 8, 0), []);
-  assert.deepEqual(gridCells(410, 16, 8, -2), []);
+  assert.deepEqual(gridCells(480, 16, 8, 0), []);
+  assert.deepEqual(gridCells(480, 16, 8, -2), []);
 });
 
 test('layoutFace places complications on the equal-width grid', () => {
-  const placed = layoutFace(['time', 'battery', 'profile'], { screenW: 410, margin: 16, gap: 8, y: 10, h: 40 });
+  const placed = layoutFace(['time', 'battery', 'profile'], { screenW: 480, margin: 16, gap: 8, y: 10, h: 40 });
   assert.equal(placed.length, 3);
-  assert.deepEqual(placed[0], { id: 'time', x: 16, y: 10, w: 120, h: 40 });
-  assert.equal(placed[2].x, 272); // matches the 3-col golden
-  assert.ok(placed.every((p) => p.w === 120));
+  assert.deepEqual(placed[0], { id: 'time', x: 16, y: 10, w: 144, h: 40 });
+  assert.equal(placed[2].x, 320); // matches the 3-col golden
+  assert.ok(placed.every((p) => p.w === 144));
 });
 
 test('applyFaceEvent binds only the four topics, type-checked, leaving others unchanged', () => {

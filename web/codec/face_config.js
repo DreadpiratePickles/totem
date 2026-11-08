@@ -41,7 +41,7 @@ export const DEFAULT_FACE = Object.freeze({
 export const COMPLICATIONS = Object.freeze(['time', 'battery', 'profile', 'hours']);
 
 export function layoutFace(complications, opts = {}) {
-  const { screenW = 410, margin = 16, gap = 8, y = 0, h = 48 } = opts;
+  const { screenW = 480, margin = 16, gap = 8, y = 0, h = 48 } = opts;
   const cells = gridCells(screenW, margin, gap, complications.length);
   return complications.map((id, i) => ({ id, x: cells[i].x, y, w: cells[i].w, h }));
 }

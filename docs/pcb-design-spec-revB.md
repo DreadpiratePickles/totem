@@ -1,5 +1,7 @@
 # TOTEM — PCB Design Specification, Rev B (tonneau main board + caseback sensor flex)
 
+> **Superseded in part (2026-11-08):** the display and case/outline in this Rev B spec are superseded by the square pivot (2.16" 480×480 square AMOLED, square case); see `docs/display-square-panel-selection.md` and `docs/pcb-rev-c-bom.md`. The rest is kept as Rev B history.
+
 *Supersedes Rev A (`pcb-design-spec.md`, round 34 mm board). Generated KiCad projects live in
 `hardware/main-board/` and `hardware/sensor-flex/`; regenerate with `python hardware/gen/build.py`.
 The design intent is the code in `hardware/gen/design_totem.py`; this document is the narrative.*

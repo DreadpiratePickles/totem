@@ -126,7 +126,7 @@ int main(int argc, char** argv) {
     // --- Layout golden coordinates (web companion face editor parity, R8b) ---
     struct GridCase { int screenW, margin, gap, cols; };
     const std::vector<GridCase> gridCases = {
-        {410, 16, 8, 3}, {410, 16, 8, 2}, {410, 16, 8, 4}, {10, 16, 8, 3}, {410, 0, 0, 5}};
+        {480, 16, 8, 3}, {480, 16, 8, 2}, {480, 16, 8, 4}, {10, 16, 8, 3}, {480, 0, 0, 5}};
     struct BarCase { uint64_t value, max; int trackPx; };
     const std::vector<BarCase> barCases = {{0, 100, 200},  {50, 100, 200}, {100, 100, 200},
                                            {150, 100, 200}, {1, 3, 100},    {2, 3, 100},

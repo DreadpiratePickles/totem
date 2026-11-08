@@ -1,5 +1,7 @@
 # TOTEM — Road to Complete (vision → done)
 
+> Updated 2026-11-08: the case is now **square** with a 480×480 square AMOLED (see `docs/display-square-panel-selection.md`); "tonneau" below is the original vision wording.
+>
 > Written 2026-11-04. The full map of everything between today's state and a **complete TOTEM firmware
 > that matches the vision**: an open-hardware, off-grid, privacy-first neuromotor-wellness smartwatch in
 > a Richard-Mille-style tonneau case. Today everything is **simulator-first** (desktop CMake + GoogleTest,
@@ -18,7 +20,7 @@ A wrist device that:
   on-device decrypt), duress wipe, hardware root of trust, post-quantum-ready crypto.
 - **Eventually senses neuromotor/EMG intent** — the deferred differentiator and the product's namesake.
 - Is **cutting-edge** throughout, has a **web companion**, and ships as **real hardware** (Rev C PCB,
-  RM tonneau enclosure).
+  square enclosure).
 
 "Complete" = all of the above, real, on hardware, matching this vision.
 
@@ -101,8 +103,8 @@ Replace the fake HAL with real drivers behind every seam; this is where "simulat
 
 ## 5. Workstream D — Hardware & industrial design (the physical watch) **(vision gate)**
 - **Rev C PCB** from Rev B: part upgrades (BHI360, MAX86178, MIA-M10Q, TMP119, nPM1300?), the four-
-  antenna coexistence problem (LoRa + GPS + BLE/Wi-Fi + NFC) in a **non-conductive** RM tonneau case.
-- **Enclosure**: tonneau case, sapphire crystal, rotary crown + side buttons, vented strap, water seal.
+  antenna coexistence problem (LoRa + GPS + BLE/Wi-Fi + NFC) in a **non-conductive** square case.
+- **Enclosure**: square case (was tonneau; see `docs/display-square-panel-selection.md`), sapphire crystal, rotary crown + side buttons, vented strap, water seal.
 - **Power**: ~1100 mAh curved cell, USB-C + optional Qi.
 - **RF bring-up**: antenna efficiency on a wrist-loaded ~40 mm ground, GNSS desense during LoRa TX.
 - **Regulatory**: FCC/CE, LoRa regional bands/duty cycle, Remote-ID rules (we only *receive*).

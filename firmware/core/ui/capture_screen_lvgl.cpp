@@ -39,7 +39,7 @@ lv_obj_t* makeBox(lv_obj_t* parent) {
     return o;
 }
 
-constexpr int kBarW = 340;
+constexpr int kBarW = tk::kScreenW - tk::kSpaceUnit * 8;  // centred, 32px side margins; scales with the panel (was fixed 340)
 constexpr int kBarH = 14;
 constexpr int kStateTop = tk::kSpaceUnit * 6;
 constexpr int kFramesTop = kStateTop + 80;

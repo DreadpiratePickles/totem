@@ -1,5 +1,7 @@
 # TOTEM Design System — Luxe-Tactical Tokens, Formatters & Components (Feature Spec)
 
+> Note: the canonical screen size is now **480×480 square** (see `docs/design-system.md` / `docs/display-square-panel-selection.md`); the 410×502 values below are the original design-system build and are kept as history.
+
 **Status:** approved · **Layer:** feature spec; a cross-cutting UI consolidation over Phase 0's UI
 shell and the mesh / armory / wellness / security / capture screens.
 **Precedents:** the existing `core/ui/tokens.hpp` + the per-screen model/LVGL split.

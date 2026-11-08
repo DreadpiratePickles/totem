@@ -1,5 +1,7 @@
 # Fitting the full sensor spec into a Richard Mille-size tonneau
 
+> **Superseded (2026-11-08):** the custom tonneau case was dropped (tooling over budget) for a **square** case + 2.16" 480×480 square AMOLED. This tonneau area/height study is kept for reference; see `docs/display-square-panel-selection.md`.
+
 *Feasibility pass, 2026-11-01. Numbers marked `~` are datasheet-order estimates for sizing; verify each
 against the current datasheet before layout. Regenerate the tables with `python tools/watch_budget.py`.*
 
