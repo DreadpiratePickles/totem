@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "/home/user/totem/hardware/sensor-flex/totem-sensor-flex.kicad_sch")
-		(date "2026-11-08T17:38:26")
+		(date "2026-11-08T17:59:25")
 		(tool "Eeschema 10.0.8")
 		(sheet
 			(number "1")
@@ -55,7 +55,7 @@
 		(sheet
 			(number "2")
 			(name "/Sensor flex: MAX86141 PPG optical AFE, optics, temperature/")
-			(tstamps "/943997df-d022-4c32-987e-449195b9c2e0/")
+			(tstamps "/afcbff38-d5ad-4a6a-a857-be662fcea495/")
 			(title_block
 				(title "TOTEM caseback sensor flex - Sensor flex: MAX86141 PPG optical AFE, optics, temperature")
 				(company "TOTEM project")
@@ -139,9 +139,9 @@
 			)
 			(sheetpath
 				(names "/Sensor flex: MAX86141 PPG optical AFE, optics, temperature/")
-				(tstamps "/943997df-d022-4c32-987e-449195b9c2e0/")
+				(tstamps "/afcbff38-d5ad-4a6a-a857-be662fcea495/")
 			)
-			(tstamps "491a684f-36b6-4b31-8093-b1b742f4bf46")
+			(tstamps "256ad8e4-7196-4265-b184-7418cc95f0f8")
 			(units
 				(unit
 					(name "A")
@@ -193,9 +193,9 @@
 			)
 			(sheetpath
 				(names "/Sensor flex: MAX86141 PPG optical AFE, optics, temperature/")
-				(tstamps "/943997df-d022-4c32-987e-449195b9c2e0/")
+				(tstamps "/afcbff38-d5ad-4a6a-a857-be662fcea495/")
 			)
-			(tstamps "6dc9edfd-28e3-44ad-8381-9d6fdf35e458")
+			(tstamps "a5f03085-d373-4021-ac52-52c44b08015a")
 			(units
 				(unit
 					(name "A")
@@ -253,9 +253,9 @@
 			)
 			(sheetpath
 				(names "/Sensor flex: MAX86141 PPG optical AFE, optics, temperature/")
-				(tstamps "/943997df-d022-4c32-987e-449195b9c2e0/")
+				(tstamps "/afcbff38-d5ad-4a6a-a857-be662fcea495/")
 			)
-			(tstamps "9d723919-41bf-4bea-9670-bf71392b02ea")
+			(tstamps "9bb890f0-64db-423d-a379-89b28786d069")
 			(units
 				(unit
 					(name "A")
@@ -313,9 +313,9 @@
 			)
 			(sheetpath
 				(names "/Sensor flex: MAX86141 PPG optical AFE, optics, temperature/")
-				(tstamps "/943997df-d022-4c32-987e-449195b9c2e0/")
+				(tstamps "/afcbff38-d5ad-4a6a-a857-be662fcea495/")
 			)
-			(tstamps "e267c78f-5874-41f6-bf6b-81227c0cc25b")
+			(tstamps "c2d06105-d528-4030-81d8-42a1b2ded1a3")
 			(units
 				(unit
 					(name "A")
@@ -367,9 +367,9 @@
 			)
 			(sheetpath
 				(names "/Sensor flex: MAX86141 PPG optical AFE, optics, temperature/")
-				(tstamps "/943997df-d022-4c32-987e-449195b9c2e0/")
+				(tstamps "/afcbff38-d5ad-4a6a-a857-be662fcea495/")
 			)
-			(tstamps "4181de1e-a3c2-4b3c-8c05-824907455ca0")
+			(tstamps "bb84eba9-56e4-484c-a628-2935b28d8221")
 			(units
 				(unit
 					(name "A")
@@ -427,9 +427,9 @@
 			)
 			(sheetpath
 				(names "/Sensor flex: MAX86141 PPG optical AFE, optics, temperature/")
-				(tstamps "/943997df-d022-4c32-987e-449195b9c2e0/")
+				(tstamps "/afcbff38-d5ad-4a6a-a857-be662fcea495/")
 			)
-			(tstamps "359d64ab-f7be-4423-bed9-5980bf1e8e7a")
+			(tstamps "7f291b30-03c0-4151-9529-0a586b3d48eb")
 			(units
 				(unit
 					(name "A")
@@ -487,9 +487,9 @@
 			)
 			(sheetpath
 				(names "/Sensor flex: MAX86141 PPG optical AFE, optics, temperature/")
-				(tstamps "/943997df-d022-4c32-987e-449195b9c2e0/")
+				(tstamps "/afcbff38-d5ad-4a6a-a857-be662fcea495/")
 			)
-			(tstamps "3f0cc1e9-86d3-48f9-8c69-9f4e1186940d")
+			(tstamps "d992c357-5fb0-4729-bdce-74299fa2c4c8")
 			(units
 				(unit
 					(name "A")
@@ -547,9 +547,9 @@
 			)
 			(sheetpath
 				(names "/Sensor flex: MAX86141 PPG optical AFE, optics, temperature/")
-				(tstamps "/943997df-d022-4c32-987e-449195b9c2e0/")
+				(tstamps "/afcbff38-d5ad-4a6a-a857-be662fcea495/")
 			)
-			(tstamps "66cc0277-821b-422b-abad-af4e62b2764a")
+			(tstamps "483c9842-fdac-4401-be24-cc93aa9f0f1b")
 			(units
 				(unit
 					(name "A")
@@ -607,9 +607,9 @@
 			)
 			(sheetpath
 				(names "/Sensor flex: MAX86141 PPG optical AFE, optics, temperature/")
-				(tstamps "/943997df-d022-4c32-987e-449195b9c2e0/")
+				(tstamps "/afcbff38-d5ad-4a6a-a857-be662fcea495/")
 			)
-			(tstamps "1b4a9c1f-1e85-40eb-a8a5-b7a729976124")
+			(tstamps "daea4e01-d390-491e-9a5c-77354787f4ed")
 			(units
 				(unit
 					(name "A")
@@ -667,9 +667,9 @@
 			)
 			(sheetpath
 				(names "/Sensor flex: MAX86141 PPG optical AFE, optics, temperature/")
-				(tstamps "/943997df-d022-4c32-987e-449195b9c2e0/")
+				(tstamps "/afcbff38-d5ad-4a6a-a857-be662fcea495/")
 			)
-			(tstamps "dae6f025-07d1-4faf-902f-706d297c253b")
+			(tstamps "965056d1-d632-48ea-82d2-61a8d6460ce8")
 			(units
 				(unit
 					(name "A")
@@ -727,9 +727,9 @@
 			)
 			(sheetpath
 				(names "/Sensor flex: MAX86141 PPG optical AFE, optics, temperature/")
-				(tstamps "/943997df-d022-4c32-987e-449195b9c2e0/")
+				(tstamps "/afcbff38-d5ad-4a6a-a857-be662fcea495/")
 			)
-			(tstamps "f672df05-8cd1-450d-875f-7d317e146521")
+			(tstamps "5e22eba3-78e3-48d1-95d8-51627179c567")
 			(units
 				(unit
 					(name "A")
@@ -781,9 +781,9 @@
 			)
 			(sheetpath
 				(names "/Sensor flex: MAX86141 PPG optical AFE, optics, temperature/")
-				(tstamps "/943997df-d022-4c32-987e-449195b9c2e0/")
+				(tstamps "/afcbff38-d5ad-4a6a-a857-be662fcea495/")
 			)
-			(tstamps "0197470f-ba91-4399-adfb-d8b38ba50bca")
+			(tstamps "276df54b-b38c-4099-868a-c66bcd924746")
 			(units
 				(unit
 					(name "A")
@@ -951,9 +951,9 @@
 			)
 			(sheetpath
 				(names "/Sensor flex: MAX86141 PPG optical AFE, optics, temperature/")
-				(tstamps "/943997df-d022-4c32-987e-449195b9c2e0/")
+				(tstamps "/afcbff38-d5ad-4a6a-a857-be662fcea495/")
 			)
-			(tstamps "383a09d5-11bc-4169-9131-4ada840da1da")
+			(tstamps "c1f5fbe8-9ebb-42d1-afc8-92a2d8796b1f")
 			(units
 				(unit
 					(name "A")
@@ -1001,9 +1001,9 @@
 			)
 			(sheetpath
 				(names "/Sensor flex: MAX86141 PPG optical AFE, optics, temperature/")
-				(tstamps "/943997df-d022-4c32-987e-449195b9c2e0/")
+				(tstamps "/afcbff38-d5ad-4a6a-a857-be662fcea495/")
 			)
-			(tstamps "e1a61edf-de58-4fdf-95d5-32f9562ff39d")
+			(tstamps "cc921602-76b8-4137-847d-7453d86218a5")
 			(units
 				(unit
 					(name "A")
@@ -1055,9 +1055,9 @@
 			)
 			(sheetpath
 				(names "/Sensor flex: MAX86141 PPG optical AFE, optics, temperature/")
-				(tstamps "/943997df-d022-4c32-987e-449195b9c2e0/")
+				(tstamps "/afcbff38-d5ad-4a6a-a857-be662fcea495/")
 			)
-			(tstamps "6624efe9-7c01-4bf5-99f2-fcfc6607d721")
+			(tstamps "d95da896-7685-42ce-912d-a30671d822a5")
 			(units
 				(unit
 					(name "A")
@@ -1079,7 +1079,7 @@
 				(field
 					(name "MPN") "MAX86141")
 				(field
-					(name "Note") "Rev C PLACEHOLDER: PPG-only optical AFE (3 LED drivers, 2 PD, SPI + INT); pin names/numbers and supply pinning to verify against the ADI/Maxim datasheet. ECG/EDA and heat-flux removed vs Rev B.")
+					(name "Note") "Rev C PLACEHOLDER: PPG-only optical AFE (3 LED drivers, 2 PD, SPI + INT); pin names/numbers and supply pinning to verify against the ADI/Maxim datasheet. ECG/EDA and heat-flux removed vs Rev B. Real package is THIN-WLP-20 (2.0x1.85mm, 0.4mm, matrix balls) -- kept as a correctly-sized courtyard; use the vendor footprint.")
 				(field
 					(name "Footprint")
 				)
@@ -1101,7 +1101,7 @@
 			)
 			(property
 				(name "Note")
-				(value "Rev C PLACEHOLDER: PPG-only optical AFE (3 LED drivers, 2 PD, SPI + INT); pin names/numbers and supply pinning to verify against the ADI/Maxim datasheet. ECG/EDA and heat-flux removed vs Rev B.")
+				(value "Rev C PLACEHOLDER: PPG-only optical AFE (3 LED drivers, 2 PD, SPI + INT); pin names/numbers and supply pinning to verify against the ADI/Maxim datasheet. ECG/EDA and heat-flux removed vs Rev B. Real package is THIN-WLP-20 (2.0x1.85mm, 0.4mm, matrix balls) -- kept as a correctly-sized courtyard; use the vendor footprint.")
 			)
 			(property
 				(name "Sheetname")
@@ -1113,9 +1113,9 @@
 			)
 			(sheetpath
 				(names "/Sensor flex: MAX86141 PPG optical AFE, optics, temperature/")
-				(tstamps "/943997df-d022-4c32-987e-449195b9c2e0/")
+				(tstamps "/afcbff38-d5ad-4a6a-a857-be662fcea495/")
 			)
-			(tstamps "8b6e543d-5f64-43a9-98d7-84bc8fcea9ee")
+			(tstamps "361aef44-1b58-4491-a674-37654e52d0d3")
 			(units
 				(unit
 					(name "A")
@@ -1212,9 +1212,9 @@
 			)
 			(sheetpath
 				(names "/Sensor flex: MAX86141 PPG optical AFE, optics, temperature/")
-				(tstamps "/943997df-d022-4c32-987e-449195b9c2e0/")
+				(tstamps "/afcbff38-d5ad-4a6a-a857-be662fcea495/")
 			)
-			(tstamps "1e36cc1b-6235-40be-9dbe-1d24486d47ec")
+			(tstamps "94dc2fb4-74dc-4e11-ad9f-dbf96ba83f02")
 			(units
 				(unit
 					(name "A")
@@ -1278,9 +1278,9 @@
 			)
 			(sheetpath
 				(names "/Sensor flex: MAX86141 PPG optical AFE, optics, temperature/")
-				(tstamps "/943997df-d022-4c32-987e-449195b9c2e0/")
+				(tstamps "/afcbff38-d5ad-4a6a-a857-be662fcea495/")
 			)
-			(tstamps "b33a65e2-d38f-4578-aa5a-d304f579aa1f")
+			(tstamps "7047bae0-1259-4230-a535-b9762e7d81e5")
 			(units
 				(unit
 					(name "A")

@@ -33,7 +33,11 @@ ORIGIN = (100.0, 100.0)          # board frame origin in sheet coordinates (mm)
 _LAYER_SWAP = {"F.Cu": "B.Cu", "B.Cu": "F.Cu", "F.Paste": "B.Paste", "B.Paste": "F.Paste", "F.Mask": "B.Mask", "B.Mask": "F.Mask",
                "F.SilkS": "B.SilkS", "B.SilkS": "F.SilkS", "F.CrtYd": "B.CrtYd", "B.CrtYd": "F.CrtYd", "F.Fab": "B.Fab", "B.Fab": "F.Fab",
                "F.Adhes": "B.Adhes", "B.Adhes": "F.Adhes"}
-PLACEHOLDER_SIZES = {"nPM1300_PLACEHOLDER": (5.0, 5.0), "BHI260AP_PLACEHOLDER": (3.6, 4.1), "AFE4500_PLACEHOLDER": (3.0, 3.0), "SD_NAND": (8.0, 6.0)}
+# Courtyard sizes (mm) for parts kept as placeholder footprints. Correct package sizes so layout keep-outs
+# are accurate; each should become the real vendor footprint before fab (BHI260AP LGA, MAX86141 WLP-20,
+# VEML7700 side-view 4-pin). AXP2101 now uses a real QFN-40 footprint, so it is not listed here.
+PLACEHOLDER_SIZES = {"BHI260AP_PLACEHOLDER": (3.6, 4.1), "MAX86141_PLACEHOLDER": (2.05, 1.85),
+                     "ALS_PLACEHOLDER": (6.8, 2.35), "SD_NAND": (8.0, 6.0)}
 
 
 def _uid() -> str:

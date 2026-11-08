@@ -214,10 +214,12 @@ def main_design() -> Design:
     ]
     P.append(Part("U8", "totem", "AXP2101_PLACEHOLDER", "PLACEHOLDER AXP2101 (pins NOT from datasheet)", {
         "1": "VBUS", "2": "VBAT", "3": "VSYS", "4": "3V3", "5": "BUCK1_SW", "6": "1V8", "7": "BUCK2_SW",
-        "8": "SDA", "9": "SCL", "10": "PMIC_INT", "11": "SHPHLD", "12": "BAT_NTC", "13": "GND", "14": "GND"}, "", sh,
+        "8": "SDA", "9": "SCL", "10": "PMIC_INT", "11": "SHPHLD", "12": "BAT_NTC", "13": "GND", "14": "GND"},
+        "Package_DFN_QFN:QFN-40-1EP_5x5mm_P0.4mm_EP3.6x3.6mm", sh,
         custom=CustomSymbol("AXP2101_PLACEHOLDER", pmic_pins, reference="U", description="PLACEHOLDER"),
         fields={"MPN": "AXP2101 (to verify)"},
-        note="Rev C PLACEHOLDER: functional pins, numbering NOT from the datasheet; QFN-40 3.5x3.5 courtyard. "
+        note="Rev C: real QFN-40 land pattern assigned; pin->pad is still PLACEHOLDER (functional pins on pads 1-14, "
+             "re-map from the datasheet; the EP + pads 15-40 are left netless). "
              "I2C PMU: charger + DCDC1->3V3 (DC1LX inductor) + DCDC3->1V8 (DC3LX inductor) + fuel gauge + PWRON. "
              "Rails are I2C-configured (no external VSETn resistors). Replace with the datasheet symbol/footprint."))
     C("VBUS", "GND", "10u", C0603); C("VBAT", "GND", "10u", C0603); C("VSYS", "GND", "10u", C0603)
@@ -268,7 +270,8 @@ def main_design() -> Design:
                                                 ("3", "VDD", "power_in", "T"), ("4", "GND", "power_in", "B")], description="PLACEHOLDER"),
         fields={"MPN": "VEML7700 (to verify)"},
         note="Rev C ADD: ambient-light sensor (I2C 0x10), VEML7700-class placeholder; mount behind a clear bezel "
-             "window. Replace with the datasheet symbol/footprint."))
+             "window. Real package is a 4-pin side-view 6.8x2.35mm (no KiCad stock footprint) -- correctly-sized "
+             "courtyard here; use the Vishay footprint."))
     C("3V3", "GND", "100n", note="ALS")
 
     # ---- Display + sensor-flex connector sheet -------------------------------------------------
@@ -326,7 +329,8 @@ def flex_design() -> Design:
         "10": "SPI_SCK", "11": "SPI_MOSI", "12": "SPI_MISO", "13": "PPG_CS", "14": "PPG_INT", "15": "PPG_RESETB"}, "", sh,
         custom=CustomSymbol("MAX86141_PLACEHOLDER", afe_pins, description="PLACEHOLDER"), fields={"MPN": "MAX86141"},
         note="Rev C PLACEHOLDER: PPG-only optical AFE (3 LED drivers, 2 PD, SPI + INT); pin names/numbers and supply "
-             "pinning to verify against the ADI/Maxim datasheet. ECG/EDA and heat-flux removed vs Rev B."))
+             "pinning to verify against the ADI/Maxim datasheet. ECG/EDA and heat-flux removed vs Rev B. Real package "
+             "is THIN-WLP-20 (2.0x1.85mm, 0.4mm, matrix balls) -- kept as a correctly-sized courtyard; use the vendor footprint."))
     C("3V3A", "GND", "1u", note="MAX86141 VDD_ANA"); C("3V3A", "GND", "100n"); C("VLED", "GND", "1u", note="MAX86141 VLED")
     R("3V3A", "PPG_RESETB", "10k")
     for ref_v, k in [("green 525 nm", "LED_G_K"), ("red 660 nm", "LED_R_K"), ("IR 940 nm", "LED_IR_K")]:
