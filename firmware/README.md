@@ -7,7 +7,7 @@ C++20 host-build simulator and OS skeleton. No ESP-IDF / Espressif headers.
 ```sh
 cd firmware
 cmake -B build -DTOTEM_TESTS=ON && cmake --build build && ctest --test-dir build --output-on-failure
-./build/totem_sim        # opens a 410x502 SDL2 window titled "TOTEM sim" with the watch face
+./build/totem_sim        # opens a 480x480 SDL2 window titled "TOTEM sim" with the watch face
 ```
 
 `TOTEM_TESTS` (default OFF) controls whether GoogleTest is fetched and `totem_tests` is built.

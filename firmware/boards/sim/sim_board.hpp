@@ -4,6 +4,7 @@
 #include <vector>
 
 #include "core/hal/hal.hpp"
+#include "core/ui/tokens.hpp"
 
 namespace totem::boards {
 
@@ -11,8 +12,12 @@ namespace totem::boards {
 // the display is an in-RAM RGB565 framebuffer.
 class SimBoard final : public hal::IBoard {
 public:
-    static constexpr int kWidth = 410;
-    static constexpr int kHeight = 502;
+    static constexpr int kWidth = 480;
+    static constexpr int kHeight = 480;
+    // The sim panel size and the design-system panel size are two literals; keep them
+    // in lock-step so editing one and not the other fails the build instead of the sim.
+    static_assert(kWidth == ui::tokens::kScreenW && kHeight == ui::tokens::kScreenH,
+                  "SimBoard panel size must match ui::tokens::kScreenW/kScreenH");
 
     SimBoard();
 

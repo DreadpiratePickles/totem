@@ -30,9 +30,11 @@ python3 -c "import kiutils" # pip install kiutils
 idf.py --version            # need ESP-IDF v6.1
 ```
 
-Also have a **LilyGo T-Watch Ultra** (ESP32-S3R8, 8 MB/16 MB, 410×502 QSPI AMOLED) — it is the
-Phase-1 bring-up board and matches the Rev C MCU/memory, so firmware can be proven on it **before**
-the custom board is fabricated.
+For Phase-1 bring-up prefer the **Waveshare ESP32-S3-Touch-AMOLED-2.16** (ESP32-S3R8 8 MB/16 MB +
+AXP2101 + the chosen **480×480 CO5300 square panel + CST9220 touch**) — it matches *both* the Rev C
+MCU/PMU and the new display, so firmware proves out on real silicon **before** the custom board is
+fabricated. (A LilyGo T-Watch Ultra matches the MCU/memory but carries the old **410×502 rectangular**
+panel, so it no longer matches the display.) See `docs/display-square-panel-selection.md`.
 
 Key docs to orient from: `docs/firmware-hardware-feasibility.md` (traceability + verdict),
 `docs/pcb-rev-c-bom.md` (the BOM), `docs/hardware-bom-reconciliation.md`, `docs/firmware-os-architecture-spec.md`,
@@ -73,7 +75,7 @@ services. Bring up on the **T-Watch Ultra first**.
 2. **Write real drivers behind each seam, in this order** (each replaces a sim fake; keep the host
    tests green):
    1. `IClock` / `IBoard` basics, then **`IDisplay`** (CO5300 QSPI) + **`ITouch`** (CST-class) — get
-      the UI on screen and **measure the 410×502 QSPI frame rate** (the #1 unknown).
+      the UI on screen and **measure the 480×480 QSPI frame rate** (the #1 unknown).
    2. **`ICrown`/buttons**, **`IHaptics`** (DRV2605).
    3. **`IPower`** (AXP2101) — add the `IPower` interface (none exists yet); real fuel gauge replaces
       the hard-coded mAh.
@@ -102,6 +104,6 @@ construction — but nothing in the firmware's structure blocks it, and these tw
 
 ## Risks to close on the bench (from feasibility §4)
 
-410×502 QSPI LVGL frame rate (unmeasured, biggest unknown) · shared-SPI link budget (LoRa + NFC + SD
+480×480 QSPI LVGL frame rate (unmeasured, biggest unknown) · shared-SPI link budget (LoRa + NFC + SD
 + IMU on one bus vs. AFE sample timing) · four-antenna coexistence in a metal-free tonneau · real
 battery life on 500 mAh with LoRa TX + GPS · FreeRTOS task-budget headroom.

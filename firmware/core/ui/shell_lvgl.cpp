@@ -50,7 +50,7 @@ ShellLvgl::ShellLvgl(hal::IBoard& board) : board_(board) {
     lv_display_set_flush_cb(disp, flushCb);
 
     // Partial render buffer: a horizontal band of the panel (RGB565 = 2 bytes/px).
-    // Sized for the design-system panel width (tokens::kScreenW, the 410 px AMOLED), so the
+    // Sized for the design-system panel width (tokens::kScreenW, the 480 px square AMOLED), so the
     // band always holds at least one full-width row of the panel.
     static constexpr int kMaxWidth = tk::kScreenW;
     static constexpr int kBandRows = 120;

@@ -26,9 +26,9 @@ inline constexpr uint32_t kSurface = 0x141412;  // raised surface / card fill
 inline constexpr uint32_t kTrack = 0x2A2A28;    // gauge/arc track + dividers
 inline constexpr uint32_t kTextMut = 0x55554F;  // muted / disabled text
 
-// --- Screen geometry (the 410x502 AMOLED panel) ---------------------------------------
-inline constexpr int kScreenW = 410;
-inline constexpr int kScreenH = 502;
+// --- Screen geometry (the 480x480 square AMOLED panel) --------------------------------
+inline constexpr int kScreenW = 480;
+inline constexpr int kScreenH = 480;
 
 // --- Type ramp (point sizes; map to the nearest built-in font at the LVGL boundary) --
 inline constexpr int kTypeDisplay = 48;  // the time -- hero element

@@ -24,7 +24,7 @@ filling the TBD RF values, and running ERC/DRC (see §Path).
 | **Storage** | **Soldered SD-NAND** (4–8 GB, SPI) | same | sealed; captures/logs sync off via the companion (Web Serial/BLE) |
 | **LoRa** | **SX1262** + TCXO + BGS12 RF switch | same | fill TBD PA/LNA/antenna match from Semtech ref |
 | **NFC** | **ST25R3916** | finalize from the ST25R3911B stand-in | tap-to-trust reader / card-emulation |
-| **Display + touch** | 410×502 QSPI AMOLED + CST-class touch | same | FPC pinout to the chosen panel |
+| **Display + touch** | **2.16" 480×480 square QSPI AMOLED (CO5300) + CST9220 I²C touch** | **was 410×502 rectangular** | case pivoted tonneau→**square** (tooling over budget); square avoids the round-panel corner waste. FPC pinout `[unknown]` for the bare 2.16" panel — confirm from the vendor drawing. See `docs/display-square-panel-selection.md` |
 | **Crown / buttons / haptics / mic** | virtual crown (3 buttons), DRV2605L LRA, PDM mic | same, **but the mic repins off IO33/34** (octal PSRAM) | — |
 | **Optional (owner-flagged)** | barometer (BMP5-class), magnetometer (3-axis) | not in Rev B | add if board area allows |
 
@@ -51,7 +51,9 @@ the flex unless heat-flux core-temp is specifically wanted. *(Open: keep or drop
 1. **Update `hardware/gen/design_totem.py`:** module → S3R8/WROOM-N16R8; repin mic + AFE off IO33–37;
    AFE4500 → MAX86141 (+ LED/PD optical front-end); add ALS; nPM1300 → AXP2101; PCF85063A → PCF8563;
    uprate battery; finalize MIA-M10Q + ST25R3916; drop ADS1220 heat-flux (pending the open item);
-   optional baro/mag.
+   optional baro/mag; **change the board outline from the tonneau to a square** sized to the 2.16"
+   480×480 panel (outline `[MEASURE]` — pending the vendor 2D drawing + caliper). *(Needs KiCad; not
+   doable in a KiCad-less environment — flagged for the Track-A machine.)*
 2. **Replace the placeholder symbols/footprints** (BHI260AP, AXP2101, MAX86141) with datasheet parts.
 3. **Fill the TBD RF** (LoRa/GNSS/NFC match networks, PMU rail-set resistors) from vendor reference designs.
 4. **Regenerate KiCad** (`python hardware/gen/build.py`); open in KiCad 8+ and **run ERC + DRC**.

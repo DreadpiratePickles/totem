@@ -37,8 +37,8 @@ Legend: ✅ board provides it · ⚠️ provided but unproven/placeholder · ❌
 
 | Firmware need (seam) | Board provision (Rev B) | Status |
 |---|---|---|
-| Display `IDisplay` — 410×502 QSPI AMOLED | QSPI pins + 24-pin FPC; controller is on the panel (CO5300/SH8601-class) | ⚠️🔌 FPC pinout generic, no driver, frame rate unmeasured |
-| Touch `ITouch` (I²C) | CST9217-class on panel; INT=IO40, RST=IO41 | ⚠️🔌 no driver |
+| Display `IDisplay` — 480×480 square QSPI AMOLED | QSPI pins + FPC; CO5300 controller on the panel (was 410×502; square per `docs/display-square-panel-selection.md`) | ⚠️🔌 FPC pinout generic, no driver, frame rate unmeasured |
+| Touch `ITouch` (I²C) | CST9220 on the 480×480 panel; INT=IO40, RST=IO41 | ⚠️🔌 no driver (likely a port from the Waveshare example) |
 | Haptics `IHaptics` | DRV2605L (I²C) | ✅🔌 no driver |
 | Motion `IMotionHub` — 6-axis + hub | **BHI260AP** (SPI, CS=IO38) | ⚠️🔌 **placeholder IC**; no driver; FallGait not yet migrated to hub events |
 | Wellness `ISensorSource` — PPG/ECG/EDA, temp, ALS, baro, heat-flux | **AFE4500** (PPG+EDA/ECG, flex), 2× **TMP117** (0x48/0x49), **ADS1220** (heat-flux). **No ALS. No barometer.** | ⚠️❌🔌 AFE is a **placeholder**; **ALS and baro absent** though the seam lists them; no drivers |
@@ -58,7 +58,7 @@ Legend: ✅ board provides it · ⚠️ provided but unproven/placeholder · ❌
 
 No ESP-IDF/Espressif/radio/sensor driver exists anywhere in-tree; the firmware is explicitly a
 host-build skeleton (`firmware/README.md`). Each seam needs a real implementation on ESP-IDF v6.1:
-display (CO5300 QSPI), touch (CST9217), haptics (DRV2605), `IMotionHub` (BHI260AP SPI), `ISensorSource`
+display (CO5300 QSPI), touch (CST9220), haptics (DRV2605), `IMotionHub` (BHI260AP SPI), `ISensorSource`
 (AFE4500 + TMP117 + ADS1220 over SPI/I²C), `IScanSource`/`ICaptureSource` (NimBLE + Wi-Fi promiscuous),
 the LoRa MeshCore adapter (SX1262), plus **new** `IGnss`, `INfc`, `IPower` interfaces + drivers. The
 payoff of simulator-first is that these drop in behind the existing seams without touching services —
@@ -71,8 +71,9 @@ The owner confirmed **ESP32-S3R8: 8 MB octal PSRAM, 16 MB flash** (2026-11-05), 
 firmware's architecture target. The demand now fits:
 - **Capture: 2 × 2 MiB = 4 MiB** (`CaptureService` owns a Wi-Fi and a BLE ring, `kDefaultMaxBytes =
   2 MiB` each) — comfortably within 8 MB.
-- LVGL heap 256 KiB + a ~412 KiB full framebuffer (410×502×2) + detection/contact/conversation state
-  (all 256-capped) — all fit in PSRAM.
+- LVGL heap 256 KiB + a **450 KiB full framebuffer (480×480×2 = 460,800 B)** + detection/contact/
+  conversation state (all 256-capped) — all fit in PSRAM. (The old "~412 KiB" was a unit slip: 410×502×2
+  is 402 KiB; the square panel is ~12% more pixels.)
 - 16 MB flash is comfortable for app + LVGL assets + dual-OTA + NVS + sealed-log/config partitions.
 
 **Pin consequence of going octal:** the ESP32-S3's octal PSRAM/flash use **GPIO33–37** for the extra
@@ -87,7 +88,7 @@ there regardless of PSRAM size; only measurable once an ESP-IDF build exists.
 
 ## 4. Timing / real-time risks (only provable on silicon)
 
-- **410×502 QSPI LVGL frame rate is unmeasured** — the single biggest unknown; the SDL sim hides all
+- **480×480 QSPI LVGL frame rate is unmeasured** — the single biggest unknown; the SDL sim hides all
   real flush cost. Measure on the T-Watch Ultra first.
 - **Shared SPI bus** carries LoRa + NFC + SD-NAND + IMU; the flex AFE/ADS add more. Check the AFE
   sample-timing budget against LoRa TX bursts (Rev B spec §10 flags this).

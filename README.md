@@ -3,7 +3,7 @@
 A wrist-worn device that fuses four things nothing else combines: **off-grid
 encrypted mesh messaging, a full wellness sensor suite, a neuromotor interface you
 control with your muscles, and a hacker-grade RF/compute core** — housed in a
-Richard-Mille-size tonneau case chosen for the room it gives the electronics.
+~2.16″-class square case (the custom Richard-Mille-size tonneau was dropped as over budget).
 
 > The design documents in `docs/` use the earlier working name **WRAITH**. TOTEM is
 > the current project name; the engineering is the same.
@@ -37,7 +37,9 @@ Design phase. Core architecture and component selection are locked. The neuromot
 software pipeline runs on a dev machine. No hardware has been built.
 
 - Component selection and the electrical design are specified (`docs/`).
-- The case is decided: a Richard-Mille-65-01-size tonneau.
+- The case shape changed (2026-11-08): the custom Richard-Mille tonneau was dropped as over
+  budget for a **square case + square display**. Panel chosen: 2.16″ 480×480 square AMOLED —
+  see [`docs/display-square-panel-selection.md`](docs/display-square-panel-selection.md).
 - Meta's neuromotor repo is set up and running on the dev Mac (Route 0); the gesture
   eval notebook is the next thing to run.
 - **Deferred:** generating the actual KiCad schematic/PCB files (needs a KiCad
@@ -55,10 +57,10 @@ software pipeline runs on a dev machine. No hardware has been built.
 | Antennas | No external antennas: 2.4GHz in-module, LoRa on an integrated chip antenna |
 | Sensors | BMI270 (accel+gyro), MAX86141 (HR/SpO2), MAX30208 (temp), BMP390 (altimeter), VEML7700 (light), optional ECG — custom-board intent; the T-Watch Ultra dev board differs, and Rev-C upgrades are tracked in `docs/hardware-bom-reconciliation.md` |
 | Storage | microSD + RTC |
-| Display | ~2.0" 410×502 QSPI AMOLED, rectangular panel masked into a tonneau aperture |
-| Case | Richard-Mille-65-01 size tonneau, ~44.5 × 50 × 16 mm, always-on display |
+| Display | **2.16" 480×480 square QSPI AMOLED** (CO5300 driver, CST9220 I²C touch); supersedes the ~2.0" 410×502 rectangular panel. See `docs/display-square-panel-selection.md` |
+| Case | **Square** (custom tonneau dropped — tooling over budget); ~47–50 mm realistic width for the 2.16" panel, always-on display. Outline `[MEASURE]` — pending the panel 2D drawing + caliper |
 | Power | BQ25120A PMIC, ~1000 mAh cell → ~5 days mixed use |
-| PCB | 4-layer, tonneau outline, integrated antennas |
+| PCB | 4-layer, **square outline** (was tonneau), integrated antennas |
 | Neuromotor | Phase 2: 16-ch bipolar dry-electrode strap + 2× ADS1299 AFE; reuse Meta's generic models; distilled gestures on-device, handwriting/wrist on phone |
 
 ---

@@ -43,8 +43,8 @@ TEST(Tokens, CategoryResolver) {
 }
 
 TEST(Tokens, ScreenGeometry) {
-    EXPECT_EQ(t::kScreenW, 410);
-    EXPECT_EQ(t::kScreenH, 502);
+    EXPECT_EQ(t::kScreenW, 480);
+    EXPECT_EQ(t::kScreenH, 480);
 }
 
 TEST(Tokens, LegacyAliasesPreserved) {
