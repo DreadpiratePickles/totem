@@ -249,7 +249,10 @@ def export_board_svg(board_path: Path, layers: str) -> Path:
 # Floorplans. Board frame: x runs 12 o'clock (-) -> 6 o'clock (+), y runs 9 o'clock (-) -> 3 o'clock (+).
 # ------------------------------------------------------------------------------------------------
 MAIN_SPEC = BoardSpec(
-    name="totem-main", size=(44.0, 32.0), radius=6.0, copper_layers=6, thickness_mm=0.8,
+    # Rev C: SQUARE outline (was 44x32 tonneau) for the 2.16" 480x480 square panel + square case.
+    # 44x44 is a PLACEHOLDER [MEASURE] -- width kept so the tuned placements/antenna keepouts stay inside;
+    # set the real square size from the panel 2D drawing + case calipers before fab.
+    name="totem-main", size=(44.0, 44.0), radius=5.0, copper_layers=6, thickness_mm=0.8,
     places={
         # top side: compute, GNSS, mic, display connector, pushers
         "U1": Place(6.0, 7.0, 90, "F"),          # ESP32-S3 module; rotate so the antenna end faces the 3 o'clock edge
