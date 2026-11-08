@@ -260,6 +260,7 @@ MAIN_SPEC = BoardSpec(
         "AE2": Place(-18.6, -8.0, 0, "F"),       # GNSS chip antenna, 12 o'clock edge
         "U3": Place(0.0, -13.6, 0, "F"),         # PDM mic at the 9 o'clock edge (acoustic port)
         "J1": Place(-7.0, -12.5, 0, "F"),        # display FPC
+        "U13": Place(12.0, -6.0, 0, "F"),        # ambient-light sensor (front, under a clear bezel window)
         "SW1": Place(-12.0, 13.8, 90, "F"), "SW3": Place(0.0, 13.8, 90, "F"), "SW2": Place(12.0, 13.8, 90, "F"),
         # bottom side: radios, power, storage, haptics, flex connector
         "U4": Place(15.0, 4.0, 0, "B"), "Y1": Place(15.0, -2.5, 0, "B"), "U5": Place(18.5, 8.0, 0, "B"),
@@ -280,13 +281,12 @@ MAIN_SPEC = BoardSpec(
 FLEX_SPEC = BoardSpec(
     name="totem-sensor-flex", size=(30.0, 24.0), radius=8.0, copper_layers=2, thickness_mm=0.2,
     places={
-        # F = skin side: optics, electrodes, skin temperature, heat flux
-        "D1": Place(3.0, -2.5, 0, "F"), "D2": Place(7.0, -2.5, 0, "F"), "D3": Place(3.0, 2.5, 0, "F"), "D4": Place(7.0, 2.5, 0, "F"),
+        # F = skin side: PPG optics (3 LEDs + 2 photodiodes), skin temperature (Rev C: no electrodes/heat-flux)
+        "D1": Place(3.0, -2.5, 0, "F"), "D2": Place(7.0, -2.5, 0, "F"), "D3": Place(5.0, 2.5, 0, "F"),
         "PD1": Place(5.0, -5.5, 0, "F"), "PD2": Place(5.0, 5.5, 0, "F"),
-        "E1": Place(-12.5, 0.0, 0, "F"), "E2": Place(12.5, 0.0, 0, "F"),
-        "U2": Place(-3.0, 6.5, 0, "F"), "HF1": Place(-3.0, -6.5, 90, "F"),
-        # B = inside: connector, AFE, ADC, ambient temperature
-        "J1": Place(-6.0, -7.3, 90, "B"), "U1": Place(-6.0, 0.0, 0, "B"), "U4": Place(-6.0, 6.5, 0, "B"), "U3": Place(-11.0, 7.0, 0, "B"),
+        "U2": Place(-5.0, 0.0, 0, "F"),
+        # B = inside: connector, MAX86141 AFE, ambient temperature
+        "J1": Place(-6.0, -7.3, 90, "B"), "U1": Place(-6.0, 0.0, 0, "B"), "U3": Place(-6.0, 6.5, 0, "B"),
     },
     grids={"flex": Grid(6.0, -9.5, "B", 5)},
     keepouts=[("PPG window (no copper)", 2.0, -4.0, 8.0, 4.0)],

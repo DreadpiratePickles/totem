@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "/home/user/totem/hardware/main-board/totem-main.kicad_sch")
-		(date "2026-11-08T17:09:28")
+		(date "2026-11-08T17:38:23")
 		(tool "Eeschema 10.0.8")
 		(sheet
 			(number "1")
@@ -55,7 +55,7 @@
 		(sheet
 			(number "2")
 			(name "/Power: PMIC, battery, rails/")
-			(tstamps "/a49f3459-c0e1-4a97-a0d2-5e94bf31c851/")
+			(tstamps "/310d6368-8b04-4b95-91f3-e894c385fb72/")
 			(title_block
 				(title "TOTEM main board - Power: PMIC, battery, rails")
 				(company "TOTEM project")
@@ -103,7 +103,7 @@
 		(sheet
 			(number "3")
 			(name "/MCU: ESP32-S3, dock, buttons, mic/")
-			(tstamps "/6be604a8-eed7-49b4-9d9f-1f297110de70/")
+			(tstamps "/f76e27e2-0596-480c-84e8-6e1f6c5a584a/")
 			(title_block
 				(title "TOTEM main board - MCU: ESP32-S3, dock, buttons, mic")
 				(company "TOTEM project")
@@ -151,7 +151,7 @@
 		(sheet
 			(number "4")
 			(name "/LoRa: SX1262, TCXO, switch, antenna/")
-			(tstamps "/b75b0aa4-71e3-44d0-9a3a-d961afb9ce63/")
+			(tstamps "/81c8c151-afef-4e35-9f3f-0ff9f0c75e6e/")
 			(title_block
 				(title "TOTEM main board - LoRa: SX1262, TCXO, switch, antenna")
 				(company "TOTEM project")
@@ -199,7 +199,7 @@
 		(sheet
 			(number "5")
 			(name "/GNSS: MAX-M10S + antenna/")
-			(tstamps "/1deaca07-df0a-46cb-bc97-3c2c25b260bc/")
+			(tstamps "/ee99cbd2-0a05-4448-a88d-125b33a9263a/")
 			(title_block
 				(title "TOTEM main board - GNSS: MAX-M10S + antenna")
 				(company "TOTEM project")
@@ -247,7 +247,7 @@
 		(sheet
 			(number "6")
 			(name "/NFC: ST25R39xx + coil/")
-			(tstamps "/af3aac6c-6de3-4d65-8ce8-dc690f0cb8f4/")
+			(tstamps "/a09be86e-5fcf-498b-bf68-2a0d42d4fb82/")
 			(title_block
 				(title "TOTEM main board - NFC: ST25R39xx + coil")
 				(company "TOTEM project")
@@ -295,7 +295,7 @@
 		(sheet
 			(number "7")
 			(name "/RTC, haptics, SD-NAND, IMU hub/")
-			(tstamps "/c71b555f-371a-4ef0-b8b8-068606a6bea4/")
+			(tstamps "/bf3b7576-5044-4dc9-9081-383559071226/")
 			(title_block
 				(title "TOTEM main board - RTC, haptics, SD-NAND, IMU hub")
 				(company "TOTEM project")
@@ -343,7 +343,7 @@
 		(sheet
 			(number "8")
 			(name "/Display FPC and sensor-flex connector/")
-			(tstamps "/8fff5add-b90c-4e9a-85c4-6af41da10724/")
+			(tstamps "/64999041-37a9-4181-a31e-749bcb8b1a31/")
 			(title_block
 				(title "TOTEM main board - Display FPC and sensor-flex connector")
 				(company "TOTEM project")
@@ -423,9 +423,9 @@
 			)
 			(sheetpath
 				(names "/Power: PMIC, battery, rails/")
-				(tstamps "/a49f3459-c0e1-4a97-a0d2-5e94bf31c851/")
+				(tstamps "/310d6368-8b04-4b95-91f3-e894c385fb72/")
 			)
-			(tstamps "51a743eb-6481-4eef-a081-9c9c88598b1e")
+			(tstamps "872da293-6722-4cd9-83b9-4afed9a4556e")
 			(units
 				(unit
 					(name "A")
@@ -477,9 +477,9 @@
 			)
 			(sheetpath
 				(names "/Power: PMIC, battery, rails/")
-				(tstamps "/a49f3459-c0e1-4a97-a0d2-5e94bf31c851/")
+				(tstamps "/310d6368-8b04-4b95-91f3-e894c385fb72/")
 			)
-			(tstamps "3ae8b2fe-7784-449c-a378-7bbe413eae27")
+			(tstamps "8a69e325-848e-4b9d-8c31-f957a7570db9")
 			(units
 				(unit
 					(name "A")
@@ -531,9 +531,9 @@
 			)
 			(sheetpath
 				(names "/Power: PMIC, battery, rails/")
-				(tstamps "/a49f3459-c0e1-4a97-a0d2-5e94bf31c851/")
+				(tstamps "/310d6368-8b04-4b95-91f3-e894c385fb72/")
 			)
-			(tstamps "a791236d-5da7-4819-8cff-34559040295c")
+			(tstamps "2942ee80-9fa9-4eb1-a7ff-5f66ee697fd1")
 			(units
 				(unit
 					(name "A")
@@ -585,9 +585,9 @@
 			)
 			(sheetpath
 				(names "/Power: PMIC, battery, rails/")
-				(tstamps "/a49f3459-c0e1-4a97-a0d2-5e94bf31c851/")
+				(tstamps "/310d6368-8b04-4b95-91f3-e894c385fb72/")
 			)
-			(tstamps "f382f56e-f2ea-4c83-9322-bc34232a87fc")
+			(tstamps "be56d9c8-4c71-451c-a053-ada9182b144d")
 			(units
 				(unit
 					(name "A")
@@ -639,9 +639,9 @@
 			)
 			(sheetpath
 				(names "/Power: PMIC, battery, rails/")
-				(tstamps "/a49f3459-c0e1-4a97-a0d2-5e94bf31c851/")
+				(tstamps "/310d6368-8b04-4b95-91f3-e894c385fb72/")
 			)
-			(tstamps "2224e3e6-83ef-47d6-bd7e-73bffa341929")
+			(tstamps "25dee0db-dfef-4009-8d45-7a4dca75b8d3")
 			(units
 				(unit
 					(name "A")
@@ -693,9 +693,9 @@
 			)
 			(sheetpath
 				(names "/Power: PMIC, battery, rails/")
-				(tstamps "/a49f3459-c0e1-4a97-a0d2-5e94bf31c851/")
+				(tstamps "/310d6368-8b04-4b95-91f3-e894c385fb72/")
 			)
-			(tstamps "c7e7fae3-70dc-4a52-8783-8402ddaeb45b")
+			(tstamps "673685ff-2356-44c9-bb2e-516ba45ec1c9")
 			(units
 				(unit
 					(name "A")
@@ -747,9 +747,9 @@
 			)
 			(sheetpath
 				(names "/Power: PMIC, battery, rails/")
-				(tstamps "/a49f3459-c0e1-4a97-a0d2-5e94bf31c851/")
+				(tstamps "/310d6368-8b04-4b95-91f3-e894c385fb72/")
 			)
-			(tstamps "601ba0db-e07d-4909-8eab-030af90824d2")
+			(tstamps "5c50b2d1-9a0a-4878-96ae-8cb0d2114b01")
 			(units
 				(unit
 					(name "A")
@@ -801,9 +801,9 @@
 			)
 			(sheetpath
 				(names "/Power: PMIC, battery, rails/")
-				(tstamps "/a49f3459-c0e1-4a97-a0d2-5e94bf31c851/")
+				(tstamps "/310d6368-8b04-4b95-91f3-e894c385fb72/")
 			)
-			(tstamps "92df38f8-df35-42a8-9cb3-8d1144e67cd7")
+			(tstamps "9ada1cb9-e2b2-4345-b8bb-75f8b7f3d66d")
 			(units
 				(unit
 					(name "A")
@@ -855,9 +855,9 @@
 			)
 			(sheetpath
 				(names "/Power: PMIC, battery, rails/")
-				(tstamps "/a49f3459-c0e1-4a97-a0d2-5e94bf31c851/")
+				(tstamps "/310d6368-8b04-4b95-91f3-e894c385fb72/")
 			)
-			(tstamps "3a107030-0170-4f48-9d9b-63f668cd0d76")
+			(tstamps "c918f70c-b972-4dd6-aa80-a7b2c12f37a5")
 			(units
 				(unit
 					(name "A")
@@ -915,9 +915,9 @@
 			)
 			(sheetpath
 				(names "/Power: PMIC, battery, rails/")
-				(tstamps "/a49f3459-c0e1-4a97-a0d2-5e94bf31c851/")
+				(tstamps "/310d6368-8b04-4b95-91f3-e894c385fb72/")
 			)
-			(tstamps "6b08d6ad-b8f5-4db9-80b1-a7c61a2696c3")
+			(tstamps "a8db1317-645b-4ec4-a8ec-48e2459136b7")
 			(units
 				(unit
 					(name "A")
@@ -975,9 +975,9 @@
 			)
 			(sheetpath
 				(names "/Power: PMIC, battery, rails/")
-				(tstamps "/a49f3459-c0e1-4a97-a0d2-5e94bf31c851/")
+				(tstamps "/310d6368-8b04-4b95-91f3-e894c385fb72/")
 			)
-			(tstamps "de74cd8a-ba8a-44f2-8772-f4b2552b27cb")
+			(tstamps "dcd2760e-eaed-4085-8835-8438bfd1421e")
 			(units
 				(unit
 					(name "A")
@@ -1035,9 +1035,9 @@
 			)
 			(sheetpath
 				(names "/Power: PMIC, battery, rails/")
-				(tstamps "/a49f3459-c0e1-4a97-a0d2-5e94bf31c851/")
+				(tstamps "/310d6368-8b04-4b95-91f3-e894c385fb72/")
 			)
-			(tstamps "8c60d760-14b4-430a-b7e9-d3240c38cae4")
+			(tstamps "8267bf67-e1ee-4a53-bc9e-01b4b17be5dd")
 			(units
 				(unit
 					(name "A")
@@ -1095,9 +1095,9 @@
 			)
 			(sheetpath
 				(names "/Power: PMIC, battery, rails/")
-				(tstamps "/a49f3459-c0e1-4a97-a0d2-5e94bf31c851/")
+				(tstamps "/310d6368-8b04-4b95-91f3-e894c385fb72/")
 			)
-			(tstamps "52b99ef8-0e92-4a4f-b68a-297a96254501")
+			(tstamps "3cb508f7-c62d-4e9d-89e7-4c135c5fe6c5")
 			(units
 				(unit
 					(name "A")
@@ -1155,9 +1155,9 @@
 			)
 			(sheetpath
 				(names "/Power: PMIC, battery, rails/")
-				(tstamps "/a49f3459-c0e1-4a97-a0d2-5e94bf31c851/")
+				(tstamps "/310d6368-8b04-4b95-91f3-e894c385fb72/")
 			)
-			(tstamps "3b9039e7-c920-4793-8f39-a699910219f9")
+			(tstamps "5cebd6e2-7909-4e0a-845b-4d1e34192b77")
 			(units
 				(unit
 					(name "A")
@@ -1205,9 +1205,9 @@
 			)
 			(sheetpath
 				(names "/Power: PMIC, battery, rails/")
-				(tstamps "/a49f3459-c0e1-4a97-a0d2-5e94bf31c851/")
+				(tstamps "/310d6368-8b04-4b95-91f3-e894c385fb72/")
 			)
-			(tstamps "e7b53b97-0fdb-4a7d-a365-3a16404337bf")
+			(tstamps "715aaf76-2d97-4e41-98a8-24e3e3a993e8")
 			(units
 				(unit
 					(name "A")
@@ -1263,9 +1263,9 @@
 			)
 			(sheetpath
 				(names "/Power: PMIC, battery, rails/")
-				(tstamps "/a49f3459-c0e1-4a97-a0d2-5e94bf31c851/")
+				(tstamps "/310d6368-8b04-4b95-91f3-e894c385fb72/")
 			)
-			(tstamps "81213e24-9c45-426b-823e-1106268e8492")
+			(tstamps "645125db-1f4d-4ebb-abfa-28ac626a0118")
 			(units
 				(unit
 					(name "A")
@@ -1359,9 +1359,9 @@
 			)
 			(sheetpath
 				(names "/MCU: ESP32-S3, dock, buttons, mic/")
-				(tstamps "/6be604a8-eed7-49b4-9d9f-1f297110de70/")
+				(tstamps "/f76e27e2-0596-480c-84e8-6e1f6c5a584a/")
 			)
-			(tstamps "19ff26d7-6a86-4c66-9cc8-8ec41e0c9b57")
+			(tstamps "2a91c271-6269-4e2d-9842-a5fb1920e900")
 			(units
 				(unit
 					(name "A")
@@ -1413,9 +1413,9 @@
 			)
 			(sheetpath
 				(names "/MCU: ESP32-S3, dock, buttons, mic/")
-				(tstamps "/6be604a8-eed7-49b4-9d9f-1f297110de70/")
+				(tstamps "/f76e27e2-0596-480c-84e8-6e1f6c5a584a/")
 			)
-			(tstamps "d68993cc-e6c8-4b16-b3de-1daefa7d7842")
+			(tstamps "440305e4-0ef8-42e2-ae12-a88b4f65aaef")
 			(units
 				(unit
 					(name "A")
@@ -1467,9 +1467,9 @@
 			)
 			(sheetpath
 				(names "/MCU: ESP32-S3, dock, buttons, mic/")
-				(tstamps "/6be604a8-eed7-49b4-9d9f-1f297110de70/")
+				(tstamps "/f76e27e2-0596-480c-84e8-6e1f6c5a584a/")
 			)
-			(tstamps "850601a6-f439-46b9-8872-4154c27841b6")
+			(tstamps "7bef4af6-5f1d-409d-b5f8-206e91b33618")
 			(units
 				(unit
 					(name "A")
@@ -1527,9 +1527,9 @@
 			)
 			(sheetpath
 				(names "/MCU: ESP32-S3, dock, buttons, mic/")
-				(tstamps "/6be604a8-eed7-49b4-9d9f-1f297110de70/")
+				(tstamps "/f76e27e2-0596-480c-84e8-6e1f6c5a584a/")
 			)
-			(tstamps "41d98452-74e9-40a3-9040-aae9f4463fd2")
+			(tstamps "ddecb378-0898-45a8-97c4-99bc80c5c65d")
 			(units
 				(unit
 					(name "A")
@@ -1581,9 +1581,9 @@
 			)
 			(sheetpath
 				(names "/MCU: ESP32-S3, dock, buttons, mic/")
-				(tstamps "/6be604a8-eed7-49b4-9d9f-1f297110de70/")
+				(tstamps "/f76e27e2-0596-480c-84e8-6e1f6c5a584a/")
 			)
-			(tstamps "56799f1e-9a0e-46f6-8eda-06ae23053283")
+			(tstamps "68be7f58-ad3f-4c1e-adc3-e5269c5a67ba")
 			(units
 				(unit
 					(name "A")
@@ -1635,9 +1635,9 @@
 			)
 			(sheetpath
 				(names "/MCU: ESP32-S3, dock, buttons, mic/")
-				(tstamps "/6be604a8-eed7-49b4-9d9f-1f297110de70/")
+				(tstamps "/f76e27e2-0596-480c-84e8-6e1f6c5a584a/")
 			)
-			(tstamps "5cbeb70c-1828-4042-955b-96da31f58d6a")
+			(tstamps "60b655fc-893e-45cd-a4e3-745524a1930a")
 			(units
 				(unit
 					(name "A")
@@ -1689,9 +1689,9 @@
 			)
 			(sheetpath
 				(names "/MCU: ESP32-S3, dock, buttons, mic/")
-				(tstamps "/6be604a8-eed7-49b4-9d9f-1f297110de70/")
+				(tstamps "/f76e27e2-0596-480c-84e8-6e1f6c5a584a/")
 			)
-			(tstamps "4dab1275-6102-445f-82d1-4bf59ee078a3")
+			(tstamps "e2440595-beeb-426c-a67d-3a2e45e535f3")
 			(units
 				(unit
 					(name "A")
@@ -1743,9 +1743,9 @@
 			)
 			(sheetpath
 				(names "/MCU: ESP32-S3, dock, buttons, mic/")
-				(tstamps "/6be604a8-eed7-49b4-9d9f-1f297110de70/")
+				(tstamps "/f76e27e2-0596-480c-84e8-6e1f6c5a584a/")
 			)
-			(tstamps "d7a8a8b2-1405-430b-9280-ed33978fb274")
+			(tstamps "81f5e4dd-a922-4e39-ac2b-007b66ba6a5c")
 			(units
 				(unit
 					(name "A")
@@ -1797,9 +1797,9 @@
 			)
 			(sheetpath
 				(names "/MCU: ESP32-S3, dock, buttons, mic/")
-				(tstamps "/6be604a8-eed7-49b4-9d9f-1f297110de70/")
+				(tstamps "/f76e27e2-0596-480c-84e8-6e1f6c5a584a/")
 			)
-			(tstamps "f2b85019-07bd-4ecf-bab7-22404e0f55ab")
+			(tstamps "392f11fd-49d9-4560-ba5e-7fe08351d0ca")
 			(units
 				(unit
 					(name "A")
@@ -1851,9 +1851,9 @@
 			)
 			(sheetpath
 				(names "/MCU: ESP32-S3, dock, buttons, mic/")
-				(tstamps "/6be604a8-eed7-49b4-9d9f-1f297110de70/")
+				(tstamps "/f76e27e2-0596-480c-84e8-6e1f6c5a584a/")
 			)
-			(tstamps "b3983fd2-3152-4c7c-97a1-04aa2e8e93a7")
+			(tstamps "1b682393-cf73-41c4-89bb-c53d1f8301a1")
 			(units
 				(unit
 					(name "A")
@@ -1901,9 +1901,9 @@
 			)
 			(sheetpath
 				(names "/MCU: ESP32-S3, dock, buttons, mic/")
-				(tstamps "/6be604a8-eed7-49b4-9d9f-1f297110de70/")
+				(tstamps "/f76e27e2-0596-480c-84e8-6e1f6c5a584a/")
 			)
-			(tstamps "2b1785b1-27d5-4c60-b13e-26cc0a8ff6f0")
+			(tstamps "bc239a60-bc7d-45eb-afe9-320725609673")
 			(units
 				(unit
 					(name "A")
@@ -1951,9 +1951,9 @@
 			)
 			(sheetpath
 				(names "/MCU: ESP32-S3, dock, buttons, mic/")
-				(tstamps "/6be604a8-eed7-49b4-9d9f-1f297110de70/")
+				(tstamps "/f76e27e2-0596-480c-84e8-6e1f6c5a584a/")
 			)
-			(tstamps "20c1e69f-7c76-46d3-88a4-6ba447d963a7")
+			(tstamps "ed13ddd4-5853-467a-91ab-72effb719ec7")
 			(units
 				(unit
 					(name "A")
@@ -2005,9 +2005,9 @@
 			)
 			(sheetpath
 				(names "/MCU: ESP32-S3, dock, buttons, mic/")
-				(tstamps "/6be604a8-eed7-49b4-9d9f-1f297110de70/")
+				(tstamps "/f76e27e2-0596-480c-84e8-6e1f6c5a584a/")
 			)
-			(tstamps "d08721b3-72b6-433a-84d8-77fbfefc6603")
+			(tstamps "22890d02-1580-4512-a435-102a2df46a27")
 			(units
 				(unit
 					(name "A")
@@ -2056,9 +2056,9 @@
 			)
 			(sheetpath
 				(names "/MCU: ESP32-S3, dock, buttons, mic/")
-				(tstamps "/6be604a8-eed7-49b4-9d9f-1f297110de70/")
+				(tstamps "/f76e27e2-0596-480c-84e8-6e1f6c5a584a/")
 			)
-			(tstamps "a6a183e8-3b1e-4dc9-95e4-51fdfe297462")
+			(tstamps "2e8067bd-ed11-4d4f-bb9d-3a5a5a5e7e65")
 			(units
 				(unit
 					(name "A")
@@ -2107,9 +2107,9 @@
 			)
 			(sheetpath
 				(names "/MCU: ESP32-S3, dock, buttons, mic/")
-				(tstamps "/6be604a8-eed7-49b4-9d9f-1f297110de70/")
+				(tstamps "/f76e27e2-0596-480c-84e8-6e1f6c5a584a/")
 			)
-			(tstamps "5eb9db2c-6e73-43a7-ba18-c17ba11ec039")
+			(tstamps "38c633b3-b29a-4b59-9365-a2c2483f3fb7")
 			(units
 				(unit
 					(name "A")
@@ -2158,9 +2158,9 @@
 			)
 			(sheetpath
 				(names "/MCU: ESP32-S3, dock, buttons, mic/")
-				(tstamps "/6be604a8-eed7-49b4-9d9f-1f297110de70/")
+				(tstamps "/f76e27e2-0596-480c-84e8-6e1f6c5a584a/")
 			)
-			(tstamps "bef70ae1-2bbc-40ac-b940-710bdf60bcbe")
+			(tstamps "2416cb5e-ba46-4bba-94b5-06c9647b63a4")
 			(units
 				(unit
 					(name "A")
@@ -2209,9 +2209,9 @@
 			)
 			(sheetpath
 				(names "/MCU: ESP32-S3, dock, buttons, mic/")
-				(tstamps "/6be604a8-eed7-49b4-9d9f-1f297110de70/")
+				(tstamps "/f76e27e2-0596-480c-84e8-6e1f6c5a584a/")
 			)
-			(tstamps "fb10ce01-11a1-48a1-9a89-2ce14d90b97b")
+			(tstamps "c88e69c8-0577-4aa1-a422-68de4237227d")
 			(units
 				(unit
 					(name "A")
@@ -2260,9 +2260,9 @@
 			)
 			(sheetpath
 				(names "/MCU: ESP32-S3, dock, buttons, mic/")
-				(tstamps "/6be604a8-eed7-49b4-9d9f-1f297110de70/")
+				(tstamps "/f76e27e2-0596-480c-84e8-6e1f6c5a584a/")
 			)
-			(tstamps "d7fef8b8-8592-4600-b2da-49af6360d08e")
+			(tstamps "8beee185-d173-4a07-92a5-0f2fca69f558")
 			(units
 				(unit
 					(name "A")
@@ -2323,9 +2323,9 @@
 			)
 			(sheetpath
 				(names "/MCU: ESP32-S3, dock, buttons, mic/")
-				(tstamps "/6be604a8-eed7-49b4-9d9f-1f297110de70/")
+				(tstamps "/f76e27e2-0596-480c-84e8-6e1f6c5a584a/")
 			)
-			(tstamps "86498f27-058f-4ca4-ba5c-d13c63df4998")
+			(tstamps "0ad2e838-b2e0-4b71-9284-7ede86dc0e33")
 			(units
 				(unit
 					(name "A")
@@ -2500,9 +2500,9 @@
 			)
 			(sheetpath
 				(names "/MCU: ESP32-S3, dock, buttons, mic/")
-				(tstamps "/6be604a8-eed7-49b4-9d9f-1f297110de70/")
+				(tstamps "/f76e27e2-0596-480c-84e8-6e1f6c5a584a/")
 			)
-			(tstamps "5abdc3b1-e782-40a1-b56d-2692ab22b60c")
+			(tstamps "f8afbe53-0c40-49c9-ba83-271d222aaa48")
 			(units
 				(unit
 					(name "A")
@@ -2572,9 +2572,9 @@
 			)
 			(sheetpath
 				(names "/MCU: ESP32-S3, dock, buttons, mic/")
-				(tstamps "/6be604a8-eed7-49b4-9d9f-1f297110de70/")
+				(tstamps "/f76e27e2-0596-480c-84e8-6e1f6c5a584a/")
 			)
-			(tstamps "b626f73e-c39e-435d-8941-b0207efbb64e")
+			(tstamps "8e363086-8227-402f-8a38-739ab2df05ec")
 			(units
 				(unit
 					(name "A")
@@ -2637,9 +2637,9 @@
 			)
 			(sheetpath
 				(names "/LoRa: SX1262, TCXO, switch, antenna/")
-				(tstamps "/b75b0aa4-71e3-44d0-9a3a-d961afb9ce63/")
+				(tstamps "/81c8c151-afef-4e35-9f3f-0ff9f0c75e6e/")
 			)
-			(tstamps "b84c44bf-851a-4de9-a4d1-59fb67736498")
+			(tstamps "03697a86-1069-4af1-8656-ae8e9976da5f")
 			(units
 				(unit
 					(name "A")
@@ -2691,9 +2691,9 @@
 			)
 			(sheetpath
 				(names "/LoRa: SX1262, TCXO, switch, antenna/")
-				(tstamps "/b75b0aa4-71e3-44d0-9a3a-d961afb9ce63/")
+				(tstamps "/81c8c151-afef-4e35-9f3f-0ff9f0c75e6e/")
 			)
-			(tstamps "b1270029-49ab-45b1-a03e-06dd6ef02008")
+			(tstamps "d13d23bb-1d94-4434-9bc3-a3d1a6db90f9")
 			(units
 				(unit
 					(name "A")
@@ -2745,9 +2745,9 @@
 			)
 			(sheetpath
 				(names "/LoRa: SX1262, TCXO, switch, antenna/")
-				(tstamps "/b75b0aa4-71e3-44d0-9a3a-d961afb9ce63/")
+				(tstamps "/81c8c151-afef-4e35-9f3f-0ff9f0c75e6e/")
 			)
-			(tstamps "5e490017-a945-4b88-bbdb-b15d0368c18a")
+			(tstamps "1c48bbe0-2666-4fb2-9cf9-2756194d2d07")
 			(units
 				(unit
 					(name "A")
@@ -2799,9 +2799,9 @@
 			)
 			(sheetpath
 				(names "/LoRa: SX1262, TCXO, switch, antenna/")
-				(tstamps "/b75b0aa4-71e3-44d0-9a3a-d961afb9ce63/")
+				(tstamps "/81c8c151-afef-4e35-9f3f-0ff9f0c75e6e/")
 			)
-			(tstamps "ee278a71-6aa4-4bd4-86f7-c1571f55a61d")
+			(tstamps "bc12ca9d-5d74-41a6-9612-1e681f9159cf")
 			(units
 				(unit
 					(name "A")
@@ -2859,9 +2859,9 @@
 			)
 			(sheetpath
 				(names "/LoRa: SX1262, TCXO, switch, antenna/")
-				(tstamps "/b75b0aa4-71e3-44d0-9a3a-d961afb9ce63/")
+				(tstamps "/81c8c151-afef-4e35-9f3f-0ff9f0c75e6e/")
 			)
-			(tstamps "a781a7ba-a873-4e3b-abf7-ecc724f77fa3")
+			(tstamps "32a1ed44-95b2-4008-9d4f-472889005ba1")
 			(units
 				(unit
 					(name "A")
@@ -2913,9 +2913,9 @@
 			)
 			(sheetpath
 				(names "/LoRa: SX1262, TCXO, switch, antenna/")
-				(tstamps "/b75b0aa4-71e3-44d0-9a3a-d961afb9ce63/")
+				(tstamps "/81c8c151-afef-4e35-9f3f-0ff9f0c75e6e/")
 			)
-			(tstamps "e34999ec-7313-4808-bdd3-817ae909f99a")
+			(tstamps "ccc667c7-7f58-4cc8-92a6-696bdd7ff891")
 			(units
 				(unit
 					(name "A")
@@ -2932,11 +2932,11 @@
 		)
 		(comp
 			(ref "C10")
-			(value "TBD")
+			(value "1p5")
 			(footprint "Capacitor_SMD:C_0402_1005Metric")
 			(fields
 				(field
-					(name "Note") "Semtech PA match")
+					(name "Note") "SX1262 PA match shunt [est.; VNA tune]")
 				(field
 					(name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
 				(field
@@ -2953,7 +2953,7 @@
 			)
 			(property
 				(name "Note")
-				(value "Semtech PA match")
+				(value "SX1262 PA match shunt [est.; VNA tune]")
 			)
 			(property
 				(name "Sheetname")
@@ -2973,9 +2973,9 @@
 			)
 			(sheetpath
 				(names "/LoRa: SX1262, TCXO, switch, antenna/")
-				(tstamps "/b75b0aa4-71e3-44d0-9a3a-d961afb9ce63/")
+				(tstamps "/81c8c151-afef-4e35-9f3f-0ff9f0c75e6e/")
 			)
-			(tstamps "2b8ffdf6-d5e3-429c-9a1f-2a755d1809c1")
+			(tstamps "d835d2e9-2b61-4b61-8aa6-9068476bc047")
 			(units
 				(unit
 					(name "A")
@@ -2992,11 +2992,11 @@
 		)
 		(comp
 			(ref "C11")
-			(value "TBD")
+			(value "1p5")
 			(footprint "Capacitor_SMD:C_0402_1005Metric")
 			(fields
 				(field
-					(name "Note") "Semtech LNA match")
+					(name "Note") "SX1262 LNA match shunt [est.; VNA tune]")
 				(field
 					(name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
 				(field
@@ -3013,7 +3013,7 @@
 			)
 			(property
 				(name "Note")
-				(value "Semtech LNA match")
+				(value "SX1262 LNA match shunt [est.; VNA tune]")
 			)
 			(property
 				(name "Sheetname")
@@ -3033,9 +3033,9 @@
 			)
 			(sheetpath
 				(names "/LoRa: SX1262, TCXO, switch, antenna/")
-				(tstamps "/b75b0aa4-71e3-44d0-9a3a-d961afb9ce63/")
+				(tstamps "/81c8c151-afef-4e35-9f3f-0ff9f0c75e6e/")
 			)
-			(tstamps "2b45dd74-c802-4315-a4fb-ba694bd3f9de")
+			(tstamps "b069729d-53fb-4c9a-a206-d3a1a99e904e")
 			(units
 				(unit
 					(name "A")
@@ -3093,9 +3093,9 @@
 			)
 			(sheetpath
 				(names "/LoRa: SX1262, TCXO, switch, antenna/")
-				(tstamps "/b75b0aa4-71e3-44d0-9a3a-d961afb9ce63/")
+				(tstamps "/81c8c151-afef-4e35-9f3f-0ff9f0c75e6e/")
 			)
-			(tstamps "d5f201a7-5baa-4d87-b07b-3e81a8a9e6f4")
+			(tstamps "1b4905dc-88e7-4ea8-92fb-4f5bae212dcf")
 			(units
 				(unit
 					(name "A")
@@ -3112,11 +3112,11 @@
 		)
 		(comp
 			(ref "C13")
-			(value "TBD")
+			(value "1p")
 			(footprint "Capacitor_SMD:C_0402_1005Metric")
 			(fields
 				(field
-					(name "Note") "antenna pi-net")
+					(name "Note") "antenna pi-net [est.; depends on the chosen 915MHz antenna + VNA tune]")
 				(field
 					(name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
 				(field
@@ -3133,7 +3133,7 @@
 			)
 			(property
 				(name "Note")
-				(value "antenna pi-net")
+				(value "antenna pi-net [est.; depends on the chosen 915MHz antenna + VNA tune]")
 			)
 			(property
 				(name "Sheetname")
@@ -3153,9 +3153,9 @@
 			)
 			(sheetpath
 				(names "/LoRa: SX1262, TCXO, switch, antenna/")
-				(tstamps "/b75b0aa4-71e3-44d0-9a3a-d961afb9ce63/")
+				(tstamps "/81c8c151-afef-4e35-9f3f-0ff9f0c75e6e/")
 			)
-			(tstamps "6dcbff1f-21a2-4279-b80c-00a9f831269b")
+			(tstamps "21bb0b90-d81d-42b9-b25d-0c723c901cd0")
 			(units
 				(unit
 					(name "A")
@@ -3172,11 +3172,11 @@
 		)
 		(comp
 			(ref "C14")
-			(value "TBD")
+			(value "1p")
 			(footprint "Capacitor_SMD:C_0402_1005Metric")
 			(fields
 				(field
-					(name "Note") "antenna pi-net")
+					(name "Note") "antenna pi-net [est.; VNA tune]")
 				(field
 					(name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
 				(field
@@ -3193,7 +3193,7 @@
 			)
 			(property
 				(name "Note")
-				(value "antenna pi-net")
+				(value "antenna pi-net [est.; VNA tune]")
 			)
 			(property
 				(name "Sheetname")
@@ -3213,9 +3213,9 @@
 			)
 			(sheetpath
 				(names "/LoRa: SX1262, TCXO, switch, antenna/")
-				(tstamps "/b75b0aa4-71e3-44d0-9a3a-d961afb9ce63/")
+				(tstamps "/81c8c151-afef-4e35-9f3f-0ff9f0c75e6e/")
 			)
-			(tstamps "6294e8b0-e563-46a3-b930-d75c1af8c1c1")
+			(tstamps "264b5966-4b0b-408c-92a0-cc52cba7ac03")
 			(units
 				(unit
 					(name "A")
@@ -3273,9 +3273,9 @@
 			)
 			(sheetpath
 				(names "/LoRa: SX1262, TCXO, switch, antenna/")
-				(tstamps "/b75b0aa4-71e3-44d0-9a3a-d961afb9ce63/")
+				(tstamps "/81c8c151-afef-4e35-9f3f-0ff9f0c75e6e/")
 			)
-			(tstamps "d60a0dde-9038-40fd-be35-c52a6de09f30")
+			(tstamps "d37d775b-4c9a-4c03-9007-7efac94cbb70")
 			(units
 				(unit
 					(name "A")
@@ -3292,11 +3292,11 @@
 		)
 		(comp
 			(ref "L2")
-			(value "TBD")
+			(value "11n")
 			(footprint "Inductor_SMD:L_0402_1005Metric")
 			(fields
 				(field
-					(name "Note") "Semtech PA match")
+					(name "Note") "SX1262 915MHz PA match [est. ref-design; VNA tune]")
 				(field
 					(name "Footprint") "Inductor_SMD:L_0402_1005Metric")
 				(field
@@ -3313,7 +3313,7 @@
 			)
 			(property
 				(name "Note")
-				(value "Semtech PA match")
+				(value "SX1262 915MHz PA match [est. ref-design; VNA tune]")
 			)
 			(property
 				(name "Sheetname")
@@ -3333,9 +3333,9 @@
 			)
 			(sheetpath
 				(names "/LoRa: SX1262, TCXO, switch, antenna/")
-				(tstamps "/b75b0aa4-71e3-44d0-9a3a-d961afb9ce63/")
+				(tstamps "/81c8c151-afef-4e35-9f3f-0ff9f0c75e6e/")
 			)
-			(tstamps "161f1803-6742-4789-b7d9-bbb01c73cded")
+			(tstamps "3df2efc1-7dfd-4b3b-94bb-4fd23d45c040")
 			(units
 				(unit
 					(name "A")
@@ -3352,11 +3352,11 @@
 		)
 		(comp
 			(ref "L3")
-			(value "TBD")
+			(value "11n")
 			(footprint "Inductor_SMD:L_0402_1005Metric")
 			(fields
 				(field
-					(name "Note") "Semtech LNA match")
+					(name "Note") "SX1262 LNA match [est. ref-design; VNA tune]")
 				(field
 					(name "Footprint") "Inductor_SMD:L_0402_1005Metric")
 				(field
@@ -3373,7 +3373,7 @@
 			)
 			(property
 				(name "Note")
-				(value "Semtech LNA match")
+				(value "SX1262 LNA match [est. ref-design; VNA tune]")
 			)
 			(property
 				(name "Sheetname")
@@ -3393,9 +3393,9 @@
 			)
 			(sheetpath
 				(names "/LoRa: SX1262, TCXO, switch, antenna/")
-				(tstamps "/b75b0aa4-71e3-44d0-9a3a-d961afb9ce63/")
+				(tstamps "/81c8c151-afef-4e35-9f3f-0ff9f0c75e6e/")
 			)
-			(tstamps "2337cf83-a0a3-4d42-8fd3-9b465c8519c3")
+			(tstamps "89b98711-d92c-47f8-b3be-fca47f3c7a57")
 			(units
 				(unit
 					(name "A")
@@ -3412,11 +3412,11 @@
 		)
 		(comp
 			(ref "L4")
-			(value "TBD")
+			(value "12n")
 			(footprint "Inductor_SMD:L_0402_1005Metric")
 			(fields
 				(field
-					(name "Note") "antenna pi-net")
+					(name "Note") "antenna pi-net [est.; VNA tune]")
 				(field
 					(name "Footprint") "Inductor_SMD:L_0402_1005Metric")
 				(field
@@ -3433,7 +3433,7 @@
 			)
 			(property
 				(name "Note")
-				(value "antenna pi-net")
+				(value "antenna pi-net [est.; VNA tune]")
 			)
 			(property
 				(name "Sheetname")
@@ -3453,9 +3453,9 @@
 			)
 			(sheetpath
 				(names "/LoRa: SX1262, TCXO, switch, antenna/")
-				(tstamps "/b75b0aa4-71e3-44d0-9a3a-d961afb9ce63/")
+				(tstamps "/81c8c151-afef-4e35-9f3f-0ff9f0c75e6e/")
 			)
-			(tstamps "148bde88-fa85-41aa-9724-d8b1002faf59")
+			(tstamps "b7febeb7-ac5e-4a67-9a56-84ec5a5ec7c7")
 			(units
 				(unit
 					(name "A")
@@ -3519,9 +3519,9 @@
 			)
 			(sheetpath
 				(names "/LoRa: SX1262, TCXO, switch, antenna/")
-				(tstamps "/b75b0aa4-71e3-44d0-9a3a-d961afb9ce63/")
+				(tstamps "/81c8c151-afef-4e35-9f3f-0ff9f0c75e6e/")
 			)
-			(tstamps "345df6ba-e25b-41fc-86c6-7bc684a615c7")
+			(tstamps "175cf2c7-c749-4440-961b-d37e28f8aac0")
 			(units
 				(unit
 					(name "A")
@@ -3648,9 +3648,9 @@
 			)
 			(sheetpath
 				(names "/LoRa: SX1262, TCXO, switch, antenna/")
-				(tstamps "/b75b0aa4-71e3-44d0-9a3a-d961afb9ce63/")
+				(tstamps "/81c8c151-afef-4e35-9f3f-0ff9f0c75e6e/")
 			)
-			(tstamps "50f85dfe-bc17-4b5e-91d1-1919756bc578")
+			(tstamps "52129d2c-d056-4ff9-bffb-d8a83d7be199")
 			(units
 				(unit
 					(name "A")
@@ -3712,9 +3712,9 @@
 			)
 			(sheetpath
 				(names "/LoRa: SX1262, TCXO, switch, antenna/")
-				(tstamps "/b75b0aa4-71e3-44d0-9a3a-d961afb9ce63/")
+				(tstamps "/81c8c151-afef-4e35-9f3f-0ff9f0c75e6e/")
 			)
-			(tstamps "9e1b7179-a59b-4ac8-9413-b5643d055551")
+			(tstamps "c486bcb7-1da7-432c-8437-ff776ffad943")
 			(units
 				(unit
 					(name "A")
@@ -3774,9 +3774,9 @@
 			)
 			(sheetpath
 				(names "/GNSS: MAX-M10S + antenna/")
-				(tstamps "/1deaca07-df0a-46cb-bc97-3c2c25b260bc/")
+				(tstamps "/ee99cbd2-0a05-4448-a88d-125b33a9263a/")
 			)
-			(tstamps "33b8933a-ae87-4727-90b7-57d24e0856ea")
+			(tstamps "49c4b404-176d-4027-9c25-423b047e6d6b")
 			(units
 				(unit
 					(name "A")
@@ -3828,9 +3828,9 @@
 			)
 			(sheetpath
 				(names "/GNSS: MAX-M10S + antenna/")
-				(tstamps "/1deaca07-df0a-46cb-bc97-3c2c25b260bc/")
+				(tstamps "/ee99cbd2-0a05-4448-a88d-125b33a9263a/")
 			)
-			(tstamps "66ed90a5-8645-4462-9d23-3be5f69db1bb")
+			(tstamps "9ebfdc65-b22a-4fe3-90e5-0fbf73dc41c1")
 			(units
 				(unit
 					(name "A")
@@ -3882,9 +3882,9 @@
 			)
 			(sheetpath
 				(names "/GNSS: MAX-M10S + antenna/")
-				(tstamps "/1deaca07-df0a-46cb-bc97-3c2c25b260bc/")
+				(tstamps "/ee99cbd2-0a05-4448-a88d-125b33a9263a/")
 			)
-			(tstamps "861f5222-5f0d-4eb9-92e4-4e167161b80a")
+			(tstamps "2272fbd8-01fa-46d3-88c6-e272b9f98210")
 			(units
 				(unit
 					(name "A")
@@ -3901,11 +3901,11 @@
 		)
 		(comp
 			(ref "L5")
-			(value "TBD")
+			(value "10n")
 			(footprint "Inductor_SMD:L_0402_1005Metric")
 			(fields
 				(field
-					(name "Note") "antenna match per vendor")
+					(name "Note") "GNSS passive-antenna match [est.; depends on the chosen patch + VNA tune]")
 				(field
 					(name "Footprint") "Inductor_SMD:L_0402_1005Metric")
 				(field
@@ -3922,7 +3922,7 @@
 			)
 			(property
 				(name "Note")
-				(value "antenna match per vendor")
+				(value "GNSS passive-antenna match [est.; depends on the chosen patch + VNA tune]")
 			)
 			(property
 				(name "Sheetname")
@@ -3942,9 +3942,9 @@
 			)
 			(sheetpath
 				(names "/GNSS: MAX-M10S + antenna/")
-				(tstamps "/1deaca07-df0a-46cb-bc97-3c2c25b260bc/")
+				(tstamps "/ee99cbd2-0a05-4448-a88d-125b33a9263a/")
 			)
-			(tstamps "c7f4c2bb-8c76-48f0-97a7-6bf069dc5938")
+			(tstamps "9f6747bd-ab08-44be-bc04-92bdb455bad5")
 			(units
 				(unit
 					(name "A")
@@ -3996,9 +3996,9 @@
 			)
 			(sheetpath
 				(names "/GNSS: MAX-M10S + antenna/")
-				(tstamps "/1deaca07-df0a-46cb-bc97-3c2c25b260bc/")
+				(tstamps "/ee99cbd2-0a05-4448-a88d-125b33a9263a/")
 			)
-			(tstamps "3b0dcd09-4dc2-4532-b970-f0c6dd2c208c")
+			(tstamps "34d1b81a-e872-4c49-9f28-fe4c8ea4de39")
 			(units
 				(unit
 					(name "A")
@@ -4047,9 +4047,9 @@
 			)
 			(sheetpath
 				(names "/GNSS: MAX-M10S + antenna/")
-				(tstamps "/1deaca07-df0a-46cb-bc97-3c2c25b260bc/")
+				(tstamps "/ee99cbd2-0a05-4448-a88d-125b33a9263a/")
 			)
-			(tstamps "eae7a52d-4602-470d-9486-00cec02083e2")
+			(tstamps "2f2c049e-c757-4420-b6d7-6b17980d73f1")
 			(units
 				(unit
 					(name "A")
@@ -4110,9 +4110,9 @@
 			)
 			(sheetpath
 				(names "/GNSS: MAX-M10S + antenna/")
-				(tstamps "/1deaca07-df0a-46cb-bc97-3c2c25b260bc/")
+				(tstamps "/ee99cbd2-0a05-4448-a88d-125b33a9263a/")
 			)
-			(tstamps "4250a940-3cfc-4249-b036-65646b9a0015")
+			(tstamps "cd614f4f-18cb-4550-8e56-7a08c805ab77")
 			(units
 				(unit
 					(name "A")
@@ -4214,9 +4214,9 @@
 			)
 			(sheetpath
 				(names "/NFC: ST25R39xx + coil/")
-				(tstamps "/af3aac6c-6de3-4d65-8ce8-dc690f0cb8f4/")
+				(tstamps "/a09be86e-5fcf-498b-bf68-2a0d42d4fb82/")
 			)
-			(tstamps "2575feec-8906-421c-9eec-f918eeb3f4a5")
+			(tstamps "7f4d3b89-605f-4503-add8-48c707dd0459")
 			(units
 				(unit
 					(name "A")
@@ -4268,9 +4268,9 @@
 			)
 			(sheetpath
 				(names "/NFC: ST25R39xx + coil/")
-				(tstamps "/af3aac6c-6de3-4d65-8ce8-dc690f0cb8f4/")
+				(tstamps "/a09be86e-5fcf-498b-bf68-2a0d42d4fb82/")
 			)
-			(tstamps "dd4b7f0e-651e-42a1-9567-076043c8b4b0")
+			(tstamps "757dcd2d-35b8-4147-8bdb-852f6196d251")
 			(units
 				(unit
 					(name "A")
@@ -4322,9 +4322,9 @@
 			)
 			(sheetpath
 				(names "/NFC: ST25R39xx + coil/")
-				(tstamps "/af3aac6c-6de3-4d65-8ce8-dc690f0cb8f4/")
+				(tstamps "/a09be86e-5fcf-498b-bf68-2a0d42d4fb82/")
 			)
-			(tstamps "a0e42cf4-c4d5-4221-a2da-509366909311")
+			(tstamps "cf0ba4e5-e9aa-4fa8-aa3d-aefb9e1d0446")
 			(units
 				(unit
 					(name "A")
@@ -4382,9 +4382,9 @@
 			)
 			(sheetpath
 				(names "/NFC: ST25R39xx + coil/")
-				(tstamps "/af3aac6c-6de3-4d65-8ce8-dc690f0cb8f4/")
+				(tstamps "/a09be86e-5fcf-498b-bf68-2a0d42d4fb82/")
 			)
-			(tstamps "9320f51d-51e3-4206-97fd-bde94e01332a")
+			(tstamps "bc9953f6-63f0-4ba3-a853-8f3482f57a35")
 			(units
 				(unit
 					(name "A")
@@ -4442,9 +4442,9 @@
 			)
 			(sheetpath
 				(names "/NFC: ST25R39xx + coil/")
-				(tstamps "/af3aac6c-6de3-4d65-8ce8-dc690f0cb8f4/")
+				(tstamps "/a09be86e-5fcf-498b-bf68-2a0d42d4fb82/")
 			)
-			(tstamps "aaa0deba-ee87-4410-86fa-4bdf285b896e")
+			(tstamps "902d18a5-e2ae-4f3c-b2d6-f9c1a7fa53d3")
 			(units
 				(unit
 					(name "A")
@@ -4502,9 +4502,9 @@
 			)
 			(sheetpath
 				(names "/NFC: ST25R39xx + coil/")
-				(tstamps "/af3aac6c-6de3-4d65-8ce8-dc690f0cb8f4/")
+				(tstamps "/a09be86e-5fcf-498b-bf68-2a0d42d4fb82/")
 			)
-			(tstamps "de1c2f8c-6bd1-4b4c-b4bd-6ece84c50c32")
+			(tstamps "157098e8-86a2-4a48-be57-b74a9b7cdbd6")
 			(units
 				(unit
 					(name "A")
@@ -4562,9 +4562,9 @@
 			)
 			(sheetpath
 				(names "/NFC: ST25R39xx + coil/")
-				(tstamps "/af3aac6c-6de3-4d65-8ce8-dc690f0cb8f4/")
+				(tstamps "/a09be86e-5fcf-498b-bf68-2a0d42d4fb82/")
 			)
-			(tstamps "98351e21-1089-4f81-a75a-d8bffc433d0d")
+			(tstamps "07af5ca3-81ac-4b35-8f6f-2a8a802855c7")
 			(units
 				(unit
 					(name "A")
@@ -4581,11 +4581,11 @@
 		)
 		(comp
 			(ref "C23")
-			(value "TBD")
+			(value "12p")
 			(footprint "Capacitor_SMD:C_0402_1005Metric")
 			(fields
 				(field
-					(name "Note") "crystal load")
+					(name "Note") "27.12MHz crystal load [est.; set for the chosen crystal CL]")
 				(field
 					(name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
 				(field
@@ -4602,7 +4602,7 @@
 			)
 			(property
 				(name "Note")
-				(value "crystal load")
+				(value "27.12MHz crystal load [est.; set for the chosen crystal CL]")
 			)
 			(property
 				(name "Sheetname")
@@ -4622,9 +4622,9 @@
 			)
 			(sheetpath
 				(names "/NFC: ST25R39xx + coil/")
-				(tstamps "/af3aac6c-6de3-4d65-8ce8-dc690f0cb8f4/")
+				(tstamps "/a09be86e-5fcf-498b-bf68-2a0d42d4fb82/")
 			)
-			(tstamps "b8128b00-25f2-430f-a2a1-6349ea7a30d8")
+			(tstamps "dadde178-c7f5-47d7-96f8-0bfc480b306e")
 			(units
 				(unit
 					(name "A")
@@ -4641,11 +4641,11 @@
 		)
 		(comp
 			(ref "C24")
-			(value "TBD")
+			(value "12p")
 			(footprint "Capacitor_SMD:C_0402_1005Metric")
 			(fields
 				(field
-					(name "Note") "crystal load")
+					(name "Note") "27.12MHz crystal load [est.]")
 				(field
 					(name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
 				(field
@@ -4662,7 +4662,7 @@
 			)
 			(property
 				(name "Note")
-				(value "crystal load")
+				(value "27.12MHz crystal load [est.]")
 			)
 			(property
 				(name "Sheetname")
@@ -4682,9 +4682,9 @@
 			)
 			(sheetpath
 				(names "/NFC: ST25R39xx + coil/")
-				(tstamps "/af3aac6c-6de3-4d65-8ce8-dc690f0cb8f4/")
+				(tstamps "/a09be86e-5fcf-498b-bf68-2a0d42d4fb82/")
 			)
-			(tstamps "a934b402-8265-411a-9563-e058b2a8e64b")
+			(tstamps "a0d74cc1-fba2-412e-8e2f-47a4fab0c69f")
 			(units
 				(unit
 					(name "A")
@@ -4701,11 +4701,11 @@
 		)
 		(comp
 			(ref "C25")
-			(value "TBD")
+			(value "220p")
 			(footprint "Capacitor_SMD:C_0402_1005Metric")
 			(fields
 				(field
-					(name "Note") "EMC filter C")
+					(name "Note") "EMC filter C [est.; VNA tune]")
 				(field
 					(name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
 				(field
@@ -4722,7 +4722,7 @@
 			)
 			(property
 				(name "Note")
-				(value "EMC filter C")
+				(value "EMC filter C [est.; VNA tune]")
 			)
 			(property
 				(name "Sheetname")
@@ -4742,9 +4742,9 @@
 			)
 			(sheetpath
 				(names "/NFC: ST25R39xx + coil/")
-				(tstamps "/af3aac6c-6de3-4d65-8ce8-dc690f0cb8f4/")
+				(tstamps "/a09be86e-5fcf-498b-bf68-2a0d42d4fb82/")
 			)
-			(tstamps "7e041ff1-bbac-4b36-b02e-91123c16202e")
+			(tstamps "017d9b0b-9846-42ec-af88-4f1e3df08d68")
 			(units
 				(unit
 					(name "A")
@@ -4761,11 +4761,11 @@
 		)
 		(comp
 			(ref "C26")
-			(value "TBD")
+			(value "220p")
 			(footprint "Capacitor_SMD:C_0402_1005Metric")
 			(fields
 				(field
-					(name "Note") "EMC filter C")
+					(name "Note") "EMC filter C [est.; VNA tune]")
 				(field
 					(name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
 				(field
@@ -4782,7 +4782,7 @@
 			)
 			(property
 				(name "Note")
-				(value "EMC filter C")
+				(value "EMC filter C [est.; VNA tune]")
 			)
 			(property
 				(name "Sheetname")
@@ -4802,9 +4802,9 @@
 			)
 			(sheetpath
 				(names "/NFC: ST25R39xx + coil/")
-				(tstamps "/af3aac6c-6de3-4d65-8ce8-dc690f0cb8f4/")
+				(tstamps "/a09be86e-5fcf-498b-bf68-2a0d42d4fb82/")
 			)
-			(tstamps "2224f7b1-5ec4-4f70-8a07-19598be9e6ac")
+			(tstamps "151b57fc-5d2a-4b56-a8cb-4d49de9e3229")
 			(units
 				(unit
 					(name "A")
@@ -4821,11 +4821,11 @@
 		)
 		(comp
 			(ref "C27")
-			(value "TBD")
+			(value "100p")
 			(footprint "Capacitor_SMD:C_0402_1005Metric")
 			(fields
 				(field
-					(name "Note") "series match")
+					(name "Note") "series match [est.; VNA tune]")
 				(field
 					(name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
 				(field
@@ -4842,7 +4842,7 @@
 			)
 			(property
 				(name "Note")
-				(value "series match")
+				(value "series match [est.; VNA tune]")
 			)
 			(property
 				(name "Sheetname")
@@ -4862,9 +4862,9 @@
 			)
 			(sheetpath
 				(names "/NFC: ST25R39xx + coil/")
-				(tstamps "/af3aac6c-6de3-4d65-8ce8-dc690f0cb8f4/")
+				(tstamps "/a09be86e-5fcf-498b-bf68-2a0d42d4fb82/")
 			)
-			(tstamps "290cb1a1-04c1-406b-918d-2772ac7a5cd5")
+			(tstamps "a2ec463f-4d93-4732-abc5-ba612af51baa")
 			(units
 				(unit
 					(name "A")
@@ -4881,11 +4881,11 @@
 		)
 		(comp
 			(ref "C28")
-			(value "TBD")
+			(value "100p")
 			(footprint "Capacitor_SMD:C_0402_1005Metric")
 			(fields
 				(field
-					(name "Note") "series match")
+					(name "Note") "series match [est.; VNA tune]")
 				(field
 					(name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
 				(field
@@ -4902,7 +4902,7 @@
 			)
 			(property
 				(name "Note")
-				(value "series match")
+				(value "series match [est.; VNA tune]")
 			)
 			(property
 				(name "Sheetname")
@@ -4922,9 +4922,9 @@
 			)
 			(sheetpath
 				(names "/NFC: ST25R39xx + coil/")
-				(tstamps "/af3aac6c-6de3-4d65-8ce8-dc690f0cb8f4/")
+				(tstamps "/a09be86e-5fcf-498b-bf68-2a0d42d4fb82/")
 			)
-			(tstamps "450acb92-0297-420c-a216-eb1e42ad3d29")
+			(tstamps "7bd0a426-ae8d-44b8-bacc-581fb1a6f969")
 			(units
 				(unit
 					(name "A")
@@ -4941,11 +4941,11 @@
 		)
 		(comp
 			(ref "C29")
-			(value "TBD")
+			(value "47p")
 			(footprint "Capacitor_SMD:C_0402_1005Metric")
 			(fields
 				(field
-					(name "Note") "parallel match")
+					(name "Note") "parallel match [est.; VNA tune]")
 				(field
 					(name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
 				(field
@@ -4962,7 +4962,7 @@
 			)
 			(property
 				(name "Note")
-				(value "parallel match")
+				(value "parallel match [est.; VNA tune]")
 			)
 			(property
 				(name "Sheetname")
@@ -4982,9 +4982,9 @@
 			)
 			(sheetpath
 				(names "/NFC: ST25R39xx + coil/")
-				(tstamps "/af3aac6c-6de3-4d65-8ce8-dc690f0cb8f4/")
+				(tstamps "/a09be86e-5fcf-498b-bf68-2a0d42d4fb82/")
 			)
-			(tstamps "16b86c35-446a-4f8f-a94f-77d4fb801cfb")
+			(tstamps "73d0794d-b268-4cdd-a4fc-9c0eb536caa3")
 			(units
 				(unit
 					(name "A")
@@ -5001,11 +5001,11 @@
 		)
 		(comp
 			(ref "C30")
-			(value "TBD")
+			(value "47p")
 			(footprint "Capacitor_SMD:C_0402_1005Metric")
 			(fields
 				(field
-					(name "Note") "parallel match")
+					(name "Note") "parallel match [est.; VNA tune]")
 				(field
 					(name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
 				(field
@@ -5022,7 +5022,7 @@
 			)
 			(property
 				(name "Note")
-				(value "parallel match")
+				(value "parallel match [est.; VNA tune]")
 			)
 			(property
 				(name "Sheetname")
@@ -5042,9 +5042,9 @@
 			)
 			(sheetpath
 				(names "/NFC: ST25R39xx + coil/")
-				(tstamps "/af3aac6c-6de3-4d65-8ce8-dc690f0cb8f4/")
+				(tstamps "/a09be86e-5fcf-498b-bf68-2a0d42d4fb82/")
 			)
-			(tstamps "b4a399a3-a6b4-4885-8816-1fe8a0031088")
+			(tstamps "e8839ba1-e29c-46ff-8e81-6c4732f5f831")
 			(units
 				(unit
 					(name "A")
@@ -5061,11 +5061,11 @@
 		)
 		(comp
 			(ref "C31")
-			(value "TBD")
+			(value "27p")
 			(footprint "Capacitor_SMD:C_0402_1005Metric")
 			(fields
 				(field
-					(name "Note") "RX tap")
+					(name "Note") "RX tap [est.]")
 				(field
 					(name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
 				(field
@@ -5082,7 +5082,7 @@
 			)
 			(property
 				(name "Note")
-				(value "RX tap")
+				(value "RX tap [est.]")
 			)
 			(property
 				(name "Sheetname")
@@ -5102,9 +5102,9 @@
 			)
 			(sheetpath
 				(names "/NFC: ST25R39xx + coil/")
-				(tstamps "/af3aac6c-6de3-4d65-8ce8-dc690f0cb8f4/")
+				(tstamps "/a09be86e-5fcf-498b-bf68-2a0d42d4fb82/")
 			)
-			(tstamps "fb51d399-5476-4039-9cdc-d3b3f3e313cd")
+			(tstamps "13999fb9-be77-4008-8410-9a141ac6ef11")
 			(units
 				(unit
 					(name "A")
@@ -5121,11 +5121,11 @@
 		)
 		(comp
 			(ref "C32")
-			(value "TBD")
+			(value "27p")
 			(footprint "Capacitor_SMD:C_0402_1005Metric")
 			(fields
 				(field
-					(name "Note") "RX tap")
+					(name "Note") "RX tap [est.]")
 				(field
 					(name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
 				(field
@@ -5142,7 +5142,7 @@
 			)
 			(property
 				(name "Note")
-				(value "RX tap")
+				(value "RX tap [est.]")
 			)
 			(property
 				(name "Sheetname")
@@ -5162,9 +5162,9 @@
 			)
 			(sheetpath
 				(names "/NFC: ST25R39xx + coil/")
-				(tstamps "/af3aac6c-6de3-4d65-8ce8-dc690f0cb8f4/")
+				(tstamps "/a09be86e-5fcf-498b-bf68-2a0d42d4fb82/")
 			)
-			(tstamps "53bd6009-082f-48fd-a82d-22d129f0d7ff")
+			(tstamps "cdc46539-4ae3-4e0c-bac7-61f400bd7d1c")
 			(units
 				(unit
 					(name "A")
@@ -5181,11 +5181,11 @@
 		)
 		(comp
 			(ref "L6")
-			(value "TBD")
+			(value "560n")
 			(footprint "Inductor_SMD:L_0402_1005Metric")
 			(fields
 				(field
-					(name "Note") "EMC filter L")
+					(name "Note") "EMC filter L [est.; VNA tune]")
 				(field
 					(name "Footprint") "Inductor_SMD:L_0402_1005Metric")
 				(field
@@ -5202,7 +5202,7 @@
 			)
 			(property
 				(name "Note")
-				(value "EMC filter L")
+				(value "EMC filter L [est.; VNA tune]")
 			)
 			(property
 				(name "Sheetname")
@@ -5222,9 +5222,9 @@
 			)
 			(sheetpath
 				(names "/NFC: ST25R39xx + coil/")
-				(tstamps "/af3aac6c-6de3-4d65-8ce8-dc690f0cb8f4/")
+				(tstamps "/a09be86e-5fcf-498b-bf68-2a0d42d4fb82/")
 			)
-			(tstamps "c12a77cf-e243-4eb7-9d52-b6df4c85675c")
+			(tstamps "ec984532-43c5-423e-a7b0-da2e7e17ffda")
 			(units
 				(unit
 					(name "A")
@@ -5241,11 +5241,11 @@
 		)
 		(comp
 			(ref "L7")
-			(value "TBD")
+			(value "560n")
 			(footprint "Inductor_SMD:L_0402_1005Metric")
 			(fields
 				(field
-					(name "Note") "EMC filter L")
+					(name "Note") "EMC filter L [est.; VNA tune]")
 				(field
 					(name "Footprint") "Inductor_SMD:L_0402_1005Metric")
 				(field
@@ -5262,7 +5262,7 @@
 			)
 			(property
 				(name "Note")
-				(value "EMC filter L")
+				(value "EMC filter L [est.; VNA tune]")
 			)
 			(property
 				(name "Sheetname")
@@ -5282,9 +5282,9 @@
 			)
 			(sheetpath
 				(names "/NFC: ST25R39xx + coil/")
-				(tstamps "/af3aac6c-6de3-4d65-8ce8-dc690f0cb8f4/")
+				(tstamps "/a09be86e-5fcf-498b-bf68-2a0d42d4fb82/")
 			)
-			(tstamps "0f70e43b-a8ec-49ea-bf71-122b95123f03")
+			(tstamps "33324294-a9eb-426f-9b67-09968ff68d6e")
 			(units
 				(unit
 					(name "A")
@@ -5301,11 +5301,11 @@
 		)
 		(comp
 			(ref "R7")
-			(value "TBD")
+			(value "1k")
 			(footprint "Resistor_SMD:R_0402_1005Metric")
 			(fields
 				(field
-					(name "Note") "RX tap")
+					(name "Note") "RX tap [est.]")
 				(field
 					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
 				(field
@@ -5322,7 +5322,7 @@
 			)
 			(property
 				(name "Note")
-				(value "RX tap")
+				(value "RX tap [est.]")
 			)
 			(property
 				(name "Sheetname")
@@ -5342,9 +5342,9 @@
 			)
 			(sheetpath
 				(names "/NFC: ST25R39xx + coil/")
-				(tstamps "/af3aac6c-6de3-4d65-8ce8-dc690f0cb8f4/")
+				(tstamps "/a09be86e-5fcf-498b-bf68-2a0d42d4fb82/")
 			)
-			(tstamps "0aaf52b3-5d29-4632-817a-7edab954ec8b")
+			(tstamps "d23489ae-116b-4908-aea9-fba184b9cb88")
 			(units
 				(unit
 					(name "A")
@@ -5361,11 +5361,11 @@
 		)
 		(comp
 			(ref "R8")
-			(value "TBD")
+			(value "1k")
 			(footprint "Resistor_SMD:R_0402_1005Metric")
 			(fields
 				(field
-					(name "Note") "RX tap")
+					(name "Note") "RX tap [est.]")
 				(field
 					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
 				(field
@@ -5382,7 +5382,7 @@
 			)
 			(property
 				(name "Note")
-				(value "RX tap")
+				(value "RX tap [est.]")
 			)
 			(property
 				(name "Sheetname")
@@ -5402,9 +5402,9 @@
 			)
 			(sheetpath
 				(names "/NFC: ST25R39xx + coil/")
-				(tstamps "/af3aac6c-6de3-4d65-8ce8-dc690f0cb8f4/")
+				(tstamps "/a09be86e-5fcf-498b-bf68-2a0d42d4fb82/")
 			)
-			(tstamps "75e2ba92-09f3-43c3-845c-967b2f53a70d")
+			(tstamps "3381327b-6326-4cb5-b650-8a4bffc1013f")
 			(units
 				(unit
 					(name "A")
@@ -5468,9 +5468,9 @@
 			)
 			(sheetpath
 				(names "/NFC: ST25R39xx + coil/")
-				(tstamps "/af3aac6c-6de3-4d65-8ce8-dc690f0cb8f4/")
+				(tstamps "/a09be86e-5fcf-498b-bf68-2a0d42d4fb82/")
 			)
-			(tstamps "9cce16d7-05a3-44e2-89ca-4939e3b88941")
+			(tstamps "40ee721e-7d67-41d5-ba0a-6d12174d84ea")
 			(units
 				(unit
 					(name "A")
@@ -5615,9 +5615,9 @@
 			)
 			(sheetpath
 				(names "/NFC: ST25R39xx + coil/")
-				(tstamps "/af3aac6c-6de3-4d65-8ce8-dc690f0cb8f4/")
+				(tstamps "/a09be86e-5fcf-498b-bf68-2a0d42d4fb82/")
 			)
-			(tstamps "1d060ab7-b675-40ab-9481-c26010c0a0f3")
+			(tstamps "0984215d-9b0a-45fc-a131-47195267dbb3")
 			(units
 				(unit
 					(name "A")
@@ -5675,9 +5675,9 @@
 			)
 			(sheetpath
 				(names "/RTC, haptics, SD-NAND, IMU hub/")
-				(tstamps "/c71b555f-371a-4ef0-b8b8-068606a6bea4/")
+				(tstamps "/bf3b7576-5044-4dc9-9081-383559071226/")
 			)
-			(tstamps "3cae71c2-0059-4c6d-bf34-3c4747188cc3")
+			(tstamps "39bb43fd-1c34-4ff3-ae5f-92f86b094463")
 			(units
 				(unit
 					(name "A")
@@ -5729,9 +5729,9 @@
 			)
 			(sheetpath
 				(names "/RTC, haptics, SD-NAND, IMU hub/")
-				(tstamps "/c71b555f-371a-4ef0-b8b8-068606a6bea4/")
+				(tstamps "/bf3b7576-5044-4dc9-9081-383559071226/")
 			)
-			(tstamps "52b0ed9d-bbd8-4359-8ed5-9ea6ebf216e1")
+			(tstamps "78f0adae-f6df-4932-9aaa-8924c9b3b497")
 			(units
 				(unit
 					(name "A")
@@ -5789,9 +5789,9 @@
 			)
 			(sheetpath
 				(names "/RTC, haptics, SD-NAND, IMU hub/")
-				(tstamps "/c71b555f-371a-4ef0-b8b8-068606a6bea4/")
+				(tstamps "/bf3b7576-5044-4dc9-9081-383559071226/")
 			)
-			(tstamps "8a934c3a-58b8-48c5-9b11-1ecc2138cbf4")
+			(tstamps "19330546-89ee-450d-9ad3-ffa3f6cbb149")
 			(units
 				(unit
 					(name "A")
@@ -5849,9 +5849,9 @@
 			)
 			(sheetpath
 				(names "/RTC, haptics, SD-NAND, IMU hub/")
-				(tstamps "/c71b555f-371a-4ef0-b8b8-068606a6bea4/")
+				(tstamps "/bf3b7576-5044-4dc9-9081-383559071226/")
 			)
-			(tstamps "2a6f8198-8e1e-40c1-8cd1-895194edb9ad")
+			(tstamps "c87bbd1c-1039-42dd-80e1-15daac9c0064")
 			(units
 				(unit
 					(name "A")
@@ -5909,9 +5909,9 @@
 			)
 			(sheetpath
 				(names "/RTC, haptics, SD-NAND, IMU hub/")
-				(tstamps "/c71b555f-371a-4ef0-b8b8-068606a6bea4/")
+				(tstamps "/bf3b7576-5044-4dc9-9081-383559071226/")
 			)
-			(tstamps "6127fc02-9164-42b0-a691-334cd7470769")
+			(tstamps "3d5d8271-4f6f-424b-91a5-09fa8fc31123")
 			(units
 				(unit
 					(name "A")
@@ -5969,9 +5969,9 @@
 			)
 			(sheetpath
 				(names "/RTC, haptics, SD-NAND, IMU hub/")
-				(tstamps "/c71b555f-371a-4ef0-b8b8-068606a6bea4/")
+				(tstamps "/bf3b7576-5044-4dc9-9081-383559071226/")
 			)
-			(tstamps "b4e535e2-b083-4eea-bcc0-f0cd251dda05")
+			(tstamps "7c37f74c-6ee6-4859-b675-a3aae01b3630")
 			(units
 				(unit
 					(name "A")
@@ -6029,9 +6029,9 @@
 			)
 			(sheetpath
 				(names "/RTC, haptics, SD-NAND, IMU hub/")
-				(tstamps "/c71b555f-371a-4ef0-b8b8-068606a6bea4/")
+				(tstamps "/bf3b7576-5044-4dc9-9081-383559071226/")
 			)
-			(tstamps "c983a50d-706b-4d13-bc19-375e04449a23")
+			(tstamps "b461f9b1-b3a6-4eba-8511-0c5f69f3e3e4")
 			(units
 				(unit
 					(name "A")
@@ -6089,9 +6089,9 @@
 			)
 			(sheetpath
 				(names "/RTC, haptics, SD-NAND, IMU hub/")
-				(tstamps "/c71b555f-371a-4ef0-b8b8-068606a6bea4/")
+				(tstamps "/bf3b7576-5044-4dc9-9081-383559071226/")
 			)
-			(tstamps "11dc6ef0-5c25-4da6-adc4-01387675e373")
+			(tstamps "174afdcd-358b-4926-b13e-71d2a04c68cd")
 			(units
 				(unit
 					(name "A")
@@ -6143,9 +6143,9 @@
 			)
 			(sheetpath
 				(names "/RTC, haptics, SD-NAND, IMU hub/")
-				(tstamps "/c71b555f-371a-4ef0-b8b8-068606a6bea4/")
+				(tstamps "/bf3b7576-5044-4dc9-9081-383559071226/")
 			)
-			(tstamps "254d7b56-cf41-4ed7-98cd-9d73949d55f2")
+			(tstamps "896d1dd3-ede9-4ae4-be1d-58d2e9437156")
 			(units
 				(unit
 					(name "A")
@@ -6197,9 +6197,9 @@
 			)
 			(sheetpath
 				(names "/RTC, haptics, SD-NAND, IMU hub/")
-				(tstamps "/c71b555f-371a-4ef0-b8b8-068606a6bea4/")
+				(tstamps "/bf3b7576-5044-4dc9-9081-383559071226/")
 			)
-			(tstamps "7e4880e3-c2e6-4a15-acb2-4f48d117a7fb")
+			(tstamps "c2793444-9266-4b57-83ca-5ef449970202")
 			(units
 				(unit
 					(name "A")
@@ -6251,9 +6251,9 @@
 			)
 			(sheetpath
 				(names "/RTC, haptics, SD-NAND, IMU hub/")
-				(tstamps "/c71b555f-371a-4ef0-b8b8-068606a6bea4/")
+				(tstamps "/bf3b7576-5044-4dc9-9081-383559071226/")
 			)
-			(tstamps "9c8893d5-2118-43aa-947f-9e2f8a31685a")
+			(tstamps "26a8265d-648b-4b82-b818-d7b82edbf6b0")
 			(units
 				(unit
 					(name "A")
@@ -6305,9 +6305,9 @@
 			)
 			(sheetpath
 				(names "/RTC, haptics, SD-NAND, IMU hub/")
-				(tstamps "/c71b555f-371a-4ef0-b8b8-068606a6bea4/")
+				(tstamps "/bf3b7576-5044-4dc9-9081-383559071226/")
 			)
-			(tstamps "91f467d3-405f-43f2-b020-4937e8bbe319")
+			(tstamps "326bc3e1-e6bb-4531-9b10-1789c001edca")
 			(units
 				(unit
 					(name "A")
@@ -6365,9 +6365,9 @@
 			)
 			(sheetpath
 				(names "/RTC, haptics, SD-NAND, IMU hub/")
-				(tstamps "/c71b555f-371a-4ef0-b8b8-068606a6bea4/")
+				(tstamps "/bf3b7576-5044-4dc9-9081-383559071226/")
 			)
-			(tstamps "4ac165bd-9108-45ed-8711-ff2f8461537a")
+			(tstamps "51c1fe54-e745-49da-8b30-9226b984a998")
 			(units
 				(unit
 					(name "A")
@@ -6443,9 +6443,9 @@
 			)
 			(sheetpath
 				(names "/RTC, haptics, SD-NAND, IMU hub/")
-				(tstamps "/c71b555f-371a-4ef0-b8b8-068606a6bea4/")
+				(tstamps "/bf3b7576-5044-4dc9-9081-383559071226/")
 			)
-			(tstamps "255252d7-1f6d-4448-a7b5-e683d2bd3d07")
+			(tstamps "8452a431-21d9-49d7-86e7-718a01091f9d")
 			(units
 				(unit
 					(name "A")
@@ -6519,9 +6519,9 @@
 			)
 			(sheetpath
 				(names "/RTC, haptics, SD-NAND, IMU hub/")
-				(tstamps "/c71b555f-371a-4ef0-b8b8-068606a6bea4/")
+				(tstamps "/bf3b7576-5044-4dc9-9081-383559071226/")
 			)
-			(tstamps "22d1e05c-af86-434f-8528-fc4600b54a29")
+			(tstamps "51e71f3a-6a6d-4803-a537-13d8d2e62f33")
 			(units
 				(unit
 					(name "A")
@@ -6595,9 +6595,9 @@
 			)
 			(sheetpath
 				(names "/RTC, haptics, SD-NAND, IMU hub/")
-				(tstamps "/c71b555f-371a-4ef0-b8b8-068606a6bea4/")
+				(tstamps "/bf3b7576-5044-4dc9-9081-383559071226/")
 			)
-			(tstamps "272b5da8-08e1-45ae-9d9f-471e250ae405")
+			(tstamps "b97d9c64-cea2-4072-a9c7-b65b09fa9ada")
 			(units
 				(unit
 					(name "A")
@@ -6686,9 +6686,9 @@
 			)
 			(sheetpath
 				(names "/RTC, haptics, SD-NAND, IMU hub/")
-				(tstamps "/c71b555f-371a-4ef0-b8b8-068606a6bea4/")
+				(tstamps "/bf3b7576-5044-4dc9-9081-383559071226/")
 			)
-			(tstamps "3731bca2-def5-413a-b31c-3d39a8b17c56")
+			(tstamps "95053f11-af44-447c-a72c-3bf116c892c7")
 			(units
 				(unit
 					(name "A")
@@ -6746,9 +6746,9 @@
 			)
 			(sheetpath
 				(names "/RTC, haptics, SD-NAND, IMU hub/")
-				(tstamps "/c71b555f-371a-4ef0-b8b8-068606a6bea4/")
+				(tstamps "/bf3b7576-5044-4dc9-9081-383559071226/")
 			)
-			(tstamps "24ba70d1-417b-416c-b323-3e040b9a2e70")
+			(tstamps "f4f7da2f-1728-470a-b405-35b9f6d8fe73")
 			(units
 				(unit
 					(name "A")
@@ -6806,9 +6806,9 @@
 			)
 			(sheetpath
 				(names "/Display FPC and sensor-flex connector/")
-				(tstamps "/8fff5add-b90c-4e9a-85c4-6af41da10724/")
+				(tstamps "/64999041-37a9-4181-a31e-749bcb8b1a31/")
 			)
-			(tstamps "cf091392-74e4-4998-b6cf-a1b72b59133c")
+			(tstamps "1ca6811d-9bed-4c7c-ae6d-7e77253e986d")
 			(units
 				(unit
 					(name "A")
@@ -6866,9 +6866,9 @@
 			)
 			(sheetpath
 				(names "/Display FPC and sensor-flex connector/")
-				(tstamps "/8fff5add-b90c-4e9a-85c4-6af41da10724/")
+				(tstamps "/64999041-37a9-4181-a31e-749bcb8b1a31/")
 			)
-			(tstamps "95eadb15-431e-4c36-8d80-5cebfaa352ae")
+			(tstamps "ebee1bbe-bc4f-47b2-9100-2ae4a2cd97ae")
 			(units
 				(unit
 					(name "A")
@@ -6926,9 +6926,9 @@
 			)
 			(sheetpath
 				(names "/Display FPC and sensor-flex connector/")
-				(tstamps "/8fff5add-b90c-4e9a-85c4-6af41da10724/")
+				(tstamps "/64999041-37a9-4181-a31e-749bcb8b1a31/")
 			)
-			(tstamps "598fe1c0-ea71-4717-bf95-97386ec5663c")
+			(tstamps "7cef7af8-7367-4e7f-ace0-c8c5dbf6c896")
 			(units
 				(unit
 					(name "A")
@@ -7052,9 +7052,9 @@
 			)
 			(sheetpath
 				(names "/Display FPC and sensor-flex connector/")
-				(tstamps "/8fff5add-b90c-4e9a-85c4-6af41da10724/")
+				(tstamps "/64999041-37a9-4181-a31e-749bcb8b1a31/")
 			)
-			(tstamps "e073f38e-2516-4491-859a-f14bc6e5b2b7")
+			(tstamps "212cf142-fd19-49ca-94c2-93c42c560096")
 			(units
 				(unit
 					(name "A")
@@ -7220,9 +7220,9 @@
 			)
 			(sheetpath
 				(names "/Display FPC and sensor-flex connector/")
-				(tstamps "/8fff5add-b90c-4e9a-85c4-6af41da10724/")
+				(tstamps "/64999041-37a9-4181-a31e-749bcb8b1a31/")
 			)
-			(tstamps "302c2b62-e311-4b6d-8234-9a170ac331e5")
+			(tstamps "f62c39ba-a39f-4acf-81c6-b272edc20524")
 			(units
 				(unit
 					(name "A")
@@ -7274,9 +7274,9 @@
 			)
 			(sheetpath
 				(names "/Display FPC and sensor-flex connector/")
-				(tstamps "/8fff5add-b90c-4e9a-85c4-6af41da10724/")
+				(tstamps "/64999041-37a9-4181-a31e-749bcb8b1a31/")
 			)
-			(tstamps "571fc0ee-1520-49b6-a5be-2f7a36449499")
+			(tstamps "097fc6c3-120f-4799-9cbc-ddce6425df21")
 			(units
 				(unit
 					(name "A")

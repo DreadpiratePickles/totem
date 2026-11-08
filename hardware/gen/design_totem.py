@@ -17,9 +17,10 @@ the VEML7700-class ALS. Their pins are functional names numbered 1..n and their 
 courtyard-only outlines. Replace each with the real symbol and footprint from the datasheet before
 layout; the nets around them are the design intent.
 
-External component values marked "TBD" (RF matching, antenna pi-network, crystal load caps) are
-to be taken from the chip and antenna vendors' reference designs and tuned on the bench. The board
-OUTLINE is square but its exact size is a placeholder pending the panel 2D drawing + calipers.
+The RF match networks (LoRa/GNSS/NFC) and crystal load caps carry reference-design STARTING values
+tagged "[est.]" in their notes -- they depend on the (still placeholder) antennas and must be tuned on
+a VNA/bench before fab (HW-008); grep "\[est.\]" lists them. The board OUTLINE is square but its exact
+size is a placeholder pending the panel 2D drawing + calipers.
 """
 from __future__ import annotations
 
@@ -148,13 +149,13 @@ def main_design() -> Design:
                        "because it is fed by the SX1262 DIO3 regulator (a GPIO), not a power rail -- avoids a false ERC power-tree error."))
     C("TCXO_VDD", "GND", "100n")
     # TX path: RFO -> match -> switch RF1 ; RX path: RFI_P/N -> match -> switch RF2 ; RFC -> pi -> antenna
-    L("LORA_RFO", "LORA_TX", "TBD", note="Semtech PA match"); C("LORA_TX", "GND", "TBD", note="Semtech PA match")
-    L("LORA_RFI_P", "LORA_RX", "TBD", note="Semtech LNA match"); C("LORA_RFI_N", "GND", "TBD", note="Semtech LNA match")
+    L("LORA_RFO", "LORA_TX", "11n", note="SX1262 915MHz PA match [est. ref-design; VNA tune]"); C("LORA_TX", "GND", "1p5", note="SX1262 PA match shunt [est.; VNA tune]")
+    L("LORA_RFI_P", "LORA_RX", "11n", note="SX1262 LNA match [est. ref-design; VNA tune]"); C("LORA_RFI_N", "GND", "1p5", note="SX1262 LNA match shunt [est.; VNA tune]")
     P.append(part_by_names("U5", "RF_Switch", "BGS12WN6E6327", "BGS12WN6E6327",
                            {"RF1": "LORA_TX", "RF2": "LORA_RX", "RFIN": "LORA_RFC", "VDD": "3V3", "GND": "GND", "CTRL": "LORA_DIO2"}, sheet=sh,
                            note="SPDT; CTRL from SX1262 DIO2 (DIO2 as RF switch control in firmware)"))
     C("3V3", "GND", "100n", note="RF switch")
-    C("LORA_RFC", "GND", "TBD", note="antenna pi-net"); L("LORA_RFC", "LORA_ANT", "TBD", note="antenna pi-net"); C("LORA_ANT", "GND", "TBD", note="antenna pi-net")
+    C("LORA_RFC", "GND", "1p", note="antenna pi-net [est.; depends on the chosen 915MHz antenna + VNA tune]"); L("LORA_RFC", "LORA_ANT", "12n", note="antenna pi-net [est.; VNA tune]"); C("LORA_ANT", "GND", "1p", note="antenna pi-net [est.; VNA tune]")
     P.append(Part("AE1", "Device", "Antenna_Chip", "sub-GHz chip antenna 915 MHz", {"1": "LORA_ANT", "2": "GND"}, ANT_CHIP, sh,
                   note="placeholder footprint; use the antenna vendor's footprint, keep-out and matching exactly; tune on-wrist"))
 
@@ -167,7 +168,7 @@ def main_design() -> Design:
         "VIO_SEL": "NC", "SDA": "SDA", "SCL": "SCL", "~{SAFEBOOT}": "NC"}, sheet=sh, fields={"MPN": "MAX-M10S-00B"},
         note="library-verified stand-in for the MIA-M10Q (same M10 core, 10.1x9.7 mm vs 4.5x4.5); I2C to the host, UART to test pads; VIO_SEL/RESET per integration manual"))
     C("3V3", "GND", "10u", C0603); C("3V3", "GND", "100n")
-    L("GNSS_RF", "GNSS_ANT", "TBD", note="antenna match per vendor")
+    L("GNSS_RF", "GNSS_ANT", "10n", note="GNSS passive-antenna match [est.; depends on the chosen patch + VNA tune]")
     P.append(Part("AE2", "Device", "Antenna_Chip", "GNSS L1 chip antenna", {"1": "GNSS_ANT", "2": "GND"}, ANT_CHIP, sh,
                   note="placeholder footprint; 12 o'clock edge under a non-metal bezel"))
     for name, net in [("GNSS_TXD", "GNSS_TXD"), ("GNSS_RXD", "GNSS_RXD")]:
@@ -189,14 +190,15 @@ def main_design() -> Design:
     for n in ("NFC_VSP_D", "NFC_VSP_A", "NFC_VSP_RF", "NFC_AGD"):
         C(n, "GND", "1u", note="regulator output decoupling, ST ref")
     P.append(Part("Y2", "Device", "Crystal", "27.12 MHz", {"1": "NFC_XTI", "2": "NFC_XTO"}, XTAL_2012, sh))
-    C("NFC_XTI", "GND", "TBD", note="crystal load"); C("NFC_XTO", "GND", "TBD", note="crystal load")
-    # EMC filter + matching + antenna loop (differential), receiver taps
-    L("NFC_RFO1", "NFC_F1", "TBD", note="EMC filter L"); L("NFC_RFO2", "NFC_F2", "TBD", note="EMC filter L")
-    C("NFC_F1", "GND", "TBD", note="EMC filter C"); C("NFC_F2", "GND", "TBD", note="EMC filter C")
-    C("NFC_F1", "NFC_ANT1", "TBD", note="series match"); C("NFC_F2", "NFC_ANT2", "TBD", note="series match")
-    C("NFC_ANT1", "GND", "TBD", note="parallel match"); C("NFC_ANT2", "GND", "TBD", note="parallel match")
-    R("NFC_ANT1", "NFC_RX1", "TBD", note="RX tap"); C("NFC_RX1", "NFC_RFI1", "TBD", note="RX tap")
-    R("NFC_ANT2", "NFC_RX2", "TBD", note="RX tap"); C("NFC_RX2", "NFC_RFI2", "TBD", note="RX tap")
+    C("NFC_XTI", "GND", "12p", note="27.12MHz crystal load [est.; set for the chosen crystal CL]"); C("NFC_XTO", "GND", "12p", note="27.12MHz crystal load [est.]")
+    # EMC filter + matching + antenna loop (differential), receiver taps -- all [est.] starting values,
+    # tune on a VNA against the real 13.56MHz loop antenna (ST25R3911B antenna-tuning app note).
+    L("NFC_RFO1", "NFC_F1", "560n", note="EMC filter L [est.; VNA tune]"); L("NFC_RFO2", "NFC_F2", "560n", note="EMC filter L [est.; VNA tune]")
+    C("NFC_F1", "GND", "220p", note="EMC filter C [est.; VNA tune]"); C("NFC_F2", "GND", "220p", note="EMC filter C [est.; VNA tune]")
+    C("NFC_F1", "NFC_ANT1", "100p", note="series match [est.; VNA tune]"); C("NFC_F2", "NFC_ANT2", "100p", note="series match [est.; VNA tune]")
+    C("NFC_ANT1", "GND", "47p", note="parallel match [est.; VNA tune]"); C("NFC_ANT2", "GND", "47p", note="parallel match [est.; VNA tune]")
+    R("NFC_ANT1", "NFC_RX1", "1k", note="RX tap [est.]"); C("NFC_RX1", "NFC_RFI1", "27p", note="RX tap [est.]")
+    R("NFC_ANT2", "NFC_RX2", "1k", note="RX tap [est.]"); C("NFC_RX2", "NFC_RFI2", "27p", note="RX tap [est.]")
     P.append(Part("AE3", "Device", "Antenna_Loop", "NFC coil (flex loop under bezel)", {"1": "NFC_ANT1", "2": "NFC_ANT2"}, PAD2, sh,
                   note="PCB/flex loop antenna; 2 pads here"))
 
