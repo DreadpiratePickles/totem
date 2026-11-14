@@ -142,7 +142,7 @@ void SecurityScreenLvgl::render(const SecurityScreenModel& m, int scrollY) {
     const int bodyTop = kLockTop + kShackle / 2 + 8;
     lv_obj_align(lockShackle_, LV_ALIGN_TOP_MID, 0, unlocked ? bodyTop - kShackle / 2 - 14 : bodyTop - kShackle / 2);
     lv_obj_set_style_text_color(trustLbl_, lv_color_hex(trustColor), 0);
-    lv_label_set_text(trustLbl_, unlocked ? "UNLOCKED" : "LOCKED");
+    lv_label_set_text(trustLbl_, unlocked ? "UNLOCKED  ON WRIST" : "LOCKED  OFF WRIST");
     lv_obj_align(trustLbl_, LV_ALIGN_TOP_MID, 0, bodyTop + kLockBodyH + 10);
 
     char buf[96];
