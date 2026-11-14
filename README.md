@@ -31,20 +31,16 @@ send it over the LoRa mesh** — keyboardless, screenless, off-grid text.
 
 ---
 
-## Status (2026-11-01)
+## Status (2026-11-14)
 
-Design phase. Core architecture and component selection are locked. The neuromotor
-software pipeline runs on a dev machine. No hardware has been built.
+Design phase. The Rev C schematic and a placed board are generated from
+`hardware/gen/`. Nothing has been fabricated, and the radios are not tuned.
 
-- Component selection and the electrical design are specified (`docs/`).
-- The case shape changed (2026-11-08): the custom Richard-Mille tonneau was dropped as over
-  budget for a **square case + square display**. Panel chosen: 2.16″ 480×480 square AMOLED —
-  see [`docs/display-square-panel-selection.md`](docs/display-square-panel-selection.md).
-- Meta's neuromotor repo is set up and running on the dev Mac (Route 0); the gesture
-  eval notebook is the next thing to run.
-- **Deferred:** generating the actual KiCad schematic/PCB files (needs a KiCad
-  automation toolchain), and the full case/mechanical spec (held because the EMG
-  strap changes it).
+- The case is a square for the 2.16″ 480×480 panel. The custom tonneau is gone.
+- Compute is a bare ESP32-S3R8 plus a WSON flash and a chip antenna, not a WROOM module,
+  so the top of the board can stay under about 1.2 mm. See `tools/watch_budget.py`.
+- The KiCad projects in `hardware/` are generated. Run `python hardware/gen/build.py`, then
+  `python tools/board_check.py` on both boards. ERC and DRC notes are in the hardware README.
 
 ---
 
@@ -52,15 +48,15 @@ software pipeline runs on a dev machine. No hardware has been built.
 
 | Area | Decision |
 |---|---|
-| Compute | ESP32-S3-MINI-1 (2.4GHz WiFi/BLE, in-module antenna) |
-| Radios | LoRa SX1262 + ESP32-S3 2.4GHz only (NFC and sub-GHz CC1101 dropped) |
-| Antennas | No external antennas: 2.4GHz in-module, LoRa on an integrated chip antenna |
-| Sensors | BMI270 (accel+gyro), MAX86141 (HR/SpO2), MAX30208 (temp), BMP390 (altimeter), VEML7700 (light), optional ECG — custom-board intent; the T-Watch Ultra dev board differs, and Rev-C upgrades are tracked in `docs/hardware-bom-reconciliation.md` |
-| Storage | microSD + RTC |
-| Display | **2.16" 480×480 square QSPI AMOLED** (CO5300 driver, CST9220 I²C touch); supersedes the ~2.0" 410×502 rectangular panel. See `docs/display-square-panel-selection.md` |
-| Case | **Square** (custom tonneau dropped — tooling over budget); ~47–50 mm realistic width for the 2.16" panel, always-on display. Outline `[MEASURE]` — pending the panel 2D drawing + caliper |
-| Power | BQ25120A PMIC, ~1000 mAh cell → ~5 days mixed use |
-| PCB | 4-layer, **square outline** (was tonneau), integrated antennas |
+| Compute | Bare ESP32-S3R8 (8 MB octal PSRAM in package) + W25Q128JVP 16 MB quad flash + 2.4 GHz chip antenna. The WROOM-1 module was dropped for thickness. The match is not certified. |
+| Radios | LoRa SX1262, ESP32-S3 Wi-Fi/BLE, GNSS (MAX-M10S stand-in for MIA-M10Q), NFC (ST25R3911B stand-in for ST25R3916). CC1101 stays dropped. |
+| Antennas | Chip antennas on the board edge: Wi-Fi at 3 o'clock, LoRa at 6 o'clock, GNSS at 12 o'clock. NFC is a flex loop. All matches are starting values. |
+| Sensors | BHI260AP (IMU hub), MAX86141 (PPG only, 1.8 V), two TMP117 (skin and ambient), VEML7700-class light. No ECG, no EDA, no heat-flux. BMP390 is not on this board. |
+| Storage | Soldered SD-NAND + PCF8563 RTC |
+| Display | **2.16" 480×480 square QSPI AMOLED** (CO5300 driver, CST9220 I²C touch). See `docs/display-square-panel-selection.md` |
+| Case | **Square**, 44 mm PCB, external target about 46 × 46 × 9.5 mm. Confirm the outline against the panel drawing. |
+| Power | AXP2101, flat pouch about 300 mAh in a bottom pocket. A 1000 mAh cell does not fit this thickness. |
+| PCB | 4-layer, 0.6 mm, square outline. GPIO3, GPIO45 and GPIO46 are strap pins and have pull-downs only. |
 | Neuromotor | Phase 2: 16-ch bipolar dry-electrode strap + 2× ADS1299 AFE; reuse Meta's generic models; distilled gestures on-device, handwriting/wrist on phone |
 
 ---
@@ -69,9 +65,9 @@ software pipeline runs on a dev machine. No hardware has been built.
 
 **Phase 1 — Core watch**
 1. Prototype on dev boards per `docs/prototype-bom.md`.
-2. Lay out the custom tonneau PCB per `docs/pcb-design-spec.md`.
-3. Machine the RM-size tonneau case; assemble; bring up firmware; LoRa + MeshCore mesh
-   first.
+2. Review the generated square board in `hardware/main-board/` and replace the three
+   footprints whose pad maps are still functional (BHI260AP, AXP2101, the ALS).
+3. Tune the three antennas, then bring up firmware. LoRa and MeshCore come first.
 
 **Phase 2 — Neuromotor interface**
 1. Research sEMG on the dev machine and real sensors (`docs/learn-semg.md`,

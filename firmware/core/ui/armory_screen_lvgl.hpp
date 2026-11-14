@@ -41,6 +41,7 @@ private:
     _lv_obj_t* root_ = nullptr;     // full-screen layer, shown/hidden as a unit
     _lv_obj_t* content_ = nullptr;  // title + tiles + feed; translated by scrollY
     _lv_obj_t* title_ = nullptr;    // "ARMORY" header in brass
+    _lv_obj_t* footer_ = nullptr;   // pinned status inside the bottom safe area
     _lv_obj_t* empty_ = nullptr;    // shown when the feed is empty
     _lv_obj_t* tileBox_[7] = {};    // one cell per submode
     _lv_obj_t* tileLbl_[7] = {};

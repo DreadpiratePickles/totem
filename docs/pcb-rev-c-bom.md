@@ -10,7 +10,7 @@ filling the TBD RF values, and running ERC/DRC (see §Path).
 
 | Domain | Rev C choice | vs. Rev B | Why / implication |
 |---|---|---|---|
-| **MCU + memory** | **ESP32-S3R8** — 8 MB octal PSRAM, 16 MB flash (WROOM-1-N16R8-class module, or bare S3R8 + octal PSRAM) | was MINI-1-N4R2 (2/4 MB) | matches the firmware's target; everything fits. **Octal PSRAM reclaims GPIO33–37**, so the PDM mic (was IO33/34) and the sensor-flex AFE control (was IO36/37) **move to free GPIOs and re-route** |
+| **MCU + memory** | **Bare ESP32-S3R8** (QFN-56, 7×7×0.85 mm, 8 MB octal PSRAM in package) + **W25Q128JVP** 16 MB quad flash + 2.4 GHz chip antenna | was a WROOM-1-N16R8 module (18×25.5×3.1 mm), before that MINI-1 | The module set the thickness. The bare chip saves about 2.2 mm and most of the module's area. The radio match is a starting network and is not modular-certified. GPIO33–37 stay open for the in-package PSRAM. |
 | **Mesh stack** | **MeshCore (MIT) + Reticulum via RNode** (ADR 0001) | same | **not Meshtastic** (GPL-3 + trademark); the spec's "Meshtastic" was shorthand |
 | **Charge / data** | **Sealed pogo dock** — pins carry 5 V + USB D+/D−; optional Qi later; **no USB-C port** | same as Rev B | keeps the tonneau watertight; the dock does charging + USB-CDC + firmware flashing |
 | **IMU** | **BHI260AP** smart hub (SPI) | same part, was a placeholder symbol | on-hub step/activity/fusion lets the MCU sleep; feeds fall/gait a ≥25 Hz stream. Replace the placeholder with the datasheet symbol/footprint |
@@ -19,7 +19,7 @@ filling the TBD RF values, and running ERC/DRC (see §Path).
 | **Ambient light** | **ADD an ALS** (I²C, VEML7700-class) for auto-brightness | **absent in Rev B** | fills the gap the feasibility pass flagged; new part (main board or flex) |
 | **PMU** | **AXP2101** (I²C) | was nPM1300 placeholder | mature ESP-ecosystem PMU; set the 3V3 / 1V8 rails |
 | **RTC** | **PCF8563** | was PCF85063A | owner spec; both I²C, 32.768 kHz |
-| **Battery** | **~500 mAh+** Li-Po (curved tonneau cell) | was 400 mAh | headroom for LoRa TX + GPS draw |
+| **Battery** | **~300 mAh** flat pouch, about 30×24×3.0 mm, in a bottom pocket | was a curved tonneau cell, and the README's 1000 mAh figure | A 1000 mAh cell does not fit a stack aimed at about 9.5 mm. Run `tools/watch_budget.py`. |
 | **GNSS** | u-blox **MIA-M10Q** (watch-size) | finalize from the MAX-M10S stand-in | I²C to host + UART test pads |
 | **Storage** | **Soldered SD-NAND** (4–8 GB, SPI) | same | sealed; captures/logs sync off via the companion (Web Serial/BLE) |
 | **LoRa** | **SX1262** + TCXO + BGS12 RF switch | same | fill TBD PA/LNA/antenna match from Semtech ref |
@@ -27,6 +27,13 @@ filling the TBD RF values, and running ERC/DRC (see §Path).
 | **Display + touch** | **2.16" 480×480 square QSPI AMOLED (CO5300) + CST9220 I²C touch** | **was 410×502 rectangular** | case pivoted tonneau→**square** (tooling over budget); square avoids the round-panel corner waste. FPC pinout `[unknown]` for the bare 2.16" panel — confirm from the vendor drawing. See `docs/display-square-panel-selection.md` |
 | **Crown / buttons / haptics / mic** | virtual crown (3 buttons), DRV2605L LRA, PDM mic | same, **but the mic repins off IO33/34** (octal PSRAM) | — |
 | **Optional (owner-flagged)** | barometer (BMP5-class), magnetometer (3-axis) | not in Rev B | add if board area allows |
+
+## Electrical corrections (2026-11-14)
+
+- **MAX86141** VDD_ANA and VDD_DIG are 1.7–2.0 V (absolute maximum 2.2 V). They are on the 1.8 V rail. The old 3.3 V connection was over the absolute maximum. SCLK, SDI and CSB accept 3.3 V (VIH 1.4 V, pin absolute maximum 6 V). SDO only swings to 1.8 V, so a 74LVC1T45 translates it onto its own GPIO. INT is open-drain and shares that GPIO's wire-OR after a 3.3 V pull-up. VLED is specified from 3.1 V, so PPG should stop when the cell is below that.
+- **GPIO3, GPIO45, GPIO46** have pull-downs and no other load. GPIO45 high would select a 1.8 V flash rail. GPIO46 high with GPIO0 low is an invalid boot combination. The RTC, PMIC and PPG interrupts share GPIO42.
+- **NFC IRQ** is a test point. The ST25 is polled. Its IRQ pin is push-pull and cannot join the open-drain wire-OR.
+- **BHI260AP, AXP2101 and the ALS** still use functional pin numbers on a body-sized footprint. Redraw those three from the datasheets before fabrication. The MAX86141 footprint uses the datasheet ball names; confirm the A1 corner on the mechanical drawing.
 
 ## Dropped vs. Rev B — one sub-item to confirm
 

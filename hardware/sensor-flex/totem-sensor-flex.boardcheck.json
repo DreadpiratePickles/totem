@@ -1,0 +1,14 @@
+{
+  "origin": [
+    100.0,
+    100.0
+  ],
+  "size": [
+    30.0,
+    24.0
+  ],
+  "radius": 8.0,
+  "edge_parts": {},
+  "edge_max_mm": 4.0,
+  "antenna_keepouts": []
+}

@@ -1,0 +1,28 @@
+{
+  "origin": [
+    100.0,
+    100.0
+  ],
+  "size": [
+    44.0,
+    44.0
+  ],
+  "radius": 5.0,
+  "edge_parts": {
+    "SW1": "y+",
+    "SW2": "y+",
+    "SW3": "y-",
+    "U3": "y-",
+    "J1": "y-",
+    "AE4": "y+",
+    "AE1": "x+",
+    "AE2": "x-",
+    "U13": "x-"
+  },
+  "edge_max_mm": 6.0,
+  "antenna_keepouts": [
+    "LoRa antenna",
+    "GNSS antenna",
+    "Wi-Fi antenna"
+  ]
+}

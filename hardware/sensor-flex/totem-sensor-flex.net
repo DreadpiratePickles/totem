@@ -1,2495 +1,600 @@
-(export
-	(version "E")
-	(design
-		(source "/home/user/totem/hardware/sensor-flex/totem-sensor-flex.kicad_sch")
-		(date "2026-11-08T17:59:25")
-		(tool "Eeschema 10.0.8")
-		(sheet
-			(number "1")
-			(name "/")
-			(tstamps "/")
-			(title_block
-				(title "TOTEM caseback sensor flex")
-				(company "TOTEM project")
-				(rev "C")
-				(date)
-				(source "totem-sensor-flex.kicad_sch")
-				(comment
-					(number "1")
-					(value "")
-				)
-				(comment
-					(number "2")
-					(value "")
-				)
-				(comment
-					(number "3")
-					(value "")
-				)
-				(comment
-					(number "4")
-					(value "")
-				)
-				(comment
-					(number "5")
-					(value "")
-				)
-				(comment
-					(number "6")
-					(value "")
-				)
-				(comment
-					(number "7")
-					(value "")
-				)
-				(comment
-					(number "8")
-					(value "")
-				)
-				(comment
-					(number "9")
-					(value "")
-				)
-			)
-		)
-		(sheet
-			(number "2")
-			(name "/Sensor flex: MAX86141 PPG optical AFE, optics, temperature/")
-			(tstamps "/afcbff38-d5ad-4a6a-a857-be662fcea495/")
-			(title_block
-				(title "TOTEM caseback sensor flex - Sensor flex: MAX86141 PPG optical AFE, optics, temperature")
-				(company "TOTEM project")
-				(rev "C")
-				(date)
-				(source "totem-sensor-flex-flex.kicad_sch")
-				(comment
-					(number "1")
-					(value "")
-				)
-				(comment
-					(number "2")
-					(value "")
-				)
-				(comment
-					(number "3")
-					(value "")
-				)
-				(comment
-					(number "4")
-					(value "")
-				)
-				(comment
-					(number "5")
-					(value "")
-				)
-				(comment
-					(number "6")
-					(value "")
-				)
-				(comment
-					(number "7")
-					(value "")
-				)
-				(comment
-					(number "8")
-					(value "")
-				)
-				(comment
-					(number "9")
-					(value "")
-				)
-			)
-		)
-	)
-	(components
-		(comp
-			(ref "C1")
-			(value "10u")
-			(footprint "Capacitor_SMD:C_0603_1608Metric")
-			(fields
-				(field
-					(name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "Device")
-				(part "C")
-				(description "Unpolarized capacitor")
-			)
-			(property
-				(name "Sheetname")
-				(value "Sensor flex: MAX86141 PPG optical AFE, optics, temperature")
-			)
-			(property
-				(name "Sheetfile")
-				(value "totem-sensor-flex-flex.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "cap capacitor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "C_*")
-			)
-			(sheetpath
-				(names "/Sensor flex: MAX86141 PPG optical AFE, optics, temperature/")
-				(tstamps "/afcbff38-d5ad-4a6a-a857-be662fcea495/")
-			)
-			(tstamps "256ad8e4-7196-4265-b184-7418cc95f0f8")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "C2")
-			(value "1u")
-			(footprint "Capacitor_SMD:C_0402_1005Metric")
-			(fields
-				(field
-					(name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "Device")
-				(part "C")
-				(description "Unpolarized capacitor")
-			)
-			(property
-				(name "Sheetname")
-				(value "Sensor flex: MAX86141 PPG optical AFE, optics, temperature")
-			)
-			(property
-				(name "Sheetfile")
-				(value "totem-sensor-flex-flex.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "cap capacitor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "C_*")
-			)
-			(sheetpath
-				(names "/Sensor flex: MAX86141 PPG optical AFE, optics, temperature/")
-				(tstamps "/afcbff38-d5ad-4a6a-a857-be662fcea495/")
-			)
-			(tstamps "a5f03085-d373-4021-ac52-52c44b08015a")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "C3")
-			(value "22u")
-			(footprint "Capacitor_SMD:C_0603_1608Metric")
-			(fields
-				(field
-					(name "Note") "LED pulse reservoir")
-				(field
-					(name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "Device")
-				(part "C")
-				(description "Unpolarized capacitor")
-			)
-			(property
-				(name "Note")
-				(value "LED pulse reservoir")
-			)
-			(property
-				(name "Sheetname")
-				(value "Sensor flex: MAX86141 PPG optical AFE, optics, temperature")
-			)
-			(property
-				(name "Sheetfile")
-				(value "totem-sensor-flex-flex.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "cap capacitor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "C_*")
-			)
-			(sheetpath
-				(names "/Sensor flex: MAX86141 PPG optical AFE, optics, temperature/")
-				(tstamps "/afcbff38-d5ad-4a6a-a857-be662fcea495/")
-			)
-			(tstamps "9bb890f0-64db-423d-a379-89b28786d069")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "C4")
-			(value "1u")
-			(footprint "Capacitor_SMD:C_0402_1005Metric")
-			(fields
-				(field
-					(name "Note") "MAX86141 VDD_ANA")
-				(field
-					(name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "Device")
-				(part "C")
-				(description "Unpolarized capacitor")
-			)
-			(property
-				(name "Note")
-				(value "MAX86141 VDD_ANA")
-			)
-			(property
-				(name "Sheetname")
-				(value "Sensor flex: MAX86141 PPG optical AFE, optics, temperature")
-			)
-			(property
-				(name "Sheetfile")
-				(value "totem-sensor-flex-flex.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "cap capacitor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "C_*")
-			)
-			(sheetpath
-				(names "/Sensor flex: MAX86141 PPG optical AFE, optics, temperature/")
-				(tstamps "/afcbff38-d5ad-4a6a-a857-be662fcea495/")
-			)
-			(tstamps "c2d06105-d528-4030-81d8-42a1b2ded1a3")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "C5")
-			(value "100n")
-			(footprint "Capacitor_SMD:C_0402_1005Metric")
-			(fields
-				(field
-					(name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "Device")
-				(part "C")
-				(description "Unpolarized capacitor")
-			)
-			(property
-				(name "Sheetname")
-				(value "Sensor flex: MAX86141 PPG optical AFE, optics, temperature")
-			)
-			(property
-				(name "Sheetfile")
-				(value "totem-sensor-flex-flex.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "cap capacitor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "C_*")
-			)
-			(sheetpath
-				(names "/Sensor flex: MAX86141 PPG optical AFE, optics, temperature/")
-				(tstamps "/afcbff38-d5ad-4a6a-a857-be662fcea495/")
-			)
-			(tstamps "bb84eba9-56e4-484c-a628-2935b28d8221")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "C6")
-			(value "1u")
-			(footprint "Capacitor_SMD:C_0402_1005Metric")
-			(fields
-				(field
-					(name "Note") "MAX86141 VLED")
-				(field
-					(name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "Device")
-				(part "C")
-				(description "Unpolarized capacitor")
-			)
-			(property
-				(name "Note")
-				(value "MAX86141 VLED")
-			)
-			(property
-				(name "Sheetname")
-				(value "Sensor flex: MAX86141 PPG optical AFE, optics, temperature")
-			)
-			(property
-				(name "Sheetfile")
-				(value "totem-sensor-flex-flex.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "cap capacitor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "C_*")
-			)
-			(sheetpath
-				(names "/Sensor flex: MAX86141 PPG optical AFE, optics, temperature/")
-				(tstamps "/afcbff38-d5ad-4a6a-a857-be662fcea495/")
-			)
-			(tstamps "7f291b30-03c0-4151-9529-0a586b3d48eb")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "C7")
-			(value "100n")
-			(footprint "Capacitor_SMD:C_0402_1005Metric")
-			(fields
-				(field
-					(name "Note") "TMP117")
-				(field
-					(name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "Device")
-				(part "C")
-				(description "Unpolarized capacitor")
-			)
-			(property
-				(name "Note")
-				(value "TMP117")
-			)
-			(property
-				(name "Sheetname")
-				(value "Sensor flex: MAX86141 PPG optical AFE, optics, temperature")
-			)
-			(property
-				(name "Sheetfile")
-				(value "totem-sensor-flex-flex.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "cap capacitor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "C_*")
-			)
-			(sheetpath
-				(names "/Sensor flex: MAX86141 PPG optical AFE, optics, temperature/")
-				(tstamps "/afcbff38-d5ad-4a6a-a857-be662fcea495/")
-			)
-			(tstamps "d992c357-5fb0-4729-bdce-74299fa2c4c8")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "C8")
-			(value "100n")
-			(footprint "Capacitor_SMD:C_0402_1005Metric")
-			(fields
-				(field
-					(name "Note") "TMP117")
-				(field
-					(name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "Device")
-				(part "C")
-				(description "Unpolarized capacitor")
-			)
-			(property
-				(name "Note")
-				(value "TMP117")
-			)
-			(property
-				(name "Sheetname")
-				(value "Sensor flex: MAX86141 PPG optical AFE, optics, temperature")
-			)
-			(property
-				(name "Sheetfile")
-				(value "totem-sensor-flex-flex.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "cap capacitor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "C_*")
-			)
-			(sheetpath
-				(names "/Sensor flex: MAX86141 PPG optical AFE, optics, temperature/")
-				(tstamps "/afcbff38-d5ad-4a6a-a857-be662fcea495/")
-			)
-			(tstamps "483c9842-fdac-4401-be24-cc93aa9f0f1b")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "D1")
-			(value "PPG LED green 525 nm")
-			(footprint "LED_SMD:LED_0603_1608Metric")
-			(fields
-				(field
-					(name "Note") "K->MAX86141 LEDn driver, A->VLED; OSRAM SFH-class emitter")
-				(field
-					(name "Footprint") "LED_SMD:LED_0603_1608Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "Device")
-				(part "LED")
-				(description "Light emitting diode")
-			)
-			(property
-				(name "Note")
-				(value "K->MAX86141 LEDn driver, A->VLED; OSRAM SFH-class emitter")
-			)
-			(property
-				(name "Sheetname")
-				(value "Sensor flex: MAX86141 PPG optical AFE, optics, temperature")
-			)
-			(property
-				(name "Sheetfile")
-				(value "totem-sensor-flex-flex.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "LED diode")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "LED* LED_SMD:* LED_THT:*")
-			)
-			(sheetpath
-				(names "/Sensor flex: MAX86141 PPG optical AFE, optics, temperature/")
-				(tstamps "/afcbff38-d5ad-4a6a-a857-be662fcea495/")
-			)
-			(tstamps "daea4e01-d390-491e-9a5c-77354787f4ed")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "D2")
-			(value "PPG LED red 660 nm")
-			(footprint "LED_SMD:LED_0603_1608Metric")
-			(fields
-				(field
-					(name "Note") "K->MAX86141 LEDn driver, A->VLED; OSRAM SFH-class emitter")
-				(field
-					(name "Footprint") "LED_SMD:LED_0603_1608Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "Device")
-				(part "LED")
-				(description "Light emitting diode")
-			)
-			(property
-				(name "Note")
-				(value "K->MAX86141 LEDn driver, A->VLED; OSRAM SFH-class emitter")
-			)
-			(property
-				(name "Sheetname")
-				(value "Sensor flex: MAX86141 PPG optical AFE, optics, temperature")
-			)
-			(property
-				(name "Sheetfile")
-				(value "totem-sensor-flex-flex.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "LED diode")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "LED* LED_SMD:* LED_THT:*")
-			)
-			(sheetpath
-				(names "/Sensor flex: MAX86141 PPG optical AFE, optics, temperature/")
-				(tstamps "/afcbff38-d5ad-4a6a-a857-be662fcea495/")
-			)
-			(tstamps "965056d1-d632-48ea-82d2-61a8d6460ce8")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "D3")
-			(value "PPG LED IR 940 nm")
-			(footprint "LED_SMD:LED_0603_1608Metric")
-			(fields
-				(field
-					(name "Note") "K->MAX86141 LEDn driver, A->VLED; OSRAM SFH-class emitter")
-				(field
-					(name "Footprint") "LED_SMD:LED_0603_1608Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "Device")
-				(part "LED")
-				(description "Light emitting diode")
-			)
-			(property
-				(name "Note")
-				(value "K->MAX86141 LEDn driver, A->VLED; OSRAM SFH-class emitter")
-			)
-			(property
-				(name "Sheetname")
-				(value "Sensor flex: MAX86141 PPG optical AFE, optics, temperature")
-			)
-			(property
-				(name "Sheetfile")
-				(value "totem-sensor-flex-flex.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "LED diode")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "LED* LED_SMD:* LED_THT:*")
-			)
-			(sheetpath
-				(names "/Sensor flex: MAX86141 PPG optical AFE, optics, temperature/")
-				(tstamps "/afcbff38-d5ad-4a6a-a857-be662fcea495/")
-			)
-			(tstamps "5e22eba3-78e3-48d1-95d8-51627179c567")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "J1")
-			(value "to main board (BM24-40 receptacle)")
-			(footprint "Connector_Hirose:Hirose_BM24_BM24-40DS-2-0.35V_2x20_P0.35mm_PowerPin2_Vertical")
-			(fields
-				(field
-					(name "Footprint") "Connector_Hirose:Hirose_BM24_BM24-40DS-2-0.35V_2x20_P0.35mm_PowerPin2_Vertical")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "Connector_Generic")
-				(part "Conn_02x20_Odd_Even")
-				(description "Generic connector, double row, 02x20, odd/even pin numbering scheme (row 1 odd numbers, row 2 even numbers), script generated (kicad-library-utils/schlib/autogen/connector/)")
-			)
-			(property
-				(name "Sheetname")
-				(value "Sensor flex: MAX86141 PPG optical AFE, optics, temperature")
-			)
-			(property
-				(name "Sheetfile")
-				(value "totem-sensor-flex-flex.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "connector")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "Connector*:*_2x??_*")
-			)
-			(sheetpath
-				(names "/Sensor flex: MAX86141 PPG optical AFE, optics, temperature/")
-				(tstamps "/afcbff38-d5ad-4a6a-a857-be662fcea495/")
-			)
-			(tstamps "276df54b-b38c-4099-868a-c66bcd924746")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "3")
-						)
-						(pin
-							(num "5")
-						)
-						(pin
-							(num "7")
-						)
-						(pin
-							(num "9")
-						)
-						(pin
-							(num "11")
-						)
-						(pin
-							(num "13")
-						)
-						(pin
-							(num "15")
-						)
-						(pin
-							(num "17")
-						)
-						(pin
-							(num "19")
-						)
-						(pin
-							(num "21")
-						)
-						(pin
-							(num "23")
-						)
-						(pin
-							(num "25")
-						)
-						(pin
-							(num "27")
-						)
-						(pin
-							(num "29")
-						)
-						(pin
-							(num "31")
-						)
-						(pin
-							(num "33")
-						)
-						(pin
-							(num "35")
-						)
-						(pin
-							(num "37")
-						)
-						(pin
-							(num "39")
-						)
-						(pin
-							(num "2")
-						)
-						(pin
-							(num "4")
-						)
-						(pin
-							(num "6")
-						)
-						(pin
-							(num "8")
-						)
-						(pin
-							(num "10")
-						)
-						(pin
-							(num "12")
-						)
-						(pin
-							(num "14")
-						)
-						(pin
-							(num "16")
-						)
-						(pin
-							(num "18")
-						)
-						(pin
-							(num "20")
-						)
-						(pin
-							(num "22")
-						)
-						(pin
-							(num "24")
-						)
-						(pin
-							(num "26")
-						)
-						(pin
-							(num "28")
-						)
-						(pin
-							(num "30")
-						)
-						(pin
-							(num "32")
-						)
-						(pin
-							(num "34")
-						)
-						(pin
-							(num "36")
-						)
-						(pin
-							(num "38")
-						)
-						(pin
-							(num "40")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "PD1")
-			(value "photodiode #1")
-			(footprint "LED_SMD:LED_0805_2012Metric")
-			(fields
-				(field
-					(name "Note") "e.g. OSRAM SFH 2704-class, behind an opaque barrier")
-				(field
-					(name "Footprint") "LED_SMD:LED_0805_2012Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "Device")
-				(part "D_Photo")
-				(description "Photodiode")
-			)
-			(property
-				(name "Note")
-				(value "e.g. OSRAM SFH 2704-class, behind an opaque barrier")
-			)
-			(property
-				(name "Sheetname")
-				(value "Sensor flex: MAX86141 PPG optical AFE, optics, temperature")
-			)
-			(property
-				(name "Sheetfile")
-				(value "totem-sensor-flex-flex.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "photodiode diode opto")
-			)
-			(sheetpath
-				(names "/Sensor flex: MAX86141 PPG optical AFE, optics, temperature/")
-				(tstamps "/afcbff38-d5ad-4a6a-a857-be662fcea495/")
-			)
-			(tstamps "c1f5fbe8-9ebb-42d1-afc8-92a2d8796b1f")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "PD2")
-			(value "photodiode #2")
-			(footprint "LED_SMD:LED_0805_2012Metric")
-			(fields
-				(field
-					(name "Footprint") "LED_SMD:LED_0805_2012Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "Device")
-				(part "D_Photo")
-				(description "Photodiode")
-			)
-			(property
-				(name "Sheetname")
-				(value "Sensor flex: MAX86141 PPG optical AFE, optics, temperature")
-			)
-			(property
-				(name "Sheetfile")
-				(value "totem-sensor-flex-flex.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "photodiode diode opto")
-			)
-			(sheetpath
-				(names "/Sensor flex: MAX86141 PPG optical AFE, optics, temperature/")
-				(tstamps "/afcbff38-d5ad-4a6a-a857-be662fcea495/")
-			)
-			(tstamps "cc921602-76b8-4137-847d-7453d86218a5")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "R1")
-			(value "10k")
-			(footprint "Resistor_SMD:R_0402_1005Metric")
-			(fields
-				(field
-					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "Device")
-				(part "R")
-				(description "Resistor")
-			)
-			(property
-				(name "Sheetname")
-				(value "Sensor flex: MAX86141 PPG optical AFE, optics, temperature")
-			)
-			(property
-				(name "Sheetfile")
-				(value "totem-sensor-flex-flex.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "R res resistor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "R_*")
-			)
-			(sheetpath
-				(names "/Sensor flex: MAX86141 PPG optical AFE, optics, temperature/")
-				(tstamps "/afcbff38-d5ad-4a6a-a857-be662fcea495/")
-			)
-			(tstamps "d95da896-7685-42ce-912d-a30671d822a5")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "U1")
-			(value "PLACEHOLDER MAX86141 (pins NOT from datasheet)")
-			(fields
-				(field
-					(name "MPN") "MAX86141")
-				(field
-					(name "Note") "Rev C PLACEHOLDER: PPG-only optical AFE (3 LED drivers, 2 PD, SPI + INT); pin names/numbers and supply pinning to verify against the ADI/Maxim datasheet. ECG/EDA and heat-flux removed vs Rev B. Real package is THIN-WLP-20 (2.0x1.85mm, 0.4mm, matrix balls) -- kept as a correctly-sized courtyard; use the vendor footprint.")
-				(field
-					(name "Footprint")
-				)
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "totem")
-				(part "MAX86141_PLACEHOLDER")
-				(description "")
-			)
-			(property
-				(name "MPN")
-				(value "MAX86141")
-			)
-			(property
-				(name "Note")
-				(value "Rev C PLACEHOLDER: PPG-only optical AFE (3 LED drivers, 2 PD, SPI + INT); pin names/numbers and supply pinning to verify against the ADI/Maxim datasheet. ECG/EDA and heat-flux removed vs Rev B. Real package is THIN-WLP-20 (2.0x1.85mm, 0.4mm, matrix balls) -- kept as a correctly-sized courtyard; use the vendor footprint.")
-			)
-			(property
-				(name "Sheetname")
-				(value "Sensor flex: MAX86141 PPG optical AFE, optics, temperature")
-			)
-			(property
-				(name "Sheetfile")
-				(value "totem-sensor-flex-flex.kicad_sch")
-			)
-			(sheetpath
-				(names "/Sensor flex: MAX86141 PPG optical AFE, optics, temperature/")
-				(tstamps "/afcbff38-d5ad-4a6a-a857-be662fcea495/")
-			)
-			(tstamps "361aef44-1b58-4491-a674-37654e52d0d3")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "8")
-						)
-						(pin
-							(num "9")
-						)
-						(pin
-							(num "10")
-						)
-						(pin
-							(num "11")
-						)
-						(pin
-							(num "13")
-						)
-						(pin
-							(num "15")
-						)
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-						(pin
-							(num "4")
-						)
-						(pin
-							(num "3")
-						)
-						(pin
-							(num "5")
-						)
-						(pin
-							(num "6")
-						)
-						(pin
-							(num "7")
-						)
-						(pin
-							(num "12")
-						)
-						(pin
-							(num "14")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "U2")
-			(value "TMP117 skin")
-			(footprint "Package_SON:WSON-6-1EP_2x2mm_P0.65mm_EP1x1.6mm")
-			(datasheet "https://www.ti.com/lit/ds/symlink/tmp117.pdf")
-			(fields
-				(field
-					(name "Note") "skin side; short thermal path to the caseback")
-				(field
-					(name "Footprint") "Package_SON:WSON-6-1EP_2x2mm_P0.65mm_EP1x1.6mm")
-				(field
-					(name "Datasheet") "https://www.ti.com/lit/ds/symlink/tmp117.pdf")
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "Sensor_Temperature")
-				(part "TMP117xxDRV")
-				(description "Digital Temperature Sensor with I2C/SMBus Interface, 16 bits, ±0.3°C, one-shot conversion, alert, nist traceable, EEPROM, WSON")
-			)
-			(property
-				(name "Note")
-				(value "skin side; short thermal path to the caseback")
-			)
-			(property
-				(name "Sheetname")
-				(value "Sensor flex: MAX86141 PPG optical AFE, optics, temperature")
-			)
-			(property
-				(name "Sheetfile")
-				(value "totem-sensor-flex-flex.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "digital temperature sensor i2c smbus nist")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "WSON*1EP?2x2mm?P0.65mm?EP1x1.6mm*")
-			)
-			(sheetpath
-				(names "/Sensor flex: MAX86141 PPG optical AFE, optics, temperature/")
-				(tstamps "/afcbff38-d5ad-4a6a-a857-be662fcea495/")
-			)
-			(tstamps "94dc2fb4-74dc-4e11-ad9f-dbf96ba83f02")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "6")
-						)
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "4")
-						)
-						(pin
-							(num "5")
-						)
-						(pin
-							(num "2")
-						)
-						(pin
-							(num "3")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "U3")
-			(value "TMP117 ambient")
-			(footprint "Package_SON:WSON-6-1EP_2x2mm_P0.65mm_EP1x1.6mm")
-			(datasheet "https://www.ti.com/lit/ds/symlink/tmp117.pdf")
-			(fields
-				(field
-					(name "Footprint") "Package_SON:WSON-6-1EP_2x2mm_P0.65mm_EP1x1.6mm")
-				(field
-					(name "Datasheet") "https://www.ti.com/lit/ds/symlink/tmp117.pdf")
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "Sensor_Temperature")
-				(part "TMP117xxDRV")
-				(description "Digital Temperature Sensor with I2C/SMBus Interface, 16 bits, ±0.3°C, one-shot conversion, alert, nist traceable, EEPROM, WSON")
-			)
-			(property
-				(name "Sheetname")
-				(value "Sensor flex: MAX86141 PPG optical AFE, optics, temperature")
-			)
-			(property
-				(name "Sheetfile")
-				(value "totem-sensor-flex-flex.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "digital temperature sensor i2c smbus nist")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "WSON*1EP?2x2mm?P0.65mm?EP1x1.6mm*")
-			)
-			(sheetpath
-				(names "/Sensor flex: MAX86141 PPG optical AFE, optics, temperature/")
-				(tstamps "/afcbff38-d5ad-4a6a-a857-be662fcea495/")
-			)
-			(tstamps "7047bae0-1259-4230-a535-b9762e7d81e5")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "6")
-						)
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "4")
-						)
-						(pin
-							(num "5")
-						)
-						(pin
-							(num "2")
-						)
-						(pin
-							(num "3")
-						)
-					)
-				)
-			)
-		)
-	)
-	(groups)
-	(variants)
-	(libparts
-		(libpart
-			(lib "Connector_Generic")
-			(part "Conn_02x20_Odd_Even")
-			(description "Generic connector, double row, 02x20, odd/even pin numbering scheme (row 1 odd numbers, row 2 even numbers), script generated (kicad-library-utils/schlib/autogen/connector/)")
-			(footprints
-				(fp "Connector*:*_2x??_*")
-			)
-			(fields
-				(field
-					(name "Reference") "J")
-				(field
-					(name "Value") "Conn_02x20_Odd_Even")
-				(field
-					(name "Footprint")
-				)
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Generic connector, double row, 02x20, odd/even pin numbering scheme (row 1 odd numbers, row 2 even numbers), script generated (kicad-library-utils/schlib/autogen/connector/)")
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "Pin_1")
-					(type "passive")
-				)
-				(pin
-					(num "2")
-					(name "Pin_2")
-					(type "passive")
-				)
-				(pin
-					(num "3")
-					(name "Pin_3")
-					(type "passive")
-				)
-				(pin
-					(num "4")
-					(name "Pin_4")
-					(type "passive")
-				)
-				(pin
-					(num "5")
-					(name "Pin_5")
-					(type "passive")
-				)
-				(pin
-					(num "6")
-					(name "Pin_6")
-					(type "passive")
-				)
-				(pin
-					(num "7")
-					(name "Pin_7")
-					(type "passive")
-				)
-				(pin
-					(num "8")
-					(name "Pin_8")
-					(type "passive")
-				)
-				(pin
-					(num "9")
-					(name "Pin_9")
-					(type "passive")
-				)
-				(pin
-					(num "10")
-					(name "Pin_10")
-					(type "passive")
-				)
-				(pin
-					(num "11")
-					(name "Pin_11")
-					(type "passive")
-				)
-				(pin
-					(num "12")
-					(name "Pin_12")
-					(type "passive")
-				)
-				(pin
-					(num "13")
-					(name "Pin_13")
-					(type "passive")
-				)
-				(pin
-					(num "14")
-					(name "Pin_14")
-					(type "passive")
-				)
-				(pin
-					(num "15")
-					(name "Pin_15")
-					(type "passive")
-				)
-				(pin
-					(num "16")
-					(name "Pin_16")
-					(type "passive")
-				)
-				(pin
-					(num "17")
-					(name "Pin_17")
-					(type "passive")
-				)
-				(pin
-					(num "18")
-					(name "Pin_18")
-					(type "passive")
-				)
-				(pin
-					(num "19")
-					(name "Pin_19")
-					(type "passive")
-				)
-				(pin
-					(num "20")
-					(name "Pin_20")
-					(type "passive")
-				)
-				(pin
-					(num "21")
-					(name "Pin_21")
-					(type "passive")
-				)
-				(pin
-					(num "22")
-					(name "Pin_22")
-					(type "passive")
-				)
-				(pin
-					(num "23")
-					(name "Pin_23")
-					(type "passive")
-				)
-				(pin
-					(num "24")
-					(name "Pin_24")
-					(type "passive")
-				)
-				(pin
-					(num "25")
-					(name "Pin_25")
-					(type "passive")
-				)
-				(pin
-					(num "26")
-					(name "Pin_26")
-					(type "passive")
-				)
-				(pin
-					(num "27")
-					(name "Pin_27")
-					(type "passive")
-				)
-				(pin
-					(num "28")
-					(name "Pin_28")
-					(type "passive")
-				)
-				(pin
-					(num "29")
-					(name "Pin_29")
-					(type "passive")
-				)
-				(pin
-					(num "30")
-					(name "Pin_30")
-					(type "passive")
-				)
-				(pin
-					(num "31")
-					(name "Pin_31")
-					(type "passive")
-				)
-				(pin
-					(num "32")
-					(name "Pin_32")
-					(type "passive")
-				)
-				(pin
-					(num "33")
-					(name "Pin_33")
-					(type "passive")
-				)
-				(pin
-					(num "34")
-					(name "Pin_34")
-					(type "passive")
-				)
-				(pin
-					(num "35")
-					(name "Pin_35")
-					(type "passive")
-				)
-				(pin
-					(num "36")
-					(name "Pin_36")
-					(type "passive")
-				)
-				(pin
-					(num "37")
-					(name "Pin_37")
-					(type "passive")
-				)
-				(pin
-					(num "38")
-					(name "Pin_38")
-					(type "passive")
-				)
-				(pin
-					(num "39")
-					(name "Pin_39")
-					(type "passive")
-				)
-				(pin
-					(num "40")
-					(name "Pin_40")
-					(type "passive")
-				)
-			)
-		)
-		(libpart
-			(lib "Device")
-			(part "C")
-			(description "Unpolarized capacitor")
-			(footprints
-				(fp "C_*")
-			)
-			(fields
-				(field
-					(name "Reference") "C")
-				(field
-					(name "Value") "C")
-				(field
-					(name "Footprint")
-				)
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Unpolarized capacitor")
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "")
-					(type "passive")
-				)
-				(pin
-					(num "2")
-					(name "")
-					(type "passive")
-				)
-			)
-		)
-		(libpart
-			(lib "Device")
-			(part "D_Photo")
-			(description "Photodiode")
-			(fields
-				(field
-					(name "Reference") "D")
-				(field
-					(name "Value") "D_Photo")
-				(field
-					(name "Footprint")
-				)
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Photodiode")
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "K")
-					(type "passive")
-				)
-				(pin
-					(num "2")
-					(name "A")
-					(type "passive")
-				)
-			)
-		)
-		(libpart
-			(lib "Device")
-			(part "LED")
-			(description "Light emitting diode")
-			(footprints
-				(fp "LED*")
-				(fp "LED_SMD:*")
-				(fp "LED_THT:*")
-			)
-			(fields
-				(field
-					(name "Reference") "D")
-				(field
-					(name "Value") "LED")
-				(field
-					(name "Footprint")
-				)
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Light emitting diode")
-				(field
-					(name "Sim.Pins") "1=K 2=A")
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "K")
-					(type "passive")
-				)
-				(pin
-					(num "2")
-					(name "A")
-					(type "passive")
-				)
-			)
-		)
-		(libpart
-			(lib "Device")
-			(part "R")
-			(description "Resistor")
-			(footprints
-				(fp "R_*")
-			)
-			(fields
-				(field
-					(name "Reference") "R")
-				(field
-					(name "Value") "R")
-				(field
-					(name "Footprint")
-				)
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Resistor")
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "")
-					(type "passive")
-				)
-				(pin
-					(num "2")
-					(name "")
-					(type "passive")
-				)
-			)
-		)
-		(libpart
-			(lib "Sensor_Temperature")
-			(part "TMP117xxDRV")
-			(description "Digital Temperature Sensor with I2C/SMBus Interface, 16 bits, ±0.3°C, one-shot conversion, alert, nist traceable, EEPROM, WSON")
-			(docs "https://www.ti.com/lit/ds/symlink/tmp117.pdf")
-			(footprints
-				(fp "WSON*1EP?2x2mm?P0.65mm?EP1x1.6mm*")
-			)
-			(fields
-				(field
-					(name "Reference") "U")
-				(field
-					(name "Value") "TMP117xxDRV")
-				(field
-					(name "Footprint") "Package_SON:WSON-6-1EP_2x2mm_P0.65mm_EP1x1.6mm")
-				(field
-					(name "Datasheet") "https://www.ti.com/lit/ds/symlink/tmp117.pdf")
-				(field
-					(name "Description") "Digital Temperature Sensor with I2C/SMBus Interface, 16 bits, ±0.3°C, one-shot conversion, alert, nist traceable, EEPROM, WSON")
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "SCL")
-					(type "input")
-				)
-				(pin
-					(num "2")
-					(name "GND")
-					(type "power_in")
-				)
-				(pin
-					(num "3")
-					(name "ALERT")
-					(type "open_collector")
-				)
-				(pin
-					(num "4")
-					(name "ADD0")
-					(type "input")
-				)
-				(pin
-					(num "5")
-					(name "V+")
-					(type "power_in")
-				)
-				(pin
-					(num "6")
-					(name "SDA")
-					(type "bidirectional")
-				)
-			)
-		)
-		(libpart
-			(lib "totem")
-			(part "MAX86141_PLACEHOLDER")
-			(fields
-				(field
-					(name "Reference") "U")
-				(field
-					(name "Value") "MAX86141_PLACEHOLDER")
-				(field
-					(name "Footprint")
-				)
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "VDD_ANA")
-					(type "power_in")
-				)
-				(pin
-					(num "2")
-					(name "VLED")
-					(type "power_in")
-				)
-				(pin
-					(num "3")
-					(name "VDD_IO")
-					(type "power_in")
-				)
-				(pin
-					(num "4")
-					(name "GND")
-					(type "power_in")
-				)
-				(pin
-					(num "5")
-					(name "LED1")
-					(type "output")
-				)
-				(pin
-					(num "6")
-					(name "LED2")
-					(type "output")
-				)
-				(pin
-					(num "7")
-					(name "LED3")
-					(type "output")
-				)
-				(pin
-					(num "8")
-					(name "PD1_IN")
-					(type "input")
-				)
-				(pin
-					(num "9")
-					(name "PD2_IN")
-					(type "input")
-				)
-				(pin
-					(num "10")
-					(name "SCLK")
-					(type "input")
-				)
-				(pin
-					(num "11")
-					(name "SDI")
-					(type "input")
-				)
-				(pin
-					(num "12")
-					(name "SDO")
-					(type "tri_state")
-				)
-				(pin
-					(num "13")
-					(name "CSB")
-					(type "input")
-				)
-				(pin
-					(num "14")
-					(name "INTB")
-					(type "output")
-				)
-				(pin
-					(num "15")
-					(name "RESETB")
-					(type "input")
-				)
-			)
-		)
-	)
-	(libraries)
-	(nets
-		(net
-			(code "1")
-			(name "1V8")
-			(class "Default")
-			(node
-				(ref "C2")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "J1")
-				(pin "5")
-				(pinfunction "Pin_5_5")
-				(pintype "passive")
-			)
-			(node
-				(ref "J1")
-				(pin "6")
-				(pinfunction "Pin_6_6")
-				(pintype "passive")
-			)
-		)
-		(net
-			(code "2")
-			(name "3V3A")
-			(class "Default")
-			(node
-				(ref "C1")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "C4")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "C5")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "C7")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "C8")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "J1")
-				(pin "3")
-				(pinfunction "Pin_3_3")
-				(pintype "passive")
-			)
-			(node
-				(ref "J1")
-				(pin "4")
-				(pinfunction "Pin_4_4")
-				(pintype "passive")
-			)
-			(node
-				(ref "R1")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "U1")
-				(pin "1")
-				(pinfunction "VDD_ANA_1")
-				(pintype "power_in")
-			)
-			(node
-				(ref "U1")
-				(pin "3")
-				(pinfunction "VDD_IO_3")
-				(pintype "power_in")
-			)
-			(node
-				(ref "U2")
-				(pin "5")
-				(pinfunction "V+_5")
-				(pintype "power_in")
-			)
-			(node
-				(ref "U3")
-				(pin "4")
-				(pinfunction "ADD0_4")
-				(pintype "input")
-			)
-			(node
-				(ref "U3")
-				(pin "5")
-				(pinfunction "V+_5")
-				(pintype "power_in")
-			)
-		)
-		(net
-			(code "3")
-			(name "GND")
-			(class "Default")
-			(node
-				(ref "C1")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "C2")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "C3")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "C4")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "C5")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "C6")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "C7")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "C8")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "J1")
-				(pin "1")
-				(pinfunction "Pin_1_1")
-				(pintype "passive")
-			)
-			(node
-				(ref "J1")
-				(pin "10")
-				(pinfunction "Pin_10_10")
-				(pintype "passive")
-			)
-			(node
-				(ref "J1")
-				(pin "2")
-				(pinfunction "Pin_2_2")
-				(pintype "passive")
-			)
-			(node
-				(ref "J1")
-				(pin "22")
-				(pinfunction "Pin_22_22")
-				(pintype "passive")
-			)
-			(node
-				(ref "J1")
-				(pin "23")
-				(pinfunction "Pin_23_23")
-				(pintype "passive")
-			)
-			(node
-				(ref "J1")
-				(pin "24")
-				(pinfunction "Pin_24_24")
-				(pintype "passive")
-			)
-			(node
-				(ref "J1")
-				(pin "25")
-				(pinfunction "Pin_25_25")
-				(pintype "passive")
-			)
-			(node
-				(ref "J1")
-				(pin "26")
-				(pinfunction "Pin_26_26")
-				(pintype "passive")
-			)
-			(node
-				(ref "J1")
-				(pin "27")
-				(pinfunction "Pin_27_27")
-				(pintype "passive")
-			)
-			(node
-				(ref "J1")
-				(pin "28")
-				(pinfunction "Pin_28_28")
-				(pintype "passive")
-			)
-			(node
-				(ref "J1")
-				(pin "29")
-				(pinfunction "Pin_29_29")
-				(pintype "passive")
-			)
-			(node
-				(ref "J1")
-				(pin "30")
-				(pinfunction "Pin_30_30")
-				(pintype "passive")
-			)
-			(node
-				(ref "J1")
-				(pin "31")
-				(pinfunction "Pin_31_31")
-				(pintype "passive")
-			)
-			(node
-				(ref "J1")
-				(pin "32")
-				(pinfunction "Pin_32_32")
-				(pintype "passive")
-			)
-			(node
-				(ref "J1")
-				(pin "33")
-				(pinfunction "Pin_33_33")
-				(pintype "passive")
-			)
-			(node
-				(ref "J1")
-				(pin "34")
-				(pinfunction "Pin_34_34")
-				(pintype "passive")
-			)
-			(node
-				(ref "J1")
-				(pin "35")
-				(pinfunction "Pin_35_35")
-				(pintype "passive")
-			)
-			(node
-				(ref "J1")
-				(pin "36")
-				(pinfunction "Pin_36_36")
-				(pintype "passive")
-			)
-			(node
-				(ref "J1")
-				(pin "37")
-				(pinfunction "Pin_37_37")
-				(pintype "passive")
-			)
-			(node
-				(ref "J1")
-				(pin "38")
-				(pinfunction "Pin_38_38")
-				(pintype "passive")
-			)
-			(node
-				(ref "J1")
-				(pin "39")
-				(pinfunction "Pin_39_39")
-				(pintype "passive")
-			)
-			(node
-				(ref "J1")
-				(pin "40")
-				(pinfunction "Pin_40_40")
-				(pintype "passive")
-			)
-			(node
-				(ref "J1")
-				(pin "9")
-				(pinfunction "Pin_9_9")
-				(pintype "passive")
-			)
-			(node
-				(ref "PD1")
-				(pin "2")
-				(pinfunction "A_2")
-				(pintype "passive")
-			)
-			(node
-				(ref "PD2")
-				(pin "2")
-				(pinfunction "A_2")
-				(pintype "passive")
-			)
-			(node
-				(ref "U1")
-				(pin "4")
-				(pinfunction "GND_4")
-				(pintype "power_in")
-			)
-			(node
-				(ref "U2")
-				(pin "2")
-				(pinfunction "GND_2")
-				(pintype "power_in")
-			)
-			(node
-				(ref "U2")
-				(pin "4")
-				(pinfunction "ADD0_4")
-				(pintype "input")
-			)
-			(node
-				(ref "U3")
-				(pin "2")
-				(pinfunction "GND_2")
-				(pintype "power_in")
-			)
-		)
-		(net
-			(code "4")
-			(name "LED_G_K")
-			(class "Default")
-			(node
-				(ref "D1")
-				(pin "1")
-				(pinfunction "K_1")
-				(pintype "passive")
-			)
-			(node
-				(ref "U1")
-				(pin "5")
-				(pinfunction "LED1_5")
-				(pintype "output")
-			)
-		)
-		(net
-			(code "5")
-			(name "LED_IR_K")
-			(class "Default")
-			(node
-				(ref "D3")
-				(pin "1")
-				(pinfunction "K_1")
-				(pintype "passive")
-			)
-			(node
-				(ref "U1")
-				(pin "7")
-				(pinfunction "LED3_7")
-				(pintype "output")
-			)
-		)
-		(net
-			(code "6")
-			(name "LED_R_K")
-			(class "Default")
-			(node
-				(ref "D2")
-				(pin "1")
-				(pinfunction "K_1")
-				(pintype "passive")
-			)
-			(node
-				(ref "U1")
-				(pin "6")
-				(pinfunction "LED2_6")
-				(pintype "output")
-			)
-		)
-		(net
-			(code "7")
-			(name "PD1_K")
-			(class "Default")
-			(node
-				(ref "PD1")
-				(pin "1")
-				(pinfunction "K_1")
-				(pintype "passive")
-			)
-			(node
-				(ref "U1")
-				(pin "8")
-				(pinfunction "PD1_IN_8")
-				(pintype "input")
-			)
-		)
-		(net
-			(code "8")
-			(name "PD2_K")
-			(class "Default")
-			(node
-				(ref "PD2")
-				(pin "1")
-				(pinfunction "K_1")
-				(pintype "passive")
-			)
-			(node
-				(ref "U1")
-				(pin "9")
-				(pinfunction "PD2_IN_9")
-				(pintype "input")
-			)
-		)
-		(net
-			(code "9")
-			(name "PPG_CS")
-			(class "Default")
-			(node
-				(ref "J1")
-				(pin "14")
-				(pinfunction "Pin_14_14")
-				(pintype "passive")
-			)
-			(node
-				(ref "U1")
-				(pin "13")
-				(pinfunction "CSB_13")
-				(pintype "input")
-			)
-		)
-		(net
-			(code "10")
-			(name "PPG_INT")
-			(class "Default")
-			(node
-				(ref "J1")
-				(pin "15")
-				(pinfunction "Pin_15_15")
-				(pintype "passive")
-			)
-			(node
-				(ref "U1")
-				(pin "14")
-				(pinfunction "INTB_14")
-				(pintype "output")
-			)
-		)
-		(net
-			(code "11")
-			(name "PPG_RESETB")
-			(class "Default")
-			(node
-				(ref "R1")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "U1")
-				(pin "15")
-				(pinfunction "RESETB_15")
-				(pintype "input")
-			)
-		)
-		(net
-			(code "12")
-			(name "SCL")
-			(class "Default")
-			(node
-				(ref "J1")
-				(pin "20")
-				(pinfunction "Pin_20_20")
-				(pintype "passive")
-			)
-			(node
-				(ref "U2")
-				(pin "1")
-				(pinfunction "SCL_1")
-				(pintype "input")
-			)
-			(node
-				(ref "U3")
-				(pin "1")
-				(pinfunction "SCL_1")
-				(pintype "input")
-			)
-		)
-		(net
-			(code "13")
-			(name "SDA")
-			(class "Default")
-			(node
-				(ref "J1")
-				(pin "19")
-				(pinfunction "Pin_19_19")
-				(pintype "passive")
-			)
-			(node
-				(ref "U2")
-				(pin "6")
-				(pinfunction "SDA_6")
-				(pintype "bidirectional")
-			)
-			(node
-				(ref "U3")
-				(pin "6")
-				(pinfunction "SDA_6")
-				(pintype "bidirectional")
-			)
-		)
-		(net
-			(code "14")
-			(name "SPI_MISO")
-			(class "Default")
-			(node
-				(ref "J1")
-				(pin "13")
-				(pinfunction "Pin_13_13")
-				(pintype "passive")
-			)
-			(node
-				(ref "U1")
-				(pin "12")
-				(pinfunction "SDO_12")
-				(pintype "tri_state")
-			)
-		)
-		(net
-			(code "15")
-			(name "SPI_MOSI")
-			(class "Default")
-			(node
-				(ref "J1")
-				(pin "12")
-				(pinfunction "Pin_12_12")
-				(pintype "passive")
-			)
-			(node
-				(ref "U1")
-				(pin "11")
-				(pinfunction "SDI_11")
-				(pintype "input")
-			)
-		)
-		(net
-			(code "16")
-			(name "SPI_SCK")
-			(class "Default")
-			(node
-				(ref "J1")
-				(pin "11")
-				(pinfunction "Pin_11_11")
-				(pintype "passive")
-			)
-			(node
-				(ref "U1")
-				(pin "10")
-				(pinfunction "SCLK_10")
-				(pintype "input")
-			)
-		)
-		(net
-			(code "17")
-			(name "VLED")
-			(class "Default")
-			(node
-				(ref "C3")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "C6")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "D1")
-				(pin "2")
-				(pinfunction "A_2")
-				(pintype "passive")
-			)
-			(node
-				(ref "D2")
-				(pin "2")
-				(pinfunction "A_2")
-				(pintype "passive")
-			)
-			(node
-				(ref "D3")
-				(pin "2")
-				(pinfunction "A_2")
-				(pintype "passive")
-			)
-			(node
-				(ref "J1")
-				(pin "7")
-				(pinfunction "Pin_7_7")
-				(pintype "passive")
-			)
-			(node
-				(ref "J1")
-				(pin "8")
-				(pinfunction "Pin_8_8")
-				(pintype "passive")
-			)
-			(node
-				(ref "U1")
-				(pin "2")
-				(pinfunction "VLED_2")
-				(pintype "power_in")
-			)
-		)
-		(net
-			(code "18")
-			(name "unconnected-(J1-Pin_16-Pad16)")
-			(class "Default")
-			(node
-				(ref "J1")
-				(pin "16")
-				(pinfunction "Pin_16_16")
-				(pintype "passive+no_connect")
-			)
-		)
-		(net
-			(code "19")
-			(name "unconnected-(J1-Pin_17-Pad17)")
-			(class "Default")
-			(node
-				(ref "J1")
-				(pin "17")
-				(pinfunction "Pin_17_17")
-				(pintype "passive+no_connect")
-			)
-		)
-		(net
-			(code "20")
-			(name "unconnected-(J1-Pin_18-Pad18)")
-			(class "Default")
-			(node
-				(ref "J1")
-				(pin "18")
-				(pinfunction "Pin_18_18")
-				(pintype "passive+no_connect")
-			)
-		)
-		(net
-			(code "21")
-			(name "unconnected-(J1-Pin_21-Pad21)")
-			(class "Default")
-			(node
-				(ref "J1")
-				(pin "21")
-				(pinfunction "Pin_21_21")
-				(pintype "passive+no_connect")
-			)
-		)
-		(net
-			(code "22")
-			(name "unconnected-(U2-ALERT-Pad3)")
-			(class "Default")
-			(node
-				(ref "U2")
-				(pin "3")
-				(pinfunction "ALERT_3")
-				(pintype "open_collector+no_connect")
-			)
-		)
-		(net
-			(code "23")
-			(name "unconnected-(U3-ALERT-Pad3)")
-			(class "Default")
-			(node
-				(ref "U3")
-				(pin "3")
-				(pinfunction "ALERT_3")
-				(pintype "open_collector+no_connect")
-			)
-		)
-	)
-)
+(export (version "E")
+  (design
+    (source "/workspace/hardware/sensor-flex/totem-sensor-flex.kicad_sch")
+    (date "2026-11-14T03:56:15+0000")
+    (tool "Eeschema 9.0.9-9.0.9~ubuntu24.04.1")
+    (sheet (number "1") (name "/") (tstamps "/")
+      (title_block
+        (title "TOTEM caseback sensor flex")
+        (company "TOTEM project")
+        (rev "C")
+        (date)
+        (source "totem-sensor-flex.kicad_sch")
+        (comment (number "1") (value ""))
+        (comment (number "2") (value ""))
+        (comment (number "3") (value ""))
+        (comment (number "4") (value ""))
+        (comment (number "5") (value ""))
+        (comment (number "6") (value ""))
+        (comment (number "7") (value ""))
+        (comment (number "8") (value ""))
+        (comment (number "9") (value ""))))
+    (sheet (number "2") (name "/Sensor flex: MAX86141 PPG optical AFE, optics, temperature/") (tstamps "/f9abb5e5-970a-443b-9295-44818247e430/")
+      (title_block
+        (title "TOTEM caseback sensor flex - Sensor flex: MAX86141 PPG optical AFE, optics, temperature")
+        (company "TOTEM project")
+        (rev "C")
+        (date)
+        (source "totem-sensor-flex-flex.kicad_sch")
+        (comment (number "1") (value ""))
+        (comment (number "2") (value ""))
+        (comment (number "3") (value ""))
+        (comment (number "4") (value ""))
+        (comment (number "5") (value ""))
+        (comment (number "6") (value ""))
+        (comment (number "7") (value ""))
+        (comment (number "8") (value ""))
+        (comment (number "9") (value "")))))
+  (components
+    (comp (ref "C1")
+      (value "10u")
+      (footprint "Capacitor_SMD:C_0603_1608Metric")
+      (datasheet "~")
+      (fields
+        (field (name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
+        (field (name "Datasheet") "~")
+        (field (name "Description")))
+      (libsource (lib "Device") (part "C") (description "Unpolarized capacitor"))
+      (property (name "Sheetname") (value "Sensor flex: MAX86141 PPG optical AFE, optics, temperature"))
+      (property (name "Sheetfile") (value "totem-sensor-flex-flex.kicad_sch"))
+      (property (name "ki_keywords") (value "cap capacitor"))
+      (property (name "ki_fp_filters") (value "C_*"))
+      (sheetpath (names "/Sensor flex: MAX86141 PPG optical AFE, optics, temperature/") (tstamps "/f9abb5e5-970a-443b-9295-44818247e430/"))
+      (tstamps "9accbbad-c230-4ad7-8c38-ef3e38b8fa5f"))
+    (comp (ref "C2")
+      (value "1u")
+      (footprint "Capacitor_SMD:C_0402_1005Metric")
+      (datasheet "~")
+      (fields
+        (field (name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
+        (field (name "Datasheet") "~")
+        (field (name "Description")))
+      (libsource (lib "Device") (part "C") (description "Unpolarized capacitor"))
+      (property (name "Sheetname") (value "Sensor flex: MAX86141 PPG optical AFE, optics, temperature"))
+      (property (name "Sheetfile") (value "totem-sensor-flex-flex.kicad_sch"))
+      (property (name "ki_keywords") (value "cap capacitor"))
+      (property (name "ki_fp_filters") (value "C_*"))
+      (sheetpath (names "/Sensor flex: MAX86141 PPG optical AFE, optics, temperature/") (tstamps "/f9abb5e5-970a-443b-9295-44818247e430/"))
+      (tstamps "71e6f82d-cbfd-4278-9af7-0b2ec6e5a61f"))
+    (comp (ref "C3")
+      (value "22u")
+      (footprint "Capacitor_SMD:C_0603_1608Metric")
+      (datasheet "~")
+      (fields
+        (field (name "Note") "LED pulse reservoir")
+        (field (name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
+        (field (name "Datasheet") "~")
+        (field (name "Description")))
+      (libsource (lib "Device") (part "C") (description "Unpolarized capacitor"))
+      (property (name "Note") (value "LED pulse reservoir"))
+      (property (name "Sheetname") (value "Sensor flex: MAX86141 PPG optical AFE, optics, temperature"))
+      (property (name "Sheetfile") (value "totem-sensor-flex-flex.kicad_sch"))
+      (property (name "ki_keywords") (value "cap capacitor"))
+      (property (name "ki_fp_filters") (value "C_*"))
+      (sheetpath (names "/Sensor flex: MAX86141 PPG optical AFE, optics, temperature/") (tstamps "/f9abb5e5-970a-443b-9295-44818247e430/"))
+      (tstamps "ca579752-ba11-4767-9285-12b261969be4"))
+    (comp (ref "C4")
+      (value "10u")
+      (footprint "Capacitor_SMD:C_0603_1608Metric")
+      (datasheet "~")
+      (fields
+        (field (name "Note") "MAX86141 VDD_ANA/VDD_DIG, datasheet wants 10 uF plus 0.1 uF")
+        (field (name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
+        (field (name "Datasheet") "~")
+        (field (name "Description")))
+      (libsource (lib "Device") (part "C") (description "Unpolarized capacitor"))
+      (property (name "Note") (value "MAX86141 VDD_ANA/VDD_DIG, datasheet wants 10 uF plus 0.1 uF"))
+      (property (name "Sheetname") (value "Sensor flex: MAX86141 PPG optical AFE, optics, temperature"))
+      (property (name "Sheetfile") (value "totem-sensor-flex-flex.kicad_sch"))
+      (property (name "ki_keywords") (value "cap capacitor"))
+      (property (name "ki_fp_filters") (value "C_*"))
+      (sheetpath (names "/Sensor flex: MAX86141 PPG optical AFE, optics, temperature/") (tstamps "/f9abb5e5-970a-443b-9295-44818247e430/"))
+      (tstamps "76c99a3f-77e1-4603-b4a8-5e49a64db0d9"))
+    (comp (ref "C5")
+      (value "100n")
+      (footprint "Capacitor_SMD:C_0402_1005Metric")
+      (datasheet "~")
+      (fields
+        (field (name "Note") "MAX86141 digital/analog, short VDD_ANA to VDD_DIG at the part")
+        (field (name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
+        (field (name "Datasheet") "~")
+        (field (name "Description")))
+      (libsource (lib "Device") (part "C") (description "Unpolarized capacitor"))
+      (property (name "Note") (value "MAX86141 digital/analog, short VDD_ANA to VDD_DIG at the part"))
+      (property (name "Sheetname") (value "Sensor flex: MAX86141 PPG optical AFE, optics, temperature"))
+      (property (name "Sheetfile") (value "totem-sensor-flex-flex.kicad_sch"))
+      (property (name "ki_keywords") (value "cap capacitor"))
+      (property (name "ki_fp_filters") (value "C_*"))
+      (sheetpath (names "/Sensor flex: MAX86141 PPG optical AFE, optics, temperature/") (tstamps "/f9abb5e5-970a-443b-9295-44818247e430/"))
+      (tstamps "10b51629-dfbd-430d-9ad3-968cd2612f67"))
+    (comp (ref "C6")
+      (value "10u")
+      (footprint "Capacitor_SMD:C_0603_1608Metric")
+      (datasheet "~")
+      (fields
+        (field (name "Note") "MAX86141 VLED. Cell must stay at or above 3.1 V for the LED driver spec.")
+        (field (name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
+        (field (name "Datasheet") "~")
+        (field (name "Description")))
+      (libsource (lib "Device") (part "C") (description "Unpolarized capacitor"))
+      (property (name "Note") (value "MAX86141 VLED. Cell must stay at or above 3.1 V for the LED driver spec."))
+      (property (name "Sheetname") (value "Sensor flex: MAX86141 PPG optical AFE, optics, temperature"))
+      (property (name "Sheetfile") (value "totem-sensor-flex-flex.kicad_sch"))
+      (property (name "ki_keywords") (value "cap capacitor"))
+      (property (name "ki_fp_filters") (value "C_*"))
+      (sheetpath (names "/Sensor flex: MAX86141 PPG optical AFE, optics, temperature/") (tstamps "/f9abb5e5-970a-443b-9295-44818247e430/"))
+      (tstamps "1cf42bb5-667e-4b9b-82aa-236d35594cfe"))
+    (comp (ref "C7")
+      (value "1u")
+      (footprint "Capacitor_SMD:C_0402_1005Metric")
+      (datasheet "~")
+      (fields
+        (field (name "Note") "MAX86141 VREF, datasheet 1 uF to GND_ANA")
+        (field (name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
+        (field (name "Datasheet") "~")
+        (field (name "Description")))
+      (libsource (lib "Device") (part "C") (description "Unpolarized capacitor"))
+      (property (name "Note") (value "MAX86141 VREF, datasheet 1 uF to GND_ANA"))
+      (property (name "Sheetname") (value "Sensor flex: MAX86141 PPG optical AFE, optics, temperature"))
+      (property (name "Sheetfile") (value "totem-sensor-flex-flex.kicad_sch"))
+      (property (name "ki_keywords") (value "cap capacitor"))
+      (property (name "ki_fp_filters") (value "C_*"))
+      (sheetpath (names "/Sensor flex: MAX86141 PPG optical AFE, optics, temperature/") (tstamps "/f9abb5e5-970a-443b-9295-44818247e430/"))
+      (tstamps "c522d070-fae6-4feb-a916-489e15f2b903"))
+    (comp (ref "C8")
+      (value "100n")
+      (footprint "Capacitor_SMD:C_0402_1005Metric")
+      (datasheet "~")
+      (fields
+        (field (name "Note") "TMP117")
+        (field (name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
+        (field (name "Datasheet") "~")
+        (field (name "Description")))
+      (libsource (lib "Device") (part "C") (description "Unpolarized capacitor"))
+      (property (name "Note") (value "TMP117"))
+      (property (name "Sheetname") (value "Sensor flex: MAX86141 PPG optical AFE, optics, temperature"))
+      (property (name "Sheetfile") (value "totem-sensor-flex-flex.kicad_sch"))
+      (property (name "ki_keywords") (value "cap capacitor"))
+      (property (name "ki_fp_filters") (value "C_*"))
+      (sheetpath (names "/Sensor flex: MAX86141 PPG optical AFE, optics, temperature/") (tstamps "/f9abb5e5-970a-443b-9295-44818247e430/"))
+      (tstamps "0729e27d-97fb-482d-afc0-3f3d59912819"))
+    (comp (ref "C9")
+      (value "100n")
+      (footprint "Capacitor_SMD:C_0402_1005Metric")
+      (datasheet "~")
+      (fields
+        (field (name "Note") "TMP117")
+        (field (name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
+        (field (name "Datasheet") "~")
+        (field (name "Description")))
+      (libsource (lib "Device") (part "C") (description "Unpolarized capacitor"))
+      (property (name "Note") (value "TMP117"))
+      (property (name "Sheetname") (value "Sensor flex: MAX86141 PPG optical AFE, optics, temperature"))
+      (property (name "Sheetfile") (value "totem-sensor-flex-flex.kicad_sch"))
+      (property (name "ki_keywords") (value "cap capacitor"))
+      (property (name "ki_fp_filters") (value "C_*"))
+      (sheetpath (names "/Sensor flex: MAX86141 PPG optical AFE, optics, temperature/") (tstamps "/f9abb5e5-970a-443b-9295-44818247e430/"))
+      (tstamps "d63ed862-f967-4967-956a-d8b97754f220"))
+    (comp (ref "D1")
+      (value "PPG LED green 525 nm")
+      (footprint "LED_SMD:LED_0603_1608Metric")
+      (datasheet "~")
+      (fields
+        (field (name "Note") "K->MAX86141 LEDn driver, A->VLED; OSRAM SFH-class emitter")
+        (field (name "Footprint") "LED_SMD:LED_0603_1608Metric")
+        (field (name "Datasheet") "~")
+        (field (name "Description")))
+      (libsource (lib "Device") (part "LED") (description "Light emitting diode"))
+      (property (name "Note") (value "K->MAX86141 LEDn driver, A->VLED; OSRAM SFH-class emitter"))
+      (property (name "Sheetname") (value "Sensor flex: MAX86141 PPG optical AFE, optics, temperature"))
+      (property (name "Sheetfile") (value "totem-sensor-flex-flex.kicad_sch"))
+      (property (name "ki_keywords") (value "LED diode"))
+      (property (name "ki_fp_filters") (value "LED* LED_SMD:* LED_THT:*"))
+      (sheetpath (names "/Sensor flex: MAX86141 PPG optical AFE, optics, temperature/") (tstamps "/f9abb5e5-970a-443b-9295-44818247e430/"))
+      (tstamps "7cae171c-f7f7-4ffb-b7c9-c25f34d11f4f"))
+    (comp (ref "D2")
+      (value "PPG LED red 660 nm")
+      (footprint "LED_SMD:LED_0603_1608Metric")
+      (datasheet "~")
+      (fields
+        (field (name "Note") "K->MAX86141 LEDn driver, A->VLED; OSRAM SFH-class emitter")
+        (field (name "Footprint") "LED_SMD:LED_0603_1608Metric")
+        (field (name "Datasheet") "~")
+        (field (name "Description")))
+      (libsource (lib "Device") (part "LED") (description "Light emitting diode"))
+      (property (name "Note") (value "K->MAX86141 LEDn driver, A->VLED; OSRAM SFH-class emitter"))
+      (property (name "Sheetname") (value "Sensor flex: MAX86141 PPG optical AFE, optics, temperature"))
+      (property (name "Sheetfile") (value "totem-sensor-flex-flex.kicad_sch"))
+      (property (name "ki_keywords") (value "LED diode"))
+      (property (name "ki_fp_filters") (value "LED* LED_SMD:* LED_THT:*"))
+      (sheetpath (names "/Sensor flex: MAX86141 PPG optical AFE, optics, temperature/") (tstamps "/f9abb5e5-970a-443b-9295-44818247e430/"))
+      (tstamps "fe9fcd08-2df5-4eef-9a9b-ba911cfd8d19"))
+    (comp (ref "D3")
+      (value "PPG LED IR 940 nm")
+      (footprint "LED_SMD:LED_0603_1608Metric")
+      (datasheet "~")
+      (fields
+        (field (name "Note") "K->MAX86141 LEDn driver, A->VLED; OSRAM SFH-class emitter")
+        (field (name "Footprint") "LED_SMD:LED_0603_1608Metric")
+        (field (name "Datasheet") "~")
+        (field (name "Description")))
+      (libsource (lib "Device") (part "LED") (description "Light emitting diode"))
+      (property (name "Note") (value "K->MAX86141 LEDn driver, A->VLED; OSRAM SFH-class emitter"))
+      (property (name "Sheetname") (value "Sensor flex: MAX86141 PPG optical AFE, optics, temperature"))
+      (property (name "Sheetfile") (value "totem-sensor-flex-flex.kicad_sch"))
+      (property (name "ki_keywords") (value "LED diode"))
+      (property (name "ki_fp_filters") (value "LED* LED_SMD:* LED_THT:*"))
+      (sheetpath (names "/Sensor flex: MAX86141 PPG optical AFE, optics, temperature/") (tstamps "/f9abb5e5-970a-443b-9295-44818247e430/"))
+      (tstamps "40874c73-fec1-465a-bd22-53df9a6c3b35"))
+    (comp (ref "J1")
+      (value "to main board (BM24-40 receptacle)")
+      (footprint "Connector_Hirose:Hirose_BM24_BM24-40DS-2-0.35V_2x20_P0.35mm_PowerPin2_Vertical")
+      (datasheet "~")
+      (fields
+        (field (name "Footprint") "Connector_Hirose:Hirose_BM24_BM24-40DS-2-0.35V_2x20_P0.35mm_PowerPin2_Vertical")
+        (field (name "Datasheet") "~")
+        (field (name "Description")))
+      (libsource (lib "Connector_Generic") (part "Conn_02x20_Odd_Even") (description "Generic connector, double row, 02x20, odd/even pin numbering scheme (row 1 odd numbers, row 2 even numbers), script generated (kicad-library-utils/schlib/autogen/connector/)"))
+      (property (name "Sheetname") (value "Sensor flex: MAX86141 PPG optical AFE, optics, temperature"))
+      (property (name "Sheetfile") (value "totem-sensor-flex-flex.kicad_sch"))
+      (property (name "ki_keywords") (value "connector"))
+      (property (name "ki_fp_filters") (value "Connector*:*_2x??_*"))
+      (sheetpath (names "/Sensor flex: MAX86141 PPG optical AFE, optics, temperature/") (tstamps "/f9abb5e5-970a-443b-9295-44818247e430/"))
+      (tstamps "38b24f09-4162-48cc-a2b4-66285aaa5b30"))
+    (comp (ref "PD1")
+      (value "photodiode #1")
+      (footprint "LED_SMD:LED_0805_2012Metric")
+      (datasheet "~")
+      (fields
+        (field (name "Note") "e.g. OSRAM SFH 2704-class, behind an opaque barrier")
+        (field (name "Footprint") "LED_SMD:LED_0805_2012Metric")
+        (field (name "Datasheet") "~")
+        (field (name "Description")))
+      (libsource (lib "Device") (part "D_Photo") (description "Photodiode"))
+      (property (name "Note") (value "e.g. OSRAM SFH 2704-class, behind an opaque barrier"))
+      (property (name "Sheetname") (value "Sensor flex: MAX86141 PPG optical AFE, optics, temperature"))
+      (property (name "Sheetfile") (value "totem-sensor-flex-flex.kicad_sch"))
+      (property (name "ki_keywords") (value "photodiode diode opto"))
+      (sheetpath (names "/Sensor flex: MAX86141 PPG optical AFE, optics, temperature/") (tstamps "/f9abb5e5-970a-443b-9295-44818247e430/"))
+      (tstamps "bd697873-6318-4116-80f7-42f1290623f3"))
+    (comp (ref "PD2")
+      (value "photodiode #2")
+      (footprint "LED_SMD:LED_0805_2012Metric")
+      (datasheet "~")
+      (fields
+        (field (name "Footprint") "LED_SMD:LED_0805_2012Metric")
+        (field (name "Datasheet") "~")
+        (field (name "Description")))
+      (libsource (lib "Device") (part "D_Photo") (description "Photodiode"))
+      (property (name "Sheetname") (value "Sensor flex: MAX86141 PPG optical AFE, optics, temperature"))
+      (property (name "Sheetfile") (value "totem-sensor-flex-flex.kicad_sch"))
+      (property (name "ki_keywords") (value "photodiode diode opto"))
+      (sheetpath (names "/Sensor flex: MAX86141 PPG optical AFE, optics, temperature/") (tstamps "/f9abb5e5-970a-443b-9295-44818247e430/"))
+      (tstamps "adf34831-b2d7-4e6a-81d0-308bca911c7c"))
+    (comp (ref "U1")
+      (value "MAX86141")
+      (footprint "totem:MAX86141_WLP20")
+      (fields
+        (field (name "MPN") "MAX86141ENP+")
+        (field (name "Note") "Ball names are the datasheet pin table. Supplies are 1.8 V, not 3.3 V. Confirm the A1 corner against the mechanical drawing before fab; the land pattern centers a 0.4 mm grid in the 2.05 x 1.85 mm body.")
+        (field (name "Footprint") "totem:MAX86141_WLP20")
+        (field (name "Datasheet"))
+        (field (name "Description")))
+      (libsource (lib "totem") (part "MAX86141") (description ""))
+      (property (name "MPN") (value "MAX86141ENP+"))
+      (property (name "Note") (value "Ball names are the datasheet pin table. Supplies are 1.8 V, not 3.3 V. Confirm the A1 corner against the mechanical drawing before fab; the land pattern centers a 0.4 mm grid in the 2.05 x 1.85 mm body."))
+      (property (name "Sheetname") (value "Sensor flex: MAX86141 PPG optical AFE, optics, temperature"))
+      (property (name "Sheetfile") (value "totem-sensor-flex-flex.kicad_sch"))
+      (sheetpath (names "/Sensor flex: MAX86141 PPG optical AFE, optics, temperature/") (tstamps "/f9abb5e5-970a-443b-9295-44818247e430/"))
+      (tstamps "63627903-d70f-4882-bc6e-fb6db99a2cdf"))
+    (comp (ref "U2")
+      (value "TMP117 skin")
+      (footprint "Package_SON:WSON-6-1EP_2x2mm_P0.65mm_EP1x1.6mm")
+      (datasheet "https://www.ti.com/lit/ds/symlink/tmp117.pdf")
+      (fields
+        (field (name "Note") "skin side; short thermal path to the caseback")
+        (field (name "Footprint") "Package_SON:WSON-6-1EP_2x2mm_P0.65mm_EP1x1.6mm")
+        (field (name "Datasheet") "https://www.ti.com/lit/ds/symlink/tmp117.pdf")
+        (field (name "Description")))
+      (libsource (lib "Sensor_Temperature") (part "TMP117xxDRV") (description "Digital Temperature Sensor with I2C/SMBus Interface, 16 bits, ±0.3°C, one-shot conversion, alert, nist traceable, EEPROM, WSON"))
+      (property (name "Note") (value "skin side; short thermal path to the caseback"))
+      (property (name "Sheetname") (value "Sensor flex: MAX86141 PPG optical AFE, optics, temperature"))
+      (property (name "Sheetfile") (value "totem-sensor-flex-flex.kicad_sch"))
+      (property (name "ki_keywords") (value "digital temperature sensor i2c smbus nist"))
+      (property (name "ki_fp_filters") (value "WSON*1EP?2x2mm?P0.65mm?EP1x1.6mm*"))
+      (sheetpath (names "/Sensor flex: MAX86141 PPG optical AFE, optics, temperature/") (tstamps "/f9abb5e5-970a-443b-9295-44818247e430/"))
+      (tstamps "5ae14786-9881-459f-b5c6-5886977aa025"))
+    (comp (ref "U3")
+      (value "TMP117 ambient")
+      (footprint "Package_SON:WSON-6-1EP_2x2mm_P0.65mm_EP1x1.6mm")
+      (datasheet "https://www.ti.com/lit/ds/symlink/tmp117.pdf")
+      (fields
+        (field (name "Footprint") "Package_SON:WSON-6-1EP_2x2mm_P0.65mm_EP1x1.6mm")
+        (field (name "Datasheet") "https://www.ti.com/lit/ds/symlink/tmp117.pdf")
+        (field (name "Description")))
+      (libsource (lib "Sensor_Temperature") (part "TMP117xxDRV") (description "Digital Temperature Sensor with I2C/SMBus Interface, 16 bits, ±0.3°C, one-shot conversion, alert, nist traceable, EEPROM, WSON"))
+      (property (name "Sheetname") (value "Sensor flex: MAX86141 PPG optical AFE, optics, temperature"))
+      (property (name "Sheetfile") (value "totem-sensor-flex-flex.kicad_sch"))
+      (property (name "ki_keywords") (value "digital temperature sensor i2c smbus nist"))
+      (property (name "ki_fp_filters") (value "WSON*1EP?2x2mm?P0.65mm?EP1x1.6mm*"))
+      (sheetpath (names "/Sensor flex: MAX86141 PPG optical AFE, optics, temperature/") (tstamps "/f9abb5e5-970a-443b-9295-44818247e430/"))
+      (tstamps "1abdef45-7ff5-4fce-a946-3d6c4e93fe97")))
+  (libparts
+    (libpart (lib "Connector_Generic") (part "Conn_02x20_Odd_Even")
+      (description "Generic connector, double row, 02x20, odd/even pin numbering scheme (row 1 odd numbers, row 2 even numbers), script generated (kicad-library-utils/schlib/autogen/connector/)")
+      (docs "~")
+      (footprints
+        (fp "Connector*:*_2x??_*"))
+      (fields
+        (field (name "Reference") "J")
+        (field (name "Value") "Conn_02x20_Odd_Even")
+        (field (name "Footprint"))
+        (field (name "Datasheet") "~")
+        (field (name "Description") "Generic connector, double row, 02x20, odd/even pin numbering scheme (row 1 odd numbers, row 2 even numbers), script generated (kicad-library-utils/schlib/autogen/connector/)"))
+      (pins
+        (pin (num "1") (name "Pin_1") (type "passive"))
+        (pin (num "2") (name "Pin_2") (type "passive"))
+        (pin (num "3") (name "Pin_3") (type "passive"))
+        (pin (num "4") (name "Pin_4") (type "passive"))
+        (pin (num "5") (name "Pin_5") (type "passive"))
+        (pin (num "6") (name "Pin_6") (type "passive"))
+        (pin (num "7") (name "Pin_7") (type "passive"))
+        (pin (num "8") (name "Pin_8") (type "passive"))
+        (pin (num "9") (name "Pin_9") (type "passive"))
+        (pin (num "10") (name "Pin_10") (type "passive"))
+        (pin (num "11") (name "Pin_11") (type "passive"))
+        (pin (num "12") (name "Pin_12") (type "passive"))
+        (pin (num "13") (name "Pin_13") (type "passive"))
+        (pin (num "14") (name "Pin_14") (type "passive"))
+        (pin (num "15") (name "Pin_15") (type "passive"))
+        (pin (num "16") (name "Pin_16") (type "passive"))
+        (pin (num "17") (name "Pin_17") (type "passive"))
+        (pin (num "18") (name "Pin_18") (type "passive"))
+        (pin (num "19") (name "Pin_19") (type "passive"))
+        (pin (num "20") (name "Pin_20") (type "passive"))
+        (pin (num "21") (name "Pin_21") (type "passive"))
+        (pin (num "22") (name "Pin_22") (type "passive"))
+        (pin (num "23") (name "Pin_23") (type "passive"))
+        (pin (num "24") (name "Pin_24") (type "passive"))
+        (pin (num "25") (name "Pin_25") (type "passive"))
+        (pin (num "26") (name "Pin_26") (type "passive"))
+        (pin (num "27") (name "Pin_27") (type "passive"))
+        (pin (num "28") (name "Pin_28") (type "passive"))
+        (pin (num "29") (name "Pin_29") (type "passive"))
+        (pin (num "30") (name "Pin_30") (type "passive"))
+        (pin (num "31") (name "Pin_31") (type "passive"))
+        (pin (num "32") (name "Pin_32") (type "passive"))
+        (pin (num "33") (name "Pin_33") (type "passive"))
+        (pin (num "34") (name "Pin_34") (type "passive"))
+        (pin (num "35") (name "Pin_35") (type "passive"))
+        (pin (num "36") (name "Pin_36") (type "passive"))
+        (pin (num "37") (name "Pin_37") (type "passive"))
+        (pin (num "38") (name "Pin_38") (type "passive"))
+        (pin (num "39") (name "Pin_39") (type "passive"))
+        (pin (num "40") (name "Pin_40") (type "passive"))))
+    (libpart (lib "Device") (part "C")
+      (description "Unpolarized capacitor")
+      (docs "~")
+      (footprints
+        (fp "C_*"))
+      (fields
+        (field (name "Reference") "C")
+        (field (name "Value") "C")
+        (field (name "Footprint"))
+        (field (name "Datasheet") "~")
+        (field (name "Description") "Unpolarized capacitor"))
+      (pins
+        (pin (num "1") (name "") (type "passive"))
+        (pin (num "2") (name "") (type "passive"))))
+    (libpart (lib "Device") (part "D_Photo")
+      (description "Photodiode")
+      (docs "~")
+      (fields
+        (field (name "Reference") "D")
+        (field (name "Value") "D_Photo")
+        (field (name "Footprint"))
+        (field (name "Datasheet") "~")
+        (field (name "Description") "Photodiode"))
+      (pins
+        (pin (num "1") (name "K") (type "passive"))
+        (pin (num "2") (name "A") (type "passive"))))
+    (libpart (lib "Device") (part "LED")
+      (description "Light emitting diode")
+      (docs "~")
+      (footprints
+        (fp "LED*")
+        (fp "LED_SMD:*")
+        (fp "LED_THT:*"))
+      (fields
+        (field (name "Reference") "D")
+        (field (name "Value") "LED")
+        (field (name "Footprint"))
+        (field (name "Datasheet") "~")
+        (field (name "Description") "Light emitting diode")
+        (field (name "Sim.Pins") "1=K 2=A"))
+      (pins
+        (pin (num "1") (name "K") (type "passive"))
+        (pin (num "2") (name "A") (type "passive"))))
+    (libpart (lib "Sensor_Temperature") (part "TMP117xxDRV")
+      (description "Digital Temperature Sensor with I2C/SMBus Interface, 16 bits, ±0.3°C, one-shot conversion, alert, nist traceable, EEPROM, WSON")
+      (docs "https://www.ti.com/lit/ds/symlink/tmp117.pdf")
+      (footprints
+        (fp "WSON*1EP?2x2mm?P0.65mm?EP1x1.6mm*"))
+      (fields
+        (field (name "Reference") "U")
+        (field (name "Value") "TMP117xxDRV")
+        (field (name "Footprint") "Package_SON:WSON-6-1EP_2x2mm_P0.65mm_EP1x1.6mm")
+        (field (name "Datasheet") "https://www.ti.com/lit/ds/symlink/tmp117.pdf")
+        (field (name "Description") "Digital Temperature Sensor with I2C/SMBus Interface, 16 bits, ±0.3°C, one-shot conversion, alert, nist traceable, EEPROM, WSON"))
+      (pins
+        (pin (num "1") (name "SCL") (type "input"))
+        (pin (num "2") (name "GND") (type "power_in"))
+        (pin (num "3") (name "ALERT") (type "open_collector"))
+        (pin (num "4") (name "ADD0") (type "input"))
+        (pin (num "5") (name "V+") (type "power_in"))
+        (pin (num "6") (name "SDA") (type "bidirectional"))))
+    (libpart (lib "totem") (part "MAX86141")
+      (fields
+        (field (name "Reference") "U")
+        (field (name "Value") "MAX86141")
+        (field (name "Footprint") "totem:MAX86141_WLP20")
+        (field (name "Datasheet"))
+        (field (name "Description")))
+      (pins
+        (pin (num "A1") (name "VLED") (type "power_in"))
+        (pin (num "A2") (name "SCLK") (type "input"))
+        (pin (num "A3") (name "SDO") (type "tri_state"))
+        (pin (num "A4") (name "SDI") (type "input"))
+        (pin (num "A5") (name "CSB") (type "input"))
+        (pin (num "B1") (name "LED3") (type "output"))
+        (pin (num "B2") (name "INT") (type "open_collector"))
+        (pin (num "B3") (name "GPIO1") (type "no_connect"))
+        (pin (num "B4") (name "GPIO2") (type "no_connect"))
+        (pin (num "B5") (name "VREF") (type "passive"))
+        (pin (num "C1") (name "LED2") (type "output"))
+        (pin (num "C2") (name "VDD_DIG") (type "power_in"))
+        (pin (num "C3") (name "GND_DIG") (type "power_in"))
+        (pin (num "C4") (name "GND_ANA") (type "power_in"))
+        (pin (num "C5") (name "PD_GND") (type "power_in"))
+        (pin (num "D1") (name "LED1") (type "output"))
+        (pin (num "D2") (name "VDD_ANA") (type "power_in"))
+        (pin (num "D3") (name "PGND") (type "power_in"))
+        (pin (num "D4") (name "PD2_IN") (type "input"))
+        (pin (num "D5") (name "PD1_IN") (type "input")))))
+  (libraries)
+  (nets
+    (net (code "1") (name "1V8") (class "Default")
+      (node (ref "C2") (pin "1") (pintype "passive"))
+      (node (ref "C4") (pin "1") (pintype "passive"))
+      (node (ref "C5") (pin "1") (pintype "passive"))
+      (node (ref "J1") (pin "5") (pinfunction "Pin_5") (pintype "passive"))
+      (node (ref "J1") (pin "6") (pinfunction "Pin_6") (pintype "passive"))
+      (node (ref "U1") (pin "C2") (pinfunction "VDD_DIG") (pintype "power_in"))
+      (node (ref "U1") (pin "D2") (pinfunction "VDD_ANA") (pintype "power_in")))
+    (net (code "2") (name "3V3A") (class "Default")
+      (node (ref "C1") (pin "1") (pintype "passive"))
+      (node (ref "C8") (pin "1") (pintype "passive"))
+      (node (ref "C9") (pin "1") (pintype "passive"))
+      (node (ref "J1") (pin "3") (pinfunction "Pin_3") (pintype "passive"))
+      (node (ref "J1") (pin "4") (pinfunction "Pin_4") (pintype "passive"))
+      (node (ref "U2") (pin "5") (pinfunction "V+") (pintype "power_in"))
+      (node (ref "U3") (pin "4") (pinfunction "ADD0") (pintype "input"))
+      (node (ref "U3") (pin "5") (pinfunction "V+") (pintype "power_in")))
+    (net (code "3") (name "GND") (class "Default")
+      (node (ref "C1") (pin "2") (pintype "passive"))
+      (node (ref "C2") (pin "2") (pintype "passive"))
+      (node (ref "C3") (pin "2") (pintype "passive"))
+      (node (ref "C4") (pin "2") (pintype "passive"))
+      (node (ref "C5") (pin "2") (pintype "passive"))
+      (node (ref "C6") (pin "2") (pintype "passive"))
+      (node (ref "C7") (pin "2") (pintype "passive"))
+      (node (ref "C8") (pin "2") (pintype "passive"))
+      (node (ref "C9") (pin "2") (pintype "passive"))
+      (node (ref "J1") (pin "1") (pinfunction "Pin_1") (pintype "passive"))
+      (node (ref "J1") (pin "10") (pinfunction "Pin_10") (pintype "passive"))
+      (node (ref "J1") (pin "2") (pinfunction "Pin_2") (pintype "passive"))
+      (node (ref "J1") (pin "22") (pinfunction "Pin_22") (pintype "passive"))
+      (node (ref "J1") (pin "23") (pinfunction "Pin_23") (pintype "passive"))
+      (node (ref "J1") (pin "24") (pinfunction "Pin_24") (pintype "passive"))
+      (node (ref "J1") (pin "25") (pinfunction "Pin_25") (pintype "passive"))
+      (node (ref "J1") (pin "26") (pinfunction "Pin_26") (pintype "passive"))
+      (node (ref "J1") (pin "27") (pinfunction "Pin_27") (pintype "passive"))
+      (node (ref "J1") (pin "28") (pinfunction "Pin_28") (pintype "passive"))
+      (node (ref "J1") (pin "29") (pinfunction "Pin_29") (pintype "passive"))
+      (node (ref "J1") (pin "30") (pinfunction "Pin_30") (pintype "passive"))
+      (node (ref "J1") (pin "31") (pinfunction "Pin_31") (pintype "passive"))
+      (node (ref "J1") (pin "32") (pinfunction "Pin_32") (pintype "passive"))
+      (node (ref "J1") (pin "33") (pinfunction "Pin_33") (pintype "passive"))
+      (node (ref "J1") (pin "34") (pinfunction "Pin_34") (pintype "passive"))
+      (node (ref "J1") (pin "35") (pinfunction "Pin_35") (pintype "passive"))
+      (node (ref "J1") (pin "36") (pinfunction "Pin_36") (pintype "passive"))
+      (node (ref "J1") (pin "37") (pinfunction "Pin_37") (pintype "passive"))
+      (node (ref "J1") (pin "38") (pinfunction "Pin_38") (pintype "passive"))
+      (node (ref "J1") (pin "39") (pinfunction "Pin_39") (pintype "passive"))
+      (node (ref "J1") (pin "40") (pinfunction "Pin_40") (pintype "passive"))
+      (node (ref "J1") (pin "9") (pinfunction "Pin_9") (pintype "passive"))
+      (node (ref "PD1") (pin "2") (pinfunction "A") (pintype "passive"))
+      (node (ref "PD2") (pin "2") (pinfunction "A") (pintype "passive"))
+      (node (ref "U1") (pin "C3") (pinfunction "GND_DIG") (pintype "power_in"))
+      (node (ref "U1") (pin "C4") (pinfunction "GND_ANA") (pintype "power_in"))
+      (node (ref "U1") (pin "C5") (pinfunction "PD_GND") (pintype "power_in"))
+      (node (ref "U1") (pin "D3") (pinfunction "PGND") (pintype "power_in"))
+      (node (ref "U2") (pin "2") (pinfunction "GND") (pintype "power_in"))
+      (node (ref "U2") (pin "4") (pinfunction "ADD0") (pintype "input"))
+      (node (ref "U3") (pin "2") (pinfunction "GND") (pintype "power_in")))
+    (net (code "4") (name "LED_G_K") (class "Default")
+      (node (ref "D1") (pin "1") (pinfunction "K") (pintype "passive"))
+      (node (ref "U1") (pin "D1") (pinfunction "LED1") (pintype "output")))
+    (net (code "5") (name "LED_IR_K") (class "Default")
+      (node (ref "D3") (pin "1") (pinfunction "K") (pintype "passive"))
+      (node (ref "U1") (pin "B1") (pinfunction "LED3") (pintype "output")))
+    (net (code "6") (name "LED_R_K") (class "Default")
+      (node (ref "D2") (pin "1") (pinfunction "K") (pintype "passive"))
+      (node (ref "U1") (pin "C1") (pinfunction "LED2") (pintype "output")))
+    (net (code "7") (name "PD1_K") (class "Default")
+      (node (ref "PD1") (pin "1") (pinfunction "K") (pintype "passive"))
+      (node (ref "U1") (pin "D5") (pinfunction "PD1_IN") (pintype "input")))
+    (net (code "8") (name "PD2_K") (class "Default")
+      (node (ref "PD2") (pin "1") (pinfunction "K") (pintype "passive"))
+      (node (ref "U1") (pin "D4") (pinfunction "PD2_IN") (pintype "input")))
+    (net (code "9") (name "PPG_CS") (class "Default")
+      (node (ref "J1") (pin "14") (pinfunction "Pin_14") (pintype "passive"))
+      (node (ref "U1") (pin "A5") (pinfunction "CSB") (pintype "input")))
+    (net (code "10") (name "PPG_INT") (class "Default")
+      (node (ref "J1") (pin "15") (pinfunction "Pin_15") (pintype "passive"))
+      (node (ref "U1") (pin "B2") (pinfunction "INT") (pintype "open_collector")))
+    (net (code "11") (name "PPG_SDO") (class "Default")
+      (node (ref "J1") (pin "13") (pinfunction "Pin_13") (pintype "passive"))
+      (node (ref "U1") (pin "A3") (pinfunction "SDO") (pintype "tri_state")))
+    (net (code "12") (name "SCL") (class "Default")
+      (node (ref "J1") (pin "20") (pinfunction "Pin_20") (pintype "passive"))
+      (node (ref "U2") (pin "1") (pinfunction "SCL") (pintype "input"))
+      (node (ref "U3") (pin "1") (pinfunction "SCL") (pintype "input")))
+    (net (code "13") (name "SDA") (class "Default")
+      (node (ref "J1") (pin "19") (pinfunction "Pin_19") (pintype "passive"))
+      (node (ref "U2") (pin "6") (pinfunction "SDA") (pintype "bidirectional"))
+      (node (ref "U3") (pin "6") (pinfunction "SDA") (pintype "bidirectional")))
+    (net (code "14") (name "SPI_MOSI") (class "Default")
+      (node (ref "J1") (pin "12") (pinfunction "Pin_12") (pintype "passive"))
+      (node (ref "U1") (pin "A4") (pinfunction "SDI") (pintype "input")))
+    (net (code "15") (name "SPI_SCK") (class "Default")
+      (node (ref "J1") (pin "11") (pinfunction "Pin_11") (pintype "passive"))
+      (node (ref "U1") (pin "A2") (pinfunction "SCLK") (pintype "input")))
+    (net (code "16") (name "VLED") (class "Default")
+      (node (ref "C3") (pin "1") (pintype "passive"))
+      (node (ref "C6") (pin "1") (pintype "passive"))
+      (node (ref "D1") (pin "2") (pinfunction "A") (pintype "passive"))
+      (node (ref "D2") (pin "2") (pinfunction "A") (pintype "passive"))
+      (node (ref "D3") (pin "2") (pinfunction "A") (pintype "passive"))
+      (node (ref "J1") (pin "7") (pinfunction "Pin_7") (pintype "passive"))
+      (node (ref "J1") (pin "8") (pinfunction "Pin_8") (pintype "passive"))
+      (node (ref "U1") (pin "A1") (pinfunction "VLED") (pintype "power_in")))
+    (net (code "17") (name "VREF") (class "Default")
+      (node (ref "C7") (pin "1") (pintype "passive"))
+      (node (ref "U1") (pin "B5") (pinfunction "VREF") (pintype "passive")))
+    (net (code "18") (name "unconnected-(J1-Pin_16-Pad16)") (class "Default")
+      (node (ref "J1") (pin "16") (pinfunction "Pin_16") (pintype "passive+no_connect")))
+    (net (code "19") (name "unconnected-(J1-Pin_17-Pad17)") (class "Default")
+      (node (ref "J1") (pin "17") (pinfunction "Pin_17") (pintype "passive+no_connect")))
+    (net (code "20") (name "unconnected-(J1-Pin_18-Pad18)") (class "Default")
+      (node (ref "J1") (pin "18") (pinfunction "Pin_18") (pintype "passive+no_connect")))
+    (net (code "21") (name "unconnected-(J1-Pin_21-Pad21)") (class "Default")
+      (node (ref "J1") (pin "21") (pinfunction "Pin_21") (pintype "passive+no_connect")))
+    (net (code "22") (name "unconnected-(U1-GPIO1-PadB3)") (class "Default")
+      (node (ref "U1") (pin "B3") (pinfunction "GPIO1") (pintype "no_connect")))
+    (net (code "23") (name "unconnected-(U1-GPIO2-PadB4)") (class "Default")
+      (node (ref "U1") (pin "B4") (pinfunction "GPIO2") (pintype "no_connect")))
+    (net (code "24") (name "unconnected-(U2-ALERT-Pad3)") (class "Default")
+      (node (ref "U2") (pin "3") (pinfunction "ALERT") (pintype "open_collector+no_connect")))
+    (net (code "25") (name "unconnected-(U3-ALERT-Pad3)") (class "Default")
+      (node (ref "U3") (pin "3") (pinfunction "ALERT") (pintype "open_collector+no_connect")))))

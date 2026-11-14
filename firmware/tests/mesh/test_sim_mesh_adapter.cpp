@@ -4,7 +4,8 @@
 #include "core/mesh/sim_mesh_adapter.hpp"
 
 TEST(SimMeshAdapter, SendIsObservableAndInjectDelivers) {
-    totem::mesh::SimMeshAdapter a({{1,1,1,1,1,1}});
+    totem::mesh::PeerId me{{1, 1, 1, 1, 1, 1}};
+    totem::mesh::SimMeshAdapter a(me);
     std::vector<totem::mesh::MeshPacket> got;
     a.setOnReceive([&](const totem::mesh::MeshPacket& p){ got.push_back(p); });
     EXPECT_TRUE(a.send({0xDE,0xAD}, {{2,2,2,2,2,2}}));
@@ -33,7 +34,8 @@ TEST(SimMeshAdapter, SelfToAndFromAreRecorded) {
 }
 
 TEST(SimMeshAdapter, PollDeliversAllQueuedOnceInOrder) {
-    totem::mesh::SimMeshAdapter a({{1,1,1,1,1,1}});
+    totem::mesh::PeerId me{{1, 1, 1, 1, 1, 1}};
+    totem::mesh::SimMeshAdapter a(me);
     std::vector<uint8_t> order;
     a.setOnReceive([&](const totem::mesh::MeshPacket& p){ order.push_back(p.bytes[0]); });
     a.injectInbound({{2,2,2,2,2,2}}, {1});
@@ -44,14 +46,16 @@ TEST(SimMeshAdapter, PollDeliversAllQueuedOnceInOrder) {
 }
 
 TEST(SimMeshAdapter, PollWithoutCallbackIsSafe) {
-    totem::mesh::SimMeshAdapter a({{1,1,1,1,1,1}});
+    totem::mesh::PeerId me{{1, 1, 1, 1, 1, 1}};
+    totem::mesh::SimMeshAdapter a(me);
     a.injectInbound({{2,2,2,2,2,2}}, {1});
     a.poll();  // no callback set: must not crash
     SUCCEED();
 }
 
 TEST(RadioArbiter, PumpPollsCurrentStack) {
-    totem::mesh::SimMeshAdapter a({{1,1,1,1,1,1}});
+    totem::mesh::PeerId me{{1, 1, 1, 1, 1, 1}};
+    totem::mesh::SimMeshAdapter a(me);
     int n = 0;
     a.setOnReceive([&](const totem::mesh::MeshPacket&){ ++n; });
     totem::mesh::RadioArbiter arb;
