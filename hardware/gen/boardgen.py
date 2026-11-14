@@ -431,7 +431,9 @@ def keepout(board: Board, label: str, x0: float, y0: float, x1: float, y1: float
              connectPads=None, clearance=0, minThickness=0.25, filledAreasThickness="no",
              # Pads stay allowed so the antenna land pattern can sit in the keep-out. Pours,
              # tracks and vias cannot. Other parts are shoved out before this zone is written.
-             keepoutSettings=KeepoutSettings(tracks="not_allowed", vias="not_allowed", pads="allowed", copperpour="not_allowed", footprints="allowed"),
+             # Tracks are allowed so the antenna feed can reach the pad. Vias and
+             # pours stay out, and the router still refuses every other net.
+             keepoutSettings=KeepoutSettings(tracks="allowed", vias="not_allowed", pads="allowed", copperpour="not_allowed", footprints="allowed"),
              polygons=[ZonePolygon(coordinates=[Position(ox + x0, oy + y0), Position(ox + x1, oy + y0), Position(ox + x1, oy + y1), Position(ox + x0, oy + y1)])])
     board.zones.append(z)
 
@@ -505,21 +507,25 @@ def build_board(design: Design, netlist_path: Path, spec: BoardSpec, out: Path) 
         pl = _contain(fp, pl, spec)
         if part.ref not in spec.places:
             hw, hh = spec.size[0] / 2, spec.size[1] / 2
-            for _try in range(240):
-                box = _world_box(fp, pl)
-                blocked = any(_boxes_hit(box, o) for o in occupied)
-                keepout_hit = False
+            candidates = [pl]
+            y = -hh + 4.0
+            while y < hh - 3.5:
+                x = -hw + 4.0
+                while x < hw - 3.5:
+                    candidates.append(Place(x, y, 0, pl.side))
+                    x += 1.6
+                y += 1.6
+            for cand in candidates:
+                trial = _contain(fp, cand, spec)
+                box = _world_box(fp, trial)
+                if any(_boxes_hit(box, o, gap=0.25) for o in occupied):
+                    continue
                 if antenna_keepouts and not part.ref.startswith("AE"):
                     cx, cy = (box[0] + box[2]) / 2, (box[1] + box[3]) / 2
-                    keepout_hit = any(x0 < cx < x1 and y0 < cy < y1 for _n, x0, y0, x1, y1 in antenna_keepouts)
-                if not blocked and not keepout_hit:
-                    break
-                nx = pl.x + 1.7
-                ny = pl.y
-                if nx > hw - 2.5:
-                    nx = -hw + 3.0
-                    ny = pl.y + 1.8
-                pl = _contain(fp, Place(nx, ny, pl.rot, pl.side), spec)
+                    if any(x0 < cx < x1 and y0 < cy < y1 for _n, x0, y0, x1, y1 in antenna_keepouts):
+                        continue
+                pl = trial
+                break
         occupied.append(_world_box(fp, pl))
         if pl.side == "B":
             flip_to_back(fp)
@@ -655,11 +661,11 @@ def _main_spec() -> BoardSpec:
             "M1": Place(19.4, 8.0, 0, "B"),
             "U11": Place(-16.4, -15.2, 0, "B"),
             "U12": Place(-16.4, 5.0, 0, "B"),
-            "U7": Place(9.0, -15.4, 0, "B"),
-            "Y2": Place(9.0, -18.6, 0, "B"),
+            "U7": Place(15.5, -6.0, 0, "B"),
+            "Y2": Place(16.5, -12.0, 0, "B"),
             "AE3": Place(14.5, -18.4, 0, "B"),
-            "J1": Place(0.0, -hy + 3.0, 0, "B"),
-            "J2": Place(-8.5, -15.6, 0, "B"),
+            "J1": Place(0.0, -hy + 4.5, 0, "B"),
+            "J2": Place(14.0, 0.0, 90, "B"),
             **{f"TP{i}": Place(-18.8, -1.5 + (i - 1) * 0.9, 0, "B") for i in range(1, 11)},
         },
         grids={

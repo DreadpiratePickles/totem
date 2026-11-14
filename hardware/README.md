@@ -21,16 +21,14 @@ report "pin not connected" even though those nets have parts. GPIO3 is NFC IRQ w
 pull-down. The strap only selects the JTAG source if EFUSE_STRAP_JTAG_SEL is burned, and that
 eFuse is not burned. The 1.8 V rail is DCDC4, not DCDC3.
 
-DRC is not fabrication-clean. After the capability-audit netlist and `gen/route.py`,
-`kicad-cli pcb drc --severity-error` on the main board reported 1481 errors and 317 unconnected
-items: about 502 clearance, 199 shorts, 204 solder-mask bridges, 202 hole-clearance, 181
-courtyard overlaps, and 159 keep-out hits. 46 signal nets on the main board and 8 on the flex
-did not finish. The project rules are the ones the CLI printed (0.10 mm clearance). BHI260AP
-pad centers are reconstructed from the bottom-view figure at 0.40 mm pitch because the
-land-pattern drawing did not extract as numbers. The BHI385 was not swapped in: it is 0.95 mm
-tall against the BHI260AP at 0.83 mm, and its land pattern was not available. MAX86141 A1 is
-the VLED bump, the left end of row A in the bump-side-down figure. Do not send this board to
-fab until the shorts are gone and the BHI land pattern is checked on the drawing.
+DRC is not fabrication-clean. The latest pass moved the display connector off the flex
+connector, let antenna feeds cross the keep-out as tracks (vias and pours stay out), and
+refuses a through via that lands on another net. `kicad-cli pcb drc --severity-error` then
+reported 1108 errors and 340 unconnected items: 499 clearance, 199 shorts, 199 solder-mask
+bridges, 109 hole-clearance, 97 courtyard overlaps, and 5 keep-out hits. 67 signal nets on
+the main board and 11 on the flex did not finish. That is fewer copper-to-copper keep-out
+and hole hits than the previous route, and more open nets. BHI260AP pad centers are still
+the Figure 1 reconstruction at 0.40 mm pitch. Do not send this board to fab.
 
 ```
 gen/kigen.py          schematic-as-code library (kiutils): parts -> hierarchical .kicad_sch, netlist export,
