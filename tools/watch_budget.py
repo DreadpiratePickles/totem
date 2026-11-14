@@ -28,7 +28,7 @@ STACK = [
     ("AMOLED + on-cell touch", 1.0),
     ("OCA / adhesive", 0.15),
     ("top components (QFN 0.85, WSON flash 0.8, chip antenna ~1.0; cap 1.2)", 1.2),
-    ("main PCB, 4-layer", 0.6),
+    ("main PCB, 6-layer", 0.8),
     ("bottom pocket: 3.0 mm cell, parts beside it at or under 2.0 mm", 3.0),
     ("caseback wall / sensor window", 0.6),
 ]
@@ -163,7 +163,7 @@ def main() -> None:
     print(f"- Items from your spec, as placed parts: {len(listed)}")
     print(f"- Form changes to make your spec fit: {len(alt)} ({', '.join(p.name for p in alt)})")
     print(f"- Distinct additional component types required: {len(needed)}")
-    print("- Plus ~200 passives/ESD placements, 2 PCBs (4-layer main + sensor flex), gaskets, crystal, caseback window, strap hardware.")
+    print("- Plus ~200 passives/ESD placements, 2 PCBs (6-layer main + sensor flex), gaskets, crystal, caseback window, strap hardware.")
     p = PREVIOUS
     print("\n## Previous envelope\n")
     print(f"- {p['name']}: {p['ext'][0]:.0f} x {p['ext'][1]:.0f} x {p['ext'][2]:.0f} mm, "

@@ -152,7 +152,7 @@ def max86141_wlp() -> Footprint:
         for col in range(1, 6):
             pads.append(_smd(f"{row}{col}", -0.8 + (col - 1) * 0.4, 0.6 - ri * 0.4, 0.22, 0.22, "circle"))
     return _generated("totem:MAX86141_WLP20", "MAX86141", 2.05, 1.85, pads,
-                      "MAX86141 WLP-20, 0.4 mm pitch, ball names from the datasheet pin table")
+                      "MAX86141 WLP-20. Datasheet top view, bump side down: row A is the top row, A1 (VLED) at the left. 0.4 mm pitch.")
 
 
 def sd_nand_lga() -> Footprint:
@@ -164,43 +164,50 @@ def sd_nand_lga() -> Footprint:
                       "8x6 mm LGA, pads numbered in microSD order; confirm the chosen SD-NAND drawing")
 
 
-def bhi_outline() -> Footprint:
-    """3.6 x 4.1 mm body with the schematic's 13 functional pads around the edge.
+def bhi_lga() -> Footprint:
+    """LGA-44 from datasheet Figure 1 (bottom view, pads visible), flipped onto the PCB.
 
-    This is a fit outline, not the Bosch LGA ball map. The pads exist so the part is not a
-    3 mm placeholder; the ball map has to be redrawn from the datasheet before fab.
+    Pitch is 0.4 mm. Figure 37's dimension callouts are a drawing and did not extract as
+    numbers, so these centers are the figure's topology at that pitch. Pad numbers match Table 1.
+    Pin 1 is the corner next to pad 28, which lands at the top-left of this top-view footprint.
     """
-    pads = []
-    # Spread pads 1..13 around a rectangle inset from the 3.6 x 4.1 body.
-    w, h = 2.4, 2.9
-    pts = []
-    for i in range(4):
-        pts.append((-w / 2 + i * w / 3, h / 2))
-    for i in range(3):
-        pts.append((w / 2, h / 2 - (i + 1) * h / 4))
-    for i in range(3):
-        pts.append((w / 2 - (i + 1) * w / 4, -h / 2))
-    for i in range(3):
-        pts.append((-w / 2, -h / 2 + (i + 1) * h / 4))
-    for n, (x, y) in enumerate(pts[:13], start=1):
-        pads.append(_smd(n, x, y, 0.28, 0.28))
-    return _generated("totem:BHI260AP_OUTLINE", "BHI260AP", 3.6, 4.1, pads,
-                      "3.6x4.1 mm fit outline with functional pad numbers, not the Bosch ball map")
+    # Bottom-view coordinates, Y up, pin 1 at the lower left. Then mirror Y for the top view.
+    bv = {}
+    pitch = 0.4
+    for i, n in enumerate(range(8, 0, -1)):          # left column, top to bottom: 8..1
+        bv[n] = (-1.50, 1.40 - i * pitch)
+    for i, n in enumerate(range(15, 23)):            # right column, top to bottom: 15..22
+        bv[n] = (1.50, 1.40 - i * pitch)
+    for i, n in enumerate(range(9, 15)):             # top row, left to right: 9..14
+        bv[n] = (-1.00 + i * pitch, 1.80)
+    for i, n in enumerate(range(28, 22, -1)):        # bottom row, left to right: 28..23
+        bv[n] = (-1.00 + i * pitch, -1.80)
+    for i, n in enumerate((34, 35, 36)):
+        bv[n] = (-0.40 + i * pitch, 1.00)
+    for i, (left, right) in enumerate(((33, 37), (32, 38), (31, 39), (30, 40), (29, 41))):
+        y = 0.60 - i * pitch
+        bv[left] = (-0.80, y)
+        bv[right] = (0.80, y)
+    for i, n in enumerate((44, 43, 42)):
+        bv[n] = (-0.40 + i * pitch, -1.20)
+    pads = [_smd(n, bv[n][0], -bv[n][1], 0.22, 0.22) for n in range(1, 45)]
+    return _generated("totem:BHI260AP_LGA44", "BHI260AP", 3.6, 4.1, pads,
+                      "BHI260AP LGA-44 from datasheet Figure 1 and Table 1, 0.4 mm pitch")
 
 
-def als_4pin() -> Footprint:
-    """6.8 x 2.35 mm side-view body, four pads. Pin 1 must be confirmed against the chosen ALS."""
+def veml7700() -> Footprint:
+    """VEML7700: 6.8 x 2.35 mm body, 3.0 mm tall. Pins 1 SCL, 2 VDD, 3 GND, 4 SDA along one edge."""
     xs = [-2.25, -0.75, 0.75, 2.25]
-    pads = [_smd(i + 1, x, -0.55, 0.6, 0.8) for i, x in enumerate(xs)]
-    return _generated("totem:ALS_4PIN", "ALS", 6.8, 2.35, pads,
-                      "6.8x2.35 mm side-view ALS outline; confirm pin 1 against the datasheet")
+    pads = [_smd(i + 1, x, -0.70, 0.7, 0.9) for i, x in enumerate(xs)]
+    return _generated("totem:VEML7700", "VEML7700", 6.8, 2.35, pads,
+                      "VEML7700 datasheet pin order. Package height is 3.0 mm; mount in the bezel window.")
 
 
 GENERATED_FOOTPRINTS = {
     "totem:MAX86141_WLP20": max86141_wlp,
     "totem:SD_NAND_LGA8": sd_nand_lga,
-    "totem:BHI260AP_OUTLINE": bhi_outline,
-    "totem:ALS_4PIN": als_4pin,
+    "totem:BHI260AP_LGA44": bhi_lga,
+    "totem:VEML7700": veml7700,
 }
 
 
@@ -217,6 +224,25 @@ def placeholder_footprint(name: str, w: float, h: float) -> Footprint:
     return fp
 
 
+def _world_box(fp: Footprint, pl: Place) -> tuple[float, float, float, float]:
+    x0, y0, x1, y1 = _bbox(fp)
+    a = math.radians(pl.rot or 0.0)
+    c, s = math.cos(a), math.sin(a)
+    pts = []
+    for lx, ly in ((x0, y0), (x1, y0), (x1, y1), (x0, y1)):
+        if pl.side == "B":
+            ly = -ly
+        rx, ry = lx * c - ly * s, lx * s + ly * c
+        pts.append((pl.x + rx, pl.y + ry))
+    xs = [p[0] for p in pts]
+    ys = [p[1] for p in pts]
+    return min(xs), min(ys), max(xs), max(ys)
+
+
+def _boxes_hit(a, b, gap: float = 0.15) -> bool:
+    return not (a[2] + gap <= b[0] or b[2] + gap <= a[0] or a[3] + gap <= b[1] or b[3] + gap <= a[1])
+
+
 def _set_texts(fp: Footprint, ref: str, value: str, sheet: str, note: str) -> None:
     props = dict(fp.properties or {})
     props["Reference"] = ref
@@ -229,8 +255,17 @@ def _set_texts(fp: Footprint, ref: str, value: str, sheet: str, note: str) -> No
         if isinstance(g, FpText):
             if g.type == "reference":
                 g.text = ref
+                if g.effects and g.effects.font:
+                    g.effects.font.height = 0.35
+                    g.effects.font.width = 0.35
+                    g.effects.font.thickness = 0.06
+                # Passive grids are too tight for a readable refdes. The BOM carries the ref.
+                if g.effects and (ref[:1] in "CRL" or ref.startswith(("FB", "TP"))):
+                    g.effects.hide = True
             elif g.type == "value":
                 g.text = value
+                if g.effects:
+                    g.effects.hide = True
 
 
 def _fp_bbox(fp: Footprint) -> tuple[float, float]:
@@ -393,11 +428,24 @@ def build_board(design: Design, netlist_path: Path, spec: BoardSpec, out: Path) 
     grid_cursor: dict[str, int] = {}
     unplaced: list[str] = []
     pocket_seq = 0
-    for part in design.parts:
+    occupied: list[tuple[float, float, float, float]] = []
+    # Fixed parts go down first so the passive grids route around the connector courtyards.
+    order = {part.ref: i for i, part in enumerate(design.parts)}
+    parts = sorted(design.parts, key=lambda p: (0 if p.ref in spec.places else 1, order[p.ref]))
+    for part in parts:
         if part.footprint in GENERATED_FOOTPRINTS:
             fp = GENERATED_FOOTPRINTS[part.footprint]()
         elif part.footprint:
             fp = load_footprint(part.footprint)
+            # The stock QFN-56 pads are 0.20 mm on a 0.40 mm pitch, so neighboring
+            # pads of different nets touch. 0.18 mm leaves a 0.22 mm gap.
+            if fp.entryName and "QFN-56" in fp.entryName:
+                for pad in fp.pads:
+                    if pad.size and min(abs(pad.size.X), abs(pad.size.Y)) <= 0.21:
+                        if abs(pad.size.X) <= abs(pad.size.Y):
+                            pad.size.X = 0.18 if pad.size.X > 0 else -0.18
+                        else:
+                            pad.size.Y = 0.18 if pad.size.Y > 0 else -0.18
         else:
             w, h = PLACEHOLDER_SIZES.get(part.custom.name if part.custom else part.name, (3.0, 3.0))
             fp = placeholder_footprint(part.custom.name if part.custom else part.name, w, h)
@@ -415,14 +463,35 @@ def build_board(design: Design, netlist_path: Path, spec: BoardSpec, out: Path) 
                 w, h = _fp_bbox(fp)
                 pitch = max(g.pitch, w + 0.4, h + 0.4)
                 pl = Place(g.x + (k % g.cols) * pitch, g.y + (k // g.cols) * pitch, 0, g.side)
-        if spec.keepouts and not part.ref.startswith("AE"):
-            pl = _shove_out_of_keepouts(pl, spec.keepouts, pocket_seq)
+        # Antenna keep-outs reject parts. The flex PPG window is a copper keep-out
+        # that the LEDs and photodiodes are placed in on purpose.
+        antenna_keepouts = [k for k in (spec.keepouts or []) if "antenna" in k[0].lower()]
+        if antenna_keepouts and not part.ref.startswith("AE"):
+            pl = _shove_out_of_keepouts(pl, antenna_keepouts, pocket_seq)
         if spec.pocket and pl.side == "B":
             shoved = _shove_out_of_pocket(pl, spec.pocket, pocket_seq)
             if shoved is not pl:
                 pocket_seq += 1
                 pl = shoved
         pl = _contain(fp, pl, spec)
+        if part.ref not in spec.places:
+            hw, hh = spec.size[0] / 2, spec.size[1] / 2
+            for _try in range(240):
+                box = _world_box(fp, pl)
+                blocked = any(_boxes_hit(box, o) for o in occupied)
+                keepout_hit = False
+                if antenna_keepouts and not part.ref.startswith("AE"):
+                    cx, cy = (box[0] + box[2]) / 2, (box[1] + box[3]) / 2
+                    keepout_hit = any(x0 < cx < x1 and y0 < cy < y1 for _n, x0, y0, x1, y1 in antenna_keepouts)
+                if not blocked and not keepout_hit:
+                    break
+                nx = pl.x + 1.7
+                ny = pl.y
+                if nx > hw - 2.5:
+                    nx = -hw + 3.0
+                    ny = pl.y + 1.8
+                pl = _contain(fp, Place(nx, ny, pl.rot, pl.side), spec)
+        occupied.append(_world_box(fp, pl))
         if pl.side == "B":
             flip_to_back(fp)
         fp.position = Position(ox + pl.x, oy + pl.y, pl.rot)
@@ -458,6 +527,7 @@ def build_board(design: Design, netlist_path: Path, spec: BoardSpec, out: Path) 
                                      layer="F.SilkS", effects=Effects(font=Font(height=1.0, width=1.0, thickness=0.15), justify=Justify()), tstamp=_uid()))
     out.parent.mkdir(parents=True, exist_ok=True)
     board.to_file(str(out))
+    hide_reference_silk(out)
     rules = {
         "origin": list(ORIGIN),
         "size": list(spec.size),
@@ -476,6 +546,30 @@ def export_board_pdf(board_path: Path, layers: str = "F.Cu,B.Cu,Edge.Cuts,F.Silk
     out = board_path.with_suffix(".layout.pdf")
     subprocess.run(["kicad-cli", "pcb", "export", "pdf", "--layers", layers, "-o", str(out), str(board_path)], check=True, capture_output=True, text=True)
     return out
+
+
+def hide_reference_silk(board_path: Path) -> None:
+    """KiCad 9 stores the reference as a property. kiutils writes that property
+    without a position, so every refdes piles up on the part. Hide them. The
+    BOM still carries the reference. Buttons, connectors, antennas and the
+    battery stay visible because they sit on the edge."""
+    text = Path(board_path).read_text()
+    keep = ("SW", "J", "AE", "BT")
+
+    def repl(match: re.Match) -> str:
+        ref = match.group(1)
+        if ref.startswith(keep):
+            return (
+                f'(property "Reference" "{ref}" (at 0 -1.6 0) (layer "F.SilkS") '
+                f'(effects (font (size 0.4 0.4) (thickness 0.08))))'
+            )
+        return (
+            f'(property "Reference" "{ref}" (hide yes) (at 0 0 0) (layer "F.SilkS") '
+            f'(effects (font (size 0.3 0.3) (thickness 0.06))))'
+        )
+
+    text = re.sub(r'\(property "Reference" "([^"]+)"\)', repl, text)
+    Path(board_path).write_text(text)
 
 
 def export_board_svg(board_path: Path, layers: str) -> Path:
@@ -500,7 +594,7 @@ def _main_spec() -> BoardSpec:
     edge = 2.6
     ye, xe = hy - edge, hx - edge
     return BoardSpec(
-        name="totem-main", size=(w, h), radius=5.0, copper_layers=4, thickness_mm=0.6,
+        name="totem-main", size=(w, h), radius=5.0, copper_layers=6, thickness_mm=0.8,
         places={
             # Top. U1 rotation 270 turns footprint -X (LNA_IN, pad 1) toward +Y, the 3 o'clock edge.
             "U1": Place(0.0, 3.2, 270, "F"),
@@ -565,7 +659,7 @@ def _main_spec() -> BoardSpec:
         },
         edge_max_mm=6.0,
         pocket=(-13.0, -10.0, 13.0, 10.0),
-        pours=[("GND", "In1.Cu"), ("3V3", "In2.Cu")],
+        pours=[("GND", "In1.Cu"), ("3V3", "In4.Cu")],
     )
 
 

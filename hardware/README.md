@@ -3,26 +3,31 @@
 KiCad design for TOTEM Rev C, generated from code. Do not hand-edit the generated files until the
 design is handed over to the GUI; change `gen/design_totem.py` or `gen/boardgen.py` and rebuild.
 
-The main board is a 44 mm square, 4-layer, 0.6 mm. Compute is a bare ESP32-S3R8, a W25Q128JVP,
-and a 2.4 GHz chip antenna. The bottom center is a battery pocket. Antenna keep-outs touch the
-outline: Wi-Fi at 3 o'clock, LoRa at 6 o'clock, GNSS at 12 o'clock.
+The main board is a 44 mm square, 6-layer, 0.8 mm. In1.Cu is a ground pour and In4.Cu is a 3.3 V
+pour. Compute is a bare ESP32-S3R8, a W25Q128JVP, and a 2.4 GHz chip antenna. The bottom center
+is a battery pocket. Antenna keep-outs touch the outline: Wi-Fi at 3 o'clock, LoRa at 6 o'clock,
+GNSS at 12 o'clock. Passive reference designators are hidden. The QFN-56 pad width is 0.18 mm so
+the 0.40 mm pitch has a 0.22 mm gap. `kicad-cli` reads the project rules (0.10 mm clearance,
+0.10 mm hole clearance, no solder-mask web).
 
 `python tools/board_check.py hardware/main-board/totem-main.kicad_pcb hardware/sensor-flex/totem-sensor-flex.kicad_pcb`
 fails if a footprint is still a placeholder, if copper leaves the outline, if an edge part sits
 too far inside, or if an antenna keep-out does not touch the edge.
 
-ERC on the generated schematics is clean of connectivity errors except one deliberate one: the
-RTC and PMIC interrupt pins are both typed Output by their symbols, and they are wire-OR'd because
-both are open-drain. KiCad reports that as an output-to-output error. The netlist check in
-`build.py` does not. Two power-flag pins also report "pin not connected" even though those nets
-have parts on them; treat that as a generator artifact until it is reproduced in the GUI.
+ERC (`kicad-cli sch erc`, errors only) has four deliberate items. AXP2101 IRQ is open-collector
+and the PCF8563 `~{INT}` symbol is typed Output, so their open-drain wire-OR is reported as
+pin-to-pin. The IMU MISO translator output and the NFC MISO output share SPI_MISO and only one
+is enabled at a time, which KiCad also reports as pin-to-pin. The VDD_SPI and VDDA power-flag
+symbols report "pin not connected" even though those nets have parts on them.
 
-DRC is not clean, and this report is from `kicad-cli pcb drc` on the generated main board:
-about 354 unconnected items (the board is placed, not routed), about 122 overlapping courtyards
-in the passive grids, and a large set of pad-gap and solder-mask hits on the 0.4 mm QFN. The
-project file asks for 0.15 mm clearance and no solder-mask web, which is what that pitch needs;
-the CLI still reported those hits against its built-in defaults. Do not treat this board as
-fabrication-ready until it is routed and those three footprints are redrawn.
+DRC is not fabrication-clean. After `gen/route.py`, `kicad-cli pcb drc --severity-error` on the
+main board reported 1252 errors and 279 unconnected items: about 502 clearance, 199 shorts,
+199 solder-mask bridges, 199 hole-clearance, 64 keep-out, and 61 courtyard overlaps (the FH12
+display connector courtyard still covers nearby passives). The project rules are the ones the
+CLI printed (0.10 mm clearance). BHI260AP pad centers are reconstructed from the bottom-view
+figure at 0.40 mm pitch because the land-pattern drawing did not extract as numbers. MAX86141 A1
+is the VLED bump, the left end of row A in the bump-side-down figure. Do not send this board to
+fab until the remaining shorts and the BHI land pattern are checked on the drawings.
 
 ```
 gen/kigen.py          schematic-as-code library (kiutils): parts -> hierarchical .kicad_sch, netlist export,
