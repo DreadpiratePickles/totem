@@ -83,6 +83,7 @@ target_sources(totem_core INTERFACE
     ${CMAKE_CURRENT_SOURCE_DIR}/core/security/config_lock.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core/security/real_sealer.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core/security/device_policy.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/core/drivers/axp2101.cpp
     $<$<NOT:$<BOOL:${TOTEM_RELEASE}>>:${CMAKE_CURRENT_SOURCE_DIR}/core/security/sim_sealer.cpp>
     ${CMAKE_CURRENT_SOURCE_DIR}/core/security/sealed_log.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core/services/security_service.cpp
