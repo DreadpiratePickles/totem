@@ -28,6 +28,7 @@
 #include <string>
 #include <vector>
 
+#include "core/crypto/primitives.hpp"
 #include "core/mesh/identity.hpp"
 #include "core/mesh/message.hpp"
 
@@ -47,6 +48,10 @@ struct Frame {
 
 inline constexpr size_t kMaxBody = 180;
 inline constexpr uint8_t kCurrentVersion = 1;
+// Version 2 is the same frame, sealed with XChaCha20-Poly1305 under the mesh
+// link key. The nonce and mac travel in the clear; the v1 encoding is the
+// ciphertext. A release image must send only version 2 (see MeshService).
+inline constexpr uint8_t kSecureVersion = 2;
 
 // Serialize. A body longer than kMaxBody yields an EMPTY vector (never truncates);
 // callers treat empty as an error. The version byte written is f.version as given.
@@ -56,5 +61,13 @@ std::vector<uint8_t> encode(const Frame& f);
 // kCurrentVersion, unknown type, body_len > kMaxBody, or body_len exceeding the
 // remaining bytes. Never throws and never reads out of bounds.
 std::optional<Frame> decode(const std::vector<uint8_t>& bytes);
+
+// Seal a frame. Empty on an oversize body. Nonce must be unique per key for
+// the life of the key; the caller supplies it (24 bytes).
+std::vector<uint8_t> encodeSecure(const Frame& f, const crypto::Key32& key, const crypto::Nonce24& nonce);
+
+// nullopt on a bad version, a bad mac, a truncated buffer, or a v1 frame that
+// does not decode. A wrong key is indistinguishable from a tampered frame.
+std::optional<Frame> decodeSecure(const std::vector<uint8_t>& bytes, const crypto::Key32& key);
 
 }  // namespace totem::mesh

@@ -1,0 +1,11 @@
+# Dev / provisioning image. Flash encryption stays in development mode so the
+# dock can reflash while the key is still readable. Do not ship a watch in this
+# mode. After the first encrypted boot, burn the release eFuses from
+# sdkconfig.release and the steps in core/security/device_policy.hpp.
+
+CONFIG_SECURE_BOOT=y
+CONFIG_SECURE_BOOT_V2_ENABLED=y
+CONFIG_SECURE_SIGNED_APPS_ECDSA_SCHEME=y
+CONFIG_SECURE_FLASH_ENC_ENABLED=y
+CONFIG_SECURE_FLASH_ENCRYPTION_MODE_DEVELOPMENT=y
+CONFIG_SECURE_BOOT_ALLOW_JTAG=y
