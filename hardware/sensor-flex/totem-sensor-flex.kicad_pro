@@ -3,14 +3,17 @@
   "board": {
     "design_settings": {
       "rules": {
-        "min_clearance": 0.15,
-        "min_copper_edge_clearance": 0.2,
-        "min_hole_clearance": 0.2,
-        "min_hole_to_hole": 0.25,
+        "min_clearance": 0.1,
+        "min_copper_edge_clearance": 0.15,
+        "min_hole_clearance": 0.1,
+        "min_hole_to_hole": 0.2,
         "min_silk_clearance": 0.0,
+        "min_text_height": 0.25,
+        "min_text_thickness": 0.05,
+        "min_through_hole_diameter": 0.2,
         "min_track_width": 0.1,
-        "min_via_annular_width": 0.1,
-        "min_via_diameter": 0.45,
+        "min_via_annular_width": 0.08,
+        "min_via_diameter": 0.4,
         "solder_mask_clearance": 0.0,
         "solder_mask_min_width": 0.0
       }
@@ -20,8 +23,8 @@
     "classes": [
       {
         "name": "Default",
-        "clearance": 0.15,
-        "track_width": 0.15,
+        "clearance": 0.1,
+        "track_width": 0.1,
         "via_diameter": 0.45,
         "via_drill": 0.25,
         "microvia_diameter": 0.3,

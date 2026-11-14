@@ -276,24 +276,38 @@ def main_design() -> Design:
     # ---- Power sheet ---------------------------------------------------------------------------
     sh = "power"
     C, R, L, FB = passives(P, cnt, sh)
-    pmic_pins = [
-        ("1", "VBUS", "power_in", "L"), ("2", "VBAT", "power_in", "L"), ("3", "VSYS", "power_out", "R"),
-        ("4", "DCDC1", "power_out", "R"), ("5", "DC1LX", "passive", "R"), ("6", "DCDC3", "power_out", "R"), ("7", "DC3LX", "passive", "R"),
-        ("8", "SDA", "bidirectional", "L"), ("9", "SCL", "input", "L"), ("10", "IRQ", "output", "R"),
-        ("11", "PWRON", "input", "L"), ("12", "TS", "input", "L"),
-        ("13", "AGND", "power_in", "B"), ("14", "PGND", "power_in", "B"),
-    ]
-    P.append(Part("U8", "totem", "AXP2101_PLACEHOLDER", "PLACEHOLDER AXP2101 (pins NOT from datasheet)", {
-        "1": "VBUS", "2": "VBAT", "3": "VSYS", "4": "3V3", "5": "BUCK1_SW", "6": "1V8", "7": "BUCK2_SW",
-        "8": "SDA", "9": "SCL", "10": "SHARED_INT", "11": "SHPHLD", "12": "BAT_NTC", "13": "GND", "14": "GND"},
-        "Package_DFN_QFN:QFN-40-1EP_5x5mm_P0.4mm_EP3.6x3.6mm", sh,
-        custom=CustomSymbol("AXP2101_PLACEHOLDER", pmic_pins, reference="U", description="PLACEHOLDER"),
-        fields={"MPN": "AXP2101 (to verify)"},
-        note="Rev C: real QFN-40 land pattern assigned; pin->pad is still PLACEHOLDER (functional pins on pads 1-14, "
-             "re-map from the datasheet; the EP + pads 15-40 are left netless). "
-             "I2C PMU: charger + DCDC1->3V3 (DC1LX inductor) + DCDC3->1V8 (DC3LX inductor) + fuel gauge + PWRON. "
-             "Rails are I2C-configured (no external VSETn resistors). Replace with the datasheet symbol/footprint."))
-    C("VBUS", "GND", "10u", C0603); C("VBAT", "GND", "10u", C0603); C("VSYS", "GND", "10u", C0603)
+    # AXP2101 pin numbers are datasheet V1.4 Table 4-1. QFN pin 1 is the marked corner.
+    # DCDC1 is the 3.3 V rail (LX1/FB1/VIN1). DCDC3 is the 1.8 V rail (LX3/FB3/VIN3).
+    # IRQ (pin 38) is open-drain. SDA is pin 39 and SCK is pin 40.
+    axp_names = {
+        1: ("CHGLED", "NC", "no_connect"), 2: ("VREF", "VREF", "passive"), 3: ("GND", "GND", "power_in"),
+        4: ("FB3", "1V8", "passive"), 5: ("LX3", "BUCK2_SW", "passive"), 6: ("VIN3", "VSYS", "power_in"),
+        7: ("VIN4", "NC", "no_connect"), 8: ("LX4", "NC", "no_connect"), 9: ("FB4", "NC", "no_connect"),
+        10: ("CPULDOS", "NC", "no_connect"), 11: ("DLDO2", "NC", "no_connect"), 12: ("BLDO1", "NC", "no_connect"),
+        13: ("BLDOIN", "NC", "no_connect"), 14: ("BLDO2", "NC", "no_connect"), 15: ("ALDO4", "NC", "no_connect"),
+        16: ("ALDO3", "NC", "no_connect"), 17: ("ALDOIN", "NC", "no_connect"), 18: ("ALDO1", "NC", "no_connect"),
+        19: ("ALDO2", "NC", "no_connect"), 20: ("DLDO1", "NC", "no_connect"),
+        21: ("FB1", "3V3", "passive"), 22: ("LX1", "BUCK1_SW", "passive"), 23: ("VIN1", "VSYS", "power_in"),
+        24: ("VIN2", "VSYS", "power_in"), 25: ("LX2", "NC", "no_connect"), 26: ("FB2", "NC", "no_connect"),
+        27: ("VBACKUP", "NC", "no_connect"), 28: ("VRTC", "NC", "no_connect"), 29: ("PWROK", "NC", "no_connect"),
+        30: ("PWRON", "SHPHLD", "input"), 31: ("TS", "BAT_NTC", "input"), 32: ("GPIO1", "NC", "no_connect"),
+        33: ("BAT", "VBAT", "power_in"), 34: ("VSYS", "VSYS", "power_out"), 35: ("SW", "NC", "no_connect"),
+        36: ("VMID", "NC", "no_connect"), 37: ("VBUS", "VBUS", "power_in"),
+        38: ("IRQ", "SHARED_INT", "open_collector"), 39: ("SDA", "SDA", "bidirectional"), 40: ("SCK", "SCL", "input"),
+    }
+    axp_sides = ["L"] * 10 + ["B"] * 10 + ["R"] * 10 + ["T"] * 10
+    axp_pins = [(str(n), axp_names[n][0], axp_names[n][2], axp_sides[n - 1]) for n in range(1, 41)]
+    axp_nets = {str(n): axp_names[n][1] for n in range(1, 41)}
+    axp_nets["41"] = "GND"  # exposed pad, footprint pad 41
+    P.append(Part("U8", "totem", "AXP2101", "AXP2101", axp_nets,
+                  "Package_DFN_QFN:QFN-40-1EP_5x5mm_P0.4mm_EP3.6x3.6mm", sh,
+                  custom=CustomSymbol("AXP2101", axp_pins + [("41", "EP", "power_in", "B")], reference="U",
+                                      description="AXP2101 QFN-40, datasheet V1.4 pin numbers"),
+                  fields={"MPN": "AXP2101"},
+                  note="Datasheet V1.4 pin numbers on the QFN-40. DCDC1 makes 3V3, DCDC3 makes 1V8, both I2C set. "
+                       "IRQ is open-drain onto SHARED_INT. Unused DCDC/LDO pins stay NC and those converters stay off."))
+    C("VREF", "GND", "1u", note="AXP2101 VREF")
+    C("VBUS", "GND", "10u", C0603); C("VBAT", "GND", "10u", C0603); C("VSYS", "GND", "22u", C0603, note="AXP2101 wants two 22 uF at VSYS; one shown, the second is the grid cap")
     L("BUCK1_SW", "3V3", "2u2", L_BUCK, note="buck1 inductor per PMIC ref"); C("3V3", "GND", "22u", C0603)
     L("BUCK2_SW", "1V8", "2u2", L_BUCK, note="buck2 inductor per PMIC ref"); C("1V8", "GND", "22u", C0603)
     R("BAT_NTC", "GND", "10k", note="NTC on the cell, or 10k fixed if the cell has none")
@@ -325,26 +339,57 @@ def main_design() -> Design:
         fields={"Footprint": "totem:SD_NAND_LGA8"},
         note="SPI mode: DAT3=CS, CMD=MOSI, DAT0=MISO. Land pattern is an 8x6 mm LGA with pads in microSD order; confirm the chosen vendor's drawing."))
     R("3V3", "SD_DAT2", "10k"); R("3V3", "SD_DAT1", "10k"); C("3V3", "GND", "100n", note="SD-NAND"); C("3V3", "GND", "10u", C0603, note="SD-NAND")
-    imu_pins = [
-        ("1", "VDD", "power_in", "T"), ("2", "VDDIO", "power_in", "T"), ("3", "GND", "power_in", "B"),
-        ("4", "SCx", "input", "L"), ("5", "SDx", "bidirectional", "L"), ("6", "SDO", "tri_state", "R"), ("7", "CSB", "input", "L"),
-        ("8", "HIRQ", "output", "R"), ("9", "PS", "input", "L"), ("10", "RESETN", "input", "L"),
-        ("11", "M1SCx", "bidirectional", "R"), ("12", "M1SDx", "bidirectional", "R"), ("13", "JTAG", "no_connect", "R"),
-    ]
-    P.append(Part("U12", "totem", "BHI260AP_PLACEHOLDER", "BHI260AP", {
-        "1": "1V8", "2": "3V3", "3": "GND", "4": "SPI_SCK", "5": "SPI_MOSI", "6": "SPI_MISO", "7": "IMU_CS", "8": "IMU_INT",
-        "9": "3V3", "10": "IMU_RSTN", "11": "NC", "12": "NC", "13": "NC"}, "totem:BHI260AP_OUTLINE", sh,
-        custom=CustomSymbol("BHI260AP_PLACEHOLDER", imu_pins, description="PLACEHOLDER"), fields={"MPN": "BHI260AP"},
-        note="Functional pins on a 3.6 x 4.1 mm outline. This is NOT the Bosch LGA ball map; redraw the pads from the datasheet before fab. VDD 1.8 V, VDDIO 3.3 V and PS high for SPI are assumptions to verify."))
-    C("1V8", "GND", "100n", note="IMU VDD"); C("3V3", "GND", "100n", note="IMU VDDIO"); R("3V3", "IMU_RSTN", "10k")
-    # Ambient-light sensor (Rev C add) for auto-brightness; I2C on the shared SDA/SCL bus.
-    P.append(Part("U13", "totem", "ALS_PLACEHOLDER", "VEML7700-class ALS", {
-        "1": "SDA", "2": "SCL", "3": "3V3", "4": "GND"}, "totem:ALS_4PIN", sh,
-        custom=CustomSymbol("ALS_PLACEHOLDER", [("1", "SDA", "bidirectional", "L"), ("2", "SCL", "input", "L"),
-                                                ("3", "VDD", "power_in", "T"), ("4", "GND", "power_in", "B")], description="PLACEHOLDER"),
-        fields={"MPN": "VEML7700 (to verify)"},
-        note="Ambient-light sensor behind a clear bezel window. 6.8 x 2.35 mm side-view outline; confirm pin 1 "
-             "against the chosen ALS datasheet before fab. VEML7700 is the class, not a locked MPN."))
+    # BHI260AP pad numbers are datasheet Table 1 / Figure 1 (bottom view, pads visible).
+    # VDD is 1.71-3.6 V. VDDIO is 1.71-1.89 V (absolute max 2.75 V). 3.3 V on VDDIO or on a
+    # logic pin is over the absolute maximum, so the host SPI is level-shifted.
+    bhi_nets = {str(i): "NC" for i in range(1, 45)}
+    for n in (7, 12, 42, 28):
+        bhi_nets[str(n)] = "1V8"          # VDDIO x3 and VDD
+    for n in (17, 25, 26, 27, 36):
+        bhi_nets[str(n)] = "GND"
+    bhi_nets["3"] = "1V8"                 # HOSTBOOT high: boot from the host, no external flash
+    bhi_nets["9"] = "IMU_RSTN"
+    bhi_nets["10"] = "IMU_INT18"
+    bhi_nets["11"] = "IMU_MOSI"
+    bhi_nets["32"] = "IMU_MISO18"
+    bhi_nets["33"] = "IMU_SCK"
+    bhi_nets["34"] = "IMU_CS18"
+    # 31, 40, 41 are RESV: do not connect (left NC)
+    bhi_sides = ["L"] * 11 + ["B"] * 11 + ["R"] * 11 + ["T"] * 11
+    bhi_pins = [(str(n), f"P{n}", "passive", bhi_sides[n - 1]) for n in range(1, 45)]
+    P.append(Part("U12", "totem", "BHI260AP", "BHI260AP", bhi_nets, "totem:BHI260AP_LGA44", sh,
+                  custom=CustomSymbol("BHI260AP", bhi_pins, description="BHI260AP LGA-44, datasheet Table 1"),
+                  fields={"MPN": "BHI260AP"},
+                  note="Pad numbers are datasheet Table 1. Pad positions follow Figure 1 (bottom view) at 0.4 mm pitch; "
+                       "Figure 37's millimetre callouts did not survive text extraction, so confirm centers against that drawing. "
+                       "VDDIO is 1.8 V max 1.89 V. Host SPI is level-shifted. RESV pads 31/40/41 stay open."))
+    C("1V8", "GND", "1u", note="BHI260AP VDDIO"); C("1V8", "GND", "100n", note="BHI260AP VDD")
+    R("1V8", "IMU_RSTN", "10k", note="RESETN pull-up to VDDIO, not 3.3 V")
+    # Down-shifters (3.3 V -> 1.8 V), always enabled. Outputs go only to the IMU.
+    def nlsv(ref, a1, b1, a2, b2, vcca, vccb, oe, note):
+        P.append(part_by_names(ref, "Logic_LevelTranslator", "NLSV2T244MU", "NLSV2T244", {
+            "A1": a1, "A2": a2, "B1": b1, "B2": b2, "~{OE}": oe, "VCCA": vcca, "VCCB": vccb, "GND": "GND",
+        }, sheet=sh, note=note))
+    nlsv("U17", "SPI_SCK", "IMU_SCK", "SPI_MOSI", "IMU_MOSI", "3V3", "1V8", "GND",
+         "SCK and MOSI down to 1.8 V. OE tied low (enabled). Outputs do not join the 3.3 V bus.")
+    nlsv("U18", "IMU_CS", "IMU_CS18", "NC", "NC", "3V3", "1V8", "GND",
+         "CS down to 1.8 V. Second channel left open, not tied to ground.")
+    # Up-shifter for MISO. OE is active low and referenced to VCCA (1.8 V), so it
+    # is driven by the already-shifted IMU_CS18, not by the 3.3 V GPIO.
+    nlsv("U19", "IMU_MISO18", "SPI_MISO", "NC", "NC", "1V8", "3V3", "IMU_CS18",
+         "MISO up to 3.3 V. Output is Hi-Z unless the IMU is selected.")
+    nlsv("U20", "IMU_INT18", "IMU_INT", "NC", "NC", "1V8", "3V3", "GND",
+         "HIRQ up to 3.3 V, always enabled. Second channel left open.")
+    C("1V8", "GND", "100n", note="IMU translator VCC"); C("3V3", "GND", "100n", note="IMU translator VCC")
+    # VEML7700 datasheet pinning: 1 SCL, 2 VDD, 3 GND, 4 SDA. Body is 6.8 x 2.35 x 3.0 mm.
+    P.append(Part("U13", "totem", "VEML7700", "VEML7700", {
+        "1": "SCL", "2": "3V3", "3": "GND", "4": "SDA"}, "totem:VEML7700", sh,
+        custom=CustomSymbol("VEML7700", [("1", "SCL", "input", "L"), ("2", "VDD", "power_in", "T"),
+                                        ("3", "GND", "power_in", "B"), ("4", "SDA", "bidirectional", "R")],
+                            description="VEML7700, datasheet pin order"),
+        fields={"MPN": "VEML7700"},
+        note="Datasheet pin order. The package is 3.0 mm tall, so it sits in the bezel light window "
+             "rather than adding a layer to the 1.2 mm top-side cap. I2C address 0x10."))
     C("3V3", "GND", "100n", note="ALS")
 
     # ---- Display + sensor-flex connector sheet -------------------------------------------------
@@ -365,7 +410,7 @@ def main_design() -> Design:
                   {str(i): flex.get(i, "GND") for i in range(1, 41)}, BM24_PLUG, sh,
                   note="mates with J1 on the sensor flex; unused pins grounded for shielding"))
 
-    rails = {"3V3": False, "1V8": False, "VSYS": False, "3V3A": True, "VLED": True, "VBAT": True, "VBUS": True,
+    rails = {"3V3": True, "1V8": True, "VSYS": False, "3V3A": True, "VLED": True, "VBAT": True, "VBUS": True,
              "VDD_SPI": True, "VDDA": True}
     return Design(name="totem-main", parts=P, title="TOTEM main board", rails=rails, rev="C", company="TOTEM project",
                   sheets=[("power", "Power: PMIC, battery, rails"), ("mcu", "MCU: ESP32-S3, dock, buttons, mic"),

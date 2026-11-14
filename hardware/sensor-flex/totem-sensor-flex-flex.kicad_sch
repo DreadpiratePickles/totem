@@ -1,6 +1,6 @@
 (kicad_sch (version 20230121) (generator kigen)
 
-  (uuid f9abb5e5-970a-443b-9295-44818247e430)
+  (uuid 003d9b57-75cf-463b-b100-dd3416321f91)
 
   (paper "A3")
 
@@ -992,598 +992,598 @@
     )
   )
 
-  (no_connect (at 44.45 62.23) (uuid 10c85363-e679-424c-b8cc-aacd14cc0b3b))
-  (no_connect (at 44.45 67.31) (uuid 6d144714-cd1d-48c1-8bce-3a7bf0bb0d6e))
-  (no_connect (at 57.15 59.69) (uuid 2c3375ff-111f-44f1-8929-a254f60302a8))
-  (no_connect (at 57.15 62.23) (uuid 3a02f260-89ff-4a4b-b016-159ce63e9a79))
-  (no_connect (at 265.43 55.88) (uuid 7d686964-c182-4f7c-9b72-d47a32cb9c5a))
-  (no_connect (at 265.43 58.42) (uuid dd9a35f8-1c19-4139-ad98-7945cfe91da4))
-  (no_connect (at 59.69 173.99) (uuid b2b65165-2d49-4a26-bc41-a04f2a7b9a76))
-  (no_connect (at 123.19 173.99) (uuid 9171162e-1d65-4524-b388-9dc7ba301838))
+  (no_connect (at 44.45 62.23) (uuid 781cc76f-4315-4370-b9e3-36a9dc5bb9cb))
+  (no_connect (at 44.45 67.31) (uuid 27c06d55-6bfe-4c39-811e-bd1b87b5fd81))
+  (no_connect (at 57.15 59.69) (uuid baf50323-0efd-4725-b4fe-edfcacae530e))
+  (no_connect (at 57.15 62.23) (uuid 97aeb80c-8dbd-4988-8e2f-4c5f1f6f19a5))
+  (no_connect (at 265.43 55.88) (uuid 8fdc6331-f7cf-4b25-bf40-85e57014f8ae))
+  (no_connect (at 265.43 58.42) (uuid df3c6d28-32cb-4b1f-818f-892f1b7a8692))
+  (no_connect (at 59.69 173.99) (uuid e7a49a68-a947-4a58-b112-ce31c8b94d8b))
+  (no_connect (at 123.19 173.99) (uuid ddb9ed77-6ad3-4ac2-a3df-32c280efeab6))
 
   (wire (pts (xy 44.45 41.91) (xy 40.64 41.91))
     (stroke (width 0) (type default))
-    (uuid af418fa3-e9c7-4010-b503-120c751f37da)
+    (uuid 0758f1f6-6842-4694-bcd5-98bcc67ee571)
   )
   (wire (pts (xy 44.45 44.45) (xy 40.64 44.45))
     (stroke (width 0) (type default))
-    (uuid dc8cf991-d2c3-420d-978b-9becddb2e624)
+    (uuid 23e4d163-a210-4a8f-b7a3-8cc95d3e16b2)
   )
   (wire (pts (xy 44.45 46.99) (xy 40.64 46.99))
     (stroke (width 0) (type default))
-    (uuid a418ed66-ebc1-4ad9-b759-3928a95ddee8)
+    (uuid 42490270-5590-4756-88cb-ebcd67b0b1a3)
   )
   (wire (pts (xy 44.45 49.53) (xy 40.64 49.53))
     (stroke (width 0) (type default))
-    (uuid 5d6774fd-7e76-4881-b536-272554edbedf)
+    (uuid c124973f-668c-4af5-848f-4c02c2983144)
   )
   (wire (pts (xy 44.45 52.07) (xy 40.64 52.07))
     (stroke (width 0) (type default))
-    (uuid ac392fa1-e280-428d-859c-5368b64762fc)
+    (uuid 05428614-a822-4ef8-94bd-38117fa85975)
   )
   (wire (pts (xy 44.45 54.61) (xy 40.64 54.61))
     (stroke (width 0) (type default))
-    (uuid a825fa45-025a-4b48-bce6-ddf076d89906)
+    (uuid fbfe6e13-fd2e-420c-8ebf-de4ab4b97b50)
   )
   (wire (pts (xy 44.45 57.15) (xy 40.64 57.15))
     (stroke (width 0) (type default))
-    (uuid 318a0fa4-fafe-478d-9fc6-e5171ae27be9)
+    (uuid 0f3ecb3e-9d9d-4c1b-bd6a-6c14dbb6361d)
   )
   (wire (pts (xy 44.45 59.69) (xy 40.64 59.69))
     (stroke (width 0) (type default))
-    (uuid 889456ad-fbd7-4ded-b505-f7c6ccc3be54)
+    (uuid 3e4daeac-bf2a-461e-a81e-0106d396844f)
   )
   (wire (pts (xy 44.45 64.77) (xy 40.64 64.77))
     (stroke (width 0) (type default))
-    (uuid 1e86130f-9723-4380-a0e0-b17f5d5f6839)
+    (uuid de52f03e-4405-4cb5-9b0a-e5f5e0bf3fe7)
   )
   (wire (pts (xy 44.45 69.85) (xy 40.64 69.85))
     (stroke (width 0) (type default))
-    (uuid 8f51d82d-3a55-4442-9e6c-7aad9b977c29)
+    (uuid dbe0fe15-f952-454a-af14-f0ec51d668ac)
   )
   (wire (pts (xy 44.45 72.39) (xy 40.64 72.39))
     (stroke (width 0) (type default))
-    (uuid 8870c633-4cc4-42d9-812a-5bec3e5b4c43)
+    (uuid aa716b42-01ba-4243-9f6a-b13ccb38595d)
   )
   (wire (pts (xy 44.45 74.93) (xy 40.64 74.93))
     (stroke (width 0) (type default))
-    (uuid 26a3cd0e-a4b4-4140-978f-15d6cf93bd2d)
+    (uuid ca3081f7-4f0f-40b0-a394-5c1f74f93926)
   )
   (wire (pts (xy 44.45 77.47) (xy 40.64 77.47))
     (stroke (width 0) (type default))
-    (uuid ddb2d3fa-a39e-411f-bbd8-3516b65ea6d0)
+    (uuid a3488cd1-8a15-4ef6-bde3-a9d5bf63904b)
   )
   (wire (pts (xy 44.45 80.01) (xy 40.64 80.01))
     (stroke (width 0) (type default))
-    (uuid 0dc84fd3-0d78-4bc4-a8e0-aa4b21e21a4d)
+    (uuid 1b65f597-6aa0-41d0-ae04-ecef4cf4365a)
   )
   (wire (pts (xy 44.45 82.55) (xy 40.64 82.55))
     (stroke (width 0) (type default))
-    (uuid 68ce0427-7c0b-4bde-8a45-1ad6f6c58a52)
+    (uuid 3267592d-88ce-4775-abf6-a5f18ce429ec)
   )
   (wire (pts (xy 44.45 85.09) (xy 40.64 85.09))
     (stroke (width 0) (type default))
-    (uuid 0c7dcd49-98e1-4561-b5df-b09e35034d1b)
+    (uuid 8b9384c1-1f0a-40a5-931d-f9c7b1d48adb)
   )
   (wire (pts (xy 44.45 87.63) (xy 40.64 87.63))
     (stroke (width 0) (type default))
-    (uuid e101cc3f-d765-4cd0-b06e-9b1993a2c90b)
+    (uuid 5972497f-b7d5-4a2f-acbe-5b117f7cba76)
   )
   (wire (pts (xy 44.45 90.17) (xy 40.64 90.17))
     (stroke (width 0) (type default))
-    (uuid 74d39299-cd99-4da9-8f21-7662dfd408ab)
+    (uuid 24920654-b091-4399-83d5-8ce880efd26b)
   )
   (wire (pts (xy 57.15 41.91) (xy 60.96 41.91))
     (stroke (width 0) (type default))
-    (uuid 428ba051-2616-4065-9b2d-9b7659f198e8)
+    (uuid 66553c97-e13e-4a50-863f-98752650b8cf)
   )
   (wire (pts (xy 57.15 44.45) (xy 60.96 44.45))
     (stroke (width 0) (type default))
-    (uuid 1315829b-faa0-4dba-abaa-73445f3e9f1e)
+    (uuid a70b630f-f0a8-48c7-9003-170a738e773f)
   )
   (wire (pts (xy 57.15 46.99) (xy 60.96 46.99))
     (stroke (width 0) (type default))
-    (uuid 204184ae-4184-4e5a-9830-43325a0f933a)
+    (uuid 17b19117-ecfb-49d3-8f53-4f105139929d)
   )
   (wire (pts (xy 57.15 49.53) (xy 60.96 49.53))
     (stroke (width 0) (type default))
-    (uuid 905753cb-8b8b-4ada-ac71-486780ee71f0)
+    (uuid 2b8cecb1-6a2c-4cb4-8c0f-989c619674f0)
   )
   (wire (pts (xy 57.15 52.07) (xy 60.96 52.07))
     (stroke (width 0) (type default))
-    (uuid b2cbdf6d-1a1d-4bad-823a-960ea5b2704f)
+    (uuid 2d96f511-6116-4e22-a666-0649b52dff06)
   )
   (wire (pts (xy 57.15 54.61) (xy 60.96 54.61))
     (stroke (width 0) (type default))
-    (uuid 1e4ead42-3988-4d2b-9d34-61a6c93d2a5c)
+    (uuid 92692c40-0ecb-42e7-b336-1dcb6ad08f7a)
   )
   (wire (pts (xy 57.15 57.15) (xy 60.96 57.15))
     (stroke (width 0) (type default))
-    (uuid 802e2258-2b42-43eb-9528-a524c729ff15)
+    (uuid 62251c24-3fc3-40e1-8f51-dfd7822a40b9)
   )
   (wire (pts (xy 57.15 64.77) (xy 60.96 64.77))
     (stroke (width 0) (type default))
-    (uuid e7cf10c4-0305-4420-9368-4f511df23aeb)
+    (uuid 85f42c12-3fca-47a7-87ae-71dff70b542d)
   )
   (wire (pts (xy 57.15 67.31) (xy 60.96 67.31))
     (stroke (width 0) (type default))
-    (uuid 8e307e68-4808-486f-aa04-abe0fc60f91d)
+    (uuid 5841b306-deba-4db1-8453-fdc426b36648)
   )
   (wire (pts (xy 57.15 69.85) (xy 60.96 69.85))
     (stroke (width 0) (type default))
-    (uuid 9fb66dec-feca-452e-a771-af4e37bf5a19)
+    (uuid 9df43e0b-fa5f-4b9d-a30b-3a4b5ad4b33a)
   )
   (wire (pts (xy 57.15 72.39) (xy 60.96 72.39))
     (stroke (width 0) (type default))
-    (uuid 14636894-e375-4510-9ab6-a47ba0865908)
+    (uuid 72e213d9-3580-455d-b102-b793026fa809)
   )
   (wire (pts (xy 57.15 74.93) (xy 60.96 74.93))
     (stroke (width 0) (type default))
-    (uuid c087d2b5-8559-4f48-b746-89a094a28158)
+    (uuid a83d9ab9-e2cd-41fc-837b-f2af7af10949)
   )
   (wire (pts (xy 57.15 77.47) (xy 60.96 77.47))
     (stroke (width 0) (type default))
-    (uuid 98052c03-642d-488c-9ab4-e6255aec00ad)
+    (uuid 5cc614b8-113b-4cd3-802b-4589d5790dbd)
   )
   (wire (pts (xy 57.15 80.01) (xy 60.96 80.01))
     (stroke (width 0) (type default))
-    (uuid 0d803ed5-7ab1-4f8d-b3f4-751e3b12a1e8)
+    (uuid eb9aa243-8031-454d-9a73-f6192a801bcb)
   )
   (wire (pts (xy 57.15 82.55) (xy 60.96 82.55))
     (stroke (width 0) (type default))
-    (uuid a2af34ff-9c25-4c54-845c-96021fd4bbb3)
+    (uuid 598b48b3-bd22-4177-a5af-eb73a0b3622b)
   )
   (wire (pts (xy 57.15 85.09) (xy 60.96 85.09))
     (stroke (width 0) (type default))
-    (uuid 10df7231-8b89-4862-be3c-14dbf3b477d7)
+    (uuid ba0cb064-c37a-4450-8b38-d4160ecec065)
   )
   (wire (pts (xy 57.15 87.63) (xy 60.96 87.63))
     (stroke (width 0) (type default))
-    (uuid ed909535-0fee-445a-b447-c44900a5e55e)
+    (uuid 1baa2a40-9627-4f14-ac38-f6c810f2cf21)
   )
   (wire (pts (xy 57.15 90.17) (xy 60.96 90.17))
     (stroke (width 0) (type default))
-    (uuid 6105b819-47c9-4c19-817e-ab48f1fe45ed)
+    (uuid 0db2a606-e837-4daa-9aa5-84146fb158a5)
   )
   (wire (pts (xy 105.41 41.91) (xy 105.41 38.1))
     (stroke (width 0) (type default))
-    (uuid 8f39b260-7f21-494c-92f7-1263dc97783e)
+    (uuid cdb12984-b0f7-47db-a026-a901af1ddf06)
   )
   (wire (pts (xy 105.41 49.53) (xy 105.41 53.34))
     (stroke (width 0) (type default))
-    (uuid 3d4e3320-d9db-4a5a-8a81-87d710ab02c6)
+    (uuid 0ae72584-bce2-413e-96f5-5644f034a1cf)
   )
   (wire (pts (xy 148.59 41.91) (xy 148.59 38.1))
     (stroke (width 0) (type default))
-    (uuid d0c92a8c-71cc-4294-be84-fbfae9560039)
+    (uuid 7bfad054-7bda-40e8-ad79-0ae67bc5d52a)
   )
   (wire (pts (xy 148.59 49.53) (xy 148.59 53.34))
     (stroke (width 0) (type default))
-    (uuid d3cd79c6-53b7-4513-bb76-043723a9502a)
+    (uuid 909cab68-20b4-4934-b2c6-28a217ec37ae)
   )
   (wire (pts (xy 191.77 41.91) (xy 191.77 38.1))
     (stroke (width 0) (type default))
-    (uuid ba86f2a3-6d68-4e26-9c5d-22b8867b5d0c)
+    (uuid 0c98fb21-be0d-4a21-9083-e0995df21bea)
   )
   (wire (pts (xy 191.77 49.53) (xy 191.77 53.34))
     (stroke (width 0) (type default))
-    (uuid e758b2ed-8bf4-4fc9-9c30-526503cfba0d)
+    (uuid 83c23b98-3194-4cd9-961f-21d6901b24a5)
   )
   (wire (pts (xy 240.03 52.07) (xy 236.22 52.07))
     (stroke (width 0) (type default))
-    (uuid 318874eb-fb0e-48ec-ad49-a2a427d8ed3c)
+    (uuid bcf7d024-ea70-47d5-8603-4af323cd9919)
   )
   (wire (pts (xy 240.03 54.61) (xy 236.22 54.61))
     (stroke (width 0) (type default))
-    (uuid 30883dc1-39a9-42de-87d7-729328315ecb)
+    (uuid 7db739cf-09c8-4bc4-b528-a1d707b1ca74)
   )
   (wire (pts (xy 240.03 57.15) (xy 236.22 57.15))
     (stroke (width 0) (type default))
-    (uuid a98e773f-aa33-403e-9c46-0bd83317d106)
+    (uuid 34bdc8fc-276a-4848-abc2-75c5428ac7a0)
   )
   (wire (pts (xy 240.03 59.69) (xy 236.22 59.69))
     (stroke (width 0) (type default))
-    (uuid 4d1538ca-4c48-4e36-a1d9-02de117601b2)
+    (uuid 49dd8c88-fd53-49b6-a136-947ef056ac8c)
   )
   (wire (pts (xy 240.03 62.23) (xy 236.22 62.23))
     (stroke (width 0) (type default))
-    (uuid d811978e-236f-4fac-b4d2-eb49b9cd3c1f)
+    (uuid abf7a904-3d0c-40e4-87fb-522e908cd176)
   )
   (wire (pts (xy 265.43 48.26) (xy 269.24 48.26))
     (stroke (width 0) (type default))
-    (uuid 8e7c9f9a-29df-4857-b04e-b54e79d3cfbe)
+    (uuid 38b72a14-3368-4ad5-b956-d656b7c028ae)
   )
   (wire (pts (xy 265.43 50.8) (xy 269.24 50.8))
     (stroke (width 0) (type default))
-    (uuid 76d8cb2d-6a95-426c-ad78-7c506894f214)
+    (uuid 26093d49-72a7-483b-94a7-4276e0b96227)
   )
   (wire (pts (xy 265.43 53.34) (xy 269.24 53.34))
     (stroke (width 0) (type default))
-    (uuid dc9082f1-1ade-40e0-927b-adcfa700bfa6)
+    (uuid 2224ad20-c0e7-43c4-9af1-0dd7a8f28469)
   )
   (wire (pts (xy 265.43 60.96) (xy 269.24 60.96))
     (stroke (width 0) (type default))
-    (uuid 47bcf4f4-f589-4d92-8090-4953ea153661)
+    (uuid 6c9f4518-9f15-4a91-86bf-3c4d5daeaa13)
   )
   (wire (pts (xy 265.43 63.5) (xy 269.24 63.5))
     (stroke (width 0) (type default))
-    (uuid 43cf0ef1-2fc3-4e26-8f5f-63988f57aaf1)
+    (uuid 8479f052-de4b-4128-87f1-7375e5960fa0)
   )
   (wire (pts (xy 265.43 66.04) (xy 269.24 66.04))
     (stroke (width 0) (type default))
-    (uuid 235db932-f126-4f6c-aee8-5330b17d66a1)
+    (uuid 7e8c80e8-9bfd-489f-8672-f27769346aa3)
   )
   (wire (pts (xy 250.19 41.91) (xy 250.19 38.1))
     (stroke (width 0) (type default))
-    (uuid 0df2abd5-f661-4389-82e8-13dc2a4ec196)
+    (uuid 239286b6-c7c7-4a1b-b4bd-95a045d800cd)
   )
   (wire (pts (xy 252.73 41.91) (xy 252.73 38.1))
     (stroke (width 0) (type default))
-    (uuid 08c7baa2-110b-47a0-9a9c-fd321d3077e0)
+    (uuid 35d2a392-ed38-4708-adae-24457e0d5b39)
   )
   (wire (pts (xy 255.27 41.91) (xy 255.27 38.1))
     (stroke (width 0) (type default))
-    (uuid a3489529-b265-4c87-980f-33c7b4d812f9)
+    (uuid e1af21f5-bf59-4866-bfdc-1d36b259168a)
   )
   (wire (pts (xy 248.92 72.39) (xy 248.92 76.2))
     (stroke (width 0) (type default))
-    (uuid 64950a11-4d6d-4bbe-9253-8ea8fc00e1c6)
+    (uuid 8488ce46-e4a0-4260-83f8-dc1d8795eb7c)
   )
   (wire (pts (xy 251.46 72.39) (xy 251.46 76.2))
     (stroke (width 0) (type default))
-    (uuid 015baa01-d09a-4112-bcf6-9d16d55f4bb2)
+    (uuid a5c9e85a-6300-49d8-a7c2-aaebe523479f)
   )
   (wire (pts (xy 254.0 72.39) (xy 254.0 76.2))
     (stroke (width 0) (type default))
-    (uuid a519b2fd-f5d7-4c34-b680-a77938906b2c)
+    (uuid b9aabb43-310e-4c70-b0b4-acedd61c340a)
   )
   (wire (pts (xy 256.54 72.39) (xy 256.54 76.2))
     (stroke (width 0) (type default))
-    (uuid a5e3f4f2-381e-4bdb-94c3-dc9e5d3c2165)
+    (uuid 41dd98b1-dc81-4066-87e7-ab56af97c291)
   )
   (wire (pts (xy 313.69 41.91) (xy 313.69 38.1))
     (stroke (width 0) (type default))
-    (uuid fd9241e6-1308-4b2b-aec8-150722d4f5ae)
+    (uuid 91e2f89a-e7e9-4647-9f42-cdc18f26c89d)
   )
   (wire (pts (xy 313.69 49.53) (xy 313.69 53.34))
     (stroke (width 0) (type default))
-    (uuid 9e50286d-6a72-4f09-b4fe-7536b05d37ec)
+    (uuid a49a6555-d9d9-4732-91f5-ee496babf7a5)
   )
   (wire (pts (xy 356.87 41.91) (xy 356.87 38.1))
     (stroke (width 0) (type default))
-    (uuid e3be42c8-d98f-4ef8-949a-19c5d4a08244)
+    (uuid 674b6bd9-f96b-4e01-9d01-dcd57b19fa81)
   )
   (wire (pts (xy 356.87 49.53) (xy 356.87 53.34))
     (stroke (width 0) (type default))
-    (uuid 8b9a7c11-173f-419e-a047-208d8471cce9)
+    (uuid 31228706-d93e-4030-a285-094cc41823cb)
   )
   (wire (pts (xy 39.37 125.73) (xy 39.37 121.92))
     (stroke (width 0) (type default))
-    (uuid bb387ae3-2c80-42ee-97d2-3fa02a0b2ac4)
+    (uuid 20c339f3-41ea-45c7-82af-ad78db5f8579)
   )
   (wire (pts (xy 39.37 133.35) (xy 39.37 137.16))
     (stroke (width 0) (type default))
-    (uuid 3502ad6e-9e88-48e6-89df-2ac45f8893cd)
+    (uuid efe77d1d-65e8-40d2-bf9a-584ff633e37c)
   )
   (wire (pts (xy 82.55 125.73) (xy 82.55 121.92))
     (stroke (width 0) (type default))
-    (uuid 944ff7ba-5109-4620-8022-1142fd5c8e05)
+    (uuid d751c7c2-af3d-42bb-ab22-f5b428d2abd3)
   )
   (wire (pts (xy 82.55 133.35) (xy 82.55 137.16))
     (stroke (width 0) (type default))
-    (uuid 02ced1d5-d6e2-4d3d-a10f-149b80c4a9fd)
+    (uuid 0d756076-1a22-4e0d-ba6f-f9b04ec9f153)
   )
   (wire (pts (xy 129.54 125.73) (xy 125.73 125.73))
     (stroke (width 0) (type default))
-    (uuid f2e97c5c-4021-463a-8c8f-673ab92333e3)
+    (uuid 88e0a5ae-406c-4514-ab5b-decbccb716c6)
   )
   (wire (pts (xy 137.16 125.73) (xy 140.97 125.73))
     (stroke (width 0) (type default))
-    (uuid 344821ad-642e-4e5d-a78c-ec24316f30bc)
+    (uuid 3665d6ce-1df1-448a-97bf-f39755ad2537)
   )
   (wire (pts (xy 187.96 125.73) (xy 184.15 125.73))
     (stroke (width 0) (type default))
-    (uuid 0007cdfe-f4ea-45ba-afd2-24b8ed3e45a6)
+    (uuid 96f1947c-5c33-44f6-aa4c-3ffdad2feb21)
   )
   (wire (pts (xy 195.58 125.73) (xy 199.39 125.73))
     (stroke (width 0) (type default))
-    (uuid b11cbd13-72f2-4e29-ad12-845ecb2da2a4)
+    (uuid 82ea3c34-9dd4-4b59-8b5a-a3237b9c5795)
   )
   (wire (pts (xy 247.65 125.73) (xy 243.84 125.73))
     (stroke (width 0) (type default))
-    (uuid 2c0f047c-65fb-447b-bdac-7378858cf867)
+    (uuid 3698a700-871f-4568-937b-74a59d80c6ee)
   )
   (wire (pts (xy 255.27 125.73) (xy 259.08 125.73))
     (stroke (width 0) (type default))
-    (uuid 94fd0268-1d75-48f4-9a8f-3be812494103)
+    (uuid 1ccba639-0b25-4963-8172-4da92cca3103)
   )
   (wire (pts (xy 304.8 125.73) (xy 300.99 125.73))
     (stroke (width 0) (type default))
-    (uuid 3329c58d-fcd2-4bab-aa1f-f0551a13ff96)
+    (uuid dd0b0d03-c48e-4e7a-bfad-83dcec49b491)
   )
   (wire (pts (xy 312.42 125.73) (xy 316.23 125.73))
     (stroke (width 0) (type default))
-    (uuid 488115c0-e555-4cb7-9327-1ffd3687c791)
+    (uuid 175cb000-9ded-4733-bb0b-ebfad65fd162)
   )
   (wire (pts (xy 358.14 125.73) (xy 354.33 125.73))
     (stroke (width 0) (type default))
-    (uuid e98dfc56-dfa9-43f9-8f8c-293859010c04)
+    (uuid c12a5c19-66b8-4b8e-a77d-bbe2d2cfae62)
   )
   (wire (pts (xy 365.76 125.73) (xy 369.57 125.73))
     (stroke (width 0) (type default))
-    (uuid 6a7ac5c1-82ed-4bfd-84e2-c101075d985c)
+    (uuid 8f9498a8-687a-4b06-80ca-1946f9a9ccf2)
   )
   (wire (pts (xy 39.37 173.99) (xy 35.56 173.99))
     (stroke (width 0) (type default))
-    (uuid 0679a699-dac2-4bc4-a628-6bd7c3705518)
+    (uuid 40091b57-fbeb-434f-a345-7546ac0b384a)
   )
   (wire (pts (xy 39.37 176.53) (xy 35.56 176.53))
     (stroke (width 0) (type default))
-    (uuid cad9f689-7315-4c01-9f0e-746788d89ca4)
+    (uuid 7556687a-73a8-4f59-9e19-e705133d3462)
   )
   (wire (pts (xy 39.37 181.61) (xy 35.56 181.61))
     (stroke (width 0) (type default))
-    (uuid 0dc6c09a-7b01-4e1b-910f-44e316161f98)
+    (uuid 22977761-2a7b-4b65-bed8-9eb936d8498e)
   )
   (wire (pts (xy 49.53 168.91) (xy 49.53 165.1))
     (stroke (width 0) (type default))
-    (uuid 2ab74118-9c10-489d-9e6c-e2469abba731)
+    (uuid 21972038-0d8d-47f9-867b-6290467de44a)
   )
   (wire (pts (xy 49.53 189.23) (xy 49.53 193.04))
     (stroke (width 0) (type default))
-    (uuid c2e46553-fc8a-4546-a5a8-93402cb61381)
+    (uuid c290a2ca-a6ef-41de-ac25-1cc32e120626)
   )
   (wire (pts (xy 102.87 173.99) (xy 99.06 173.99))
     (stroke (width 0) (type default))
-    (uuid 6759dda7-7ec5-4e2f-b911-751ca4c5a6f0)
+    (uuid 1c479949-8085-4dec-a127-f1b1089887f8)
   )
   (wire (pts (xy 102.87 176.53) (xy 99.06 176.53))
     (stroke (width 0) (type default))
-    (uuid 5fa6afcc-2a62-43ed-8e49-7e77717f9c24)
+    (uuid 88dfa73b-f65d-4357-ad45-33f2e6a8e93e)
   )
   (wire (pts (xy 102.87 181.61) (xy 99.06 181.61))
     (stroke (width 0) (type default))
-    (uuid 434d5500-565f-4183-9256-2616a26f8b2d)
+    (uuid 9e1bb8f1-c683-4436-a160-e51f67c516eb)
   )
   (wire (pts (xy 113.03 168.91) (xy 113.03 165.1))
     (stroke (width 0) (type default))
-    (uuid 4e8f7146-d1e7-47f8-847d-70db42cf3707)
+    (uuid 96c31232-040c-4384-b898-3ae843e26395)
   )
   (wire (pts (xy 113.03 189.23) (xy 113.03 193.04))
     (stroke (width 0) (type default))
-    (uuid 32ed4ba0-35cd-4754-b91b-129c32a3d413)
+    (uuid 465bb68c-b465-422e-b1eb-4568c6c56329)
   )
   (wire (pts (xy 166.37 168.91) (xy 166.37 165.1))
     (stroke (width 0) (type default))
-    (uuid b0b1f3ad-3e3d-4761-8d6b-8393232127ef)
+    (uuid 32fbcc13-2ff8-44aa-aadf-d178e8a570b4)
   )
   (wire (pts (xy 166.37 176.53) (xy 166.37 180.34))
     (stroke (width 0) (type default))
-    (uuid a89a651c-1a74-4803-a312-668056fa5337)
+    (uuid 14c06cef-ad01-4296-abde-da3d6914f37c)
   )
   (wire (pts (xy 209.55 168.91) (xy 209.55 165.1))
     (stroke (width 0) (type default))
-    (uuid 893e136c-7ca6-4534-966e-9055f0e608e5)
+    (uuid 5a2c13ea-f192-4329-ad14-52a57c9f5cf4)
   )
   (wire (pts (xy 209.55 176.53) (xy 209.55 180.34))
     (stroke (width 0) (type default))
-    (uuid cdb0686c-250a-44ba-b44a-b093cf2a0ea5)
+    (uuid e13bbd44-a272-46ea-9a04-433e946a3cfc)
   )
   (wire (pts (xy 25.4 226.06) (xy 30.479999999999997 226.06))
     (stroke (width 0) (type default))
-    (uuid 1656f4f1-42f9-455d-9351-c7775373286a)
+    (uuid b9b39c4d-3b96-4af1-8a6f-8612754df737)
   )
   (wire (pts (xy 55.879999999999995 226.06) (xy 60.959999999999994 226.06))
     (stroke (width 0) (type default))
-    (uuid f363147d-38b1-4f07-8e31-eac8fc234499)
+    (uuid 4cc1bfc5-76c7-41d3-9cd3-1271d864e169)
   )
   (wire (pts (xy 86.36 226.06) (xy 91.44 226.06))
     (stroke (width 0) (type default))
-    (uuid 838d7837-4f77-4969-a833-f8621ca461de)
+    (uuid 280c71f9-fd91-499d-9251-2b5d51baf568)
   )
   (wire (pts (xy 116.84 226.06) (xy 121.92 226.06))
     (stroke (width 0) (type default))
-    (uuid bee718cc-0052-476a-a85d-361a18a75455)
+    (uuid 88352086-0c4d-436c-94bf-69c244c94b48)
   )
 
   (text "Sensor flex: MAX86141 PPG optical AFE, optics, temperature"
     (at 25.4 15.24 0)
     (effects (font (size 3.0 3.0) bold))
-    (uuid e1692c7f-c21b-4373-8258-c39adb1e8620)
+    (uuid 32bdc5c6-7974-4464-ab0a-f7804137724d)
   )
 
   (global_label "SPI_SCK" (shape passive) (at 40.64 54.61 180)
     (effects (font (size 1.27 1.27)) (justify right))
-    (uuid 5ebe574f-1519-4e21-ab23-de2b0cb7302e)
+    (uuid 9ff7a25f-1535-4874-8adb-cd1bf2f8a2b1)
     (property "Intersheetrefs" "${INTERSHEET_REFS}" (id 0) (at 40.64 54.61 0)
       (effects (font (size 1.0 1.0)) hide)
     )
   )
   (global_label "PPG_SDO" (shape passive) (at 40.64 57.15 180)
     (effects (font (size 1.27 1.27)) (justify right))
-    (uuid 4ca2b0a3-d531-40a9-be9f-0f66f481075c)
+    (uuid e9a8260a-851c-4dda-96c3-966edfa94c59)
     (property "Intersheetrefs" "${INTERSHEET_REFS}" (id 0) (at 40.64 57.15 0)
       (effects (font (size 1.0 1.0)) hide)
     )
   )
   (global_label "PPG_INT" (shape passive) (at 40.64 59.69 180)
     (effects (font (size 1.27 1.27)) (justify right))
-    (uuid dffd424c-2489-4c53-9c0b-8486c6afb72e)
+    (uuid 55b4d64c-9e64-4e71-a6f8-a795185d6edd)
     (property "Intersheetrefs" "${INTERSHEET_REFS}" (id 0) (at 40.64 59.69 0)
       (effects (font (size 1.0 1.0)) hide)
     )
   )
   (global_label "SDA" (shape passive) (at 40.64 64.77 180)
     (effects (font (size 1.27 1.27)) (justify right))
-    (uuid 16bb8bf1-151b-48e9-aecf-29004cba9d07)
+    (uuid a6f9a55b-4e04-44cc-9f7e-9dee1f5d8d03)
     (property "Intersheetrefs" "${INTERSHEET_REFS}" (id 0) (at 40.64 64.77 0)
       (effects (font (size 1.0 1.0)) hide)
     )
   )
   (global_label "SPI_MOSI" (shape passive) (at 60.96 54.61 0)
     (effects (font (size 1.27 1.27)) (justify left))
-    (uuid e2a7765d-7bf4-4e43-bb29-51df73a6cd3d)
+    (uuid 877056f4-2b97-4134-943c-8f1c088b52d6)
     (property "Intersheetrefs" "${INTERSHEET_REFS}" (id 0) (at 60.96 54.61 0)
       (effects (font (size 1.0 1.0)) hide)
     )
   )
   (global_label "PPG_CS" (shape passive) (at 60.96 57.15 0)
     (effects (font (size 1.27 1.27)) (justify left))
-    (uuid e83709c9-3b11-4a95-948c-14767515ca41)
+    (uuid 8f9d65ec-a090-4439-9ed4-0476ca2f1f6b)
     (property "Intersheetrefs" "${INTERSHEET_REFS}" (id 0) (at 60.96 57.15 0)
       (effects (font (size 1.0 1.0)) hide)
     )
   )
   (global_label "SCL" (shape passive) (at 60.96 64.77 0)
     (effects (font (size 1.27 1.27)) (justify left))
-    (uuid 4a0ef065-a0bb-4959-a747-2d414321d58f)
+    (uuid e63ac29e-6388-4db3-8823-5026b1c89a17)
     (property "Intersheetrefs" "${INTERSHEET_REFS}" (id 0) (at 60.96 64.77 0)
       (effects (font (size 1.0 1.0)) hide)
     )
   )
   (global_label "SPI_SCK" (shape passive) (at 236.22 52.07 180)
     (effects (font (size 1.27 1.27)) (justify right))
-    (uuid d7dc8096-b7a9-4dfc-889f-82710d34f624)
+    (uuid 6c8c776a-15de-4571-850a-a6955d592041)
     (property "Intersheetrefs" "${INTERSHEET_REFS}" (id 0) (at 236.22 52.07 0)
       (effects (font (size 1.0 1.0)) hide)
     )
   )
   (global_label "SPI_MOSI" (shape passive) (at 236.22 54.61 180)
     (effects (font (size 1.27 1.27)) (justify right))
-    (uuid 36086201-8cd9-4572-851f-14493e9326c7)
+    (uuid fb67d88e-9876-497c-8fc5-01e7750adf74)
     (property "Intersheetrefs" "${INTERSHEET_REFS}" (id 0) (at 236.22 54.61 0)
       (effects (font (size 1.0 1.0)) hide)
     )
   )
   (global_label "PPG_CS" (shape passive) (at 236.22 57.15 180)
     (effects (font (size 1.27 1.27)) (justify right))
-    (uuid 8edc1bfd-55d2-4454-a7bf-83a88d903f61)
+    (uuid 191548b3-a63c-44f3-9ac2-683724b70d5d)
     (property "Intersheetrefs" "${INTERSHEET_REFS}" (id 0) (at 236.22 57.15 0)
       (effects (font (size 1.0 1.0)) hide)
     )
   )
   (global_label "PD2_K" (shape passive) (at 236.22 59.69 180)
     (effects (font (size 1.27 1.27)) (justify right))
-    (uuid 27fa937f-c032-4e06-9108-0a7b47ef38c5)
+    (uuid 6b830165-ec46-4aca-9769-20beec773296)
     (property "Intersheetrefs" "${INTERSHEET_REFS}" (id 0) (at 236.22 59.69 0)
       (effects (font (size 1.0 1.0)) hide)
     )
   )
   (global_label "PD1_K" (shape passive) (at 236.22 62.23 180)
     (effects (font (size 1.27 1.27)) (justify right))
-    (uuid 7bdba2e3-5077-42f9-8c7a-10f2c7236dfb)
+    (uuid f694ff82-17da-4624-8775-253234ea6e8a)
     (property "Intersheetrefs" "${INTERSHEET_REFS}" (id 0) (at 236.22 62.23 0)
       (effects (font (size 1.0 1.0)) hide)
     )
   )
   (global_label "PPG_SDO" (shape passive) (at 269.24 48.26 0)
     (effects (font (size 1.27 1.27)) (justify left))
-    (uuid 05edecec-8add-41c7-bfea-ba10861b3f87)
+    (uuid 1e5334f7-2214-4473-9dcb-c2175e5157c8)
     (property "Intersheetrefs" "${INTERSHEET_REFS}" (id 0) (at 269.24 48.26 0)
       (effects (font (size 1.0 1.0)) hide)
     )
   )
   (global_label "LED_IR_K" (shape passive) (at 269.24 50.8 0)
     (effects (font (size 1.27 1.27)) (justify left))
-    (uuid 886deedd-ff7d-4057-93fb-34d3b372e555)
+    (uuid b01055e9-66f5-4644-9437-4ed7830f1dd2)
     (property "Intersheetrefs" "${INTERSHEET_REFS}" (id 0) (at 269.24 50.8 0)
       (effects (font (size 1.0 1.0)) hide)
     )
   )
   (global_label "PPG_INT" (shape passive) (at 269.24 53.34 0)
     (effects (font (size 1.27 1.27)) (justify left))
-    (uuid 3f2e0904-b48d-4a8e-aa33-97cce0e4465d)
+    (uuid f59a08f8-b187-4a99-a2d3-2efd43796816)
     (property "Intersheetrefs" "${INTERSHEET_REFS}" (id 0) (at 269.24 53.34 0)
       (effects (font (size 1.0 1.0)) hide)
     )
   )
   (global_label "VREF" (shape passive) (at 269.24 60.96 0)
     (effects (font (size 1.27 1.27)) (justify left))
-    (uuid e284eafe-437c-4d9c-a7ea-ca1061ac9bbf)
+    (uuid 64ff99d4-2a5f-47fc-b811-b771b2da7c43)
     (property "Intersheetrefs" "${INTERSHEET_REFS}" (id 0) (at 269.24 60.96 0)
       (effects (font (size 1.0 1.0)) hide)
     )
   )
   (global_label "LED_R_K" (shape passive) (at 269.24 63.5 0)
     (effects (font (size 1.27 1.27)) (justify left))
-    (uuid bd34b17e-66f3-46ce-a1c8-46f3d2b2a56c)
+    (uuid b8a30adc-c8dd-485f-8c99-b4c30a9cce05)
     (property "Intersheetrefs" "${INTERSHEET_REFS}" (id 0) (at 269.24 63.5 0)
       (effects (font (size 1.0 1.0)) hide)
     )
   )
   (global_label "LED_G_K" (shape passive) (at 269.24 66.04 0)
     (effects (font (size 1.27 1.27)) (justify left))
-    (uuid afce32d6-4ab0-48f0-9011-e0d115270f2f)
+    (uuid 67668968-6f49-45c1-bd8e-5ec59f9d3505)
     (property "Intersheetrefs" "${INTERSHEET_REFS}" (id 0) (at 269.24 66.04 0)
       (effects (font (size 1.0 1.0)) hide)
     )
   )
   (global_label "VREF" (shape passive) (at 82.55 121.92 90)
     (effects (font (size 1.27 1.27)) (justify left))
-    (uuid 0bcc9c1c-5ada-4f91-9076-7a837970fd4b)
+    (uuid 4735a206-8cc9-4133-b551-b68a46c5003f)
     (property "Intersheetrefs" "${INTERSHEET_REFS}" (id 0) (at 82.55 121.92 0)
       (effects (font (size 1.0 1.0)) hide)
     )
   )
   (global_label "LED_G_K" (shape passive) (at 125.73 125.73 180)
     (effects (font (size 1.27 1.27)) (justify right))
-    (uuid 4a1fafe2-10d9-41da-9542-5a8044e6e5e7)
+    (uuid a04a88db-dc07-4cda-acfb-b06741b03a6d)
     (property "Intersheetrefs" "${INTERSHEET_REFS}" (id 0) (at 125.73 125.73 0)
       (effects (font (size 1.0 1.0)) hide)
     )
   )
   (global_label "LED_R_K" (shape passive) (at 184.15 125.73 180)
     (effects (font (size 1.27 1.27)) (justify right))
-    (uuid 0afdcb96-9e34-4a03-9c2f-2dc52e1d8341)
+    (uuid e7177073-53e2-4a17-acd9-61b11032c2e6)
     (property "Intersheetrefs" "${INTERSHEET_REFS}" (id 0) (at 184.15 125.73 0)
       (effects (font (size 1.0 1.0)) hide)
     )
   )
   (global_label "LED_IR_K" (shape passive) (at 243.84 125.73 180)
     (effects (font (size 1.27 1.27)) (justify right))
-    (uuid 5cb43e61-890f-4a1a-840d-6965dbf9cca1)
+    (uuid f1d4ac76-9a03-47f5-91dd-58e02d13b812)
     (property "Intersheetrefs" "${INTERSHEET_REFS}" (id 0) (at 243.84 125.73 0)
       (effects (font (size 1.0 1.0)) hide)
     )
   )
   (global_label "PD1_K" (shape passive) (at 300.99 125.73 180)
     (effects (font (size 1.27 1.27)) (justify right))
-    (uuid 11d90cac-9c80-4643-8040-2a4e92a625a2)
+    (uuid 89659e78-5989-4388-a38e-0af421f9aa79)
     (property "Intersheetrefs" "${INTERSHEET_REFS}" (id 0) (at 300.99 125.73 0)
       (effects (font (size 1.0 1.0)) hide)
     )
   )
   (global_label "PD2_K" (shape passive) (at 354.33 125.73 180)
     (effects (font (size 1.27 1.27)) (justify right))
-    (uuid abe11ec5-2ba6-4357-8281-7fcde630d6c6)
+    (uuid 70edddfb-34e3-4818-974a-8c76b83b569d)
     (property "Intersheetrefs" "${INTERSHEET_REFS}" (id 0) (at 354.33 125.73 0)
       (effects (font (size 1.0 1.0)) hide)
     )
   )
   (global_label "SDA" (shape passive) (at 35.56 173.99 180)
     (effects (font (size 1.27 1.27)) (justify right))
-    (uuid cd910593-a618-412d-831e-a1adb4262af0)
+    (uuid 9e65687f-e370-455d-bbe4-38e5903af373)
     (property "Intersheetrefs" "${INTERSHEET_REFS}" (id 0) (at 35.56 173.99 0)
       (effects (font (size 1.0 1.0)) hide)
     )
   )
   (global_label "SCL" (shape passive) (at 35.56 176.53 180)
     (effects (font (size 1.27 1.27)) (justify right))
-    (uuid 55c433b7-2cdf-4afb-bd22-155e761ee28a)
+    (uuid 8862016c-dac9-4364-b7b8-fd7ef7345a0e)
     (property "Intersheetrefs" "${INTERSHEET_REFS}" (id 0) (at 35.56 176.53 0)
       (effects (font (size 1.0 1.0)) hide)
     )
   )
   (global_label "SDA" (shape passive) (at 99.06 173.99 180)
     (effects (font (size 1.27 1.27)) (justify right))
-    (uuid 854ef15b-98e5-45d9-bfee-ae25a7db5f28)
+    (uuid be1ef3ce-099d-425f-9f01-5b3cc755cd94)
     (property "Intersheetrefs" "${INTERSHEET_REFS}" (id 0) (at 99.06 173.99 0)
       (effects (font (size 1.0 1.0)) hide)
     )
   )
   (global_label "SCL" (shape passive) (at 99.06 176.53 180)
     (effects (font (size 1.27 1.27)) (justify right))
-    (uuid d4c447ac-6703-47b9-a445-5b6f3ca6371c)
+    (uuid 71d764db-0643-4d27-b118-465789391d78)
     (property "Intersheetrefs" "${INTERSHEET_REFS}" (id 0) (at 99.06 176.53 0)
       (effects (font (size 1.0 1.0)) hide)
     )
@@ -1591,7 +1591,7 @@
 
   (symbol (lib_id "Connector_Generic:Conn_02x20_Odd_Even") (at 49.53 64.77 0) (unit 1)
     (in_bom yes) (on_board yes)
-    (uuid 38b24f09-4162-48cc-a2b4-66285aaa5b30)
+    (uuid 26ee1105-74e5-4c59-a110-5b1f52d4aa32)
     (property "Reference" "J1" (id 0) (at 49.53 35.56 0)
       (effects (font (size 1.27 1.27)))
     )
@@ -1604,49 +1604,49 @@
     (property "Datasheet" "~" (id 3) (at 49.53 64.77 0)
       (effects (font (size 1.0 1.0)) hide)
     )
-    (pin "1" (uuid e60434f2-3980-4f41-9da8-e2b81079b88e))
-    (pin "3" (uuid 47a1723b-58c0-40c5-939a-11ee24dac4d6))
-    (pin "5" (uuid e63b094e-eed8-4880-98fe-827b2bc93868))
-    (pin "7" (uuid 29ab802a-c560-4368-95d8-a090d4df590b))
-    (pin "9" (uuid b8472011-1d12-425c-8214-2f55c9232b1b))
-    (pin "11" (uuid 8fdbdce8-b021-4640-9939-323f11dff42a))
-    (pin "13" (uuid c827c369-3dfc-4ccb-b8e8-709351296478))
-    (pin "15" (uuid d8d99c55-ceee-403d-9e8b-e987079ceb1b))
-    (pin "17" (uuid 03d6414b-a137-43e8-8d56-c6d7e795a1f9))
-    (pin "19" (uuid d30f8fbe-5b06-4eb9-a7f4-1a13d00bf245))
-    (pin "21" (uuid 6eaa204e-6f99-4b8e-8be1-48befc926580))
-    (pin "23" (uuid a8cdfd1b-ec15-486b-80f6-335b097b154b))
-    (pin "25" (uuid ab5b8ce5-2e41-44d9-b693-0742cb21f5f4))
-    (pin "27" (uuid 8abf5810-2c60-4cc2-b838-2795b10b4077))
-    (pin "29" (uuid fa4fa261-e730-4ef8-af42-b143786f2d29))
-    (pin "31" (uuid 06855e31-d5c4-432a-a1fa-629241c81802))
-    (pin "33" (uuid 38b68743-8f37-487f-a7bf-4bc483ac2391))
-    (pin "35" (uuid 8c137f2c-9608-411a-acae-f8cf4caf3688))
-    (pin "37" (uuid 65f50931-13ee-41fd-9993-c9bb0ac4314d))
-    (pin "39" (uuid 81dea5b0-c9ad-486a-b068-359dde1e78d9))
-    (pin "2" (uuid b9098ff5-8daf-4dc6-9cbf-bb246a9cf76b))
-    (pin "4" (uuid c8c864cf-4905-4e2e-adfe-00a7d8a8ce86))
-    (pin "6" (uuid 64602c9e-21f8-48f2-bbd3-c931e82a94f3))
-    (pin "8" (uuid df165a74-e316-48e7-9c7f-8d987422475d))
-    (pin "10" (uuid dbb4558d-9e55-4d6f-80f4-715e52cb32a4))
-    (pin "12" (uuid db30e45c-cc8e-4510-9a0c-ba2b0d4ca375))
-    (pin "14" (uuid 2f6cd483-09b1-4b13-aaf4-04c1dafb59d7))
-    (pin "16" (uuid 2340a6c6-360d-446d-b462-a8abb67f0b9a))
-    (pin "18" (uuid 03bbdd0d-c09c-48db-b5c2-705b109a2b95))
-    (pin "20" (uuid 060c624b-36f5-4de9-a77a-f2c0d0d4035b))
-    (pin "22" (uuid d9d34f5e-b438-4be9-9456-28573b711710))
-    (pin "24" (uuid 45f99578-148a-46ce-97db-ff46249699ab))
-    (pin "26" (uuid eda7f305-10b3-4988-b9df-32e13f4dc8c3))
-    (pin "28" (uuid c5903e04-d842-4eb9-ac85-b844679eb30c))
-    (pin "30" (uuid 5a995039-9e01-4d33-bb4b-cdf01983c7bb))
-    (pin "32" (uuid f37b3e8c-5ff9-41cc-9053-b4f749f15bab))
-    (pin "34" (uuid ed3b130b-e43c-4189-9bbc-8757b33f10ff))
-    (pin "36" (uuid cccfc7cf-92af-4f0e-ad50-4b97f8a6b2ea))
-    (pin "38" (uuid 4e515995-1b61-4d0a-ab87-f4369bbd3cc3))
-    (pin "40" (uuid 79fa2e66-ac1c-4f2e-944e-85df48993190))
+    (pin "1" (uuid ee85a354-8541-4ecd-a300-7a217284f460))
+    (pin "3" (uuid 545efbe1-9e07-4efc-9ebf-f9b526cf868a))
+    (pin "5" (uuid e3973932-3d70-4e09-8a11-d67156cf6b19))
+    (pin "7" (uuid 60bd78b5-1981-4e1e-b9d9-905f7ad42baa))
+    (pin "9" (uuid 6ff22227-8b56-4439-b4bd-663860988f2b))
+    (pin "11" (uuid 4d91b8f4-cec8-4cbd-ada3-fa504aeef848))
+    (pin "13" (uuid b8949dc1-60cd-4815-aa85-c2c09ff62551))
+    (pin "15" (uuid b063c034-376f-4a01-920c-768077858aa3))
+    (pin "17" (uuid 386b944e-5d90-414a-8f04-9333973d5d80))
+    (pin "19" (uuid 514ee6b2-9702-4c07-b253-80293f8418a6))
+    (pin "21" (uuid 44255f0b-dabe-40aa-8d6a-7bcb66fdf1f1))
+    (pin "23" (uuid 089e3d3f-9b1c-4718-a062-a5addf8ad199))
+    (pin "25" (uuid ec2ec0fc-cf6e-442d-8683-1cdc6736cabc))
+    (pin "27" (uuid a2858c9e-e1d5-4266-9c86-c852724326bc))
+    (pin "29" (uuid b726c365-53b3-44fc-87ac-27b63fcd82fa))
+    (pin "31" (uuid 36b31c67-667e-4869-a644-75b366a01410))
+    (pin "33" (uuid 2746f876-5284-412f-bc00-0b1b11e597e2))
+    (pin "35" (uuid f3ac240c-d882-4c46-ab54-8d8722c39da1))
+    (pin "37" (uuid 46bee450-0ce7-4b17-9fd1-547583dbb6d8))
+    (pin "39" (uuid 4dabbf69-d18f-473a-8b93-0d36c440d150))
+    (pin "2" (uuid 3ffefccf-d566-4116-8dfd-ab3113830e85))
+    (pin "4" (uuid b725eab3-0975-4399-b194-c0417611cd10))
+    (pin "6" (uuid 012aa071-ac63-43c5-a39d-aee20fda9fa2))
+    (pin "8" (uuid 1fecaa8d-14c6-4d16-ad16-36deac85b79c))
+    (pin "10" (uuid 817e15f2-a5c8-452c-aea4-e3670756b4df))
+    (pin "12" (uuid d7a6d4a5-2987-4994-a243-da2c3ca0223d))
+    (pin "14" (uuid af7b9e25-c784-4e09-9e7f-e3fd46c2fb66))
+    (pin "16" (uuid 79c9dd88-df31-4cfc-8fa5-0da27b8a88c0))
+    (pin "18" (uuid 6bfd08a7-ab57-40a6-91bf-674ea6731b0a))
+    (pin "20" (uuid 9cff3c95-9624-4502-9749-b22ef9e188cd))
+    (pin "22" (uuid 96df4802-2a75-4249-928c-43f262058460))
+    (pin "24" (uuid f67e8b59-0e2d-4863-acff-0e71bf5a9406))
+    (pin "26" (uuid 610f5587-5ff5-4e4d-8b22-1b77b0b5bf82))
+    (pin "28" (uuid d3a07c46-5449-4018-8219-1a25e45c1b50))
+    (pin "30" (uuid 69fa5d52-6c17-4147-a33b-018b3d99de9d))
+    (pin "32" (uuid 02b3df7f-49ed-4c34-9348-c5220a83f124))
+    (pin "34" (uuid 9752a5b9-8bfa-47b7-8042-9bd50734351f))
+    (pin "36" (uuid 1a8fd043-e472-4508-bc3b-cd76df08404c))
+    (pin "38" (uuid d02cf4d5-595a-4b95-a392-a7a31fe674eb))
+    (pin "40" (uuid 7d5fa4b7-a7ca-461d-9d6a-611e08b45b6a))
     (instances
       (project "totem-sensor-flex"
-        (path "/ecb85d0d-9744-4845-8ec3-ebc6508b2730/f9abb5e5-970a-443b-9295-44818247e430"
+        (path "/f5a8f132-56c7-4d4a-b7e9-d912c9bcbd1a/003d9b57-75cf-463b-b100-dd3416321f91"
           (reference "J1") (unit 1)
         )
       )
@@ -1655,7 +1655,7 @@
 
   (symbol (lib_id "totem_pwr:GND") (at 40.64 41.91 270) (unit 1)
     (in_bom no) (on_board no)
-    (uuid 52d75f9a-804c-46d8-ae6b-b509a53a5368)
+    (uuid e19ccc2c-0b52-463f-a50d-5111526e5ff3)
     (property "Reference" "#PWR001" (id 0) (at 40.64 44.449999999999996 0)
       (effects (font (size 1.0 1.0)) hide)
     )
@@ -1668,10 +1668,10 @@
     (property "Datasheet" "" (id 3) (at 40.64 41.91 0)
       (effects (font (size 1.0 1.0)) hide)
     )
-    (pin "1" (uuid d2a254ae-2193-457d-b235-f6fd25707ad1))
+    (pin "1" (uuid a265937c-7e4f-4ee1-9a6c-123b87aeeadb))
     (instances
       (project "totem-sensor-flex"
-        (path "/ecb85d0d-9744-4845-8ec3-ebc6508b2730/f9abb5e5-970a-443b-9295-44818247e430"
+        (path "/f5a8f132-56c7-4d4a-b7e9-d912c9bcbd1a/003d9b57-75cf-463b-b100-dd3416321f91"
           (reference "#PWR001") (unit 1)
         )
       )
@@ -1680,7 +1680,7 @@
 
   (symbol (lib_id "totem_pwr:3V3A") (at 40.64 44.45 90) (unit 1)
     (in_bom no) (on_board no)
-    (uuid da1c5edf-8bd4-4e3b-ae41-1288bfc914ff)
+    (uuid 268ad0e5-526a-4e81-9dd4-78b436fff2a9)
     (property "Reference" "#PWR002" (id 0) (at 40.64 41.910000000000004 0)
       (effects (font (size 1.0 1.0)) hide)
     )
@@ -1693,10 +1693,10 @@
     (property "Datasheet" "" (id 3) (at 40.64 44.45 0)
       (effects (font (size 1.0 1.0)) hide)
     )
-    (pin "1" (uuid bd39adbc-7588-40c0-b7ca-827744dd252e))
+    (pin "1" (uuid 5820688c-08b5-4c9d-83e8-ed52511a63b6))
     (instances
       (project "totem-sensor-flex"
-        (path "/ecb85d0d-9744-4845-8ec3-ebc6508b2730/f9abb5e5-970a-443b-9295-44818247e430"
+        (path "/f5a8f132-56c7-4d4a-b7e9-d912c9bcbd1a/003d9b57-75cf-463b-b100-dd3416321f91"
           (reference "#PWR002") (unit 1)
         )
       )
@@ -1705,7 +1705,7 @@
 
   (symbol (lib_id "totem_pwr:1V8") (at 40.64 46.99 90) (unit 1)
     (in_bom no) (on_board no)
-    (uuid 100c2570-50b3-49dd-9057-dc8bcb68cb8e)
+    (uuid 39af8485-e937-4e1e-9827-2e53fde5c09c)
     (property "Reference" "#PWR003" (id 0) (at 40.64 44.45 0)
       (effects (font (size 1.0 1.0)) hide)
     )
@@ -1718,10 +1718,10 @@
     (property "Datasheet" "" (id 3) (at 40.64 46.99 0)
       (effects (font (size 1.0 1.0)) hide)
     )
-    (pin "1" (uuid 09ec5190-d1f2-4458-b574-16b1ef43a30b))
+    (pin "1" (uuid a14035f5-9d66-496e-b84a-f0e724b28429))
     (instances
       (project "totem-sensor-flex"
-        (path "/ecb85d0d-9744-4845-8ec3-ebc6508b2730/f9abb5e5-970a-443b-9295-44818247e430"
+        (path "/f5a8f132-56c7-4d4a-b7e9-d912c9bcbd1a/003d9b57-75cf-463b-b100-dd3416321f91"
           (reference "#PWR003") (unit 1)
         )
       )
@@ -1730,7 +1730,7 @@
 
   (symbol (lib_id "totem_pwr:VLED") (at 40.64 49.53 90) (unit 1)
     (in_bom no) (on_board no)
-    (uuid 1831c85f-ec7f-44a3-9ebf-6cf990d0ac58)
+    (uuid ad81ffd2-8f02-439a-80d7-1f0d8ed9091e)
     (property "Reference" "#PWR004" (id 0) (at 40.64 46.99 0)
       (effects (font (size 1.0 1.0)) hide)
     )
@@ -1743,10 +1743,10 @@
     (property "Datasheet" "" (id 3) (at 40.64 49.53 0)
       (effects (font (size 1.0 1.0)) hide)
     )
-    (pin "1" (uuid d243da09-f6ac-4698-ba4c-6e3d7f5ba7e4))
+    (pin "1" (uuid ee869665-33d1-4ce0-9b51-4b7d6ff5342e))
     (instances
       (project "totem-sensor-flex"
-        (path "/ecb85d0d-9744-4845-8ec3-ebc6508b2730/f9abb5e5-970a-443b-9295-44818247e430"
+        (path "/f5a8f132-56c7-4d4a-b7e9-d912c9bcbd1a/003d9b57-75cf-463b-b100-dd3416321f91"
           (reference "#PWR004") (unit 1)
         )
       )
@@ -1755,7 +1755,7 @@
 
   (symbol (lib_id "totem_pwr:GND") (at 40.64 52.07 270) (unit 1)
     (in_bom no) (on_board no)
-    (uuid 92005e60-e156-4f0c-b915-805f1b4af2f6)
+    (uuid 6a09f854-a5b4-4ae6-b7ae-383e92f259e3)
     (property "Reference" "#PWR005" (id 0) (at 40.64 54.61 0)
       (effects (font (size 1.0 1.0)) hide)
     )
@@ -1768,10 +1768,10 @@
     (property "Datasheet" "" (id 3) (at 40.64 52.07 0)
       (effects (font (size 1.0 1.0)) hide)
     )
-    (pin "1" (uuid fa94d096-bafb-4cfe-b304-9e9afda6ea03))
+    (pin "1" (uuid 94701939-4873-4986-8954-5da7b4017fcf))
     (instances
       (project "totem-sensor-flex"
-        (path "/ecb85d0d-9744-4845-8ec3-ebc6508b2730/f9abb5e5-970a-443b-9295-44818247e430"
+        (path "/f5a8f132-56c7-4d4a-b7e9-d912c9bcbd1a/003d9b57-75cf-463b-b100-dd3416321f91"
           (reference "#PWR005") (unit 1)
         )
       )
@@ -1780,7 +1780,7 @@
 
   (symbol (lib_id "totem_pwr:GND") (at 40.64 69.85 270) (unit 1)
     (in_bom no) (on_board no)
-    (uuid 49c7d4d2-fd53-4f9a-9e5a-c19d991d62b2)
+    (uuid 0431f2f3-ad74-48e0-988a-12ec62c9cff6)
     (property "Reference" "#PWR006" (id 0) (at 40.64 72.39 0)
       (effects (font (size 1.0 1.0)) hide)
     )
@@ -1793,10 +1793,10 @@
     (property "Datasheet" "" (id 3) (at 40.64 69.85 0)
       (effects (font (size 1.0 1.0)) hide)
     )
-    (pin "1" (uuid c0d1f3a3-0df3-4714-bc70-ce68900e4df8))
+    (pin "1" (uuid e1639d39-644d-49a7-b65c-a28d9ef6d9c6))
     (instances
       (project "totem-sensor-flex"
-        (path "/ecb85d0d-9744-4845-8ec3-ebc6508b2730/f9abb5e5-970a-443b-9295-44818247e430"
+        (path "/f5a8f132-56c7-4d4a-b7e9-d912c9bcbd1a/003d9b57-75cf-463b-b100-dd3416321f91"
           (reference "#PWR006") (unit 1)
         )
       )
@@ -1805,7 +1805,7 @@
 
   (symbol (lib_id "totem_pwr:GND") (at 40.64 72.39 270) (unit 1)
     (in_bom no) (on_board no)
-    (uuid 51179636-943e-417b-82c0-fb261e6fe9d1)
+    (uuid 85668431-270f-4246-ad1b-c19f558d7509)
     (property "Reference" "#PWR007" (id 0) (at 40.64 74.93 0)
       (effects (font (size 1.0 1.0)) hide)
     )
@@ -1818,10 +1818,10 @@
     (property "Datasheet" "" (id 3) (at 40.64 72.39 0)
       (effects (font (size 1.0 1.0)) hide)
     )
-    (pin "1" (uuid 5be1f939-8e9c-480d-801e-d63a6d4da380))
+    (pin "1" (uuid e2f70974-0cd2-4aa1-9e90-e43f72ac39f3))
     (instances
       (project "totem-sensor-flex"
-        (path "/ecb85d0d-9744-4845-8ec3-ebc6508b2730/f9abb5e5-970a-443b-9295-44818247e430"
+        (path "/f5a8f132-56c7-4d4a-b7e9-d912c9bcbd1a/003d9b57-75cf-463b-b100-dd3416321f91"
           (reference "#PWR007") (unit 1)
         )
       )
@@ -1830,7 +1830,7 @@
 
   (symbol (lib_id "totem_pwr:GND") (at 40.64 74.93 270) (unit 1)
     (in_bom no) (on_board no)
-    (uuid 6b9cb9a9-effd-42f4-a70f-956b96b912e8)
+    (uuid 826ba335-ba54-447e-96a4-a5042c286d2c)
     (property "Reference" "#PWR008" (id 0) (at 40.64 77.47000000000001 0)
       (effects (font (size 1.0 1.0)) hide)
     )
@@ -1843,10 +1843,10 @@
     (property "Datasheet" "" (id 3) (at 40.64 74.93 0)
       (effects (font (size 1.0 1.0)) hide)
     )
-    (pin "1" (uuid 9fc9913d-115b-40be-b03b-17d128be0562))
+    (pin "1" (uuid c3a81c61-d18b-42db-8eeb-2f605f63f142))
     (instances
       (project "totem-sensor-flex"
-        (path "/ecb85d0d-9744-4845-8ec3-ebc6508b2730/f9abb5e5-970a-443b-9295-44818247e430"
+        (path "/f5a8f132-56c7-4d4a-b7e9-d912c9bcbd1a/003d9b57-75cf-463b-b100-dd3416321f91"
           (reference "#PWR008") (unit 1)
         )
       )
@@ -1855,7 +1855,7 @@
 
   (symbol (lib_id "totem_pwr:GND") (at 40.64 77.47 270) (unit 1)
     (in_bom no) (on_board no)
-    (uuid 169e103f-6a75-4e42-a973-eb7ed51ac864)
+    (uuid 0d6f2922-4cd1-4ad5-b2a6-dc26e20f7b27)
     (property "Reference" "#PWR009" (id 0) (at 40.64 80.01 0)
       (effects (font (size 1.0 1.0)) hide)
     )
@@ -1868,10 +1868,10 @@
     (property "Datasheet" "" (id 3) (at 40.64 77.47 0)
       (effects (font (size 1.0 1.0)) hide)
     )
-    (pin "1" (uuid 59ab4d47-f8f4-49b8-a424-50407ffa7cb5))
+    (pin "1" (uuid 8878932c-5733-497c-9f96-27ab56840bcc))
     (instances
       (project "totem-sensor-flex"
-        (path "/ecb85d0d-9744-4845-8ec3-ebc6508b2730/f9abb5e5-970a-443b-9295-44818247e430"
+        (path "/f5a8f132-56c7-4d4a-b7e9-d912c9bcbd1a/003d9b57-75cf-463b-b100-dd3416321f91"
           (reference "#PWR009") (unit 1)
         )
       )
@@ -1880,7 +1880,7 @@
 
   (symbol (lib_id "totem_pwr:GND") (at 40.64 80.01 270) (unit 1)
     (in_bom no) (on_board no)
-    (uuid 9cbb6353-323e-4181-b889-8bf2419dc01a)
+    (uuid 247a80d1-f92e-4e26-8fc9-f05365424f9f)
     (property "Reference" "#PWR010" (id 0) (at 40.64 82.55000000000001 0)
       (effects (font (size 1.0 1.0)) hide)
     )
@@ -1893,10 +1893,10 @@
     (property "Datasheet" "" (id 3) (at 40.64 80.01 0)
       (effects (font (size 1.0 1.0)) hide)
     )
-    (pin "1" (uuid 5870d939-db95-4291-b709-c588ab09b841))
+    (pin "1" (uuid fc7c01b5-445a-4827-a030-4c9ffddd11ff))
     (instances
       (project "totem-sensor-flex"
-        (path "/ecb85d0d-9744-4845-8ec3-ebc6508b2730/f9abb5e5-970a-443b-9295-44818247e430"
+        (path "/f5a8f132-56c7-4d4a-b7e9-d912c9bcbd1a/003d9b57-75cf-463b-b100-dd3416321f91"
           (reference "#PWR010") (unit 1)
         )
       )
@@ -1905,7 +1905,7 @@
 
   (symbol (lib_id "totem_pwr:GND") (at 40.64 82.55 270) (unit 1)
     (in_bom no) (on_board no)
-    (uuid 37bd0e9f-951f-4bd6-bec3-93e630c11905)
+    (uuid 1ec49aac-02c7-4dec-9c01-29cb1bb852ac)
     (property "Reference" "#PWR011" (id 0) (at 40.64 85.09 0)
       (effects (font (size 1.0 1.0)) hide)
     )
@@ -1918,10 +1918,10 @@
     (property "Datasheet" "" (id 3) (at 40.64 82.55 0)
       (effects (font (size 1.0 1.0)) hide)
     )
-    (pin "1" (uuid e2046dd7-6447-4656-8e7a-0a9d1b4ebfc8))
+    (pin "1" (uuid 71ac7b1b-e369-4f31-aee0-810bb3fe345a))
     (instances
       (project "totem-sensor-flex"
-        (path "/ecb85d0d-9744-4845-8ec3-ebc6508b2730/f9abb5e5-970a-443b-9295-44818247e430"
+        (path "/f5a8f132-56c7-4d4a-b7e9-d912c9bcbd1a/003d9b57-75cf-463b-b100-dd3416321f91"
           (reference "#PWR011") (unit 1)
         )
       )
@@ -1930,7 +1930,7 @@
 
   (symbol (lib_id "totem_pwr:GND") (at 40.64 85.09 270) (unit 1)
     (in_bom no) (on_board no)
-    (uuid e83048c0-5ea1-447c-a03d-f0784b16546d)
+    (uuid 75a5e35d-2009-4c37-9a69-b77edf5613b9)
     (property "Reference" "#PWR012" (id 0) (at 40.64 87.63000000000001 0)
       (effects (font (size 1.0 1.0)) hide)
     )
@@ -1943,10 +1943,10 @@
     (property "Datasheet" "" (id 3) (at 40.64 85.09 0)
       (effects (font (size 1.0 1.0)) hide)
     )
-    (pin "1" (uuid ca77a71e-5387-457c-9be3-cfa767caca9d))
+    (pin "1" (uuid fbfcd916-6dc7-48d8-a60d-dbe0fcfa80de))
     (instances
       (project "totem-sensor-flex"
-        (path "/ecb85d0d-9744-4845-8ec3-ebc6508b2730/f9abb5e5-970a-443b-9295-44818247e430"
+        (path "/f5a8f132-56c7-4d4a-b7e9-d912c9bcbd1a/003d9b57-75cf-463b-b100-dd3416321f91"
           (reference "#PWR012") (unit 1)
         )
       )
@@ -1955,7 +1955,7 @@
 
   (symbol (lib_id "totem_pwr:GND") (at 40.64 87.63 270) (unit 1)
     (in_bom no) (on_board no)
-    (uuid 6f13122c-4e77-4c53-80ca-bf08865f1136)
+    (uuid 00df9576-5b58-4831-9fce-8a49b9e9b84c)
     (property "Reference" "#PWR013" (id 0) (at 40.64 90.17 0)
       (effects (font (size 1.0 1.0)) hide)
     )
@@ -1968,10 +1968,10 @@
     (property "Datasheet" "" (id 3) (at 40.64 87.63 0)
       (effects (font (size 1.0 1.0)) hide)
     )
-    (pin "1" (uuid 43c74186-444e-48dc-8060-0f419f6633d5))
+    (pin "1" (uuid 557914f8-5bbb-4f84-b3dd-ec0bedc383b3))
     (instances
       (project "totem-sensor-flex"
-        (path "/ecb85d0d-9744-4845-8ec3-ebc6508b2730/f9abb5e5-970a-443b-9295-44818247e430"
+        (path "/f5a8f132-56c7-4d4a-b7e9-d912c9bcbd1a/003d9b57-75cf-463b-b100-dd3416321f91"
           (reference "#PWR013") (unit 1)
         )
       )
@@ -1980,7 +1980,7 @@
 
   (symbol (lib_id "totem_pwr:GND") (at 40.64 90.17 270) (unit 1)
     (in_bom no) (on_board no)
-    (uuid 653253ab-da1d-454d-bebb-da2d45abdd9a)
+    (uuid 84ef0104-6da3-43a6-a3b0-379b0f018b17)
     (property "Reference" "#PWR014" (id 0) (at 40.64 92.71000000000001 0)
       (effects (font (size 1.0 1.0)) hide)
     )
@@ -1993,10 +1993,10 @@
     (property "Datasheet" "" (id 3) (at 40.64 90.17 0)
       (effects (font (size 1.0 1.0)) hide)
     )
-    (pin "1" (uuid 4a02e7a5-4fb5-4b6e-bab8-9df398a8c1b8))
+    (pin "1" (uuid c3ecea8b-a166-42a9-b62c-26f72829a1c5))
     (instances
       (project "totem-sensor-flex"
-        (path "/ecb85d0d-9744-4845-8ec3-ebc6508b2730/f9abb5e5-970a-443b-9295-44818247e430"
+        (path "/f5a8f132-56c7-4d4a-b7e9-d912c9bcbd1a/003d9b57-75cf-463b-b100-dd3416321f91"
           (reference "#PWR014") (unit 1)
         )
       )
@@ -2005,7 +2005,7 @@
 
   (symbol (lib_id "totem_pwr:GND") (at 60.96 41.91 90) (unit 1)
     (in_bom no) (on_board no)
-    (uuid 2c06022b-4143-491f-a434-10ff34d54c54)
+    (uuid 2a83c116-915b-42da-a902-db3a2236caef)
     (property "Reference" "#PWR015" (id 0) (at 60.96 44.449999999999996 0)
       (effects (font (size 1.0 1.0)) hide)
     )
@@ -2018,10 +2018,10 @@
     (property "Datasheet" "" (id 3) (at 60.96 41.91 0)
       (effects (font (size 1.0 1.0)) hide)
     )
-    (pin "1" (uuid 594fcddf-af2b-49de-8c69-e7309cb9e16a))
+    (pin "1" (uuid cbe8f7f4-7c87-42dc-a7c5-141001a931f1))
     (instances
       (project "totem-sensor-flex"
-        (path "/ecb85d0d-9744-4845-8ec3-ebc6508b2730/f9abb5e5-970a-443b-9295-44818247e430"
+        (path "/f5a8f132-56c7-4d4a-b7e9-d912c9bcbd1a/003d9b57-75cf-463b-b100-dd3416321f91"
           (reference "#PWR015") (unit 1)
         )
       )
@@ -2030,7 +2030,7 @@
 
   (symbol (lib_id "totem_pwr:3V3A") (at 60.96 44.45 270) (unit 1)
     (in_bom no) (on_board no)
-    (uuid 99b18ca9-401b-44c3-b535-c2e152a0749f)
+    (uuid 31d7990c-4019-4a79-a460-97165b711e92)
     (property "Reference" "#PWR016" (id 0) (at 60.96 41.910000000000004 0)
       (effects (font (size 1.0 1.0)) hide)
     )
@@ -2043,10 +2043,10 @@
     (property "Datasheet" "" (id 3) (at 60.96 44.45 0)
       (effects (font (size 1.0 1.0)) hide)
     )
-    (pin "1" (uuid 62cc25f7-3f17-4417-8a9b-fd3827b311c0))
+    (pin "1" (uuid a879d737-90ba-47a0-9d95-d2e2c1c74fab))
     (instances
       (project "totem-sensor-flex"
-        (path "/ecb85d0d-9744-4845-8ec3-ebc6508b2730/f9abb5e5-970a-443b-9295-44818247e430"
+        (path "/f5a8f132-56c7-4d4a-b7e9-d912c9bcbd1a/003d9b57-75cf-463b-b100-dd3416321f91"
           (reference "#PWR016") (unit 1)
         )
       )
@@ -2055,7 +2055,7 @@
 
   (symbol (lib_id "totem_pwr:1V8") (at 60.96 46.99 270) (unit 1)
     (in_bom no) (on_board no)
-    (uuid 3b5efe05-d141-4a64-8fd7-96ea028900db)
+    (uuid 1005d7a5-16f1-4de3-bb6f-d5dc1833ab0f)
     (property "Reference" "#PWR017" (id 0) (at 60.96 44.45 0)
       (effects (font (size 1.0 1.0)) hide)
     )
@@ -2068,10 +2068,10 @@
     (property "Datasheet" "" (id 3) (at 60.96 46.99 0)
       (effects (font (size 1.0 1.0)) hide)
     )
-    (pin "1" (uuid 3210a435-23e5-4a17-b08b-7759c10bbe4b))
+    (pin "1" (uuid b760ac0e-d58e-4296-8474-a61137b9ca87))
     (instances
       (project "totem-sensor-flex"
-        (path "/ecb85d0d-9744-4845-8ec3-ebc6508b2730/f9abb5e5-970a-443b-9295-44818247e430"
+        (path "/f5a8f132-56c7-4d4a-b7e9-d912c9bcbd1a/003d9b57-75cf-463b-b100-dd3416321f91"
           (reference "#PWR017") (unit 1)
         )
       )
@@ -2080,7 +2080,7 @@
 
   (symbol (lib_id "totem_pwr:VLED") (at 60.96 49.53 270) (unit 1)
     (in_bom no) (on_board no)
-    (uuid baabc142-c322-4bd2-828f-19aabca00110)
+    (uuid e264d118-d776-4d27-ba73-0c02bb103034)
     (property "Reference" "#PWR018" (id 0) (at 60.96 46.99 0)
       (effects (font (size 1.0 1.0)) hide)
     )
@@ -2093,10 +2093,10 @@
     (property "Datasheet" "" (id 3) (at 60.96 49.53 0)
       (effects (font (size 1.0 1.0)) hide)
     )
-    (pin "1" (uuid c5522059-d050-4d84-973c-6df0c12b7885))
+    (pin "1" (uuid d9ed7628-135b-40d3-879c-c00c20767c2b))
     (instances
       (project "totem-sensor-flex"
-        (path "/ecb85d0d-9744-4845-8ec3-ebc6508b2730/f9abb5e5-970a-443b-9295-44818247e430"
+        (path "/f5a8f132-56c7-4d4a-b7e9-d912c9bcbd1a/003d9b57-75cf-463b-b100-dd3416321f91"
           (reference "#PWR018") (unit 1)
         )
       )
@@ -2105,7 +2105,7 @@
 
   (symbol (lib_id "totem_pwr:GND") (at 60.96 52.07 90) (unit 1)
     (in_bom no) (on_board no)
-    (uuid 4006da5f-942f-4851-bf85-fc9c77bddcca)
+    (uuid fc76714e-0cd9-4c5e-b538-436568d4fbe6)
     (property "Reference" "#PWR019" (id 0) (at 60.96 54.61 0)
       (effects (font (size 1.0 1.0)) hide)
     )
@@ -2118,10 +2118,10 @@
     (property "Datasheet" "" (id 3) (at 60.96 52.07 0)
       (effects (font (size 1.0 1.0)) hide)
     )
-    (pin "1" (uuid e4fe97c8-b022-42f7-bb3f-28f657b41b1f))
+    (pin "1" (uuid e21e007d-d587-4f61-a825-81bc65cf9d70))
     (instances
       (project "totem-sensor-flex"
-        (path "/ecb85d0d-9744-4845-8ec3-ebc6508b2730/f9abb5e5-970a-443b-9295-44818247e430"
+        (path "/f5a8f132-56c7-4d4a-b7e9-d912c9bcbd1a/003d9b57-75cf-463b-b100-dd3416321f91"
           (reference "#PWR019") (unit 1)
         )
       )
@@ -2130,7 +2130,7 @@
 
   (symbol (lib_id "totem_pwr:GND") (at 60.96 67.31 90) (unit 1)
     (in_bom no) (on_board no)
-    (uuid 2c3560c2-8d4b-4e6c-9d5f-e7036c874e02)
+    (uuid a7b8285a-9a78-4f3e-8497-c869e7f368f5)
     (property "Reference" "#PWR020" (id 0) (at 60.96 69.85000000000001 0)
       (effects (font (size 1.0 1.0)) hide)
     )
@@ -2143,10 +2143,10 @@
     (property "Datasheet" "" (id 3) (at 60.96 67.31 0)
       (effects (font (size 1.0 1.0)) hide)
     )
-    (pin "1" (uuid 68b4faeb-9947-4152-b83e-17ba5ed1a278))
+    (pin "1" (uuid 1342df7b-0002-4307-b176-f2d48e9ae1df))
     (instances
       (project "totem-sensor-flex"
-        (path "/ecb85d0d-9744-4845-8ec3-ebc6508b2730/f9abb5e5-970a-443b-9295-44818247e430"
+        (path "/f5a8f132-56c7-4d4a-b7e9-d912c9bcbd1a/003d9b57-75cf-463b-b100-dd3416321f91"
           (reference "#PWR020") (unit 1)
         )
       )
@@ -2155,7 +2155,7 @@
 
   (symbol (lib_id "totem_pwr:GND") (at 60.96 69.85 90) (unit 1)
     (in_bom no) (on_board no)
-    (uuid 215c9f1f-f6a4-4c72-bf09-c4fe70d646d7)
+    (uuid c8522b04-7f70-4ceb-b29d-92e159dd746c)
     (property "Reference" "#PWR021" (id 0) (at 60.96 72.39 0)
       (effects (font (size 1.0 1.0)) hide)
     )
@@ -2168,10 +2168,10 @@
     (property "Datasheet" "" (id 3) (at 60.96 69.85 0)
       (effects (font (size 1.0 1.0)) hide)
     )
-    (pin "1" (uuid 2a851eed-6090-4ee3-b539-910a8b97d477))
+    (pin "1" (uuid 468b1f07-c0eb-46e3-80ae-18b60a63a3b2))
     (instances
       (project "totem-sensor-flex"
-        (path "/ecb85d0d-9744-4845-8ec3-ebc6508b2730/f9abb5e5-970a-443b-9295-44818247e430"
+        (path "/f5a8f132-56c7-4d4a-b7e9-d912c9bcbd1a/003d9b57-75cf-463b-b100-dd3416321f91"
           (reference "#PWR021") (unit 1)
         )
       )
@@ -2180,7 +2180,7 @@
 
   (symbol (lib_id "totem_pwr:GND") (at 60.96 72.39 90) (unit 1)
     (in_bom no) (on_board no)
-    (uuid eaa95faa-d37c-4086-87a4-16af93375cd9)
+    (uuid 8227fe26-83fe-417c-a514-8a0131561e35)
     (property "Reference" "#PWR022" (id 0) (at 60.96 74.93 0)
       (effects (font (size 1.0 1.0)) hide)
     )
@@ -2193,10 +2193,10 @@
     (property "Datasheet" "" (id 3) (at 60.96 72.39 0)
       (effects (font (size 1.0 1.0)) hide)
     )
-    (pin "1" (uuid 6854c888-5438-416d-a345-f844a14d4a5c))
+    (pin "1" (uuid 0dcc3703-c9dc-459c-8558-a1d2a1c145d5))
     (instances
       (project "totem-sensor-flex"
-        (path "/ecb85d0d-9744-4845-8ec3-ebc6508b2730/f9abb5e5-970a-443b-9295-44818247e430"
+        (path "/f5a8f132-56c7-4d4a-b7e9-d912c9bcbd1a/003d9b57-75cf-463b-b100-dd3416321f91"
           (reference "#PWR022") (unit 1)
         )
       )
@@ -2205,7 +2205,7 @@
 
   (symbol (lib_id "totem_pwr:GND") (at 60.96 74.93 90) (unit 1)
     (in_bom no) (on_board no)
-    (uuid 8eeef895-71fb-48b0-921d-fac2d0e765c5)
+    (uuid 4c609dd0-a00c-4144-8233-6b08ab2b43d6)
     (property "Reference" "#PWR023" (id 0) (at 60.96 77.47000000000001 0)
       (effects (font (size 1.0 1.0)) hide)
     )
@@ -2218,10 +2218,10 @@
     (property "Datasheet" "" (id 3) (at 60.96 74.93 0)
       (effects (font (size 1.0 1.0)) hide)
     )
-    (pin "1" (uuid 47575e33-72a0-4503-9f30-4b2172d89bb9))
+    (pin "1" (uuid 65731a70-7c47-4701-bd10-80386887dc45))
     (instances
       (project "totem-sensor-flex"
-        (path "/ecb85d0d-9744-4845-8ec3-ebc6508b2730/f9abb5e5-970a-443b-9295-44818247e430"
+        (path "/f5a8f132-56c7-4d4a-b7e9-d912c9bcbd1a/003d9b57-75cf-463b-b100-dd3416321f91"
           (reference "#PWR023") (unit 1)
         )
       )
@@ -2230,7 +2230,7 @@
 
   (symbol (lib_id "totem_pwr:GND") (at 60.96 77.47 90) (unit 1)
     (in_bom no) (on_board no)
-    (uuid e56896f3-68da-4b94-8ba6-0ef3dcfa571a)
+    (uuid dbe63288-fdc4-4607-8308-1083c6890c04)
     (property "Reference" "#PWR024" (id 0) (at 60.96 80.01 0)
       (effects (font (size 1.0 1.0)) hide)
     )
@@ -2243,10 +2243,10 @@
     (property "Datasheet" "" (id 3) (at 60.96 77.47 0)
       (effects (font (size 1.0 1.0)) hide)
     )
-    (pin "1" (uuid 0e0f8676-7289-4dba-a663-5b35a025d8da))
+    (pin "1" (uuid 330099d1-a70c-4240-9b74-b94473f6ef87))
     (instances
       (project "totem-sensor-flex"
-        (path "/ecb85d0d-9744-4845-8ec3-ebc6508b2730/f9abb5e5-970a-443b-9295-44818247e430"
+        (path "/f5a8f132-56c7-4d4a-b7e9-d912c9bcbd1a/003d9b57-75cf-463b-b100-dd3416321f91"
           (reference "#PWR024") (unit 1)
         )
       )
@@ -2255,7 +2255,7 @@
 
   (symbol (lib_id "totem_pwr:GND") (at 60.96 80.01 90) (unit 1)
     (in_bom no) (on_board no)
-    (uuid 671afd70-d12a-485f-b69b-46d2627126fe)
+    (uuid e4950b06-05aa-4fd2-86b1-47acaa1ef3ae)
     (property "Reference" "#PWR025" (id 0) (at 60.96 82.55000000000001 0)
       (effects (font (size 1.0 1.0)) hide)
     )
@@ -2268,10 +2268,10 @@
     (property "Datasheet" "" (id 3) (at 60.96 80.01 0)
       (effects (font (size 1.0 1.0)) hide)
     )
-    (pin "1" (uuid aeac1caf-9028-44b2-8c98-e0da731a0406))
+    (pin "1" (uuid f1bb8d97-25a9-4973-a0ab-0a3468cac686))
     (instances
       (project "totem-sensor-flex"
-        (path "/ecb85d0d-9744-4845-8ec3-ebc6508b2730/f9abb5e5-970a-443b-9295-44818247e430"
+        (path "/f5a8f132-56c7-4d4a-b7e9-d912c9bcbd1a/003d9b57-75cf-463b-b100-dd3416321f91"
           (reference "#PWR025") (unit 1)
         )
       )
@@ -2280,7 +2280,7 @@
 
   (symbol (lib_id "totem_pwr:GND") (at 60.96 82.55 90) (unit 1)
     (in_bom no) (on_board no)
-    (uuid c437ab16-41d6-41e5-8c12-1f734f1a2db9)
+    (uuid 176d5268-9fbf-499c-bd9a-6fec78e07fcd)
     (property "Reference" "#PWR026" (id 0) (at 60.96 85.09 0)
       (effects (font (size 1.0 1.0)) hide)
     )
@@ -2293,10 +2293,10 @@
     (property "Datasheet" "" (id 3) (at 60.96 82.55 0)
       (effects (font (size 1.0 1.0)) hide)
     )
-    (pin "1" (uuid a014caa5-9695-4d8b-8253-11a27d879bb6))
+    (pin "1" (uuid adb60293-406e-4051-b3f4-60d5e046ff62))
     (instances
       (project "totem-sensor-flex"
-        (path "/ecb85d0d-9744-4845-8ec3-ebc6508b2730/f9abb5e5-970a-443b-9295-44818247e430"
+        (path "/f5a8f132-56c7-4d4a-b7e9-d912c9bcbd1a/003d9b57-75cf-463b-b100-dd3416321f91"
           (reference "#PWR026") (unit 1)
         )
       )
@@ -2305,7 +2305,7 @@
 
   (symbol (lib_id "totem_pwr:GND") (at 60.96 85.09 90) (unit 1)
     (in_bom no) (on_board no)
-    (uuid 34bef325-c26f-43bb-959a-f74c92c22e4a)
+    (uuid d5295bba-afec-46de-97f5-48d7d8883003)
     (property "Reference" "#PWR027" (id 0) (at 60.96 87.63000000000001 0)
       (effects (font (size 1.0 1.0)) hide)
     )
@@ -2318,10 +2318,10 @@
     (property "Datasheet" "" (id 3) (at 60.96 85.09 0)
       (effects (font (size 1.0 1.0)) hide)
     )
-    (pin "1" (uuid e33022b4-c520-4ded-88d7-8e7cd1e0cd90))
+    (pin "1" (uuid f42ccbdc-3c49-42ac-b725-2adcf04e6c47))
     (instances
       (project "totem-sensor-flex"
-        (path "/ecb85d0d-9744-4845-8ec3-ebc6508b2730/f9abb5e5-970a-443b-9295-44818247e430"
+        (path "/f5a8f132-56c7-4d4a-b7e9-d912c9bcbd1a/003d9b57-75cf-463b-b100-dd3416321f91"
           (reference "#PWR027") (unit 1)
         )
       )
@@ -2330,7 +2330,7 @@
 
   (symbol (lib_id "totem_pwr:GND") (at 60.96 87.63 90) (unit 1)
     (in_bom no) (on_board no)
-    (uuid e539d3ed-5edb-45e7-b0c6-97df747cc72a)
+    (uuid 1a22221a-7f7c-4dc8-a327-748bee5ec4c6)
     (property "Reference" "#PWR028" (id 0) (at 60.96 90.17 0)
       (effects (font (size 1.0 1.0)) hide)
     )
@@ -2343,10 +2343,10 @@
     (property "Datasheet" "" (id 3) (at 60.96 87.63 0)
       (effects (font (size 1.0 1.0)) hide)
     )
-    (pin "1" (uuid 5bff0c87-8bcd-4feb-b6f2-245a6c892d0c))
+    (pin "1" (uuid d705f8af-4bea-4881-b728-16d1c9ae3be8))
     (instances
       (project "totem-sensor-flex"
-        (path "/ecb85d0d-9744-4845-8ec3-ebc6508b2730/f9abb5e5-970a-443b-9295-44818247e430"
+        (path "/f5a8f132-56c7-4d4a-b7e9-d912c9bcbd1a/003d9b57-75cf-463b-b100-dd3416321f91"
           (reference "#PWR028") (unit 1)
         )
       )
@@ -2355,7 +2355,7 @@
 
   (symbol (lib_id "totem_pwr:GND") (at 60.96 90.17 90) (unit 1)
     (in_bom no) (on_board no)
-    (uuid dbbd232d-081b-4a35-ae44-6b78f333fd65)
+    (uuid 7c8fafdf-8572-4dcc-a5b8-3830ebdb8be9)
     (property "Reference" "#PWR029" (id 0) (at 60.96 92.71000000000001 0)
       (effects (font (size 1.0 1.0)) hide)
     )
@@ -2368,10 +2368,10 @@
     (property "Datasheet" "" (id 3) (at 60.96 90.17 0)
       (effects (font (size 1.0 1.0)) hide)
     )
-    (pin "1" (uuid 0e8cdf3b-61f3-4381-b667-be21a1fe6e6a))
+    (pin "1" (uuid 1cba010f-432c-4b59-b3b4-c50cbdfd5ecf))
     (instances
       (project "totem-sensor-flex"
-        (path "/ecb85d0d-9744-4845-8ec3-ebc6508b2730/f9abb5e5-970a-443b-9295-44818247e430"
+        (path "/f5a8f132-56c7-4d4a-b7e9-d912c9bcbd1a/003d9b57-75cf-463b-b100-dd3416321f91"
           (reference "#PWR029") (unit 1)
         )
       )
@@ -2380,7 +2380,7 @@
 
   (symbol (lib_id "Device:C") (at 105.41 45.72 0) (unit 1)
     (in_bom yes) (on_board yes)
-    (uuid 9accbbad-c230-4ad7-8c38-ef3e38b8fa5f)
+    (uuid 302f4d59-0849-4511-9ab1-1be7bbec188e)
     (property "Reference" "C1" (id 0) (at 105.41 35.56 0)
       (effects (font (size 1.27 1.27)))
     )
@@ -2393,11 +2393,11 @@
     (property "Datasheet" "~" (id 3) (at 105.41 45.72 0)
       (effects (font (size 1.0 1.0)) hide)
     )
-    (pin "1" (uuid eff1053a-ecf7-41b5-91d5-795bcfbf38b0))
-    (pin "2" (uuid 69cb60b0-4ae6-457a-b28a-fa3c6349711b))
+    (pin "1" (uuid 34e8ba9b-a2e4-461b-81d9-bce4ba1402c8))
+    (pin "2" (uuid 6969eb7e-1f3a-4d59-a938-09f1483cf731))
     (instances
       (project "totem-sensor-flex"
-        (path "/ecb85d0d-9744-4845-8ec3-ebc6508b2730/f9abb5e5-970a-443b-9295-44818247e430"
+        (path "/f5a8f132-56c7-4d4a-b7e9-d912c9bcbd1a/003d9b57-75cf-463b-b100-dd3416321f91"
           (reference "C1") (unit 1)
         )
       )
@@ -2406,7 +2406,7 @@
 
   (symbol (lib_id "totem_pwr:3V3A") (at 105.41 38.1 0) (unit 1)
     (in_bom no) (on_board no)
-    (uuid 0750a9ab-c52c-48e8-9e4a-27ef8a34d9b8)
+    (uuid 70972c66-0d06-4c34-823a-b864f1143df6)
     (property "Reference" "#PWR030" (id 0) (at 105.41 35.56 0)
       (effects (font (size 1.0 1.0)) hide)
     )
@@ -2419,10 +2419,10 @@
     (property "Datasheet" "" (id 3) (at 105.41 38.1 0)
       (effects (font (size 1.0 1.0)) hide)
     )
-    (pin "1" (uuid 19dbc239-e0da-49c2-bdfc-7414fb6217b4))
+    (pin "1" (uuid 3ed8f57a-cda9-4ced-9d19-2db608a10e9c))
     (instances
       (project "totem-sensor-flex"
-        (path "/ecb85d0d-9744-4845-8ec3-ebc6508b2730/f9abb5e5-970a-443b-9295-44818247e430"
+        (path "/f5a8f132-56c7-4d4a-b7e9-d912c9bcbd1a/003d9b57-75cf-463b-b100-dd3416321f91"
           (reference "#PWR030") (unit 1)
         )
       )
@@ -2431,7 +2431,7 @@
 
   (symbol (lib_id "totem_pwr:GND") (at 105.41 53.34 0) (unit 1)
     (in_bom no) (on_board no)
-    (uuid d10f4af8-55e3-4ae7-b66f-d8a12325ef68)
+    (uuid 3faf96b6-8678-45ab-998e-5cef06509d9a)
     (property "Reference" "#PWR031" (id 0) (at 105.41 55.88 0)
       (effects (font (size 1.0 1.0)) hide)
     )
@@ -2444,10 +2444,10 @@
     (property "Datasheet" "" (id 3) (at 105.41 53.34 0)
       (effects (font (size 1.0 1.0)) hide)
     )
-    (pin "1" (uuid 09f8b847-eb6b-4253-89be-a2bfbe79f48b))
+    (pin "1" (uuid b5c1cbf7-d398-4671-a3ea-d4b494fe6e6d))
     (instances
       (project "totem-sensor-flex"
-        (path "/ecb85d0d-9744-4845-8ec3-ebc6508b2730/f9abb5e5-970a-443b-9295-44818247e430"
+        (path "/f5a8f132-56c7-4d4a-b7e9-d912c9bcbd1a/003d9b57-75cf-463b-b100-dd3416321f91"
           (reference "#PWR031") (unit 1)
         )
       )
@@ -2456,7 +2456,7 @@
 
   (symbol (lib_id "Device:C") (at 148.59 45.72 0) (unit 1)
     (in_bom yes) (on_board yes)
-    (uuid 71e6f82d-cbfd-4278-9af7-0b2ec6e5a61f)
+    (uuid 67fda3c3-e8b3-4607-a0fa-c1bbf2781339)
     (property "Reference" "C2" (id 0) (at 148.59 35.56 0)
       (effects (font (size 1.27 1.27)))
     )
@@ -2469,11 +2469,11 @@
     (property "Datasheet" "~" (id 3) (at 148.59 45.72 0)
       (effects (font (size 1.0 1.0)) hide)
     )
-    (pin "1" (uuid 63a84f7b-867d-4498-ab10-b2f28c381982))
-    (pin "2" (uuid 64f00e24-61c2-4373-bc9e-ad8b04423e70))
+    (pin "1" (uuid 440f1394-5599-41fe-b8a6-d5cec4fe1a8a))
+    (pin "2" (uuid b84d6b26-c6f2-46d3-937d-bdc3740bbfe6))
     (instances
       (project "totem-sensor-flex"
-        (path "/ecb85d0d-9744-4845-8ec3-ebc6508b2730/f9abb5e5-970a-443b-9295-44818247e430"
+        (path "/f5a8f132-56c7-4d4a-b7e9-d912c9bcbd1a/003d9b57-75cf-463b-b100-dd3416321f91"
           (reference "C2") (unit 1)
         )
       )
@@ -2482,7 +2482,7 @@
 
   (symbol (lib_id "totem_pwr:1V8") (at 148.59 38.1 0) (unit 1)
     (in_bom no) (on_board no)
-    (uuid 199a082a-a3ff-49dc-b032-40b3a0ee09a7)
+    (uuid 5830f165-1661-415e-b545-4d67592954ad)
     (property "Reference" "#PWR032" (id 0) (at 148.59 35.56 0)
       (effects (font (size 1.0 1.0)) hide)
     )
@@ -2495,10 +2495,10 @@
     (property "Datasheet" "" (id 3) (at 148.59 38.1 0)
       (effects (font (size 1.0 1.0)) hide)
     )
-    (pin "1" (uuid 9d15f998-820e-4fa8-85c6-5ba24d1120ff))
+    (pin "1" (uuid 2cfd2802-9bac-466b-8635-7bcbc808edcc))
     (instances
       (project "totem-sensor-flex"
-        (path "/ecb85d0d-9744-4845-8ec3-ebc6508b2730/f9abb5e5-970a-443b-9295-44818247e430"
+        (path "/f5a8f132-56c7-4d4a-b7e9-d912c9bcbd1a/003d9b57-75cf-463b-b100-dd3416321f91"
           (reference "#PWR032") (unit 1)
         )
       )
@@ -2507,7 +2507,7 @@
 
   (symbol (lib_id "totem_pwr:GND") (at 148.59 53.34 0) (unit 1)
     (in_bom no) (on_board no)
-    (uuid 35bff352-0cc6-4278-91a4-dc90923ad75f)
+    (uuid d0b2a982-573f-4b6b-93da-99e4179f07b2)
     (property "Reference" "#PWR033" (id 0) (at 148.59 55.88 0)
       (effects (font (size 1.0 1.0)) hide)
     )
@@ -2520,10 +2520,10 @@
     (property "Datasheet" "" (id 3) (at 148.59 53.34 0)
       (effects (font (size 1.0 1.0)) hide)
     )
-    (pin "1" (uuid 2c9aa41e-70c7-4a8f-acf6-949a830b40b3))
+    (pin "1" (uuid fd17fad8-5033-43fe-8a4a-ece3c236dc8c))
     (instances
       (project "totem-sensor-flex"
-        (path "/ecb85d0d-9744-4845-8ec3-ebc6508b2730/f9abb5e5-970a-443b-9295-44818247e430"
+        (path "/f5a8f132-56c7-4d4a-b7e9-d912c9bcbd1a/003d9b57-75cf-463b-b100-dd3416321f91"
           (reference "#PWR033") (unit 1)
         )
       )
@@ -2532,7 +2532,7 @@
 
   (symbol (lib_id "Device:C") (at 191.77 45.72 0) (unit 1)
     (in_bom yes) (on_board yes)
-    (uuid ca579752-ba11-4767-9285-12b261969be4)
+    (uuid 1e298444-20d7-4003-a723-2a4445267d90)
     (property "Reference" "C3" (id 0) (at 191.77 35.56 0)
       (effects (font (size 1.27 1.27)))
     )
@@ -2548,11 +2548,11 @@
     (property "Note" "LED pulse reservoir" (id 4) (at 191.77 45.72 0)
       (effects (font (size 1.0 1.0)) hide)
     )
-    (pin "1" (uuid 861f7ad9-495f-4a94-b10e-7e7cc4b7ab2c))
-    (pin "2" (uuid d7b51271-fe9e-4db2-b420-7d93f03bbd47))
+    (pin "1" (uuid 1901b885-1d04-435b-a7a2-a9285ed12126))
+    (pin "2" (uuid f4051c6d-fec3-4e84-a6eb-b974f04d3517))
     (instances
       (project "totem-sensor-flex"
-        (path "/ecb85d0d-9744-4845-8ec3-ebc6508b2730/f9abb5e5-970a-443b-9295-44818247e430"
+        (path "/f5a8f132-56c7-4d4a-b7e9-d912c9bcbd1a/003d9b57-75cf-463b-b100-dd3416321f91"
           (reference "C3") (unit 1)
         )
       )
@@ -2561,7 +2561,7 @@
 
   (symbol (lib_id "totem_pwr:VLED") (at 191.77 38.1 0) (unit 1)
     (in_bom no) (on_board no)
-    (uuid 07ef8b63-43a5-4a25-8f7d-5570f5cfc156)
+    (uuid 37f3d9bc-377e-439b-a108-9c68ae47b32c)
     (property "Reference" "#PWR034" (id 0) (at 191.77 35.56 0)
       (effects (font (size 1.0 1.0)) hide)
     )
@@ -2574,10 +2574,10 @@
     (property "Datasheet" "" (id 3) (at 191.77 38.1 0)
       (effects (font (size 1.0 1.0)) hide)
     )
-    (pin "1" (uuid 7dc83e57-b901-4de7-b85f-2755b4f1215f))
+    (pin "1" (uuid b7c79915-31b8-4c1c-980c-b9fa6c2ca3c9))
     (instances
       (project "totem-sensor-flex"
-        (path "/ecb85d0d-9744-4845-8ec3-ebc6508b2730/f9abb5e5-970a-443b-9295-44818247e430"
+        (path "/f5a8f132-56c7-4d4a-b7e9-d912c9bcbd1a/003d9b57-75cf-463b-b100-dd3416321f91"
           (reference "#PWR034") (unit 1)
         )
       )
@@ -2586,7 +2586,7 @@
 
   (symbol (lib_id "totem_pwr:GND") (at 191.77 53.34 0) (unit 1)
     (in_bom no) (on_board no)
-    (uuid d0742000-9e55-4511-b766-a9d04d9d0b9f)
+    (uuid 04286ed8-1284-4cd6-82a2-a442dd57375a)
     (property "Reference" "#PWR035" (id 0) (at 191.77 55.88 0)
       (effects (font (size 1.0 1.0)) hide)
     )
@@ -2599,10 +2599,10 @@
     (property "Datasheet" "" (id 3) (at 191.77 53.34 0)
       (effects (font (size 1.0 1.0)) hide)
     )
-    (pin "1" (uuid 5584ae78-fdec-40a4-98f8-f9f82953cdc4))
+    (pin "1" (uuid 9821c502-89e3-409c-a83f-d5cf0a2c9ecd))
     (instances
       (project "totem-sensor-flex"
-        (path "/ecb85d0d-9744-4845-8ec3-ebc6508b2730/f9abb5e5-970a-443b-9295-44818247e430"
+        (path "/f5a8f132-56c7-4d4a-b7e9-d912c9bcbd1a/003d9b57-75cf-463b-b100-dd3416321f91"
           (reference "#PWR035") (unit 1)
         )
       )
@@ -2611,7 +2611,7 @@
 
   (symbol (lib_id "totem:MAX86141") (at 252.73 57.15 0) (unit 1)
     (in_bom yes) (on_board yes)
-    (uuid 63627903-d70f-4882-bc6e-fb6db99a2cdf)
+    (uuid 3493af4c-0548-4c37-8600-17e94918d0a5)
     (property "Reference" "U1" (id 0) (at 252.73 35.56 0)
       (effects (font (size 1.27 1.27)))
     )
@@ -2630,29 +2630,29 @@
     (property "Note" "Ball names are the datasheet pin table. Supplies are 1.8 V, not 3.3 V. Confirm the A1 corner against the mechanical drawing before fab; the land pattern centers a 0.4 mm grid in the 2.05 x 1.85 mm body." (id 5) (at 252.73 57.15 0)
       (effects (font (size 1.0 1.0)) hide)
     )
-    (pin "A2" (uuid 347eda61-f12a-44ce-9733-3aa1747d8812))
-    (pin "A4" (uuid c9ac38a8-e8b0-4a62-be8a-eb89eed5f56e))
-    (pin "A5" (uuid b3c1766d-72a3-408b-b91e-cd2626db9475))
-    (pin "D4" (uuid f8cb2d18-3812-4e83-bad8-1d074fcd0ab0))
-    (pin "D5" (uuid 3c1247c9-2967-4197-bef9-cc0bf9d2b143))
-    (pin "A3" (uuid 75fdf461-8d87-4d6a-a8bc-de8677659b84))
-    (pin "B1" (uuid b33e0a1e-0b4d-4e2c-8e59-c0ecd9345600))
-    (pin "B2" (uuid a5e1466a-d2bf-4fe3-8fa6-e74805f200d1))
-    (pin "B3" (uuid 6cee9b2e-ebb0-4ced-a0ca-eb47870ed386))
-    (pin "B4" (uuid fe69d383-8dbe-44f8-8a71-91fcc510df24))
-    (pin "B5" (uuid 1074f69e-72bb-446e-b5ce-eaaf440ed0ac))
-    (pin "C1" (uuid dee08cc2-5622-4c9e-af8b-8f64a2b094ea))
-    (pin "D1" (uuid dfd0d18b-4688-4b12-8d8b-19cdcacb0cba))
-    (pin "A1" (uuid 516d47e8-f4ea-40f2-9d80-0449f33a9b3c))
-    (pin "C2" (uuid 38b42552-a8eb-4a4b-919b-b3d6efc31379))
-    (pin "D2" (uuid d413ecb2-7762-4211-9fb9-9d675e81d78a))
-    (pin "C3" (uuid 395c7017-d2c3-42b4-86f9-32234517ffde))
-    (pin "C4" (uuid 16ce9b58-5ebc-4385-92bb-504e1443af40))
-    (pin "C5" (uuid 436f116e-041d-4564-a73d-612036875c7c))
-    (pin "D3" (uuid 62340d5b-e732-41f9-a186-d8cd9df5d22f))
+    (pin "A2" (uuid 928d060d-1ed5-4522-a89e-ea2168228d01))
+    (pin "A4" (uuid f88cccc0-949f-493a-8a94-d1c672a1beb9))
+    (pin "A5" (uuid 27941f24-6d48-4041-962c-190bd4a3cf56))
+    (pin "D4" (uuid fb391395-4750-4b27-b0d9-20da4ed49b93))
+    (pin "D5" (uuid fd544231-d9df-49db-89dc-0fa377d6d17b))
+    (pin "A3" (uuid 26d466f3-4ae1-4509-9df7-e54ee389fd67))
+    (pin "B1" (uuid 34848183-41db-4faa-943c-9a808311d638))
+    (pin "B2" (uuid 2972dae9-d8da-4fb4-b9b4-a7f188f67e0a))
+    (pin "B3" (uuid 03292f5e-f49c-4946-b67d-5e7d64509c38))
+    (pin "B4" (uuid 45291c2b-774e-4ce7-8e66-83cf1116e337))
+    (pin "B5" (uuid 5891b30d-5602-42ec-89a6-6c573bca480c))
+    (pin "C1" (uuid d4eb4305-5b0d-43f6-86e4-1db562b66809))
+    (pin "D1" (uuid 0b3cee5e-88da-43d8-9a35-b9f31dde3573))
+    (pin "A1" (uuid 2759b866-b1e4-4f77-902a-f6f10758e76f))
+    (pin "C2" (uuid 65461197-d5a8-4d62-8c45-5a3ff16593f0))
+    (pin "D2" (uuid 7668ad42-a00b-441c-b9ab-d60b6daf17d8))
+    (pin "C3" (uuid da3216c0-b15e-411f-85b9-de7e5e47e7d6))
+    (pin "C4" (uuid 4873a233-5a7e-49cc-8a44-4fb0f885603c))
+    (pin "C5" (uuid dcce1828-c38a-4064-8c83-57e365ab1cc5))
+    (pin "D3" (uuid 9edff1ed-bd6c-4d9a-bf9e-ab07091f2689))
     (instances
       (project "totem-sensor-flex"
-        (path "/ecb85d0d-9744-4845-8ec3-ebc6508b2730/f9abb5e5-970a-443b-9295-44818247e430"
+        (path "/f5a8f132-56c7-4d4a-b7e9-d912c9bcbd1a/003d9b57-75cf-463b-b100-dd3416321f91"
           (reference "U1") (unit 1)
         )
       )
@@ -2661,7 +2661,7 @@
 
   (symbol (lib_id "totem_pwr:VLED") (at 250.19 38.1 0) (unit 1)
     (in_bom no) (on_board no)
-    (uuid 742a8e44-179d-42b5-9ef5-2d04b1521793)
+    (uuid d539c58d-bdf9-4cd0-8237-1a6ab24399d3)
     (property "Reference" "#PWR036" (id 0) (at 250.19 35.56 0)
       (effects (font (size 1.0 1.0)) hide)
     )
@@ -2674,10 +2674,10 @@
     (property "Datasheet" "" (id 3) (at 250.19 38.1 0)
       (effects (font (size 1.0 1.0)) hide)
     )
-    (pin "1" (uuid 25b7aae3-2b82-472e-9f87-dd84796790ce))
+    (pin "1" (uuid 9df5dd94-c1bb-40dd-b695-8b41d4341aeb))
     (instances
       (project "totem-sensor-flex"
-        (path "/ecb85d0d-9744-4845-8ec3-ebc6508b2730/f9abb5e5-970a-443b-9295-44818247e430"
+        (path "/f5a8f132-56c7-4d4a-b7e9-d912c9bcbd1a/003d9b57-75cf-463b-b100-dd3416321f91"
           (reference "#PWR036") (unit 1)
         )
       )
@@ -2686,7 +2686,7 @@
 
   (symbol (lib_id "totem_pwr:1V8") (at 252.73 38.1 0) (unit 1)
     (in_bom no) (on_board no)
-    (uuid 89cbf566-f031-4321-ae11-a0c0fc22257f)
+    (uuid ad524e8e-e6dc-44e3-a1cb-fff2375b45c4)
     (property "Reference" "#PWR037" (id 0) (at 252.73 35.56 0)
       (effects (font (size 1.0 1.0)) hide)
     )
@@ -2699,10 +2699,10 @@
     (property "Datasheet" "" (id 3) (at 252.73 38.1 0)
       (effects (font (size 1.0 1.0)) hide)
     )
-    (pin "1" (uuid ce10dc3f-9f97-4e39-8ddc-81c7ae8967d8))
+    (pin "1" (uuid a3cfdbf5-1633-4238-9d1f-a5578e26cbb0))
     (instances
       (project "totem-sensor-flex"
-        (path "/ecb85d0d-9744-4845-8ec3-ebc6508b2730/f9abb5e5-970a-443b-9295-44818247e430"
+        (path "/f5a8f132-56c7-4d4a-b7e9-d912c9bcbd1a/003d9b57-75cf-463b-b100-dd3416321f91"
           (reference "#PWR037") (unit 1)
         )
       )
@@ -2711,7 +2711,7 @@
 
   (symbol (lib_id "totem_pwr:1V8") (at 255.27 38.1 0) (unit 1)
     (in_bom no) (on_board no)
-    (uuid 433c2b43-3a5d-43bf-9272-140a2a38dc87)
+    (uuid b7957e19-6a39-44cb-8bd4-8ce78d23815b)
     (property "Reference" "#PWR038" (id 0) (at 255.27 35.56 0)
       (effects (font (size 1.0 1.0)) hide)
     )
@@ -2724,10 +2724,10 @@
     (property "Datasheet" "" (id 3) (at 255.27 38.1 0)
       (effects (font (size 1.0 1.0)) hide)
     )
-    (pin "1" (uuid a1469a52-143b-48af-b078-816a1d2b0d56))
+    (pin "1" (uuid b3755079-3d0b-4fda-acf9-2d8ff9b08cc1))
     (instances
       (project "totem-sensor-flex"
-        (path "/ecb85d0d-9744-4845-8ec3-ebc6508b2730/f9abb5e5-970a-443b-9295-44818247e430"
+        (path "/f5a8f132-56c7-4d4a-b7e9-d912c9bcbd1a/003d9b57-75cf-463b-b100-dd3416321f91"
           (reference "#PWR038") (unit 1)
         )
       )
@@ -2736,7 +2736,7 @@
 
   (symbol (lib_id "totem_pwr:GND") (at 248.92 76.2 0) (unit 1)
     (in_bom no) (on_board no)
-    (uuid 85e3a84f-461c-4338-af2b-5fbbc8a012a2)
+    (uuid ff213db6-2c4c-45cd-bf52-224bae2cef69)
     (property "Reference" "#PWR039" (id 0) (at 248.92 78.74000000000001 0)
       (effects (font (size 1.0 1.0)) hide)
     )
@@ -2749,10 +2749,10 @@
     (property "Datasheet" "" (id 3) (at 248.92 76.2 0)
       (effects (font (size 1.0 1.0)) hide)
     )
-    (pin "1" (uuid 97d6aa7f-77b2-491f-b5ed-8ddaf25eb25b))
+    (pin "1" (uuid 806a6024-251f-492c-82f8-285e64d339a8))
     (instances
       (project "totem-sensor-flex"
-        (path "/ecb85d0d-9744-4845-8ec3-ebc6508b2730/f9abb5e5-970a-443b-9295-44818247e430"
+        (path "/f5a8f132-56c7-4d4a-b7e9-d912c9bcbd1a/003d9b57-75cf-463b-b100-dd3416321f91"
           (reference "#PWR039") (unit 1)
         )
       )
@@ -2761,7 +2761,7 @@
 
   (symbol (lib_id "totem_pwr:GND") (at 251.46 76.2 0) (unit 1)
     (in_bom no) (on_board no)
-    (uuid 4cd98c65-a6b8-4fb4-8590-329187446233)
+    (uuid 4f2bdb62-6b73-481e-8a74-9fe0e6e5d21d)
     (property "Reference" "#PWR040" (id 0) (at 251.46 78.74000000000001 0)
       (effects (font (size 1.0 1.0)) hide)
     )
@@ -2774,10 +2774,10 @@
     (property "Datasheet" "" (id 3) (at 251.46 76.2 0)
       (effects (font (size 1.0 1.0)) hide)
     )
-    (pin "1" (uuid 3f06a478-ea68-4d17-8ea9-d845a4fefec3))
+    (pin "1" (uuid d6ba9029-70c3-4445-a3fa-fa4a06f7f590))
     (instances
       (project "totem-sensor-flex"
-        (path "/ecb85d0d-9744-4845-8ec3-ebc6508b2730/f9abb5e5-970a-443b-9295-44818247e430"
+        (path "/f5a8f132-56c7-4d4a-b7e9-d912c9bcbd1a/003d9b57-75cf-463b-b100-dd3416321f91"
           (reference "#PWR040") (unit 1)
         )
       )
@@ -2786,7 +2786,7 @@
 
   (symbol (lib_id "totem_pwr:GND") (at 254.0 76.2 0) (unit 1)
     (in_bom no) (on_board no)
-    (uuid a6643b55-1e2a-44a2-885b-1f3b3084cb14)
+    (uuid 323fa570-2bd2-4b61-b0fb-5e9b593e347a)
     (property "Reference" "#PWR041" (id 0) (at 254.0 78.74000000000001 0)
       (effects (font (size 1.0 1.0)) hide)
     )
@@ -2799,10 +2799,10 @@
     (property "Datasheet" "" (id 3) (at 254.0 76.2 0)
       (effects (font (size 1.0 1.0)) hide)
     )
-    (pin "1" (uuid 25c03272-dbe4-4ee5-9d75-b0663e5f7e05))
+    (pin "1" (uuid 679a0fbb-ca07-4abc-84d5-961e5faf5396))
     (instances
       (project "totem-sensor-flex"
-        (path "/ecb85d0d-9744-4845-8ec3-ebc6508b2730/f9abb5e5-970a-443b-9295-44818247e430"
+        (path "/f5a8f132-56c7-4d4a-b7e9-d912c9bcbd1a/003d9b57-75cf-463b-b100-dd3416321f91"
           (reference "#PWR041") (unit 1)
         )
       )
@@ -2811,7 +2811,7 @@
 
   (symbol (lib_id "totem_pwr:GND") (at 256.54 76.2 0) (unit 1)
     (in_bom no) (on_board no)
-    (uuid 88cf0c04-4366-448b-8513-50efaa1f4b50)
+    (uuid 84aef767-e59e-46d3-9ba2-fa7cb347799c)
     (property "Reference" "#PWR042" (id 0) (at 256.54 78.74000000000001 0)
       (effects (font (size 1.0 1.0)) hide)
     )
@@ -2824,10 +2824,10 @@
     (property "Datasheet" "" (id 3) (at 256.54 76.2 0)
       (effects (font (size 1.0 1.0)) hide)
     )
-    (pin "1" (uuid 31d9be6a-8aa1-4436-ab98-8445c09afbcb))
+    (pin "1" (uuid 8d097f37-b799-490d-b4de-dbd1da93d569))
     (instances
       (project "totem-sensor-flex"
-        (path "/ecb85d0d-9744-4845-8ec3-ebc6508b2730/f9abb5e5-970a-443b-9295-44818247e430"
+        (path "/f5a8f132-56c7-4d4a-b7e9-d912c9bcbd1a/003d9b57-75cf-463b-b100-dd3416321f91"
           (reference "#PWR042") (unit 1)
         )
       )
@@ -2836,7 +2836,7 @@
 
   (symbol (lib_id "Device:C") (at 313.69 45.72 0) (unit 1)
     (in_bom yes) (on_board yes)
-    (uuid 76c99a3f-77e1-4603-b4a8-5e49a64db0d9)
+    (uuid b2e061f6-d1ee-404e-8894-6e045015a85a)
     (property "Reference" "C4" (id 0) (at 313.69 35.56 0)
       (effects (font (size 1.27 1.27)))
     )
@@ -2852,11 +2852,11 @@
     (property "Note" "MAX86141 VDD_ANA/VDD_DIG, datasheet wants 10 uF plus 0.1 uF" (id 4) (at 313.69 45.72 0)
       (effects (font (size 1.0 1.0)) hide)
     )
-    (pin "1" (uuid e4057110-9146-4a6a-9b38-74c6c7ed0aa7))
-    (pin "2" (uuid 67c01594-b251-406c-a417-557565b50cf5))
+    (pin "1" (uuid ba54083b-13bb-499d-b11c-7f465a33b847))
+    (pin "2" (uuid 9d57c7c0-c144-4c75-8b22-ada8b9aa6f9e))
     (instances
       (project "totem-sensor-flex"
-        (path "/ecb85d0d-9744-4845-8ec3-ebc6508b2730/f9abb5e5-970a-443b-9295-44818247e430"
+        (path "/f5a8f132-56c7-4d4a-b7e9-d912c9bcbd1a/003d9b57-75cf-463b-b100-dd3416321f91"
           (reference "C4") (unit 1)
         )
       )
@@ -2865,7 +2865,7 @@
 
   (symbol (lib_id "totem_pwr:1V8") (at 313.69 38.1 0) (unit 1)
     (in_bom no) (on_board no)
-    (uuid bac1853a-134d-4603-80be-4150f7d81c96)
+    (uuid 2dda517a-66bc-4170-a6d3-a095fd105f2d)
     (property "Reference" "#PWR043" (id 0) (at 313.69 35.56 0)
       (effects (font (size 1.0 1.0)) hide)
     )
@@ -2878,10 +2878,10 @@
     (property "Datasheet" "" (id 3) (at 313.69 38.1 0)
       (effects (font (size 1.0 1.0)) hide)
     )
-    (pin "1" (uuid 9f9e7d99-50af-4ab8-b08f-188717445ffe))
+    (pin "1" (uuid 6320bc30-b8e0-4793-a79b-b12e5a0409bf))
     (instances
       (project "totem-sensor-flex"
-        (path "/ecb85d0d-9744-4845-8ec3-ebc6508b2730/f9abb5e5-970a-443b-9295-44818247e430"
+        (path "/f5a8f132-56c7-4d4a-b7e9-d912c9bcbd1a/003d9b57-75cf-463b-b100-dd3416321f91"
           (reference "#PWR043") (unit 1)
         )
       )
@@ -2890,7 +2890,7 @@
 
   (symbol (lib_id "totem_pwr:GND") (at 313.69 53.34 0) (unit 1)
     (in_bom no) (on_board no)
-    (uuid fd5dd0e1-77cf-4bb6-99e1-033e71e3dc1c)
+    (uuid b8cf8fbd-bd1e-4501-992a-9018c6b5fbc6)
     (property "Reference" "#PWR044" (id 0) (at 313.69 55.88 0)
       (effects (font (size 1.0 1.0)) hide)
     )
@@ -2903,10 +2903,10 @@
     (property "Datasheet" "" (id 3) (at 313.69 53.34 0)
       (effects (font (size 1.0 1.0)) hide)
     )
-    (pin "1" (uuid baa394fe-7d8b-402c-9138-6e1e4ef5a7d4))
+    (pin "1" (uuid b9c6d25e-9629-4638-b482-138a9a654f9d))
     (instances
       (project "totem-sensor-flex"
-        (path "/ecb85d0d-9744-4845-8ec3-ebc6508b2730/f9abb5e5-970a-443b-9295-44818247e430"
+        (path "/f5a8f132-56c7-4d4a-b7e9-d912c9bcbd1a/003d9b57-75cf-463b-b100-dd3416321f91"
           (reference "#PWR044") (unit 1)
         )
       )
@@ -2915,7 +2915,7 @@
 
   (symbol (lib_id "Device:C") (at 356.87 45.72 0) (unit 1)
     (in_bom yes) (on_board yes)
-    (uuid 10b51629-dfbd-430d-9ad3-968cd2612f67)
+    (uuid 4468debd-0d76-48fa-b754-f420575f4183)
     (property "Reference" "C5" (id 0) (at 356.87 35.56 0)
       (effects (font (size 1.27 1.27)))
     )
@@ -2931,11 +2931,11 @@
     (property "Note" "MAX86141 digital/analog, short VDD_ANA to VDD_DIG at the part" (id 4) (at 356.87 45.72 0)
       (effects (font (size 1.0 1.0)) hide)
     )
-    (pin "1" (uuid dd5d0fa0-6870-4fd6-abd8-694c6777a653))
-    (pin "2" (uuid 5455939f-70ac-4ba2-8e36-071a371d6d48))
+    (pin "1" (uuid a84eb91a-bc0e-40af-868f-2aa22a09d49f))
+    (pin "2" (uuid 3979f49f-a1a3-4771-bbfb-08946fb0169c))
     (instances
       (project "totem-sensor-flex"
-        (path "/ecb85d0d-9744-4845-8ec3-ebc6508b2730/f9abb5e5-970a-443b-9295-44818247e430"
+        (path "/f5a8f132-56c7-4d4a-b7e9-d912c9bcbd1a/003d9b57-75cf-463b-b100-dd3416321f91"
           (reference "C5") (unit 1)
         )
       )
@@ -2944,7 +2944,7 @@
 
   (symbol (lib_id "totem_pwr:1V8") (at 356.87 38.1 0) (unit 1)
     (in_bom no) (on_board no)
-    (uuid 63805268-cbbc-428e-879d-354717094c6a)
+    (uuid d6013292-2910-44d2-a546-2a0c279b7ac5)
     (property "Reference" "#PWR045" (id 0) (at 356.87 35.56 0)
       (effects (font (size 1.0 1.0)) hide)
     )
@@ -2957,10 +2957,10 @@
     (property "Datasheet" "" (id 3) (at 356.87 38.1 0)
       (effects (font (size 1.0 1.0)) hide)
     )
-    (pin "1" (uuid ca2305ed-aeb4-4a1d-8147-136f287e1195))
+    (pin "1" (uuid 95423005-6045-4098-afdc-e056c4d7def7))
     (instances
       (project "totem-sensor-flex"
-        (path "/ecb85d0d-9744-4845-8ec3-ebc6508b2730/f9abb5e5-970a-443b-9295-44818247e430"
+        (path "/f5a8f132-56c7-4d4a-b7e9-d912c9bcbd1a/003d9b57-75cf-463b-b100-dd3416321f91"
           (reference "#PWR045") (unit 1)
         )
       )
@@ -2969,7 +2969,7 @@
 
   (symbol (lib_id "totem_pwr:GND") (at 356.87 53.34 0) (unit 1)
     (in_bom no) (on_board no)
-    (uuid d500d3a5-14ad-4fc0-a848-72b437cb5bea)
+    (uuid 053422ce-07f6-4db3-b6f6-b5703e609644)
     (property "Reference" "#PWR046" (id 0) (at 356.87 55.88 0)
       (effects (font (size 1.0 1.0)) hide)
     )
@@ -2982,10 +2982,10 @@
     (property "Datasheet" "" (id 3) (at 356.87 53.34 0)
       (effects (font (size 1.0 1.0)) hide)
     )
-    (pin "1" (uuid deb67661-f87d-4059-9e78-77c9ad709bb7))
+    (pin "1" (uuid e2913a76-5733-4aef-a57d-6d1d160bd799))
     (instances
       (project "totem-sensor-flex"
-        (path "/ecb85d0d-9744-4845-8ec3-ebc6508b2730/f9abb5e5-970a-443b-9295-44818247e430"
+        (path "/f5a8f132-56c7-4d4a-b7e9-d912c9bcbd1a/003d9b57-75cf-463b-b100-dd3416321f91"
           (reference "#PWR046") (unit 1)
         )
       )
@@ -2994,7 +2994,7 @@
 
   (symbol (lib_id "Device:C") (at 39.37 129.54 0) (unit 1)
     (in_bom yes) (on_board yes)
-    (uuid 1cf42bb5-667e-4b9b-82aa-236d35594cfe)
+    (uuid 684d3c62-cb29-4594-856e-c53ef09805f8)
     (property "Reference" "C6" (id 0) (at 39.37 119.38 0)
       (effects (font (size 1.27 1.27)))
     )
@@ -3010,11 +3010,11 @@
     (property "Note" "MAX86141 VLED. Cell must stay at or above 3.1 V for the LED driver spec." (id 4) (at 39.37 129.54 0)
       (effects (font (size 1.0 1.0)) hide)
     )
-    (pin "1" (uuid 5f4a2206-20e1-4635-bbc2-8c84ec99dd7a))
-    (pin "2" (uuid 61ca2dd1-562c-48c5-a70b-6d70c5ea4967))
+    (pin "1" (uuid e84c4f1d-16c9-4c56-86e5-8ed92d952b5e))
+    (pin "2" (uuid 27436be8-87d5-4319-8ccb-4736bc78bb4e))
     (instances
       (project "totem-sensor-flex"
-        (path "/ecb85d0d-9744-4845-8ec3-ebc6508b2730/f9abb5e5-970a-443b-9295-44818247e430"
+        (path "/f5a8f132-56c7-4d4a-b7e9-d912c9bcbd1a/003d9b57-75cf-463b-b100-dd3416321f91"
           (reference "C6") (unit 1)
         )
       )
@@ -3023,7 +3023,7 @@
 
   (symbol (lib_id "totem_pwr:VLED") (at 39.37 121.92 0) (unit 1)
     (in_bom no) (on_board no)
-    (uuid eaeecaaa-253b-4693-b5f1-f5d8aab37f06)
+    (uuid 7a9aa5f6-8642-4035-a32b-ec8621a6077e)
     (property "Reference" "#PWR047" (id 0) (at 39.37 119.38 0)
       (effects (font (size 1.0 1.0)) hide)
     )
@@ -3036,10 +3036,10 @@
     (property "Datasheet" "" (id 3) (at 39.37 121.92 0)
       (effects (font (size 1.0 1.0)) hide)
     )
-    (pin "1" (uuid 09008960-db71-4c67-8b44-93883f4ba50d))
+    (pin "1" (uuid c8d65421-87b5-46a4-bb23-23739d393a88))
     (instances
       (project "totem-sensor-flex"
-        (path "/ecb85d0d-9744-4845-8ec3-ebc6508b2730/f9abb5e5-970a-443b-9295-44818247e430"
+        (path "/f5a8f132-56c7-4d4a-b7e9-d912c9bcbd1a/003d9b57-75cf-463b-b100-dd3416321f91"
           (reference "#PWR047") (unit 1)
         )
       )
@@ -3048,7 +3048,7 @@
 
   (symbol (lib_id "totem_pwr:GND") (at 39.37 137.16 0) (unit 1)
     (in_bom no) (on_board no)
-    (uuid a2332b4c-b557-40b4-9af2-4ed93095d0e1)
+    (uuid 3d2a9c6a-63b1-41a4-933c-ad0a2967d05b)
     (property "Reference" "#PWR048" (id 0) (at 39.37 139.7 0)
       (effects (font (size 1.0 1.0)) hide)
     )
@@ -3061,10 +3061,10 @@
     (property "Datasheet" "" (id 3) (at 39.37 137.16 0)
       (effects (font (size 1.0 1.0)) hide)
     )
-    (pin "1" (uuid 3c75f768-7d36-4dc5-8d2f-f55ad513d12b))
+    (pin "1" (uuid 78090370-30e4-4c03-a66f-0f033ef08723))
     (instances
       (project "totem-sensor-flex"
-        (path "/ecb85d0d-9744-4845-8ec3-ebc6508b2730/f9abb5e5-970a-443b-9295-44818247e430"
+        (path "/f5a8f132-56c7-4d4a-b7e9-d912c9bcbd1a/003d9b57-75cf-463b-b100-dd3416321f91"
           (reference "#PWR048") (unit 1)
         )
       )
@@ -3073,7 +3073,7 @@
 
   (symbol (lib_id "Device:C") (at 82.55 129.54 0) (unit 1)
     (in_bom yes) (on_board yes)
-    (uuid c522d070-fae6-4feb-a916-489e15f2b903)
+    (uuid 510836f6-1a0a-413a-b4d0-f35227ac8165)
     (property "Reference" "C7" (id 0) (at 82.55 119.38 0)
       (effects (font (size 1.27 1.27)))
     )
@@ -3089,11 +3089,11 @@
     (property "Note" "MAX86141 VREF, datasheet 1 uF to GND_ANA" (id 4) (at 82.55 129.54 0)
       (effects (font (size 1.0 1.0)) hide)
     )
-    (pin "1" (uuid 2f8e457f-f446-4b32-a815-4244f1ec7b74))
-    (pin "2" (uuid 118ff524-281f-4ea4-b6e4-ae5c12cc689a))
+    (pin "1" (uuid 7e7d2ebd-7156-49d2-aacd-7a781e6edd2c))
+    (pin "2" (uuid 25920628-922f-4109-800c-3723f119c97d))
     (instances
       (project "totem-sensor-flex"
-        (path "/ecb85d0d-9744-4845-8ec3-ebc6508b2730/f9abb5e5-970a-443b-9295-44818247e430"
+        (path "/f5a8f132-56c7-4d4a-b7e9-d912c9bcbd1a/003d9b57-75cf-463b-b100-dd3416321f91"
           (reference "C7") (unit 1)
         )
       )
@@ -3102,7 +3102,7 @@
 
   (symbol (lib_id "totem_pwr:GND") (at 82.55 137.16 0) (unit 1)
     (in_bom no) (on_board no)
-    (uuid bd73f552-8c46-479d-bc06-e29aaf4732c8)
+    (uuid 64423b4d-f805-4fa5-a04f-16df0e22ee10)
     (property "Reference" "#PWR049" (id 0) (at 82.55 139.7 0)
       (effects (font (size 1.0 1.0)) hide)
     )
@@ -3115,10 +3115,10 @@
     (property "Datasheet" "" (id 3) (at 82.55 137.16 0)
       (effects (font (size 1.0 1.0)) hide)
     )
-    (pin "1" (uuid dd0e93e1-dfad-4634-bcba-ff2a64d94448))
+    (pin "1" (uuid ef1d3935-1b66-4590-96ce-859b0b0efeb4))
     (instances
       (project "totem-sensor-flex"
-        (path "/ecb85d0d-9744-4845-8ec3-ebc6508b2730/f9abb5e5-970a-443b-9295-44818247e430"
+        (path "/f5a8f132-56c7-4d4a-b7e9-d912c9bcbd1a/003d9b57-75cf-463b-b100-dd3416321f91"
           (reference "#PWR049") (unit 1)
         )
       )
@@ -3127,7 +3127,7 @@
 
   (symbol (lib_id "Device:LED") (at 133.35 125.73 0) (unit 1)
     (in_bom yes) (on_board yes)
-    (uuid 7cae171c-f7f7-4ffb-b7c9-c25f34d11f4f)
+    (uuid f64b326b-21ed-4671-9894-7cb8aa0ef48c)
     (property "Reference" "D1" (id 0) (at 133.35 119.38000000000001 0)
       (effects (font (size 1.27 1.27)))
     )
@@ -3143,11 +3143,11 @@
     (property "Note" "K->MAX86141 LEDn driver, A->VLED; OSRAM SFH-class emitter" (id 4) (at 133.35 125.73 0)
       (effects (font (size 1.0 1.0)) hide)
     )
-    (pin "1" (uuid 072a8763-c91a-44d8-806e-0a4793f0a95e))
-    (pin "2" (uuid 8d5ec843-d645-4885-a74f-feffe4bfeec1))
+    (pin "1" (uuid c0b07060-5b25-4575-a9b3-7cfabc417e69))
+    (pin "2" (uuid 5658e362-1f41-4d1a-9c46-809efbf99ec6))
     (instances
       (project "totem-sensor-flex"
-        (path "/ecb85d0d-9744-4845-8ec3-ebc6508b2730/f9abb5e5-970a-443b-9295-44818247e430"
+        (path "/f5a8f132-56c7-4d4a-b7e9-d912c9bcbd1a/003d9b57-75cf-463b-b100-dd3416321f91"
           (reference "D1") (unit 1)
         )
       )
@@ -3156,7 +3156,7 @@
 
   (symbol (lib_id "totem_pwr:VLED") (at 140.97 125.73 270) (unit 1)
     (in_bom no) (on_board no)
-    (uuid 02051f8f-7f45-46d6-bc52-d49f9546237a)
+    (uuid 25c62465-7f28-4c52-b1ca-b2c776f480c3)
     (property "Reference" "#PWR050" (id 0) (at 140.97 123.19 0)
       (effects (font (size 1.0 1.0)) hide)
     )
@@ -3169,10 +3169,10 @@
     (property "Datasheet" "" (id 3) (at 140.97 125.73 0)
       (effects (font (size 1.0 1.0)) hide)
     )
-    (pin "1" (uuid 771a790f-d67d-489f-a931-6ab733044702))
+    (pin "1" (uuid ccd28d18-b8c8-4206-9003-e91cf72f5a7b))
     (instances
       (project "totem-sensor-flex"
-        (path "/ecb85d0d-9744-4845-8ec3-ebc6508b2730/f9abb5e5-970a-443b-9295-44818247e430"
+        (path "/f5a8f132-56c7-4d4a-b7e9-d912c9bcbd1a/003d9b57-75cf-463b-b100-dd3416321f91"
           (reference "#PWR050") (unit 1)
         )
       )
@@ -3181,7 +3181,7 @@
 
   (symbol (lib_id "Device:LED") (at 191.77 125.73 0) (unit 1)
     (in_bom yes) (on_board yes)
-    (uuid fe9fcd08-2df5-4eef-9a9b-ba911cfd8d19)
+    (uuid 12ae54cc-dfff-4a19-a477-f2a8f9b76974)
     (property "Reference" "D2" (id 0) (at 191.77 119.38000000000001 0)
       (effects (font (size 1.27 1.27)))
     )
@@ -3197,11 +3197,11 @@
     (property "Note" "K->MAX86141 LEDn driver, A->VLED; OSRAM SFH-class emitter" (id 4) (at 191.77 125.73 0)
       (effects (font (size 1.0 1.0)) hide)
     )
-    (pin "1" (uuid 387e2826-86ee-4833-9d9f-5159f79c986b))
-    (pin "2" (uuid 116aa801-bda2-4693-ba17-f7acf784df65))
+    (pin "1" (uuid e4083883-2c43-48db-9fd8-36958225c861))
+    (pin "2" (uuid d2f28afc-2482-4c02-a17f-672321e0c3a3))
     (instances
       (project "totem-sensor-flex"
-        (path "/ecb85d0d-9744-4845-8ec3-ebc6508b2730/f9abb5e5-970a-443b-9295-44818247e430"
+        (path "/f5a8f132-56c7-4d4a-b7e9-d912c9bcbd1a/003d9b57-75cf-463b-b100-dd3416321f91"
           (reference "D2") (unit 1)
         )
       )
@@ -3210,7 +3210,7 @@
 
   (symbol (lib_id "totem_pwr:VLED") (at 199.39 125.73 270) (unit 1)
     (in_bom no) (on_board no)
-    (uuid 003adaf2-7980-42c3-b744-26b0212987d4)
+    (uuid affbfae9-d690-4fb4-b578-16a537e45ad3)
     (property "Reference" "#PWR051" (id 0) (at 199.39 123.19 0)
       (effects (font (size 1.0 1.0)) hide)
     )
@@ -3223,10 +3223,10 @@
     (property "Datasheet" "" (id 3) (at 199.39 125.73 0)
       (effects (font (size 1.0 1.0)) hide)
     )
-    (pin "1" (uuid f85dc8a8-904f-4f2c-9866-6c0639a51d94))
+    (pin "1" (uuid 94a07b32-b2ef-42cc-a42c-ff6adf709e95))
     (instances
       (project "totem-sensor-flex"
-        (path "/ecb85d0d-9744-4845-8ec3-ebc6508b2730/f9abb5e5-970a-443b-9295-44818247e430"
+        (path "/f5a8f132-56c7-4d4a-b7e9-d912c9bcbd1a/003d9b57-75cf-463b-b100-dd3416321f91"
           (reference "#PWR051") (unit 1)
         )
       )
@@ -3235,7 +3235,7 @@
 
   (symbol (lib_id "Device:LED") (at 251.46 125.73 0) (unit 1)
     (in_bom yes) (on_board yes)
-    (uuid 40874c73-fec1-465a-bd22-53df9a6c3b35)
+    (uuid 3a8ce1cc-ab5a-403f-8f84-4c403e0bdfcd)
     (property "Reference" "D3" (id 0) (at 251.46 119.38000000000001 0)
       (effects (font (size 1.27 1.27)))
     )
@@ -3251,11 +3251,11 @@
     (property "Note" "K->MAX86141 LEDn driver, A->VLED; OSRAM SFH-class emitter" (id 4) (at 251.46 125.73 0)
       (effects (font (size 1.0 1.0)) hide)
     )
-    (pin "1" (uuid e9bcb8a4-09cd-4cfa-b71b-dde16c13e427))
-    (pin "2" (uuid 5d4648e3-87b8-4816-9b86-581372bf2460))
+    (pin "1" (uuid a7420b67-6367-4b77-8d4e-7a3e9dfe5a75))
+    (pin "2" (uuid ad9a3abf-3ede-44e2-be68-286d24e9ca26))
     (instances
       (project "totem-sensor-flex"
-        (path "/ecb85d0d-9744-4845-8ec3-ebc6508b2730/f9abb5e5-970a-443b-9295-44818247e430"
+        (path "/f5a8f132-56c7-4d4a-b7e9-d912c9bcbd1a/003d9b57-75cf-463b-b100-dd3416321f91"
           (reference "D3") (unit 1)
         )
       )
@@ -3264,7 +3264,7 @@
 
   (symbol (lib_id "totem_pwr:VLED") (at 259.08 125.73 270) (unit 1)
     (in_bom no) (on_board no)
-    (uuid b714b15f-51bc-42c3-8fdf-2ff4fbd5c03f)
+    (uuid 60af16a3-bd06-4085-b0ee-c134a5ef98fb)
     (property "Reference" "#PWR052" (id 0) (at 259.08 123.19 0)
       (effects (font (size 1.0 1.0)) hide)
     )
@@ -3277,10 +3277,10 @@
     (property "Datasheet" "" (id 3) (at 259.08 125.73 0)
       (effects (font (size 1.0 1.0)) hide)
     )
-    (pin "1" (uuid 73633b66-a05f-494a-ab5a-b0295ac852a5))
+    (pin "1" (uuid ac450bb8-e5d7-41fd-bdb6-aac5e4511397))
     (instances
       (project "totem-sensor-flex"
-        (path "/ecb85d0d-9744-4845-8ec3-ebc6508b2730/f9abb5e5-970a-443b-9295-44818247e430"
+        (path "/f5a8f132-56c7-4d4a-b7e9-d912c9bcbd1a/003d9b57-75cf-463b-b100-dd3416321f91"
           (reference "#PWR052") (unit 1)
         )
       )
@@ -3289,7 +3289,7 @@
 
   (symbol (lib_id "Device:D_Photo") (at 309.88 125.73 0) (unit 1)
     (in_bom yes) (on_board yes)
-    (uuid bd697873-6318-4116-80f7-42f1290623f3)
+    (uuid 14840aa3-66b9-4843-bd0a-e2bb373c78a8)
     (property "Reference" "PD1" (id 0) (at 309.88 119.38000000000001 0)
       (effects (font (size 1.27 1.27)))
     )
@@ -3305,11 +3305,11 @@
     (property "Note" "e.g. OSRAM SFH 2704-class, behind an opaque barrier" (id 4) (at 309.88 125.73 0)
       (effects (font (size 1.0 1.0)) hide)
     )
-    (pin "1" (uuid 5c2143ce-793c-4879-862b-7b8b1e53cafb))
-    (pin "2" (uuid 433d35f5-c6ec-4810-a069-a483b802a2e7))
+    (pin "1" (uuid bb7ea583-a7ef-49e8-b53a-85ef2225342a))
+    (pin "2" (uuid 7a1b841c-be8d-45a3-8d42-2a9fd7ad8452))
     (instances
       (project "totem-sensor-flex"
-        (path "/ecb85d0d-9744-4845-8ec3-ebc6508b2730/f9abb5e5-970a-443b-9295-44818247e430"
+        (path "/f5a8f132-56c7-4d4a-b7e9-d912c9bcbd1a/003d9b57-75cf-463b-b100-dd3416321f91"
           (reference "PD1") (unit 1)
         )
       )
@@ -3318,7 +3318,7 @@
 
   (symbol (lib_id "totem_pwr:GND") (at 316.23 125.73 90) (unit 1)
     (in_bom no) (on_board no)
-    (uuid f2c07a16-d286-4e3f-a52a-e145656498ed)
+    (uuid 17acf5fb-82ff-4657-8fa3-9f2f07fb8f36)
     (property "Reference" "#PWR053" (id 0) (at 316.23 128.27 0)
       (effects (font (size 1.0 1.0)) hide)
     )
@@ -3331,10 +3331,10 @@
     (property "Datasheet" "" (id 3) (at 316.23 125.73 0)
       (effects (font (size 1.0 1.0)) hide)
     )
-    (pin "1" (uuid 4fc8e5f9-5a3d-41fe-bb94-51c6e17c44f1))
+    (pin "1" (uuid 947aee70-2d8b-4274-89ae-7b0d63d1ad13))
     (instances
       (project "totem-sensor-flex"
-        (path "/ecb85d0d-9744-4845-8ec3-ebc6508b2730/f9abb5e5-970a-443b-9295-44818247e430"
+        (path "/f5a8f132-56c7-4d4a-b7e9-d912c9bcbd1a/003d9b57-75cf-463b-b100-dd3416321f91"
           (reference "#PWR053") (unit 1)
         )
       )
@@ -3343,7 +3343,7 @@
 
   (symbol (lib_id "Device:D_Photo") (at 363.22 125.73 0) (unit 1)
     (in_bom yes) (on_board yes)
-    (uuid adf34831-b2d7-4e6a-81d0-308bca911c7c)
+    (uuid 2148766a-31be-41fd-b035-ed28f554e9e4)
     (property "Reference" "PD2" (id 0) (at 363.22 119.38000000000001 0)
       (effects (font (size 1.27 1.27)))
     )
@@ -3356,11 +3356,11 @@
     (property "Datasheet" "~" (id 3) (at 363.22 125.73 0)
       (effects (font (size 1.0 1.0)) hide)
     )
-    (pin "1" (uuid e8fd56b4-4b4e-4655-bc99-d2eb068daee9))
-    (pin "2" (uuid f3f2370a-e18a-44c8-81c1-67c157793615))
+    (pin "1" (uuid b91a8ce0-69a5-40da-af2d-aceb1a91c14a))
+    (pin "2" (uuid 0406d77b-9f37-437b-a8b1-4761e411b124))
     (instances
       (project "totem-sensor-flex"
-        (path "/ecb85d0d-9744-4845-8ec3-ebc6508b2730/f9abb5e5-970a-443b-9295-44818247e430"
+        (path "/f5a8f132-56c7-4d4a-b7e9-d912c9bcbd1a/003d9b57-75cf-463b-b100-dd3416321f91"
           (reference "PD2") (unit 1)
         )
       )
@@ -3369,7 +3369,7 @@
 
   (symbol (lib_id "totem_pwr:GND") (at 369.57 125.73 90) (unit 1)
     (in_bom no) (on_board no)
-    (uuid 92767cf4-895f-4391-8330-8600217534a7)
+    (uuid 7e6b0ae8-b96d-4750-a519-2831c5b8825c)
     (property "Reference" "#PWR054" (id 0) (at 369.57 128.27 0)
       (effects (font (size 1.0 1.0)) hide)
     )
@@ -3382,10 +3382,10 @@
     (property "Datasheet" "" (id 3) (at 369.57 125.73 0)
       (effects (font (size 1.0 1.0)) hide)
     )
-    (pin "1" (uuid 7ced11eb-0dbc-4f40-8c14-deaee36bfcbe))
+    (pin "1" (uuid 360d1b01-8a9c-4663-81c6-f06bb1a0ff84))
     (instances
       (project "totem-sensor-flex"
-        (path "/ecb85d0d-9744-4845-8ec3-ebc6508b2730/f9abb5e5-970a-443b-9295-44818247e430"
+        (path "/f5a8f132-56c7-4d4a-b7e9-d912c9bcbd1a/003d9b57-75cf-463b-b100-dd3416321f91"
           (reference "#PWR054") (unit 1)
         )
       )
@@ -3394,7 +3394,7 @@
 
   (symbol (lib_id "Sensor_Temperature:TMP117xxDRV") (at 49.53 179.07 0) (unit 1)
     (in_bom yes) (on_board yes)
-    (uuid 5ae14786-9881-459f-b5c6-5886977aa025)
+    (uuid 7d1882d2-d79e-43c7-a357-afb172a318d6)
     (property "Reference" "U2" (id 0) (at 49.53 162.56 0)
       (effects (font (size 1.27 1.27)))
     )
@@ -3410,15 +3410,15 @@
     (property "Note" "skin side; short thermal path to the caseback" (id 4) (at 49.53 179.07 0)
       (effects (font (size 1.0 1.0)) hide)
     )
-    (pin "6" (uuid bbce34c1-649e-4336-b8cf-ef65b0465917))
-    (pin "1" (uuid fec8e170-c95d-44f8-b62c-ff2acc48a7e8))
-    (pin "4" (uuid d07df7c5-89e5-4009-ba1c-200bf1877896))
-    (pin "5" (uuid 7223ed0a-4499-491b-9e21-1ca7ce15347a))
-    (pin "2" (uuid 0b99ed25-e911-4497-9f96-084c82421f64))
-    (pin "3" (uuid 4d46261e-e9c4-4c37-bfda-51b285bfe8c0))
+    (pin "6" (uuid bb1b8276-e535-4570-b618-25f5a93e6ac2))
+    (pin "1" (uuid f70331c6-4c1f-49eb-89e0-cca199029ad7))
+    (pin "4" (uuid 3af98ffd-c974-417b-b7b4-63a9ffa63405))
+    (pin "5" (uuid 8a8b4380-bfb5-4d84-a353-7d948137a2bb))
+    (pin "2" (uuid 37e5ff62-76a0-4e07-8d5a-ed5934cf98eb))
+    (pin "3" (uuid 3537d09d-48f9-4790-a84b-66a83b50ccc7))
     (instances
       (project "totem-sensor-flex"
-        (path "/ecb85d0d-9744-4845-8ec3-ebc6508b2730/f9abb5e5-970a-443b-9295-44818247e430"
+        (path "/f5a8f132-56c7-4d4a-b7e9-d912c9bcbd1a/003d9b57-75cf-463b-b100-dd3416321f91"
           (reference "U2") (unit 1)
         )
       )
@@ -3427,7 +3427,7 @@
 
   (symbol (lib_id "totem_pwr:GND") (at 35.56 181.61 270) (unit 1)
     (in_bom no) (on_board no)
-    (uuid 90819d38-935f-44f3-bb38-6209dad733d4)
+    (uuid dbd8ce8f-a68d-4d7d-84fb-2ec8ae4c155f)
     (property "Reference" "#PWR055" (id 0) (at 35.56 184.15 0)
       (effects (font (size 1.0 1.0)) hide)
     )
@@ -3440,10 +3440,10 @@
     (property "Datasheet" "" (id 3) (at 35.56 181.61 0)
       (effects (font (size 1.0 1.0)) hide)
     )
-    (pin "1" (uuid c1af92fa-39ce-46a1-a14b-cd963d007f09))
+    (pin "1" (uuid ccf39a30-020f-422a-a04a-2cf55325c282))
     (instances
       (project "totem-sensor-flex"
-        (path "/ecb85d0d-9744-4845-8ec3-ebc6508b2730/f9abb5e5-970a-443b-9295-44818247e430"
+        (path "/f5a8f132-56c7-4d4a-b7e9-d912c9bcbd1a/003d9b57-75cf-463b-b100-dd3416321f91"
           (reference "#PWR055") (unit 1)
         )
       )
@@ -3452,7 +3452,7 @@
 
   (symbol (lib_id "totem_pwr:3V3A") (at 49.53 165.1 0) (unit 1)
     (in_bom no) (on_board no)
-    (uuid b0193668-5d68-4054-94ae-b90ccc178fb4)
+    (uuid ac8bcf14-ac30-4003-af75-ceb8ef1f5030)
     (property "Reference" "#PWR056" (id 0) (at 49.53 162.56 0)
       (effects (font (size 1.0 1.0)) hide)
     )
@@ -3465,10 +3465,10 @@
     (property "Datasheet" "" (id 3) (at 49.53 165.1 0)
       (effects (font (size 1.0 1.0)) hide)
     )
-    (pin "1" (uuid 2e7ce8bf-d737-4847-958c-6a61c9beb791))
+    (pin "1" (uuid f4d789cf-a2cd-44ad-8989-f2879da95c4a))
     (instances
       (project "totem-sensor-flex"
-        (path "/ecb85d0d-9744-4845-8ec3-ebc6508b2730/f9abb5e5-970a-443b-9295-44818247e430"
+        (path "/f5a8f132-56c7-4d4a-b7e9-d912c9bcbd1a/003d9b57-75cf-463b-b100-dd3416321f91"
           (reference "#PWR056") (unit 1)
         )
       )
@@ -3477,7 +3477,7 @@
 
   (symbol (lib_id "totem_pwr:GND") (at 49.53 193.04 0) (unit 1)
     (in_bom no) (on_board no)
-    (uuid bd649a26-9f32-4b7c-8ca5-da83578600e7)
+    (uuid c9a99387-5954-48e4-b955-38701286515c)
     (property "Reference" "#PWR057" (id 0) (at 49.53 195.57999999999998 0)
       (effects (font (size 1.0 1.0)) hide)
     )
@@ -3490,10 +3490,10 @@
     (property "Datasheet" "" (id 3) (at 49.53 193.04 0)
       (effects (font (size 1.0 1.0)) hide)
     )
-    (pin "1" (uuid b9ee54b5-e168-464c-9cfa-1e4b9e9679b8))
+    (pin "1" (uuid 86fa3b5a-e62c-47cb-b225-e054739e2adc))
     (instances
       (project "totem-sensor-flex"
-        (path "/ecb85d0d-9744-4845-8ec3-ebc6508b2730/f9abb5e5-970a-443b-9295-44818247e430"
+        (path "/f5a8f132-56c7-4d4a-b7e9-d912c9bcbd1a/003d9b57-75cf-463b-b100-dd3416321f91"
           (reference "#PWR057") (unit 1)
         )
       )
@@ -3502,7 +3502,7 @@
 
   (symbol (lib_id "Sensor_Temperature:TMP117xxDRV") (at 113.03 179.07 0) (unit 1)
     (in_bom yes) (on_board yes)
-    (uuid 1abdef45-7ff5-4fce-a946-3d6c4e93fe97)
+    (uuid 30adeb8a-9e96-484d-9452-568754f0b1be)
     (property "Reference" "U3" (id 0) (at 113.03 162.56 0)
       (effects (font (size 1.27 1.27)))
     )
@@ -3515,15 +3515,15 @@
     (property "Datasheet" "https://www.ti.com/lit/ds/symlink/tmp117.pdf" (id 3) (at 113.03 179.07 0)
       (effects (font (size 1.0 1.0)) hide)
     )
-    (pin "6" (uuid 56acc48f-afe5-4a33-a9cc-1378299132a7))
-    (pin "1" (uuid eac4b338-4ea5-4062-b2ce-2e99039505f7))
-    (pin "4" (uuid 816e2c5a-4268-4086-a5b2-d560ab74b021))
-    (pin "5" (uuid 5f549e76-e0b0-4765-94fa-49b1b08c6da2))
-    (pin "2" (uuid 26e69c30-528b-490d-b80a-eeb8e445999f))
-    (pin "3" (uuid 76c7e135-e82f-4831-932e-706c1593614c))
+    (pin "6" (uuid 1c77ffd9-cc76-44e9-871e-03753b6b364d))
+    (pin "1" (uuid 448c4997-2e73-46ec-ac19-aa46138e2e0d))
+    (pin "4" (uuid af8ecf34-703e-4a18-9c11-65d6a8eb4746))
+    (pin "5" (uuid a3b302f3-1b21-4f46-976d-35d2139684b3))
+    (pin "2" (uuid 894068d6-c296-4b92-a9b0-2146824b3de1))
+    (pin "3" (uuid 6f19bd12-9a5a-40a3-a032-6672cfba1624))
     (instances
       (project "totem-sensor-flex"
-        (path "/ecb85d0d-9744-4845-8ec3-ebc6508b2730/f9abb5e5-970a-443b-9295-44818247e430"
+        (path "/f5a8f132-56c7-4d4a-b7e9-d912c9bcbd1a/003d9b57-75cf-463b-b100-dd3416321f91"
           (reference "U3") (unit 1)
         )
       )
@@ -3532,7 +3532,7 @@
 
   (symbol (lib_id "totem_pwr:3V3A") (at 99.06 181.61 90) (unit 1)
     (in_bom no) (on_board no)
-    (uuid 845a7b7b-ef90-4e5a-9a9b-a61580168429)
+    (uuid dfe016e3-e1ca-4ed4-a5ea-b060e072160b)
     (property "Reference" "#PWR058" (id 0) (at 99.06 179.07000000000002 0)
       (effects (font (size 1.0 1.0)) hide)
     )
@@ -3545,10 +3545,10 @@
     (property "Datasheet" "" (id 3) (at 99.06 181.61 0)
       (effects (font (size 1.0 1.0)) hide)
     )
-    (pin "1" (uuid 5c24648c-66ae-4249-a020-431318c30210))
+    (pin "1" (uuid 5672d553-c0f8-40f8-b196-a8dbc24ac2f7))
     (instances
       (project "totem-sensor-flex"
-        (path "/ecb85d0d-9744-4845-8ec3-ebc6508b2730/f9abb5e5-970a-443b-9295-44818247e430"
+        (path "/f5a8f132-56c7-4d4a-b7e9-d912c9bcbd1a/003d9b57-75cf-463b-b100-dd3416321f91"
           (reference "#PWR058") (unit 1)
         )
       )
@@ -3557,7 +3557,7 @@
 
   (symbol (lib_id "totem_pwr:3V3A") (at 113.03 165.1 0) (unit 1)
     (in_bom no) (on_board no)
-    (uuid 819e1efe-b5da-46d1-b06f-b57e827fe012)
+    (uuid 01c7240b-a2a1-4df6-b30a-aa7dd3a27185)
     (property "Reference" "#PWR059" (id 0) (at 113.03 162.56 0)
       (effects (font (size 1.0 1.0)) hide)
     )
@@ -3570,10 +3570,10 @@
     (property "Datasheet" "" (id 3) (at 113.03 165.1 0)
       (effects (font (size 1.0 1.0)) hide)
     )
-    (pin "1" (uuid ce334562-8efc-4216-bf9f-2b66224d89b7))
+    (pin "1" (uuid 71c953bf-b144-48cb-a667-d3e4c2bb8dcd))
     (instances
       (project "totem-sensor-flex"
-        (path "/ecb85d0d-9744-4845-8ec3-ebc6508b2730/f9abb5e5-970a-443b-9295-44818247e430"
+        (path "/f5a8f132-56c7-4d4a-b7e9-d912c9bcbd1a/003d9b57-75cf-463b-b100-dd3416321f91"
           (reference "#PWR059") (unit 1)
         )
       )
@@ -3582,7 +3582,7 @@
 
   (symbol (lib_id "totem_pwr:GND") (at 113.03 193.04 0) (unit 1)
     (in_bom no) (on_board no)
-    (uuid 5c8b5464-8a9d-4652-8315-9d6c946c397b)
+    (uuid bf15d5cd-0cea-433f-b874-b654ec051f66)
     (property "Reference" "#PWR060" (id 0) (at 113.03 195.57999999999998 0)
       (effects (font (size 1.0 1.0)) hide)
     )
@@ -3595,10 +3595,10 @@
     (property "Datasheet" "" (id 3) (at 113.03 193.04 0)
       (effects (font (size 1.0 1.0)) hide)
     )
-    (pin "1" (uuid d8f8ed27-6e8b-4b3d-a65b-1d34ce2539b7))
+    (pin "1" (uuid 26f64ebe-79c3-4639-a9a7-f848b546e9bb))
     (instances
       (project "totem-sensor-flex"
-        (path "/ecb85d0d-9744-4845-8ec3-ebc6508b2730/f9abb5e5-970a-443b-9295-44818247e430"
+        (path "/f5a8f132-56c7-4d4a-b7e9-d912c9bcbd1a/003d9b57-75cf-463b-b100-dd3416321f91"
           (reference "#PWR060") (unit 1)
         )
       )
@@ -3607,7 +3607,7 @@
 
   (symbol (lib_id "Device:C") (at 166.37 172.72 0) (unit 1)
     (in_bom yes) (on_board yes)
-    (uuid 0729e27d-97fb-482d-afc0-3f3d59912819)
+    (uuid cfc1c59b-a43f-4712-b86f-e9d4348e5c68)
     (property "Reference" "C8" (id 0) (at 166.37 162.56 0)
       (effects (font (size 1.27 1.27)))
     )
@@ -3623,11 +3623,11 @@
     (property "Note" "TMP117" (id 4) (at 166.37 172.72 0)
       (effects (font (size 1.0 1.0)) hide)
     )
-    (pin "1" (uuid f75d8945-6cf0-4ff6-9141-dcb144350ef5))
-    (pin "2" (uuid 3f91e057-523a-4ece-9977-0412c3865ae9))
+    (pin "1" (uuid 43b3fbd7-94e8-4402-981a-8c2faf347ad4))
+    (pin "2" (uuid 661e7f01-15b7-4ef3-aa1a-2fbe5a38da58))
     (instances
       (project "totem-sensor-flex"
-        (path "/ecb85d0d-9744-4845-8ec3-ebc6508b2730/f9abb5e5-970a-443b-9295-44818247e430"
+        (path "/f5a8f132-56c7-4d4a-b7e9-d912c9bcbd1a/003d9b57-75cf-463b-b100-dd3416321f91"
           (reference "C8") (unit 1)
         )
       )
@@ -3636,7 +3636,7 @@
 
   (symbol (lib_id "totem_pwr:3V3A") (at 166.37 165.1 0) (unit 1)
     (in_bom no) (on_board no)
-    (uuid e4e6ae6d-654b-448e-881e-f7f264f89599)
+    (uuid e7526a58-001b-4b3f-bc75-d6c500803db7)
     (property "Reference" "#PWR061" (id 0) (at 166.37 162.56 0)
       (effects (font (size 1.0 1.0)) hide)
     )
@@ -3649,10 +3649,10 @@
     (property "Datasheet" "" (id 3) (at 166.37 165.1 0)
       (effects (font (size 1.0 1.0)) hide)
     )
-    (pin "1" (uuid 4b2481f1-b051-42d3-acc6-05ea5bcde1cb))
+    (pin "1" (uuid 6b8efb64-16d6-4d66-b48c-e273b8badd7e))
     (instances
       (project "totem-sensor-flex"
-        (path "/ecb85d0d-9744-4845-8ec3-ebc6508b2730/f9abb5e5-970a-443b-9295-44818247e430"
+        (path "/f5a8f132-56c7-4d4a-b7e9-d912c9bcbd1a/003d9b57-75cf-463b-b100-dd3416321f91"
           (reference "#PWR061") (unit 1)
         )
       )
@@ -3661,7 +3661,7 @@
 
   (symbol (lib_id "totem_pwr:GND") (at 166.37 180.34 0) (unit 1)
     (in_bom no) (on_board no)
-    (uuid 48c60f10-207b-4456-b893-9a993a4b6a3c)
+    (uuid 46f5d1f9-8909-4519-b672-194c2ca49e2e)
     (property "Reference" "#PWR062" (id 0) (at 166.37 182.88 0)
       (effects (font (size 1.0 1.0)) hide)
     )
@@ -3674,10 +3674,10 @@
     (property "Datasheet" "" (id 3) (at 166.37 180.34 0)
       (effects (font (size 1.0 1.0)) hide)
     )
-    (pin "1" (uuid c9552af6-b363-4df9-bd33-5d44485f290e))
+    (pin "1" (uuid 85798469-aaa3-41c1-a345-7b25c667b537))
     (instances
       (project "totem-sensor-flex"
-        (path "/ecb85d0d-9744-4845-8ec3-ebc6508b2730/f9abb5e5-970a-443b-9295-44818247e430"
+        (path "/f5a8f132-56c7-4d4a-b7e9-d912c9bcbd1a/003d9b57-75cf-463b-b100-dd3416321f91"
           (reference "#PWR062") (unit 1)
         )
       )
@@ -3686,7 +3686,7 @@
 
   (symbol (lib_id "Device:C") (at 209.55 172.72 0) (unit 1)
     (in_bom yes) (on_board yes)
-    (uuid d63ed862-f967-4967-956a-d8b97754f220)
+    (uuid 3568c23a-f169-4b0d-a075-e0dd6e2a0bf2)
     (property "Reference" "C9" (id 0) (at 209.55 162.56 0)
       (effects (font (size 1.27 1.27)))
     )
@@ -3702,11 +3702,11 @@
     (property "Note" "TMP117" (id 4) (at 209.55 172.72 0)
       (effects (font (size 1.0 1.0)) hide)
     )
-    (pin "1" (uuid 5d5c1cf9-36f7-4a7e-8e65-65ecf9500160))
-    (pin "2" (uuid e11d4021-3ca8-4dcf-9298-03f285444d0d))
+    (pin "1" (uuid 965265b6-11ea-4b0f-925a-780362381bb0))
+    (pin "2" (uuid a32a9848-384e-40ba-b50c-d2ba1e82793d))
     (instances
       (project "totem-sensor-flex"
-        (path "/ecb85d0d-9744-4845-8ec3-ebc6508b2730/f9abb5e5-970a-443b-9295-44818247e430"
+        (path "/f5a8f132-56c7-4d4a-b7e9-d912c9bcbd1a/003d9b57-75cf-463b-b100-dd3416321f91"
           (reference "C9") (unit 1)
         )
       )
@@ -3715,7 +3715,7 @@
 
   (symbol (lib_id "totem_pwr:3V3A") (at 209.55 165.1 0) (unit 1)
     (in_bom no) (on_board no)
-    (uuid 3df5fbbb-974b-4e47-96da-b4f5f100037f)
+    (uuid 18952917-4cbe-4610-91c0-37747891422d)
     (property "Reference" "#PWR063" (id 0) (at 209.55 162.56 0)
       (effects (font (size 1.0 1.0)) hide)
     )
@@ -3728,10 +3728,10 @@
     (property "Datasheet" "" (id 3) (at 209.55 165.1 0)
       (effects (font (size 1.0 1.0)) hide)
     )
-    (pin "1" (uuid cefc1029-5fcc-4f78-ac63-cedce3149bdb))
+    (pin "1" (uuid 86a524e7-122c-4a83-af04-f7158df1ffa9))
     (instances
       (project "totem-sensor-flex"
-        (path "/ecb85d0d-9744-4845-8ec3-ebc6508b2730/f9abb5e5-970a-443b-9295-44818247e430"
+        (path "/f5a8f132-56c7-4d4a-b7e9-d912c9bcbd1a/003d9b57-75cf-463b-b100-dd3416321f91"
           (reference "#PWR063") (unit 1)
         )
       )
@@ -3740,7 +3740,7 @@
 
   (symbol (lib_id "totem_pwr:GND") (at 209.55 180.34 0) (unit 1)
     (in_bom no) (on_board no)
-    (uuid 7f67c52a-9aef-4c28-ab65-30b11038c1b8)
+    (uuid 78d8878a-8b1a-4014-9485-1ac1c05be1c3)
     (property "Reference" "#PWR064" (id 0) (at 209.55 182.88 0)
       (effects (font (size 1.0 1.0)) hide)
     )
@@ -3753,10 +3753,10 @@
     (property "Datasheet" "" (id 3) (at 209.55 180.34 0)
       (effects (font (size 1.0 1.0)) hide)
     )
-    (pin "1" (uuid 5d1de6f1-bd06-4e73-844b-29d7b0b98f55))
+    (pin "1" (uuid 66ddd7a9-cd6b-4620-9b18-e1ef281d4462))
     (instances
       (project "totem-sensor-flex"
-        (path "/ecb85d0d-9744-4845-8ec3-ebc6508b2730/f9abb5e5-970a-443b-9295-44818247e430"
+        (path "/f5a8f132-56c7-4d4a-b7e9-d912c9bcbd1a/003d9b57-75cf-463b-b100-dd3416321f91"
           (reference "#PWR064") (unit 1)
         )
       )
@@ -3765,7 +3765,7 @@
 
   (symbol (lib_id "totem_pwr:3V3A") (at 25.4 226.06 0) (unit 1)
     (in_bom no) (on_board no)
-    (uuid 58da135a-346e-4fc7-96da-85284f705bc1)
+    (uuid 45713cc8-810a-4659-b762-676502d63082)
     (property "Reference" "#PWR065" (id 0) (at 25.4 223.52 0)
       (effects (font (size 1.0 1.0)) hide)
     )
@@ -3778,10 +3778,10 @@
     (property "Datasheet" "" (id 3) (at 25.4 226.06 0)
       (effects (font (size 1.0 1.0)) hide)
     )
-    (pin "1" (uuid 522a1b77-9f4a-4d38-91f5-ddad90fe7f18))
+    (pin "1" (uuid b27946de-ae45-4982-adcd-e32cbf1b41ca))
     (instances
       (project "totem-sensor-flex"
-        (path "/ecb85d0d-9744-4845-8ec3-ebc6508b2730/f9abb5e5-970a-443b-9295-44818247e430"
+        (path "/f5a8f132-56c7-4d4a-b7e9-d912c9bcbd1a/003d9b57-75cf-463b-b100-dd3416321f91"
           (reference "#PWR065") (unit 1)
         )
       )
@@ -3790,7 +3790,7 @@
 
   (symbol (lib_id "power:PWR_FLAG") (at 30.479999999999997 226.06 0) (unit 1)
     (in_bom no) (on_board no)
-    (uuid c5690aaa-91aa-44a9-b9e1-6876ac7e1e85)
+    (uuid ef4476bc-07d0-4a29-9db7-07c9028c6672)
     (property "Reference" "#FLG066" (id 0) (at 30.479999999999997 223.52 0)
       (effects (font (size 1.0 1.0)) hide)
     )
@@ -3803,10 +3803,10 @@
     (property "Datasheet" "" (id 3) (at 30.479999999999997 226.06 0)
       (effects (font (size 1.0 1.0)) hide)
     )
-    (pin "1" (uuid 5df3639c-b5d4-4b6f-b993-126d39cd2db6))
+    (pin "1" (uuid f93ea5ea-dd04-493f-beab-4cabe6abab23))
     (instances
       (project "totem-sensor-flex"
-        (path "/ecb85d0d-9744-4845-8ec3-ebc6508b2730/f9abb5e5-970a-443b-9295-44818247e430"
+        (path "/f5a8f132-56c7-4d4a-b7e9-d912c9bcbd1a/003d9b57-75cf-463b-b100-dd3416321f91"
           (reference "#FLG066") (unit 1)
         )
       )
@@ -3815,7 +3815,7 @@
 
   (symbol (lib_id "totem_pwr:1V8") (at 55.879999999999995 226.06 0) (unit 1)
     (in_bom no) (on_board no)
-    (uuid ec51c4d5-7598-40a4-ab9a-39d40e1949a6)
+    (uuid 01be3212-27a1-4da8-be6c-88fd204af414)
     (property "Reference" "#PWR067" (id 0) (at 55.879999999999995 223.52 0)
       (effects (font (size 1.0 1.0)) hide)
     )
@@ -3828,10 +3828,10 @@
     (property "Datasheet" "" (id 3) (at 55.879999999999995 226.06 0)
       (effects (font (size 1.0 1.0)) hide)
     )
-    (pin "1" (uuid e5a5b6a7-f249-433d-b184-cd6f49d90b28))
+    (pin "1" (uuid 516de45e-8ba9-4866-b775-d397ebc544b5))
     (instances
       (project "totem-sensor-flex"
-        (path "/ecb85d0d-9744-4845-8ec3-ebc6508b2730/f9abb5e5-970a-443b-9295-44818247e430"
+        (path "/f5a8f132-56c7-4d4a-b7e9-d912c9bcbd1a/003d9b57-75cf-463b-b100-dd3416321f91"
           (reference "#PWR067") (unit 1)
         )
       )
@@ -3840,7 +3840,7 @@
 
   (symbol (lib_id "power:PWR_FLAG") (at 60.959999999999994 226.06 0) (unit 1)
     (in_bom no) (on_board no)
-    (uuid 759b1a5a-f450-4165-965a-6267c56b6ca4)
+    (uuid 3bfafa18-1f71-4559-8f3e-87902eac8807)
     (property "Reference" "#FLG068" (id 0) (at 60.959999999999994 223.52 0)
       (effects (font (size 1.0 1.0)) hide)
     )
@@ -3853,10 +3853,10 @@
     (property "Datasheet" "" (id 3) (at 60.959999999999994 226.06 0)
       (effects (font (size 1.0 1.0)) hide)
     )
-    (pin "1" (uuid aee714bd-f9a2-43e1-934d-1c650cf2cd09))
+    (pin "1" (uuid 24e6d337-bc72-404e-aec6-2aa4f7d8da3c))
     (instances
       (project "totem-sensor-flex"
-        (path "/ecb85d0d-9744-4845-8ec3-ebc6508b2730/f9abb5e5-970a-443b-9295-44818247e430"
+        (path "/f5a8f132-56c7-4d4a-b7e9-d912c9bcbd1a/003d9b57-75cf-463b-b100-dd3416321f91"
           (reference "#FLG068") (unit 1)
         )
       )
@@ -3865,7 +3865,7 @@
 
   (symbol (lib_id "totem_pwr:VLED") (at 86.36 226.06 0) (unit 1)
     (in_bom no) (on_board no)
-    (uuid 0c84bc94-5349-43b7-9e44-af983b16d465)
+    (uuid c697f559-ad6e-4a43-8f7e-91b7eac7a027)
     (property "Reference" "#PWR069" (id 0) (at 86.36 223.52 0)
       (effects (font (size 1.0 1.0)) hide)
     )
@@ -3878,10 +3878,10 @@
     (property "Datasheet" "" (id 3) (at 86.36 226.06 0)
       (effects (font (size 1.0 1.0)) hide)
     )
-    (pin "1" (uuid 96ee7463-6a02-44c8-9d2e-bbb9370c0a88))
+    (pin "1" (uuid 15ad3eef-cbe2-4441-814a-622a96f91bea))
     (instances
       (project "totem-sensor-flex"
-        (path "/ecb85d0d-9744-4845-8ec3-ebc6508b2730/f9abb5e5-970a-443b-9295-44818247e430"
+        (path "/f5a8f132-56c7-4d4a-b7e9-d912c9bcbd1a/003d9b57-75cf-463b-b100-dd3416321f91"
           (reference "#PWR069") (unit 1)
         )
       )
@@ -3890,7 +3890,7 @@
 
   (symbol (lib_id "power:PWR_FLAG") (at 91.44 226.06 0) (unit 1)
     (in_bom no) (on_board no)
-    (uuid d11ee9e7-ce5a-4c94-90b7-e5fc20fe119e)
+    (uuid da45f886-e972-4f3f-84cc-4439957810ce)
     (property "Reference" "#FLG070" (id 0) (at 91.44 223.52 0)
       (effects (font (size 1.0 1.0)) hide)
     )
@@ -3903,10 +3903,10 @@
     (property "Datasheet" "" (id 3) (at 91.44 226.06 0)
       (effects (font (size 1.0 1.0)) hide)
     )
-    (pin "1" (uuid f6c3b2fb-c26d-4915-ac01-cdd9ee04931e))
+    (pin "1" (uuid f99cedb4-6136-4018-8c64-036afae49d3e))
     (instances
       (project "totem-sensor-flex"
-        (path "/ecb85d0d-9744-4845-8ec3-ebc6508b2730/f9abb5e5-970a-443b-9295-44818247e430"
+        (path "/f5a8f132-56c7-4d4a-b7e9-d912c9bcbd1a/003d9b57-75cf-463b-b100-dd3416321f91"
           (reference "#FLG070") (unit 1)
         )
       )
@@ -3915,7 +3915,7 @@
 
   (symbol (lib_id "totem_pwr:GND") (at 116.84 226.06 0) (unit 1)
     (in_bom no) (on_board no)
-    (uuid 68a7456b-fb53-4919-82ae-c73c4b138312)
+    (uuid a39f5b3c-ca5d-4a25-b933-136aa1ce5bd0)
     (property "Reference" "#PWR071" (id 0) (at 116.84 228.6 0)
       (effects (font (size 1.0 1.0)) hide)
     )
@@ -3928,10 +3928,10 @@
     (property "Datasheet" "" (id 3) (at 116.84 226.06 0)
       (effects (font (size 1.0 1.0)) hide)
     )
-    (pin "1" (uuid 52713338-7c64-4fb3-b5d3-f50d8281ee91))
+    (pin "1" (uuid 2e15628c-28ed-4cfc-a3e2-7d1a7337e912))
     (instances
       (project "totem-sensor-flex"
-        (path "/ecb85d0d-9744-4845-8ec3-ebc6508b2730/f9abb5e5-970a-443b-9295-44818247e430"
+        (path "/f5a8f132-56c7-4d4a-b7e9-d912c9bcbd1a/003d9b57-75cf-463b-b100-dd3416321f91"
           (reference "#PWR071") (unit 1)
         )
       )
@@ -3940,7 +3940,7 @@
 
   (symbol (lib_id "power:PWR_FLAG") (at 121.92 226.06 0) (unit 1)
     (in_bom no) (on_board no)
-    (uuid 97ded3ed-09f4-4a2e-8da3-fd963147bc8d)
+    (uuid 3b867db5-8369-4c84-8b38-a0d2b661e44a)
     (property "Reference" "#FLG072" (id 0) (at 121.92 223.52 0)
       (effects (font (size 1.0 1.0)) hide)
     )
@@ -3953,10 +3953,10 @@
     (property "Datasheet" "" (id 3) (at 121.92 226.06 0)
       (effects (font (size 1.0 1.0)) hide)
     )
-    (pin "1" (uuid c93e4859-b38a-4245-975c-61b080130fbb))
+    (pin "1" (uuid 756cf794-3db2-4232-a57a-37c0e79856f7))
     (instances
       (project "totem-sensor-flex"
-        (path "/ecb85d0d-9744-4845-8ec3-ebc6508b2730/f9abb5e5-970a-443b-9295-44818247e430"
+        (path "/f5a8f132-56c7-4d4a-b7e9-d912c9bcbd1a/003d9b57-75cf-463b-b100-dd3416321f91"
           (reference "#FLG072") (unit 1)
         )
       )

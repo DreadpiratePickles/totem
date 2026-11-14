@@ -56,7 +56,7 @@ Design phase. The Rev C schematic and a placed board are generated from
 | Display | **2.16" 480×480 square QSPI AMOLED** (CO5300 driver, CST9220 I²C touch). See `docs/display-square-panel-selection.md` |
 | Case | **Square**, 44 mm PCB, external target about 46 × 46 × 9.5 mm. Confirm the outline against the panel drawing. |
 | Power | AXP2101, flat pouch about 300 mAh in a bottom pocket. A 1000 mAh cell does not fit this thickness. |
-| PCB | 4-layer, 0.6 mm, square outline. GPIO3, GPIO45 and GPIO46 are strap pins and have pull-downs only. |
+| PCB | 6-layer, 0.8 mm, square outline. Ground on In1, 3.3 V on In4. GPIO3, GPIO45 and GPIO46 are strap pins and have pull-downs only. |
 | Neuromotor | Phase 2: 16-ch bipolar dry-electrode strap + 2× ADS1299 AFE; reuse Meta's generic models; distilled gestures on-device, handwriting/wrist on phone |
 
 ---

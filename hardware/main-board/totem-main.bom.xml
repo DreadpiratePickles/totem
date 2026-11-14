@@ -2,7 +2,7 @@
 <export version="E">
   <design>
     <source>/workspace/hardware/main-board/totem-main.kicad_sch</source>
-    <date>2026-11-14T03:56:14+0000</date>
+    <date>2026-11-14T05:00:17+0000</date>
     <tool>Eeschema 9.0.9-9.0.9~ubuntu24.04.1</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
@@ -22,7 +22,7 @@
         <comment number="9" value=""/>
       </title_block>
     </sheet>
-    <sheet number="2" name="/Power: PMIC, battery, rails/" tstamps="/c1699c6c-55b3-4a5a-b019-ad7f95f4df12/">
+    <sheet number="2" name="/Power: PMIC, battery, rails/" tstamps="/ade454b5-a522-42a1-a478-a6802c789c18/">
       <title_block>
         <title>TOTEM main board - Power: PMIC, battery, rails</title>
         <company>TOTEM project</company>
@@ -40,7 +40,7 @@
         <comment number="9" value=""/>
       </title_block>
     </sheet>
-    <sheet number="3" name="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/b912eeda-0059-434e-b84f-e91c52cfe841/">
+    <sheet number="3" name="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/9fc804c4-6990-4145-986a-f5411d63fcc7/">
       <title_block>
         <title>TOTEM main board - MCU: ESP32-S3, dock, buttons, mic</title>
         <company>TOTEM project</company>
@@ -58,7 +58,7 @@
         <comment number="9" value=""/>
       </title_block>
     </sheet>
-    <sheet number="4" name="/LoRa: SX1262, TCXO, switch, antenna/" tstamps="/c712ecd2-3272-44f2-96ce-b7020dd2a935/">
+    <sheet number="4" name="/LoRa: SX1262, TCXO, switch, antenna/" tstamps="/90d8118c-97ea-4ef2-ba45-f9fc0457f59d/">
       <title_block>
         <title>TOTEM main board - LoRa: SX1262, TCXO, switch, antenna</title>
         <company>TOTEM project</company>
@@ -76,7 +76,7 @@
         <comment number="9" value=""/>
       </title_block>
     </sheet>
-    <sheet number="5" name="/GNSS: MAX-M10S + antenna/" tstamps="/c00aa58d-d5d9-468a-af89-c0e70fe0d7aa/">
+    <sheet number="5" name="/GNSS: MAX-M10S + antenna/" tstamps="/12eb0437-b8d2-43b9-99b6-ac650a6e31bc/">
       <title_block>
         <title>TOTEM main board - GNSS: MAX-M10S + antenna</title>
         <company>TOTEM project</company>
@@ -94,7 +94,7 @@
         <comment number="9" value=""/>
       </title_block>
     </sheet>
-    <sheet number="6" name="/NFC: ST25R39xx + coil/" tstamps="/771c8694-60cf-48e0-a2aa-5e28f9bf1ab1/">
+    <sheet number="6" name="/NFC: ST25R39xx + coil/" tstamps="/b241c73b-e74a-4055-8f0d-f8c6a8fafb7a/">
       <title_block>
         <title>TOTEM main board - NFC: ST25R39xx + coil</title>
         <company>TOTEM project</company>
@@ -112,7 +112,7 @@
         <comment number="9" value=""/>
       </title_block>
     </sheet>
-    <sheet number="7" name="/RTC, haptics, SD-NAND, IMU hub/" tstamps="/6e9774bb-0284-492b-b393-3eca5b7344f7/">
+    <sheet number="7" name="/RTC, haptics, SD-NAND, IMU hub/" tstamps="/8af3b8dd-e75a-4ca2-a4c1-6fa6cd2dd4f8/">
       <title_block>
         <title>TOTEM main board - RTC, haptics, SD-NAND, IMU hub</title>
         <company>TOTEM project</company>
@@ -130,7 +130,7 @@
         <comment number="9" value=""/>
       </title_block>
     </sheet>
-    <sheet number="8" name="/Display FPC and sensor-flex connector/" tstamps="/5ff0ec36-2918-4f24-b112-0488621b8f8e/">
+    <sheet number="8" name="/Display FPC and sensor-flex connector/" tstamps="/8f1a6ff3-335a-4d75-aeab-d25bd1d9ae7c/">
       <title_block>
         <title>TOTEM main board - Display FPC and sensor-flex connector</title>
         <company>TOTEM project</company>
@@ -165,25 +165,27 @@
       <property name="Sheetname" value="Power: PMIC, battery, rails"/>
       <property name="Sheetfile" value="totem-main-power.kicad_sch"/>
       <property name="ki_keywords" value="battery cell"/>
-      <sheetpath names="/Power: PMIC, battery, rails/" tstamps="/c1699c6c-55b3-4a5a-b019-ad7f95f4df12/"/>
-      <tstamps>25a15b85-4582-46af-95c3-5490cd44d1bc</tstamps>
+      <sheetpath names="/Power: PMIC, battery, rails/" tstamps="/ade454b5-a522-42a1-a478-a6802c789c18/"/>
+      <tstamps>d0af8216-d348-4738-80d4-27b263294e6b</tstamps>
     </comp>
     <comp ref="C44">
-      <value>10u</value>
-      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <value>1u</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
       <datasheet>~</datasheet>
       <fields>
-        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
+        <field name="Note">AXP2101 VREF</field>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
         <field name="Datasheet">~</field>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Note" value="AXP2101 VREF"/>
       <property name="Sheetname" value="Power: PMIC, battery, rails"/>
       <property name="Sheetfile" value="totem-main-power.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/Power: PMIC, battery, rails/" tstamps="/c1699c6c-55b3-4a5a-b019-ad7f95f4df12/"/>
-      <tstamps>c2ba1d0a-4c86-42a0-b590-ce0cbae39cf2</tstamps>
+      <sheetpath names="/Power: PMIC, battery, rails/" tstamps="/ade454b5-a522-42a1-a478-a6802c789c18/"/>
+      <tstamps>5ddee2a4-822d-4691-b596-dc5b0eda62e8</tstamps>
     </comp>
     <comp ref="C45">
       <value>10u</value>
@@ -199,8 +201,8 @@
       <property name="Sheetfile" value="totem-main-power.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/Power: PMIC, battery, rails/" tstamps="/c1699c6c-55b3-4a5a-b019-ad7f95f4df12/"/>
-      <tstamps>c2daf05d-3d0b-438a-b9f5-fd729a1c8cef</tstamps>
+      <sheetpath names="/Power: PMIC, battery, rails/" tstamps="/ade454b5-a522-42a1-a478-a6802c789c18/"/>
+      <tstamps>26699b21-43ff-405a-ad1c-6ae56edcf181</tstamps>
     </comp>
     <comp ref="C46">
       <value>10u</value>
@@ -216,25 +218,27 @@
       <property name="Sheetfile" value="totem-main-power.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/Power: PMIC, battery, rails/" tstamps="/c1699c6c-55b3-4a5a-b019-ad7f95f4df12/"/>
-      <tstamps>3639d139-af27-4fc5-9376-cc9f4de8ac5a</tstamps>
+      <sheetpath names="/Power: PMIC, battery, rails/" tstamps="/ade454b5-a522-42a1-a478-a6802c789c18/"/>
+      <tstamps>3e4735ed-f7e2-47bb-adfb-b0396f43f7a6</tstamps>
     </comp>
     <comp ref="C47">
       <value>22u</value>
       <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
       <datasheet>~</datasheet>
       <fields>
+        <field name="Note">AXP2101 wants two 22 uF at VSYS; one shown, the second is the grid cap</field>
         <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
         <field name="Datasheet">~</field>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Note" value="AXP2101 wants two 22 uF at VSYS; one shown, the second is the grid cap"/>
       <property name="Sheetname" value="Power: PMIC, battery, rails"/>
       <property name="Sheetfile" value="totem-main-power.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/Power: PMIC, battery, rails/" tstamps="/c1699c6c-55b3-4a5a-b019-ad7f95f4df12/"/>
-      <tstamps>af3eb54b-b48d-4a9f-9a2c-8e28b111be21</tstamps>
+      <sheetpath names="/Power: PMIC, battery, rails/" tstamps="/ade454b5-a522-42a1-a478-a6802c789c18/"/>
+      <tstamps>44a0ed23-46b0-4421-b727-8533d47e4f60</tstamps>
     </comp>
     <comp ref="C48">
       <value>22u</value>
@@ -250,44 +254,10 @@
       <property name="Sheetfile" value="totem-main-power.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/Power: PMIC, battery, rails/" tstamps="/c1699c6c-55b3-4a5a-b019-ad7f95f4df12/"/>
-      <tstamps>f9b0c478-e81b-429b-af9c-411f9b148501</tstamps>
+      <sheetpath names="/Power: PMIC, battery, rails/" tstamps="/ade454b5-a522-42a1-a478-a6802c789c18/"/>
+      <tstamps>9ada84c9-6e4c-4385-a221-17ad9603dcec</tstamps>
     </comp>
     <comp ref="C49">
-      <value>10u</value>
-      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
-      <datasheet>~</datasheet>
-      <fields>
-        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
-        <field name="Datasheet">~</field>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
-      <property name="Sheetname" value="Power: PMIC, battery, rails"/>
-      <property name="Sheetfile" value="totem-main-power.kicad_sch"/>
-      <property name="ki_keywords" value="cap capacitor"/>
-      <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/Power: PMIC, battery, rails/" tstamps="/c1699c6c-55b3-4a5a-b019-ad7f95f4df12/"/>
-      <tstamps>150ec7cd-3616-4221-ac9c-70fa5b3145d0</tstamps>
-    </comp>
-    <comp ref="C50">
-      <value>100n</value>
-      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
-      <datasheet>~</datasheet>
-      <fields>
-        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
-        <field name="Datasheet">~</field>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
-      <property name="Sheetname" value="Power: PMIC, battery, rails"/>
-      <property name="Sheetfile" value="totem-main-power.kicad_sch"/>
-      <property name="ki_keywords" value="cap capacitor"/>
-      <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/Power: PMIC, battery, rails/" tstamps="/c1699c6c-55b3-4a5a-b019-ad7f95f4df12/"/>
-      <tstamps>efc7f4ca-f2eb-44d3-a73c-3a2673af7502</tstamps>
-    </comp>
-    <comp ref="C51">
       <value>22u</value>
       <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
       <datasheet>~</datasheet>
@@ -301,8 +271,59 @@
       <property name="Sheetfile" value="totem-main-power.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/Power: PMIC, battery, rails/" tstamps="/c1699c6c-55b3-4a5a-b019-ad7f95f4df12/"/>
-      <tstamps>5349a872-79c9-4271-bc08-4bc32dbb2f47</tstamps>
+      <sheetpath names="/Power: PMIC, battery, rails/" tstamps="/ade454b5-a522-42a1-a478-a6802c789c18/"/>
+      <tstamps>48418ad9-c86d-4958-9622-3d0a819064d4</tstamps>
+    </comp>
+    <comp ref="C50">
+      <value>10u</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <datasheet>~</datasheet>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
+        <field name="Datasheet">~</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value="Power: PMIC, battery, rails"/>
+      <property name="Sheetfile" value="totem-main-power.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/Power: PMIC, battery, rails/" tstamps="/ade454b5-a522-42a1-a478-a6802c789c18/"/>
+      <tstamps>1d6915a7-d600-4073-8c1e-01fe95e958cd</tstamps>
+    </comp>
+    <comp ref="C51">
+      <value>100n</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <datasheet>~</datasheet>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet">~</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value="Power: PMIC, battery, rails"/>
+      <property name="Sheetfile" value="totem-main-power.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/Power: PMIC, battery, rails/" tstamps="/ade454b5-a522-42a1-a478-a6802c789c18/"/>
+      <tstamps>cb59dd80-4c81-4fc1-bbfd-9c5885021ca3</tstamps>
+    </comp>
+    <comp ref="C52">
+      <value>22u</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <datasheet>~</datasheet>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
+        <field name="Datasheet">~</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value="Power: PMIC, battery, rails"/>
+      <property name="Sheetfile" value="totem-main-power.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/Power: PMIC, battery, rails/" tstamps="/ade454b5-a522-42a1-a478-a6802c789c18/"/>
+      <tstamps>54d1b27f-fbed-4216-af10-9da20f3ec132</tstamps>
     </comp>
     <comp ref="FB2">
       <value>600R@100MHz</value>
@@ -320,8 +341,8 @@
       <property name="Sheetfile" value="totem-main-power.kicad_sch"/>
       <property name="ki_keywords" value="L ferrite bead inductor filter"/>
       <property name="ki_fp_filters" value="Inductor_* L_* *Ferrite*"/>
-      <sheetpath names="/Power: PMIC, battery, rails/" tstamps="/c1699c6c-55b3-4a5a-b019-ad7f95f4df12/"/>
-      <tstamps>a2f1fa79-cfaf-43b5-90c7-ea08210fc858</tstamps>
+      <sheetpath names="/Power: PMIC, battery, rails/" tstamps="/ade454b5-a522-42a1-a478-a6802c789c18/"/>
+      <tstamps>f6df30ee-096d-4a35-8908-1212787faa32</tstamps>
     </comp>
     <comp ref="FB3">
       <value>600R@100MHz</value>
@@ -339,8 +360,8 @@
       <property name="Sheetfile" value="totem-main-power.kicad_sch"/>
       <property name="ki_keywords" value="L ferrite bead inductor filter"/>
       <property name="ki_fp_filters" value="Inductor_* L_* *Ferrite*"/>
-      <sheetpath names="/Power: PMIC, battery, rails/" tstamps="/c1699c6c-55b3-4a5a-b019-ad7f95f4df12/"/>
-      <tstamps>b7512eb5-0625-4908-9b3b-2eb8af88e856</tstamps>
+      <sheetpath names="/Power: PMIC, battery, rails/" tstamps="/ade454b5-a522-42a1-a478-a6802c789c18/"/>
+      <tstamps>00d6f1a4-1a6b-409a-b756-5527839dab75</tstamps>
     </comp>
     <comp ref="L8">
       <value>2u2</value>
@@ -358,8 +379,8 @@
       <property name="Sheetfile" value="totem-main-power.kicad_sch"/>
       <property name="ki_keywords" value="inductor choke coil reactor magnetic"/>
       <property name="ki_fp_filters" value="Choke_* *Coil* Inductor_* L_*"/>
-      <sheetpath names="/Power: PMIC, battery, rails/" tstamps="/c1699c6c-55b3-4a5a-b019-ad7f95f4df12/"/>
-      <tstamps>d54a5b6d-7879-436b-a21b-5a71b6a76469</tstamps>
+      <sheetpath names="/Power: PMIC, battery, rails/" tstamps="/ade454b5-a522-42a1-a478-a6802c789c18/"/>
+      <tstamps>cf6a34e3-92c6-4b60-8d43-39989f2622b3</tstamps>
     </comp>
     <comp ref="L9">
       <value>2u2</value>
@@ -377,8 +398,8 @@
       <property name="Sheetfile" value="totem-main-power.kicad_sch"/>
       <property name="ki_keywords" value="inductor choke coil reactor magnetic"/>
       <property name="ki_fp_filters" value="Choke_* *Coil* Inductor_* L_*"/>
-      <sheetpath names="/Power: PMIC, battery, rails/" tstamps="/c1699c6c-55b3-4a5a-b019-ad7f95f4df12/"/>
-      <tstamps>8c4b856d-0479-451d-a87a-72848cd48645</tstamps>
+      <sheetpath names="/Power: PMIC, battery, rails/" tstamps="/ade454b5-a522-42a1-a478-a6802c789c18/"/>
+      <tstamps>2afb770a-da53-46fa-887c-a4aa45ec4b11</tstamps>
     </comp>
     <comp ref="R13">
       <value>10k</value>
@@ -396,8 +417,8 @@
       <property name="Sheetfile" value="totem-main-power.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
       <property name="ki_fp_filters" value="R_*"/>
-      <sheetpath names="/Power: PMIC, battery, rails/" tstamps="/c1699c6c-55b3-4a5a-b019-ad7f95f4df12/"/>
-      <tstamps>d303c3fc-d811-4c55-a062-c280b7e3cd62</tstamps>
+      <sheetpath names="/Power: PMIC, battery, rails/" tstamps="/ade454b5-a522-42a1-a478-a6802c789c18/"/>
+      <tstamps>535ca762-0353-4fee-a9f0-22abc2efbd36</tstamps>
     </comp>
     <comp ref="SW3">
       <value>power / ship</value>
@@ -412,26 +433,26 @@
       <property name="Sheetname" value="Power: PMIC, battery, rails"/>
       <property name="Sheetfile" value="totem-main-power.kicad_sch"/>
       <property name="ki_keywords" value="switch normally-open pushbutton push-button"/>
-      <sheetpath names="/Power: PMIC, battery, rails/" tstamps="/c1699c6c-55b3-4a5a-b019-ad7f95f4df12/"/>
-      <tstamps>454c200c-48fa-4374-9f91-2a6c5bb996bf</tstamps>
+      <sheetpath names="/Power: PMIC, battery, rails/" tstamps="/ade454b5-a522-42a1-a478-a6802c789c18/"/>
+      <tstamps>364839be-5b4a-4eea-bd93-6e037de28aea</tstamps>
     </comp>
     <comp ref="U8">
-      <value>PLACEHOLDER AXP2101 (pins NOT from datasheet)</value>
+      <value>AXP2101</value>
       <footprint>Package_DFN_QFN:QFN-40-1EP_5x5mm_P0.4mm_EP3.6x3.6mm</footprint>
       <fields>
-        <field name="MPN">AXP2101 (to verify)</field>
-        <field name="Note">Rev C: real QFN-40 land pattern assigned; pin-&gt;pad is still PLACEHOLDER (functional pins on pads 1-14, re-map from the datasheet; the EP + pads 15-40 are left netless). I2C PMU: charger + DCDC1-&gt;3V3 (DC1LX inductor) + DCDC3-&gt;1V8 (DC3LX inductor) + fuel gauge + PWRON. Rails are I2C-configured (no external VSETn resistors). Replace with the datasheet symbol/footprint.</field>
+        <field name="MPN">AXP2101</field>
+        <field name="Note">Datasheet V1.4 pin numbers on the QFN-40. DCDC1 makes 3V3, DCDC3 makes 1V8, both I2C set. IRQ is open-drain onto SHARED_INT. Unused DCDC/LDO pins stay NC and those converters stay off.</field>
         <field name="Footprint">Package_DFN_QFN:QFN-40-1EP_5x5mm_P0.4mm_EP3.6x3.6mm</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
-      <libsource lib="totem" part="AXP2101_PLACEHOLDER" description=""/>
-      <property name="MPN" value="AXP2101 (to verify)"/>
-      <property name="Note" value="Rev C: real QFN-40 land pattern assigned; pin-&gt;pad is still PLACEHOLDER (functional pins on pads 1-14, re-map from the datasheet; the EP + pads 15-40 are left netless). I2C PMU: charger + DCDC1-&gt;3V3 (DC1LX inductor) + DCDC3-&gt;1V8 (DC3LX inductor) + fuel gauge + PWRON. Rails are I2C-configured (no external VSETn resistors). Replace with the datasheet symbol/footprint."/>
+      <libsource lib="totem" part="AXP2101" description=""/>
+      <property name="MPN" value="AXP2101"/>
+      <property name="Note" value="Datasheet V1.4 pin numbers on the QFN-40. DCDC1 makes 3V3, DCDC3 makes 1V8, both I2C set. IRQ is open-drain onto SHARED_INT. Unused DCDC/LDO pins stay NC and those converters stay off."/>
       <property name="Sheetname" value="Power: PMIC, battery, rails"/>
       <property name="Sheetfile" value="totem-main-power.kicad_sch"/>
-      <sheetpath names="/Power: PMIC, battery, rails/" tstamps="/c1699c6c-55b3-4a5a-b019-ad7f95f4df12/"/>
-      <tstamps>a254302e-7a90-43ea-8823-f8ecdad01f1c</tstamps>
+      <sheetpath names="/Power: PMIC, battery, rails/" tstamps="/ade454b5-a522-42a1-a478-a6802c789c18/"/>
+      <tstamps>f1ec3dda-17c8-405d-b97d-519df3f8ed32</tstamps>
     </comp>
     <comp ref="AE4">
       <value>2.4 GHz chip antenna</value>
@@ -448,8 +469,8 @@
       <property name="Sheetname" value="MCU: ESP32-S3, dock, buttons, mic"/>
       <property name="Sheetfile" value="totem-main-mcu.kicad_sch"/>
       <property name="ki_keywords" value="antenna"/>
-      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/b912eeda-0059-434e-b84f-e91c52cfe841/"/>
-      <tstamps>01347501-86a5-4b8b-9a88-21907f0524fc</tstamps>
+      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/9fc804c4-6990-4145-986a-f5411d63fcc7/"/>
+      <tstamps>d6c34a4f-9fc9-479b-be93-dfb1cf50657d</tstamps>
     </comp>
     <comp ref="C1">
       <value>10u</value>
@@ -467,8 +488,8 @@
       <property name="Sheetfile" value="totem-main-mcu.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/b912eeda-0059-434e-b84f-e91c52cfe841/"/>
-      <tstamps>bb94daff-912f-45c5-9cc2-b61ca5c22988</tstamps>
+      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/9fc804c4-6990-4145-986a-f5411d63fcc7/"/>
+      <tstamps>30558a33-0176-4308-a748-db4e5d4ba1d9</tstamps>
     </comp>
     <comp ref="C2">
       <value>100n</value>
@@ -484,8 +505,8 @@
       <property name="Sheetfile" value="totem-main-mcu.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/b912eeda-0059-434e-b84f-e91c52cfe841/"/>
-      <tstamps>924a730a-ba3d-4225-8078-d519531b8fc8</tstamps>
+      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/9fc804c4-6990-4145-986a-f5411d63fcc7/"/>
+      <tstamps>28ab7711-8a99-4718-b44a-76a3449231f8</tstamps>
     </comp>
     <comp ref="C3">
       <value>100n</value>
@@ -503,8 +524,8 @@
       <property name="Sheetfile" value="totem-main-mcu.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/b912eeda-0059-434e-b84f-e91c52cfe841/"/>
-      <tstamps>e7f94c07-7887-41cc-946e-65d6d100d504</tstamps>
+      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/9fc804c4-6990-4145-986a-f5411d63fcc7/"/>
+      <tstamps>ad3ab474-2b2c-46a0-9c99-6942bc918808</tstamps>
     </comp>
     <comp ref="C4">
       <value>1u</value>
@@ -522,8 +543,8 @@
       <property name="Sheetfile" value="totem-main-mcu.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/b912eeda-0059-434e-b84f-e91c52cfe841/"/>
-      <tstamps>6aa713f6-f5c7-4e80-8190-3829aa4cceb7</tstamps>
+      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/9fc804c4-6990-4145-986a-f5411d63fcc7/"/>
+      <tstamps>7b1879f8-8de6-4514-bbe6-90dfc89e95f4</tstamps>
     </comp>
     <comp ref="C5">
       <value>1u</value>
@@ -539,8 +560,8 @@
       <property name="Sheetfile" value="totem-main-mcu.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/b912eeda-0059-434e-b84f-e91c52cfe841/"/>
-      <tstamps>0a8bfa9a-75fc-4ce9-926d-2cb312b1b5eb</tstamps>
+      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/9fc804c4-6990-4145-986a-f5411d63fcc7/"/>
+      <tstamps>fe3a156f-85d4-4e41-9268-5d000139c84c</tstamps>
     </comp>
     <comp ref="C6">
       <value>100n</value>
@@ -556,8 +577,8 @@
       <property name="Sheetfile" value="totem-main-mcu.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/b912eeda-0059-434e-b84f-e91c52cfe841/"/>
-      <tstamps>bea3a40f-7257-47d6-9569-55f037f22d20</tstamps>
+      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/9fc804c4-6990-4145-986a-f5411d63fcc7/"/>
+      <tstamps>70fc5f9a-1dc2-415b-ab6e-1f9b8b6bc78c</tstamps>
     </comp>
     <comp ref="C7">
       <value>1u</value>
@@ -575,8 +596,8 @@
       <property name="Sheetfile" value="totem-main-mcu.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/b912eeda-0059-434e-b84f-e91c52cfe841/"/>
-      <tstamps>5d0786f9-a3f3-414b-84cf-5bceb8694714</tstamps>
+      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/9fc804c4-6990-4145-986a-f5411d63fcc7/"/>
+      <tstamps>4779f882-b579-46c1-ae71-c4a3d1548062</tstamps>
     </comp>
     <comp ref="C8">
       <value>100n</value>
@@ -592,8 +613,8 @@
       <property name="Sheetfile" value="totem-main-mcu.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/b912eeda-0059-434e-b84f-e91c52cfe841/"/>
-      <tstamps>3db46094-e4d4-44ea-92be-c3709144f417</tstamps>
+      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/9fc804c4-6990-4145-986a-f5411d63fcc7/"/>
+      <tstamps>1339ca1b-545c-4704-9142-70c30112f732</tstamps>
     </comp>
     <comp ref="C9">
       <value>1u</value>
@@ -611,8 +632,8 @@
       <property name="Sheetfile" value="totem-main-mcu.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/b912eeda-0059-434e-b84f-e91c52cfe841/"/>
-      <tstamps>e9b24f97-99ec-40aa-8f62-759d38a6e438</tstamps>
+      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/9fc804c4-6990-4145-986a-f5411d63fcc7/"/>
+      <tstamps>8f8afcd7-16f5-468c-8381-a9a3ef5f0d0c</tstamps>
     </comp>
     <comp ref="C10">
       <value>100n</value>
@@ -630,8 +651,8 @@
       <property name="Sheetfile" value="totem-main-mcu.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/b912eeda-0059-434e-b84f-e91c52cfe841/"/>
-      <tstamps>f31ec7e0-110b-47d8-80e7-9b62e9a4432f</tstamps>
+      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/9fc804c4-6990-4145-986a-f5411d63fcc7/"/>
+      <tstamps>2f531b69-fc4c-40da-99be-f0e778792e86</tstamps>
     </comp>
     <comp ref="C11">
       <value>18p</value>
@@ -649,8 +670,8 @@
       <property name="Sheetfile" value="totem-main-mcu.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/b912eeda-0059-434e-b84f-e91c52cfe841/"/>
-      <tstamps>cacd71f2-3905-44b9-91ed-ff03abb015ae</tstamps>
+      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/9fc804c4-6990-4145-986a-f5411d63fcc7/"/>
+      <tstamps>4d510925-5a84-47c7-adef-462505ef38a6</tstamps>
     </comp>
     <comp ref="C12">
       <value>18p</value>
@@ -668,8 +689,8 @@
       <property name="Sheetfile" value="totem-main-mcu.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/b912eeda-0059-434e-b84f-e91c52cfe841/"/>
-      <tstamps>8be10278-d3e3-41fc-ba6f-75099752f37c</tstamps>
+      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/9fc804c4-6990-4145-986a-f5411d63fcc7/"/>
+      <tstamps>77fe4f99-3660-44c6-99a7-e883418269fd</tstamps>
     </comp>
     <comp ref="C13">
       <value>100n</value>
@@ -687,8 +708,8 @@
       <property name="Sheetfile" value="totem-main-mcu.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/b912eeda-0059-434e-b84f-e91c52cfe841/"/>
-      <tstamps>88d08e6d-f3d1-4023-a7b9-5d3e25b7088f</tstamps>
+      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/9fc804c4-6990-4145-986a-f5411d63fcc7/"/>
+      <tstamps>eab60970-7c66-4fc5-a283-bf032f3087da</tstamps>
     </comp>
     <comp ref="C14">
       <value>100n</value>
@@ -706,8 +727,8 @@
       <property name="Sheetfile" value="totem-main-mcu.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/b912eeda-0059-434e-b84f-e91c52cfe841/"/>
-      <tstamps>8b080c20-06b6-4960-a527-2ff9a578a46a</tstamps>
+      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/9fc804c4-6990-4145-986a-f5411d63fcc7/"/>
+      <tstamps>fea1cb41-84f2-40a8-ac57-0986ab178200</tstamps>
     </comp>
     <comp ref="C15">
       <value>100n</value>
@@ -725,8 +746,8 @@
       <property name="Sheetfile" value="totem-main-mcu.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/b912eeda-0059-434e-b84f-e91c52cfe841/"/>
-      <tstamps>21ccdc43-6fcd-4d45-81b3-7a226735c211</tstamps>
+      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/9fc804c4-6990-4145-986a-f5411d63fcc7/"/>
+      <tstamps>d42c75b4-58a4-466f-ba30-f643568fd2eb</tstamps>
     </comp>
     <comp ref="C201">
       <value>2.2p</value>
@@ -744,8 +765,8 @@
       <property name="Sheetfile" value="totem-main-mcu.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/b912eeda-0059-434e-b84f-e91c52cfe841/"/>
-      <tstamps>e81913cf-8284-4bc4-a4b1-fafc8c933dcf</tstamps>
+      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/9fc804c4-6990-4145-986a-f5411d63fcc7/"/>
+      <tstamps>90de5c87-9b5e-4ec7-859a-6fb9272c2731</tstamps>
     </comp>
     <comp ref="C202">
       <value>0.5p</value>
@@ -763,8 +784,8 @@
       <property name="Sheetfile" value="totem-main-mcu.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/b912eeda-0059-434e-b84f-e91c52cfe841/"/>
-      <tstamps>dff5e0bb-be96-487c-9632-693b68e61049</tstamps>
+      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/9fc804c4-6990-4145-986a-f5411d63fcc7/"/>
+      <tstamps>0f1e23fc-801b-4788-9803-c7152714e729</tstamps>
     </comp>
     <comp ref="FB1">
       <value>600R@100MHz</value>
@@ -782,8 +803,8 @@
       <property name="Sheetfile" value="totem-main-mcu.kicad_sch"/>
       <property name="ki_keywords" value="L ferrite bead inductor filter"/>
       <property name="ki_fp_filters" value="Inductor_* L_* *Ferrite*"/>
-      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/b912eeda-0059-434e-b84f-e91c52cfe841/"/>
-      <tstamps>ebc4689a-6833-4198-8a64-9097497f2602</tstamps>
+      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/9fc804c4-6990-4145-986a-f5411d63fcc7/"/>
+      <tstamps>0a9f1047-4794-4039-8da8-6f8dcf2facd5</tstamps>
     </comp>
     <comp ref="L201">
       <value>2.7n</value>
@@ -801,8 +822,8 @@
       <property name="Sheetfile" value="totem-main-mcu.kicad_sch"/>
       <property name="ki_keywords" value="inductor choke coil reactor magnetic"/>
       <property name="ki_fp_filters" value="Choke_* *Coil* Inductor_* L_*"/>
-      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/b912eeda-0059-434e-b84f-e91c52cfe841/"/>
-      <tstamps>9b699039-b442-4574-a771-ee0f393c9ffc</tstamps>
+      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/9fc804c4-6990-4145-986a-f5411d63fcc7/"/>
+      <tstamps>959bdbe2-8535-4b06-8fb9-de6d346ff157</tstamps>
     </comp>
     <comp ref="R1">
       <value>10k</value>
@@ -818,8 +839,8 @@
       <property name="Sheetfile" value="totem-main-mcu.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
       <property name="ki_fp_filters" value="R_*"/>
-      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/b912eeda-0059-434e-b84f-e91c52cfe841/"/>
-      <tstamps>8befd937-d7bd-405e-b743-ec0fe03f5253</tstamps>
+      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/9fc804c4-6990-4145-986a-f5411d63fcc7/"/>
+      <tstamps>8f3dad68-f9ac-4509-b43b-a0b94f4bd348</tstamps>
     </comp>
     <comp ref="R2">
       <value>10k</value>
@@ -837,8 +858,8 @@
       <property name="Sheetfile" value="totem-main-mcu.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
       <property name="ki_fp_filters" value="R_*"/>
-      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/b912eeda-0059-434e-b84f-e91c52cfe841/"/>
-      <tstamps>c923c7b2-bc74-4ca4-91df-bf63ee13ff75</tstamps>
+      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/9fc804c4-6990-4145-986a-f5411d63fcc7/"/>
+      <tstamps>1c155b58-484d-49d5-95e1-4176999d58bc</tstamps>
     </comp>
     <comp ref="R3">
       <value>10k</value>
@@ -856,8 +877,8 @@
       <property name="Sheetfile" value="totem-main-mcu.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
       <property name="ki_fp_filters" value="R_*"/>
-      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/b912eeda-0059-434e-b84f-e91c52cfe841/"/>
-      <tstamps>58db81cc-e3f5-470e-93d3-1e1a5396706c</tstamps>
+      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/9fc804c4-6990-4145-986a-f5411d63fcc7/"/>
+      <tstamps>4ff81766-6187-4d4d-be69-302613d69684</tstamps>
     </comp>
     <comp ref="R4">
       <value>10k</value>
@@ -875,8 +896,8 @@
       <property name="Sheetfile" value="totem-main-mcu.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
       <property name="ki_fp_filters" value="R_*"/>
-      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/b912eeda-0059-434e-b84f-e91c52cfe841/"/>
-      <tstamps>4a9e6d6c-634f-4a50-b4b0-c5d455d72590</tstamps>
+      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/9fc804c4-6990-4145-986a-f5411d63fcc7/"/>
+      <tstamps>310120a1-7238-4b86-989f-db60e89968f4</tstamps>
     </comp>
     <comp ref="R5">
       <value>10k</value>
@@ -894,8 +915,8 @@
       <property name="Sheetfile" value="totem-main-mcu.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
       <property name="ki_fp_filters" value="R_*"/>
-      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/b912eeda-0059-434e-b84f-e91c52cfe841/"/>
-      <tstamps>6d7f3f0f-fca7-463c-bdcd-7f0fafcb758e</tstamps>
+      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/9fc804c4-6990-4145-986a-f5411d63fcc7/"/>
+      <tstamps>49bc7813-6256-438d-a54e-d5b016f85cea</tstamps>
     </comp>
     <comp ref="R6">
       <value>10k</value>
@@ -911,8 +932,8 @@
       <property name="Sheetfile" value="totem-main-mcu.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
       <property name="ki_fp_filters" value="R_*"/>
-      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/b912eeda-0059-434e-b84f-e91c52cfe841/"/>
-      <tstamps>45cf8a45-4dd7-4366-a3ad-58b40c622392</tstamps>
+      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/9fc804c4-6990-4145-986a-f5411d63fcc7/"/>
+      <tstamps>5477380b-af15-426d-9b38-a1c9069f6b30</tstamps>
     </comp>
     <comp ref="R7">
       <value>10k</value>
@@ -930,8 +951,8 @@
       <property name="Sheetfile" value="totem-main-mcu.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
       <property name="ki_fp_filters" value="R_*"/>
-      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/b912eeda-0059-434e-b84f-e91c52cfe841/"/>
-      <tstamps>9b5b3677-2c02-41e9-9eb7-332fdd265491</tstamps>
+      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/9fc804c4-6990-4145-986a-f5411d63fcc7/"/>
+      <tstamps>bf53bb12-7103-40b8-9b04-ca13b86aed2f</tstamps>
     </comp>
     <comp ref="R8">
       <value>4k7</value>
@@ -947,8 +968,8 @@
       <property name="Sheetfile" value="totem-main-mcu.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
       <property name="ki_fp_filters" value="R_*"/>
-      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/b912eeda-0059-434e-b84f-e91c52cfe841/"/>
-      <tstamps>cc08c70d-14bd-4ad8-8ebb-c8f2685e0241</tstamps>
+      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/9fc804c4-6990-4145-986a-f5411d63fcc7/"/>
+      <tstamps>44bfc46b-4d30-44af-82a6-1a0951cdb1ea</tstamps>
     </comp>
     <comp ref="R9">
       <value>4k7</value>
@@ -964,8 +985,8 @@
       <property name="Sheetfile" value="totem-main-mcu.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
       <property name="ki_fp_filters" value="R_*"/>
-      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/b912eeda-0059-434e-b84f-e91c52cfe841/"/>
-      <tstamps>d0fedfc1-30aa-4a3d-9c70-54fc5fe84a91</tstamps>
+      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/9fc804c4-6990-4145-986a-f5411d63fcc7/"/>
+      <tstamps>3e0474ef-dfb4-48b6-9dd1-e22a52a38aad</tstamps>
     </comp>
     <comp ref="R10">
       <value>100k</value>
@@ -983,8 +1004,8 @@
       <property name="Sheetfile" value="totem-main-mcu.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
       <property name="ki_fp_filters" value="R_*"/>
-      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/b912eeda-0059-434e-b84f-e91c52cfe841/"/>
-      <tstamps>f458e543-86c2-45b0-b8a3-60b14928ca68</tstamps>
+      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/9fc804c4-6990-4145-986a-f5411d63fcc7/"/>
+      <tstamps>88b73a84-8289-4224-ac0e-81cbbe39af46</tstamps>
     </comp>
     <comp ref="SW1">
       <value>BOOT / menu</value>
@@ -999,8 +1020,8 @@
       <property name="Sheetname" value="MCU: ESP32-S3, dock, buttons, mic"/>
       <property name="Sheetfile" value="totem-main-mcu.kicad_sch"/>
       <property name="ki_keywords" value="switch normally-open pushbutton push-button"/>
-      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/b912eeda-0059-434e-b84f-e91c52cfe841/"/>
-      <tstamps>e99bb0fd-e033-4036-a6c1-b6b2dc94a47c</tstamps>
+      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/9fc804c4-6990-4145-986a-f5411d63fcc7/"/>
+      <tstamps>0dfd9cd1-fecc-48d9-8c22-870b90bfc28c</tstamps>
     </comp>
     <comp ref="SW2">
       <value>select</value>
@@ -1015,8 +1036,8 @@
       <property name="Sheetname" value="MCU: ESP32-S3, dock, buttons, mic"/>
       <property name="Sheetfile" value="totem-main-mcu.kicad_sch"/>
       <property name="ki_keywords" value="switch normally-open pushbutton push-button"/>
-      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/b912eeda-0059-434e-b84f-e91c52cfe841/"/>
-      <tstamps>972a2a93-5f97-4736-a932-105d5e0a2d97</tstamps>
+      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/9fc804c4-6990-4145-986a-f5411d63fcc7/"/>
+      <tstamps>92ffab8a-1111-4a4e-81e0-7691087edb07</tstamps>
     </comp>
     <comp ref="TP1">
       <value>POGO 5V_DOCK</value>
@@ -1032,8 +1053,8 @@
       <property name="Sheetfile" value="totem-main-mcu.kicad_sch"/>
       <property name="ki_keywords" value="test point tp"/>
       <property name="ki_fp_filters" value="Pin* Test*"/>
-      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/b912eeda-0059-434e-b84f-e91c52cfe841/"/>
-      <tstamps>a18fbf5b-c86d-41fe-9a88-baab10e28f93</tstamps>
+      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/9fc804c4-6990-4145-986a-f5411d63fcc7/"/>
+      <tstamps>0580450a-b942-4816-9811-0313fe80fea8</tstamps>
     </comp>
     <comp ref="TP2">
       <value>POGO USB_DP</value>
@@ -1049,8 +1070,8 @@
       <property name="Sheetfile" value="totem-main-mcu.kicad_sch"/>
       <property name="ki_keywords" value="test point tp"/>
       <property name="ki_fp_filters" value="Pin* Test*"/>
-      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/b912eeda-0059-434e-b84f-e91c52cfe841/"/>
-      <tstamps>335c76c9-d1db-4c75-bb71-504c596fd811</tstamps>
+      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/9fc804c4-6990-4145-986a-f5411d63fcc7/"/>
+      <tstamps>7408f416-ae93-448e-8fe8-c9fdca9297fa</tstamps>
     </comp>
     <comp ref="TP3">
       <value>POGO USB_DN</value>
@@ -1066,8 +1087,8 @@
       <property name="Sheetfile" value="totem-main-mcu.kicad_sch"/>
       <property name="ki_keywords" value="test point tp"/>
       <property name="ki_fp_filters" value="Pin* Test*"/>
-      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/b912eeda-0059-434e-b84f-e91c52cfe841/"/>
-      <tstamps>3006708e-b77d-4c35-aaaa-5f08c7986317</tstamps>
+      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/9fc804c4-6990-4145-986a-f5411d63fcc7/"/>
+      <tstamps>e890f221-c3f8-413e-bd31-a01ba5ed5362</tstamps>
     </comp>
     <comp ref="TP4">
       <value>POGO GND</value>
@@ -1083,8 +1104,8 @@
       <property name="Sheetfile" value="totem-main-mcu.kicad_sch"/>
       <property name="ki_keywords" value="test point tp"/>
       <property name="ki_fp_filters" value="Pin* Test*"/>
-      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/b912eeda-0059-434e-b84f-e91c52cfe841/"/>
-      <tstamps>6d7f6773-ed14-4a8f-ac7c-6cabe25f6c89</tstamps>
+      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/9fc804c4-6990-4145-986a-f5411d63fcc7/"/>
+      <tstamps>3d498351-a713-435c-bd7b-18b169d200a3</tstamps>
     </comp>
     <comp ref="TP5">
       <value>POGO EN</value>
@@ -1100,8 +1121,8 @@
       <property name="Sheetfile" value="totem-main-mcu.kicad_sch"/>
       <property name="ki_keywords" value="test point tp"/>
       <property name="ki_fp_filters" value="Pin* Test*"/>
-      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/b912eeda-0059-434e-b84f-e91c52cfe841/"/>
-      <tstamps>f311cfd2-779e-478a-bfa2-2c8bdf807cdb</tstamps>
+      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/9fc804c4-6990-4145-986a-f5411d63fcc7/"/>
+      <tstamps>41edf364-d505-40c6-a386-8ddb67da738c</tstamps>
     </comp>
     <comp ref="TP6">
       <value>POGO BOOT</value>
@@ -1117,8 +1138,8 @@
       <property name="Sheetfile" value="totem-main-mcu.kicad_sch"/>
       <property name="ki_keywords" value="test point tp"/>
       <property name="ki_fp_filters" value="Pin* Test*"/>
-      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/b912eeda-0059-434e-b84f-e91c52cfe841/"/>
-      <tstamps>dc9599be-165f-44e4-91dd-a25fcb4c0ab2</tstamps>
+      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/9fc804c4-6990-4145-986a-f5411d63fcc7/"/>
+      <tstamps>23c2017d-2352-4dab-8deb-d8badee8bf1d</tstamps>
     </comp>
     <comp ref="U1">
       <value>ESP32-S3R8</value>
@@ -1138,8 +1159,8 @@
       <property name="Sheetfile" value="totem-main-mcu.kicad_sch"/>
       <property name="ki_keywords" value="Microcontroller Wi-Fi BT ESP ESP32 Espressif"/>
       <property name="ki_fp_filters" value="QFN*1EP*7x7mm*P0.4mm*"/>
-      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/b912eeda-0059-434e-b84f-e91c52cfe841/"/>
-      <tstamps>d8f61680-b10d-4b86-9340-cfa11ca3353b</tstamps>
+      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/9fc804c4-6990-4145-986a-f5411d63fcc7/"/>
+      <tstamps>f983b8a7-e4e8-4bb4-bd6d-a740543d5017</tstamps>
     </comp>
     <comp ref="U2">
       <value>USBLC6-2SC6</value>
@@ -1157,8 +1178,8 @@
       <property name="Sheetfile" value="totem-main-mcu.kicad_sch"/>
       <property name="ki_keywords" value="usb ethernet video"/>
       <property name="ki_fp_filters" value="SOT?23*"/>
-      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/b912eeda-0059-434e-b84f-e91c52cfe841/"/>
-      <tstamps>3d3e9f84-44fe-4755-b087-04c7edd9beb2</tstamps>
+      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/9fc804c4-6990-4145-986a-f5411d63fcc7/"/>
+      <tstamps>3daabb5b-6d2a-43c2-8ea7-241e09ac9428</tstamps>
     </comp>
     <comp ref="U3">
       <value>SPH0641LU4H-1</value>
@@ -1176,8 +1197,8 @@
       <property name="Sheetfile" value="totem-main-mcu.kicad_sch"/>
       <property name="ki_keywords" value="Microphone MEMS"/>
       <property name="ki_fp_filters" value="Knowles*LGA*3.5x2.65mm*"/>
-      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/b912eeda-0059-434e-b84f-e91c52cfe841/"/>
-      <tstamps>13ccb5da-833f-4ac2-a062-85d85faeeebb</tstamps>
+      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/9fc804c4-6990-4145-986a-f5411d63fcc7/"/>
+      <tstamps>01d0412d-9d58-4518-aa44-a6f0645838af</tstamps>
     </comp>
     <comp ref="U14">
       <value>SN74LVC1T45</value>
@@ -1195,8 +1216,8 @@
       <property name="Sheetfile" value="totem-main-mcu.kicad_sch"/>
       <property name="ki_keywords" value="Level-Shifter CMOS-TTL-Translation"/>
       <property name="ki_fp_filters" value="*SC?70*"/>
-      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/b912eeda-0059-434e-b84f-e91c52cfe841/"/>
-      <tstamps>a9754c9b-ad67-4ff3-bb04-488f792523d1</tstamps>
+      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/9fc804c4-6990-4145-986a-f5411d63fcc7/"/>
+      <tstamps>d01a5800-5609-4ef1-a141-fe94228b2bba</tstamps>
     </comp>
     <comp ref="U16">
       <value>W25Q128JVP</value>
@@ -1216,8 +1237,8 @@
       <property name="Sheetfile" value="totem-main-mcu.kicad_sch"/>
       <property name="ki_keywords" value="flash memory SPI QPI DTR"/>
       <property name="ki_fp_filters" value="WSON*1EP*6x5mm*P1.27mm*EP3.4x4.3mm*"/>
-      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/b912eeda-0059-434e-b84f-e91c52cfe841/"/>
-      <tstamps>ddd199ca-ac4f-4833-a643-77002c227285</tstamps>
+      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/9fc804c4-6990-4145-986a-f5411d63fcc7/"/>
+      <tstamps>0d3c4c30-558c-4cfb-8632-e2b752e775f7</tstamps>
     </comp>
     <comp ref="Y4">
       <value>40 MHz</value>
@@ -1235,8 +1256,8 @@
       <property name="Sheetfile" value="totem-main-mcu.kicad_sch"/>
       <property name="ki_keywords" value="quartz ceramic resonator oscillator"/>
       <property name="ki_fp_filters" value="Crystal*"/>
-      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/b912eeda-0059-434e-b84f-e91c52cfe841/"/>
-      <tstamps>eed5aa4a-d903-4ed4-a18b-ee045a86cac7</tstamps>
+      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/9fc804c4-6990-4145-986a-f5411d63fcc7/"/>
+      <tstamps>0e3aa081-d1fb-4b33-98f0-48ddc060f400</tstamps>
     </comp>
     <comp ref="AE1">
       <value>sub-GHz chip antenna 915 MHz</value>
@@ -1253,8 +1274,8 @@
       <property name="Sheetname" value="LoRa: SX1262, TCXO, switch, antenna"/>
       <property name="Sheetfile" value="totem-main-lora.kicad_sch"/>
       <property name="ki_keywords" value="antenna"/>
-      <sheetpath names="/LoRa: SX1262, TCXO, switch, antenna/" tstamps="/c712ecd2-3272-44f2-96ce-b7020dd2a935/"/>
-      <tstamps>f3f9c1c1-af4b-4761-a338-2a6202655ed5</tstamps>
+      <sheetpath names="/LoRa: SX1262, TCXO, switch, antenna/" tstamps="/90d8118c-97ea-4ef2-ba45-f9fc0457f59d/"/>
+      <tstamps>8584f7c2-3c38-4a5f-a884-0eb8a1579c3a</tstamps>
     </comp>
     <comp ref="C16">
       <value>10u</value>
@@ -1270,8 +1291,8 @@
       <property name="Sheetfile" value="totem-main-lora.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/LoRa: SX1262, TCXO, switch, antenna/" tstamps="/c712ecd2-3272-44f2-96ce-b7020dd2a935/"/>
-      <tstamps>5575449b-d63b-458b-9af1-d7042470fa5e</tstamps>
+      <sheetpath names="/LoRa: SX1262, TCXO, switch, antenna/" tstamps="/90d8118c-97ea-4ef2-ba45-f9fc0457f59d/"/>
+      <tstamps>5e7fa1a3-2c88-49e8-9c13-9e630c06f238</tstamps>
     </comp>
     <comp ref="C17">
       <value>100n</value>
@@ -1287,8 +1308,8 @@
       <property name="Sheetfile" value="totem-main-lora.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/LoRa: SX1262, TCXO, switch, antenna/" tstamps="/c712ecd2-3272-44f2-96ce-b7020dd2a935/"/>
-      <tstamps>4a21735c-9adc-46ff-b658-bff9f90e096b</tstamps>
+      <sheetpath names="/LoRa: SX1262, TCXO, switch, antenna/" tstamps="/90d8118c-97ea-4ef2-ba45-f9fc0457f59d/"/>
+      <tstamps>da84fca1-ff1d-47a7-90dc-902042c323e4</tstamps>
     </comp>
     <comp ref="C18">
       <value>470n</value>
@@ -1304,8 +1325,8 @@
       <property name="Sheetfile" value="totem-main-lora.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/LoRa: SX1262, TCXO, switch, antenna/" tstamps="/c712ecd2-3272-44f2-96ce-b7020dd2a935/"/>
-      <tstamps>fb523b42-5df6-40d8-a588-3081af8c5724</tstamps>
+      <sheetpath names="/LoRa: SX1262, TCXO, switch, antenna/" tstamps="/90d8118c-97ea-4ef2-ba45-f9fc0457f59d/"/>
+      <tstamps>05403e5a-98a7-41f0-a4a4-caf378f3e857</tstamps>
     </comp>
     <comp ref="C19">
       <value>47n</value>
@@ -1323,8 +1344,8 @@
       <property name="Sheetfile" value="totem-main-lora.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/LoRa: SX1262, TCXO, switch, antenna/" tstamps="/c712ecd2-3272-44f2-96ce-b7020dd2a935/"/>
-      <tstamps>5c3aa118-0d69-4354-bc6b-f9b0c2c30b5c</tstamps>
+      <sheetpath names="/LoRa: SX1262, TCXO, switch, antenna/" tstamps="/90d8118c-97ea-4ef2-ba45-f9fc0457f59d/"/>
+      <tstamps>f5f2b7e6-466a-4c61-8ec0-36cfad97292f</tstamps>
     </comp>
     <comp ref="C20">
       <value>100n</value>
@@ -1340,8 +1361,8 @@
       <property name="Sheetfile" value="totem-main-lora.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/LoRa: SX1262, TCXO, switch, antenna/" tstamps="/c712ecd2-3272-44f2-96ce-b7020dd2a935/"/>
-      <tstamps>f037e9ff-3c89-4ee7-b1ca-af93fd35e730</tstamps>
+      <sheetpath names="/LoRa: SX1262, TCXO, switch, antenna/" tstamps="/90d8118c-97ea-4ef2-ba45-f9fc0457f59d/"/>
+      <tstamps>1393dd1e-502e-4d69-b9fa-5b274ebe1bfb</tstamps>
     </comp>
     <comp ref="C21">
       <value>1p5</value>
@@ -1359,8 +1380,8 @@
       <property name="Sheetfile" value="totem-main-lora.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/LoRa: SX1262, TCXO, switch, antenna/" tstamps="/c712ecd2-3272-44f2-96ce-b7020dd2a935/"/>
-      <tstamps>c3535fc2-5e43-488c-8e74-942eee64fe4a</tstamps>
+      <sheetpath names="/LoRa: SX1262, TCXO, switch, antenna/" tstamps="/90d8118c-97ea-4ef2-ba45-f9fc0457f59d/"/>
+      <tstamps>a3a82f35-b6b3-465f-a705-85fb605e3b87</tstamps>
     </comp>
     <comp ref="C22">
       <value>1p5</value>
@@ -1378,8 +1399,8 @@
       <property name="Sheetfile" value="totem-main-lora.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/LoRa: SX1262, TCXO, switch, antenna/" tstamps="/c712ecd2-3272-44f2-96ce-b7020dd2a935/"/>
-      <tstamps>9b7728b6-333d-4c5f-bd41-193750ed2c06</tstamps>
+      <sheetpath names="/LoRa: SX1262, TCXO, switch, antenna/" tstamps="/90d8118c-97ea-4ef2-ba45-f9fc0457f59d/"/>
+      <tstamps>29eff3e7-1291-409e-b1c9-14614380f3ff</tstamps>
     </comp>
     <comp ref="C23">
       <value>100n</value>
@@ -1397,8 +1418,8 @@
       <property name="Sheetfile" value="totem-main-lora.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/LoRa: SX1262, TCXO, switch, antenna/" tstamps="/c712ecd2-3272-44f2-96ce-b7020dd2a935/"/>
-      <tstamps>f64faee9-c64c-484a-93e6-77eed15fe730</tstamps>
+      <sheetpath names="/LoRa: SX1262, TCXO, switch, antenna/" tstamps="/90d8118c-97ea-4ef2-ba45-f9fc0457f59d/"/>
+      <tstamps>418e4099-30b1-4744-a734-df58d9b0280a</tstamps>
     </comp>
     <comp ref="C24">
       <value>1p</value>
@@ -1416,8 +1437,8 @@
       <property name="Sheetfile" value="totem-main-lora.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/LoRa: SX1262, TCXO, switch, antenna/" tstamps="/c712ecd2-3272-44f2-96ce-b7020dd2a935/"/>
-      <tstamps>660e7f26-c2cc-463f-ae56-b6913f7f269f</tstamps>
+      <sheetpath names="/LoRa: SX1262, TCXO, switch, antenna/" tstamps="/90d8118c-97ea-4ef2-ba45-f9fc0457f59d/"/>
+      <tstamps>4af87866-388f-4ea7-8995-b3ad5e4d649b</tstamps>
     </comp>
     <comp ref="C25">
       <value>1p</value>
@@ -1435,8 +1456,8 @@
       <property name="Sheetfile" value="totem-main-lora.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/LoRa: SX1262, TCXO, switch, antenna/" tstamps="/c712ecd2-3272-44f2-96ce-b7020dd2a935/"/>
-      <tstamps>2d0730c8-8146-47a5-bc9b-fcd35c00bec2</tstamps>
+      <sheetpath names="/LoRa: SX1262, TCXO, switch, antenna/" tstamps="/90d8118c-97ea-4ef2-ba45-f9fc0457f59d/"/>
+      <tstamps>2cd6d797-a3e7-4590-8663-8197c322a1fa</tstamps>
     </comp>
     <comp ref="L1">
       <value>15u</value>
@@ -1454,8 +1475,8 @@
       <property name="Sheetfile" value="totem-main-lora.kicad_sch"/>
       <property name="ki_keywords" value="inductor choke coil reactor magnetic"/>
       <property name="ki_fp_filters" value="Choke_* *Coil* Inductor_* L_*"/>
-      <sheetpath names="/LoRa: SX1262, TCXO, switch, antenna/" tstamps="/c712ecd2-3272-44f2-96ce-b7020dd2a935/"/>
-      <tstamps>f2e176fd-942d-496a-a72a-84e50076b03a</tstamps>
+      <sheetpath names="/LoRa: SX1262, TCXO, switch, antenna/" tstamps="/90d8118c-97ea-4ef2-ba45-f9fc0457f59d/"/>
+      <tstamps>1f16f12f-4a83-4ea6-bd3e-96d5cc5b6f1d</tstamps>
     </comp>
     <comp ref="L2">
       <value>11n</value>
@@ -1473,8 +1494,8 @@
       <property name="Sheetfile" value="totem-main-lora.kicad_sch"/>
       <property name="ki_keywords" value="inductor choke coil reactor magnetic"/>
       <property name="ki_fp_filters" value="Choke_* *Coil* Inductor_* L_*"/>
-      <sheetpath names="/LoRa: SX1262, TCXO, switch, antenna/" tstamps="/c712ecd2-3272-44f2-96ce-b7020dd2a935/"/>
-      <tstamps>8dbbc191-7dbb-4b45-a509-dbf79aca71a0</tstamps>
+      <sheetpath names="/LoRa: SX1262, TCXO, switch, antenna/" tstamps="/90d8118c-97ea-4ef2-ba45-f9fc0457f59d/"/>
+      <tstamps>12f22df9-66ed-4aa4-833b-08ec802f223d</tstamps>
     </comp>
     <comp ref="L3">
       <value>11n</value>
@@ -1492,8 +1513,8 @@
       <property name="Sheetfile" value="totem-main-lora.kicad_sch"/>
       <property name="ki_keywords" value="inductor choke coil reactor magnetic"/>
       <property name="ki_fp_filters" value="Choke_* *Coil* Inductor_* L_*"/>
-      <sheetpath names="/LoRa: SX1262, TCXO, switch, antenna/" tstamps="/c712ecd2-3272-44f2-96ce-b7020dd2a935/"/>
-      <tstamps>50dbf3b9-96d9-491a-934e-ea687e86ac03</tstamps>
+      <sheetpath names="/LoRa: SX1262, TCXO, switch, antenna/" tstamps="/90d8118c-97ea-4ef2-ba45-f9fc0457f59d/"/>
+      <tstamps>f4a1c733-771e-4b05-89c2-1036b58c9438</tstamps>
     </comp>
     <comp ref="L4">
       <value>12n</value>
@@ -1511,8 +1532,8 @@
       <property name="Sheetfile" value="totem-main-lora.kicad_sch"/>
       <property name="ki_keywords" value="inductor choke coil reactor magnetic"/>
       <property name="ki_fp_filters" value="Choke_* *Coil* Inductor_* L_*"/>
-      <sheetpath names="/LoRa: SX1262, TCXO, switch, antenna/" tstamps="/c712ecd2-3272-44f2-96ce-b7020dd2a935/"/>
-      <tstamps>4fb28c8f-b331-4ea9-809b-e2fb672f5a27</tstamps>
+      <sheetpath names="/LoRa: SX1262, TCXO, switch, antenna/" tstamps="/90d8118c-97ea-4ef2-ba45-f9fc0457f59d/"/>
+      <tstamps>b8a510d3-5e21-487e-92d7-cc527f0b7d23</tstamps>
     </comp>
     <comp ref="U4">
       <value>SX1262</value>
@@ -1532,8 +1553,8 @@
       <property name="Sheetfile" value="totem-main-lora.kicad_sch"/>
       <property name="ki_keywords" value="low-power lora transceiver"/>
       <property name="ki_fp_filters" value="QFN*1EP*4x4mm*P0.5mm*"/>
-      <sheetpath names="/LoRa: SX1262, TCXO, switch, antenna/" tstamps="/c712ecd2-3272-44f2-96ce-b7020dd2a935/"/>
-      <tstamps>f70e798c-aac6-4b9c-8311-b32eab2dbbef</tstamps>
+      <sheetpath names="/LoRa: SX1262, TCXO, switch, antenna/" tstamps="/90d8118c-97ea-4ef2-ba45-f9fc0457f59d/"/>
+      <tstamps>4e9ac932-9b61-4130-8f55-cbe401d35ed6</tstamps>
     </comp>
     <comp ref="U5">
       <value>BGS12WN6E6327</value>
@@ -1551,8 +1572,8 @@
       <property name="Sheetfile" value="totem-main-lora.kicad_sch"/>
       <property name="ki_keywords" value="RF Mux SPDT switch CMOS"/>
       <property name="ki_fp_filters" value="*PG?TSNP*0.7x1.1mm*P0.4mm*"/>
-      <sheetpath names="/LoRa: SX1262, TCXO, switch, antenna/" tstamps="/c712ecd2-3272-44f2-96ce-b7020dd2a935/"/>
-      <tstamps>19ea901a-8b57-40e2-a575-c87d33cf676d</tstamps>
+      <sheetpath names="/LoRa: SX1262, TCXO, switch, antenna/" tstamps="/90d8118c-97ea-4ef2-ba45-f9fc0457f59d/"/>
+      <tstamps>ff5d7177-4f25-4326-8cb4-8799743c3aee</tstamps>
     </comp>
     <comp ref="Y1">
       <value>32 MHz TCXO 2520</value>
@@ -1567,8 +1588,8 @@
       <property name="Note" value="pin numbering varies by vendor: verify against the chosen TCXO datasheet. VCC is typed passive because it is fed by the SX1262 DIO3 regulator (a GPIO), not a power rail -- avoids a false ERC power-tree error."/>
       <property name="Sheetname" value="LoRa: SX1262, TCXO, switch, antenna"/>
       <property name="Sheetfile" value="totem-main-lora.kicad_sch"/>
-      <sheetpath names="/LoRa: SX1262, TCXO, switch, antenna/" tstamps="/c712ecd2-3272-44f2-96ce-b7020dd2a935/"/>
-      <tstamps>b8a87c9a-46cc-46ca-9f7e-7ec9265f0a9a</tstamps>
+      <sheetpath names="/LoRa: SX1262, TCXO, switch, antenna/" tstamps="/90d8118c-97ea-4ef2-ba45-f9fc0457f59d/"/>
+      <tstamps>a6968901-f2b6-462f-b7b0-6518c6151cae</tstamps>
     </comp>
     <comp ref="AE2">
       <value>GNSS L1 chip antenna</value>
@@ -1585,8 +1606,8 @@
       <property name="Sheetname" value="GNSS: MAX-M10S + antenna"/>
       <property name="Sheetfile" value="totem-main-gnss.kicad_sch"/>
       <property name="ki_keywords" value="antenna"/>
-      <sheetpath names="/GNSS: MAX-M10S + antenna/" tstamps="/c00aa58d-d5d9-468a-af89-c0e70fe0d7aa/"/>
-      <tstamps>d1c0e4a3-23ff-4d60-9e72-df6326ca989c</tstamps>
+      <sheetpath names="/GNSS: MAX-M10S + antenna/" tstamps="/12eb0437-b8d2-43b9-99b6-ac650a6e31bc/"/>
+      <tstamps>13d77423-0fa9-4f22-b399-fc6d34fe89b8</tstamps>
     </comp>
     <comp ref="C26">
       <value>10u</value>
@@ -1602,8 +1623,8 @@
       <property name="Sheetfile" value="totem-main-gnss.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/GNSS: MAX-M10S + antenna/" tstamps="/c00aa58d-d5d9-468a-af89-c0e70fe0d7aa/"/>
-      <tstamps>6e920165-cbf8-408e-a243-096586a4c7cb</tstamps>
+      <sheetpath names="/GNSS: MAX-M10S + antenna/" tstamps="/12eb0437-b8d2-43b9-99b6-ac650a6e31bc/"/>
+      <tstamps>b7fa2451-9ef3-4a40-a17b-5cf6a704b35f</tstamps>
     </comp>
     <comp ref="C27">
       <value>100n</value>
@@ -1619,8 +1640,8 @@
       <property name="Sheetfile" value="totem-main-gnss.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/GNSS: MAX-M10S + antenna/" tstamps="/c00aa58d-d5d9-468a-af89-c0e70fe0d7aa/"/>
-      <tstamps>adfb67f7-17db-484c-ade9-15369295605c</tstamps>
+      <sheetpath names="/GNSS: MAX-M10S + antenna/" tstamps="/12eb0437-b8d2-43b9-99b6-ac650a6e31bc/"/>
+      <tstamps>01e777f9-bbaf-494b-8577-45b9899e44db</tstamps>
     </comp>
     <comp ref="L5">
       <value>10n</value>
@@ -1638,8 +1659,8 @@
       <property name="Sheetfile" value="totem-main-gnss.kicad_sch"/>
       <property name="ki_keywords" value="inductor choke coil reactor magnetic"/>
       <property name="ki_fp_filters" value="Choke_* *Coil* Inductor_* L_*"/>
-      <sheetpath names="/GNSS: MAX-M10S + antenna/" tstamps="/c00aa58d-d5d9-468a-af89-c0e70fe0d7aa/"/>
-      <tstamps>097ae3fb-890b-40ac-8582-6109cbd7059e</tstamps>
+      <sheetpath names="/GNSS: MAX-M10S + antenna/" tstamps="/12eb0437-b8d2-43b9-99b6-ac650a6e31bc/"/>
+      <tstamps>91e54cb8-51fe-46e8-a4a3-bc8280894788</tstamps>
     </comp>
     <comp ref="TP7">
       <value>GNSS_TXD</value>
@@ -1655,8 +1676,8 @@
       <property name="Sheetfile" value="totem-main-gnss.kicad_sch"/>
       <property name="ki_keywords" value="test point tp"/>
       <property name="ki_fp_filters" value="Pin* Test*"/>
-      <sheetpath names="/GNSS: MAX-M10S + antenna/" tstamps="/c00aa58d-d5d9-468a-af89-c0e70fe0d7aa/"/>
-      <tstamps>56836c98-29b7-481a-8c86-96dceb19c1be</tstamps>
+      <sheetpath names="/GNSS: MAX-M10S + antenna/" tstamps="/12eb0437-b8d2-43b9-99b6-ac650a6e31bc/"/>
+      <tstamps>10c36604-d572-4ea1-8694-28fd6d8d8d2d</tstamps>
     </comp>
     <comp ref="TP8">
       <value>GNSS_RXD</value>
@@ -1672,8 +1693,8 @@
       <property name="Sheetfile" value="totem-main-gnss.kicad_sch"/>
       <property name="ki_keywords" value="test point tp"/>
       <property name="ki_fp_filters" value="Pin* Test*"/>
-      <sheetpath names="/GNSS: MAX-M10S + antenna/" tstamps="/c00aa58d-d5d9-468a-af89-c0e70fe0d7aa/"/>
-      <tstamps>29e96422-dbfa-4d79-8969-b0e7f3d8e4d4</tstamps>
+      <sheetpath names="/GNSS: MAX-M10S + antenna/" tstamps="/12eb0437-b8d2-43b9-99b6-ac650a6e31bc/"/>
+      <tstamps>d07260c7-1c9d-45e7-b129-6b9e34b82bb2</tstamps>
     </comp>
     <comp ref="U6">
       <value>MAX-M10S</value>
@@ -1693,8 +1714,8 @@
       <property name="Sheetfile" value="totem-main-gnss.kicad_sch"/>
       <property name="ki_keywords" value="ublox GPS GNSS module"/>
       <property name="ki_fp_filters" value="ublox?MAX*"/>
-      <sheetpath names="/GNSS: MAX-M10S + antenna/" tstamps="/c00aa58d-d5d9-468a-af89-c0e70fe0d7aa/"/>
-      <tstamps>a9462b46-28f6-4386-876f-120e7ec3cc7a</tstamps>
+      <sheetpath names="/GNSS: MAX-M10S + antenna/" tstamps="/12eb0437-b8d2-43b9-99b6-ac650a6e31bc/"/>
+      <tstamps>67d54d95-6373-4d0a-a2c9-f10128c602ef</tstamps>
     </comp>
     <comp ref="AE3">
       <value>NFC coil (flex loop under bezel)</value>
@@ -1711,8 +1732,8 @@
       <property name="Sheetname" value="NFC: ST25R39xx + coil"/>
       <property name="Sheetfile" value="totem-main-nfc.kicad_sch"/>
       <property name="ki_keywords" value="loop antenna"/>
-      <sheetpath names="/NFC: ST25R39xx + coil/" tstamps="/771c8694-60cf-48e0-a2aa-5e28f9bf1ab1/"/>
-      <tstamps>2d1ae0d2-0e8d-4c1a-b15f-bc0af81f8a1a</tstamps>
+      <sheetpath names="/NFC: ST25R39xx + coil/" tstamps="/b241c73b-e74a-4055-8f0d-f8c6a8fafb7a/"/>
+      <tstamps>03277e7a-b6ef-4233-a9f8-25bf64db935c</tstamps>
     </comp>
     <comp ref="C28">
       <value>10u</value>
@@ -1728,8 +1749,8 @@
       <property name="Sheetfile" value="totem-main-nfc.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/NFC: ST25R39xx + coil/" tstamps="/771c8694-60cf-48e0-a2aa-5e28f9bf1ab1/"/>
-      <tstamps>68cd4db7-2777-4592-8083-c1bf144d73d4</tstamps>
+      <sheetpath names="/NFC: ST25R39xx + coil/" tstamps="/b241c73b-e74a-4055-8f0d-f8c6a8fafb7a/"/>
+      <tstamps>44bcdc04-496c-4334-bf65-efea8b5a2494</tstamps>
     </comp>
     <comp ref="C29">
       <value>100n</value>
@@ -1745,8 +1766,8 @@
       <property name="Sheetfile" value="totem-main-nfc.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/NFC: ST25R39xx + coil/" tstamps="/771c8694-60cf-48e0-a2aa-5e28f9bf1ab1/"/>
-      <tstamps>55cf32fd-328c-49bb-b302-a008b024c665</tstamps>
+      <sheetpath names="/NFC: ST25R39xx + coil/" tstamps="/b241c73b-e74a-4055-8f0d-f8c6a8fafb7a/"/>
+      <tstamps>ab5f2c8d-d1e8-482a-b9fc-fb6c90e702b1</tstamps>
     </comp>
     <comp ref="C30">
       <value>1u</value>
@@ -1764,8 +1785,8 @@
       <property name="Sheetfile" value="totem-main-nfc.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/NFC: ST25R39xx + coil/" tstamps="/771c8694-60cf-48e0-a2aa-5e28f9bf1ab1/"/>
-      <tstamps>c50ee55b-a5b4-4310-a6e2-dfd005c82d1f</tstamps>
+      <sheetpath names="/NFC: ST25R39xx + coil/" tstamps="/b241c73b-e74a-4055-8f0d-f8c6a8fafb7a/"/>
+      <tstamps>3c94a1c3-c0d8-424c-8c59-e17b386aab0d</tstamps>
     </comp>
     <comp ref="C31">
       <value>1u</value>
@@ -1783,8 +1804,8 @@
       <property name="Sheetfile" value="totem-main-nfc.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/NFC: ST25R39xx + coil/" tstamps="/771c8694-60cf-48e0-a2aa-5e28f9bf1ab1/"/>
-      <tstamps>1febbeb6-5bbc-4dbe-9141-738c80a23c7a</tstamps>
+      <sheetpath names="/NFC: ST25R39xx + coil/" tstamps="/b241c73b-e74a-4055-8f0d-f8c6a8fafb7a/"/>
+      <tstamps>60708f9f-ac4e-44c3-8054-e7759a7bc29e</tstamps>
     </comp>
     <comp ref="C32">
       <value>1u</value>
@@ -1802,8 +1823,8 @@
       <property name="Sheetfile" value="totem-main-nfc.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/NFC: ST25R39xx + coil/" tstamps="/771c8694-60cf-48e0-a2aa-5e28f9bf1ab1/"/>
-      <tstamps>19250dc2-c2c8-4923-9292-b11e7004b95d</tstamps>
+      <sheetpath names="/NFC: ST25R39xx + coil/" tstamps="/b241c73b-e74a-4055-8f0d-f8c6a8fafb7a/"/>
+      <tstamps>1269f7d3-b2d7-4a4a-82cb-6b900f9c7f04</tstamps>
     </comp>
     <comp ref="C33">
       <value>1u</value>
@@ -1821,8 +1842,8 @@
       <property name="Sheetfile" value="totem-main-nfc.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/NFC: ST25R39xx + coil/" tstamps="/771c8694-60cf-48e0-a2aa-5e28f9bf1ab1/"/>
-      <tstamps>564ee398-b50c-40d4-85b3-68a4561796a8</tstamps>
+      <sheetpath names="/NFC: ST25R39xx + coil/" tstamps="/b241c73b-e74a-4055-8f0d-f8c6a8fafb7a/"/>
+      <tstamps>ae20dc5c-5795-4ea6-bdc1-15ed0324c345</tstamps>
     </comp>
     <comp ref="C34">
       <value>12p</value>
@@ -1840,8 +1861,8 @@
       <property name="Sheetfile" value="totem-main-nfc.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/NFC: ST25R39xx + coil/" tstamps="/771c8694-60cf-48e0-a2aa-5e28f9bf1ab1/"/>
-      <tstamps>d55ab586-a65e-4831-972a-390ad7f3d98b</tstamps>
+      <sheetpath names="/NFC: ST25R39xx + coil/" tstamps="/b241c73b-e74a-4055-8f0d-f8c6a8fafb7a/"/>
+      <tstamps>3702e4e3-e3f7-419e-9c29-a6ddc15c1460</tstamps>
     </comp>
     <comp ref="C35">
       <value>12p</value>
@@ -1859,8 +1880,8 @@
       <property name="Sheetfile" value="totem-main-nfc.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/NFC: ST25R39xx + coil/" tstamps="/771c8694-60cf-48e0-a2aa-5e28f9bf1ab1/"/>
-      <tstamps>4cbd6d7e-ff93-49f3-ac78-818e35d3c1b1</tstamps>
+      <sheetpath names="/NFC: ST25R39xx + coil/" tstamps="/b241c73b-e74a-4055-8f0d-f8c6a8fafb7a/"/>
+      <tstamps>6cb263fb-6773-4064-8e5f-3c741922f751</tstamps>
     </comp>
     <comp ref="C36">
       <value>220p</value>
@@ -1878,8 +1899,8 @@
       <property name="Sheetfile" value="totem-main-nfc.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/NFC: ST25R39xx + coil/" tstamps="/771c8694-60cf-48e0-a2aa-5e28f9bf1ab1/"/>
-      <tstamps>2e59825d-145b-4193-94dc-8608bb523cc3</tstamps>
+      <sheetpath names="/NFC: ST25R39xx + coil/" tstamps="/b241c73b-e74a-4055-8f0d-f8c6a8fafb7a/"/>
+      <tstamps>e4b91d91-834f-4a84-9791-7b4b7ad2d155</tstamps>
     </comp>
     <comp ref="C37">
       <value>220p</value>
@@ -1897,8 +1918,8 @@
       <property name="Sheetfile" value="totem-main-nfc.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/NFC: ST25R39xx + coil/" tstamps="/771c8694-60cf-48e0-a2aa-5e28f9bf1ab1/"/>
-      <tstamps>0b79772d-cfeb-4ab8-8f9f-be54d8244c35</tstamps>
+      <sheetpath names="/NFC: ST25R39xx + coil/" tstamps="/b241c73b-e74a-4055-8f0d-f8c6a8fafb7a/"/>
+      <tstamps>957caf1e-9374-4615-b800-78f39602db86</tstamps>
     </comp>
     <comp ref="C38">
       <value>100p</value>
@@ -1916,8 +1937,8 @@
       <property name="Sheetfile" value="totem-main-nfc.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/NFC: ST25R39xx + coil/" tstamps="/771c8694-60cf-48e0-a2aa-5e28f9bf1ab1/"/>
-      <tstamps>50bd6168-4c38-4a5a-9d5d-5ce449ffb27b</tstamps>
+      <sheetpath names="/NFC: ST25R39xx + coil/" tstamps="/b241c73b-e74a-4055-8f0d-f8c6a8fafb7a/"/>
+      <tstamps>6d6ab7b0-5779-4f67-9802-f91db29a28c7</tstamps>
     </comp>
     <comp ref="C39">
       <value>100p</value>
@@ -1935,8 +1956,8 @@
       <property name="Sheetfile" value="totem-main-nfc.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/NFC: ST25R39xx + coil/" tstamps="/771c8694-60cf-48e0-a2aa-5e28f9bf1ab1/"/>
-      <tstamps>94900041-c26f-45cc-b081-3b3a2fa6cd79</tstamps>
+      <sheetpath names="/NFC: ST25R39xx + coil/" tstamps="/b241c73b-e74a-4055-8f0d-f8c6a8fafb7a/"/>
+      <tstamps>a6ae98e9-c71d-4e61-91fa-165aa14b9d27</tstamps>
     </comp>
     <comp ref="C40">
       <value>47p</value>
@@ -1954,8 +1975,8 @@
       <property name="Sheetfile" value="totem-main-nfc.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/NFC: ST25R39xx + coil/" tstamps="/771c8694-60cf-48e0-a2aa-5e28f9bf1ab1/"/>
-      <tstamps>e6ed1410-764d-4062-b4d1-a34ef5a5f9b2</tstamps>
+      <sheetpath names="/NFC: ST25R39xx + coil/" tstamps="/b241c73b-e74a-4055-8f0d-f8c6a8fafb7a/"/>
+      <tstamps>b64e5912-8108-4310-a488-eafc827b9c6f</tstamps>
     </comp>
     <comp ref="C41">
       <value>47p</value>
@@ -1973,8 +1994,8 @@
       <property name="Sheetfile" value="totem-main-nfc.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/NFC: ST25R39xx + coil/" tstamps="/771c8694-60cf-48e0-a2aa-5e28f9bf1ab1/"/>
-      <tstamps>4e437732-914a-40cb-9a80-a577228dc29f</tstamps>
+      <sheetpath names="/NFC: ST25R39xx + coil/" tstamps="/b241c73b-e74a-4055-8f0d-f8c6a8fafb7a/"/>
+      <tstamps>6777744c-9ece-4c10-9ee0-a659c76d6b99</tstamps>
     </comp>
     <comp ref="C42">
       <value>27p</value>
@@ -1992,8 +2013,8 @@
       <property name="Sheetfile" value="totem-main-nfc.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/NFC: ST25R39xx + coil/" tstamps="/771c8694-60cf-48e0-a2aa-5e28f9bf1ab1/"/>
-      <tstamps>883073aa-a0ce-4f89-adc5-92fe2bcdd053</tstamps>
+      <sheetpath names="/NFC: ST25R39xx + coil/" tstamps="/b241c73b-e74a-4055-8f0d-f8c6a8fafb7a/"/>
+      <tstamps>940f9773-6b03-42ee-933f-29ed46557a34</tstamps>
     </comp>
     <comp ref="C43">
       <value>27p</value>
@@ -2011,8 +2032,8 @@
       <property name="Sheetfile" value="totem-main-nfc.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/NFC: ST25R39xx + coil/" tstamps="/771c8694-60cf-48e0-a2aa-5e28f9bf1ab1/"/>
-      <tstamps>4c1ec444-b985-40fb-941c-3bcbda2e9bb0</tstamps>
+      <sheetpath names="/NFC: ST25R39xx + coil/" tstamps="/b241c73b-e74a-4055-8f0d-f8c6a8fafb7a/"/>
+      <tstamps>0b1ef12a-0c17-4f55-bf87-e6310898d4d0</tstamps>
     </comp>
     <comp ref="L6">
       <value>560n</value>
@@ -2030,8 +2051,8 @@
       <property name="Sheetfile" value="totem-main-nfc.kicad_sch"/>
       <property name="ki_keywords" value="inductor choke coil reactor magnetic"/>
       <property name="ki_fp_filters" value="Choke_* *Coil* Inductor_* L_*"/>
-      <sheetpath names="/NFC: ST25R39xx + coil/" tstamps="/771c8694-60cf-48e0-a2aa-5e28f9bf1ab1/"/>
-      <tstamps>0d1270a0-76af-42b8-bcf1-0e0386f4a18b</tstamps>
+      <sheetpath names="/NFC: ST25R39xx + coil/" tstamps="/b241c73b-e74a-4055-8f0d-f8c6a8fafb7a/"/>
+      <tstamps>15675497-10f3-452e-8ef8-f5433d0c1f60</tstamps>
     </comp>
     <comp ref="L7">
       <value>560n</value>
@@ -2049,8 +2070,8 @@
       <property name="Sheetfile" value="totem-main-nfc.kicad_sch"/>
       <property name="ki_keywords" value="inductor choke coil reactor magnetic"/>
       <property name="ki_fp_filters" value="Choke_* *Coil* Inductor_* L_*"/>
-      <sheetpath names="/NFC: ST25R39xx + coil/" tstamps="/771c8694-60cf-48e0-a2aa-5e28f9bf1ab1/"/>
-      <tstamps>8cc64cb3-f853-4ac3-9fac-828d892931bb</tstamps>
+      <sheetpath names="/NFC: ST25R39xx + coil/" tstamps="/b241c73b-e74a-4055-8f0d-f8c6a8fafb7a/"/>
+      <tstamps>dc2c561b-f41f-4503-90f1-fce8b68f21f4</tstamps>
     </comp>
     <comp ref="R11">
       <value>1k</value>
@@ -2068,8 +2089,8 @@
       <property name="Sheetfile" value="totem-main-nfc.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
       <property name="ki_fp_filters" value="R_*"/>
-      <sheetpath names="/NFC: ST25R39xx + coil/" tstamps="/771c8694-60cf-48e0-a2aa-5e28f9bf1ab1/"/>
-      <tstamps>635a6330-0e08-44aa-bf0b-4e80db035f0d</tstamps>
+      <sheetpath names="/NFC: ST25R39xx + coil/" tstamps="/b241c73b-e74a-4055-8f0d-f8c6a8fafb7a/"/>
+      <tstamps>49f153f2-0635-4f7f-9278-a2d72c34035a</tstamps>
     </comp>
     <comp ref="R12">
       <value>1k</value>
@@ -2087,8 +2108,8 @@
       <property name="Sheetfile" value="totem-main-nfc.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
       <property name="ki_fp_filters" value="R_*"/>
-      <sheetpath names="/NFC: ST25R39xx + coil/" tstamps="/771c8694-60cf-48e0-a2aa-5e28f9bf1ab1/"/>
-      <tstamps>10cc998e-cf1a-43b3-a359-2dd755abc1bd</tstamps>
+      <sheetpath names="/NFC: ST25R39xx + coil/" tstamps="/b241c73b-e74a-4055-8f0d-f8c6a8fafb7a/"/>
+      <tstamps>2b633bf3-deef-4580-b06f-31be142c776f</tstamps>
     </comp>
     <comp ref="TP9">
       <value>NFC_IRQ</value>
@@ -2106,8 +2127,8 @@
       <property name="Sheetfile" value="totem-main-nfc.kicad_sch"/>
       <property name="ki_keywords" value="test point tp"/>
       <property name="ki_fp_filters" value="Pin* Test*"/>
-      <sheetpath names="/NFC: ST25R39xx + coil/" tstamps="/771c8694-60cf-48e0-a2aa-5e28f9bf1ab1/"/>
-      <tstamps>639d5a44-2a27-4fbb-a658-3cd7f13d97ae</tstamps>
+      <sheetpath names="/NFC: ST25R39xx + coil/" tstamps="/b241c73b-e74a-4055-8f0d-f8c6a8fafb7a/"/>
+      <tstamps>b87e0610-ecd5-4590-892f-c87433e38f07</tstamps>
     </comp>
     <comp ref="U7">
       <value>ST25R3911B (stand-in for ST25R3916)</value>
@@ -2127,8 +2148,8 @@
       <property name="Sheetfile" value="totem-main-nfc.kicad_sch"/>
       <property name="ki_keywords" value="NFC"/>
       <property name="ki_fp_filters" value="*QFN*1EP*5x5mm*P0.5mm*"/>
-      <sheetpath names="/NFC: ST25R39xx + coil/" tstamps="/771c8694-60cf-48e0-a2aa-5e28f9bf1ab1/"/>
-      <tstamps>af6dcf4c-08d5-4607-8e40-477ec1a2f4b7</tstamps>
+      <sheetpath names="/NFC: ST25R39xx + coil/" tstamps="/b241c73b-e74a-4055-8f0d-f8c6a8fafb7a/"/>
+      <tstamps>398d405e-3909-4422-bee7-dfe2611e53b5</tstamps>
     </comp>
     <comp ref="Y2">
       <value>27.12 MHz</value>
@@ -2144,10 +2165,10 @@
       <property name="Sheetfile" value="totem-main-nfc.kicad_sch"/>
       <property name="ki_keywords" value="quartz ceramic resonator oscillator"/>
       <property name="ki_fp_filters" value="Crystal*"/>
-      <sheetpath names="/NFC: ST25R39xx + coil/" tstamps="/771c8694-60cf-48e0-a2aa-5e28f9bf1ab1/"/>
-      <tstamps>379ac0fe-687a-4b96-bb8c-485eb72e68ce</tstamps>
+      <sheetpath names="/NFC: ST25R39xx + coil/" tstamps="/b241c73b-e74a-4055-8f0d-f8c6a8fafb7a/"/>
+      <tstamps>05d7bfb8-8647-4281-b216-53fddca0b4b9</tstamps>
     </comp>
-    <comp ref="C52">
+    <comp ref="C53">
       <value>100n</value>
       <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
       <datasheet>~</datasheet>
@@ -2163,10 +2184,10 @@
       <property name="Sheetfile" value="totem-main-periph.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/RTC, haptics, SD-NAND, IMU hub/" tstamps="/6e9774bb-0284-492b-b393-3eca5b7344f7/"/>
-      <tstamps>7a3eaf18-cce4-4ecb-b6a7-3f17aa1af9f7</tstamps>
+      <sheetpath names="/RTC, haptics, SD-NAND, IMU hub/" tstamps="/8af3b8dd-e75a-4ca2-a4c1-6fa6cd2dd4f8/"/>
+      <tstamps>9372ff81-73a9-49a7-a31f-73ae921a2294</tstamps>
     </comp>
-    <comp ref="C53">
+    <comp ref="C54">
       <value>1u</value>
       <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
       <datasheet>~</datasheet>
@@ -2180,10 +2201,10 @@
       <property name="Sheetfile" value="totem-main-periph.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/RTC, haptics, SD-NAND, IMU hub/" tstamps="/6e9774bb-0284-492b-b393-3eca5b7344f7/"/>
-      <tstamps>ef1d5830-70a4-42e8-b941-6f5c614dbe86</tstamps>
+      <sheetpath names="/RTC, haptics, SD-NAND, IMU hub/" tstamps="/8af3b8dd-e75a-4ca2-a4c1-6fa6cd2dd4f8/"/>
+      <tstamps>270cb1ef-9b9a-4094-9fef-1be92028e702</tstamps>
     </comp>
-    <comp ref="C54">
+    <comp ref="C55">
       <value>1u</value>
       <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
       <datasheet>~</datasheet>
@@ -2199,10 +2220,10 @@
       <property name="Sheetfile" value="totem-main-periph.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/RTC, haptics, SD-NAND, IMU hub/" tstamps="/6e9774bb-0284-492b-b393-3eca5b7344f7/"/>
-      <tstamps>592f5d86-1c36-48d4-99d7-814befa0ef1a</tstamps>
+      <sheetpath names="/RTC, haptics, SD-NAND, IMU hub/" tstamps="/8af3b8dd-e75a-4ca2-a4c1-6fa6cd2dd4f8/"/>
+      <tstamps>ed960ea1-dc69-43a9-9e89-8d06e7eb35dc</tstamps>
     </comp>
-    <comp ref="C55">
+    <comp ref="C56">
       <value>100n</value>
       <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
       <datasheet>~</datasheet>
@@ -2218,10 +2239,10 @@
       <property name="Sheetfile" value="totem-main-periph.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/RTC, haptics, SD-NAND, IMU hub/" tstamps="/6e9774bb-0284-492b-b393-3eca5b7344f7/"/>
-      <tstamps>3a3cbf4b-f4d6-4c4b-ba46-89e479b1deaf</tstamps>
+      <sheetpath names="/RTC, haptics, SD-NAND, IMU hub/" tstamps="/8af3b8dd-e75a-4ca2-a4c1-6fa6cd2dd4f8/"/>
+      <tstamps>9c9ffe19-0c59-4c39-b16e-b00bd273b843</tstamps>
     </comp>
-    <comp ref="C56">
+    <comp ref="C57">
       <value>10u</value>
       <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
       <datasheet>~</datasheet>
@@ -2237,48 +2258,86 @@
       <property name="Sheetfile" value="totem-main-periph.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/RTC, haptics, SD-NAND, IMU hub/" tstamps="/6e9774bb-0284-492b-b393-3eca5b7344f7/"/>
-      <tstamps>85ce957b-3e36-4821-a4d1-72003105102b</tstamps>
-    </comp>
-    <comp ref="C57">
-      <value>100n</value>
-      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
-      <datasheet>~</datasheet>
-      <fields>
-        <field name="Note">IMU VDD</field>
-        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
-        <field name="Datasheet">~</field>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
-      <property name="Note" value="IMU VDD"/>
-      <property name="Sheetname" value="RTC, haptics, SD-NAND, IMU hub"/>
-      <property name="Sheetfile" value="totem-main-periph.kicad_sch"/>
-      <property name="ki_keywords" value="cap capacitor"/>
-      <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/RTC, haptics, SD-NAND, IMU hub/" tstamps="/6e9774bb-0284-492b-b393-3eca5b7344f7/"/>
-      <tstamps>1202c291-3715-4b35-ba6d-7a92c10484b4</tstamps>
+      <sheetpath names="/RTC, haptics, SD-NAND, IMU hub/" tstamps="/8af3b8dd-e75a-4ca2-a4c1-6fa6cd2dd4f8/"/>
+      <tstamps>00eb44c2-67fe-445b-ae08-feb67b4cb8e5</tstamps>
     </comp>
     <comp ref="C58">
-      <value>100n</value>
+      <value>1u</value>
       <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
       <datasheet>~</datasheet>
       <fields>
-        <field name="Note">IMU VDDIO</field>
+        <field name="Note">BHI260AP VDDIO</field>
         <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
         <field name="Datasheet">~</field>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
-      <property name="Note" value="IMU VDDIO"/>
+      <property name="Note" value="BHI260AP VDDIO"/>
       <property name="Sheetname" value="RTC, haptics, SD-NAND, IMU hub"/>
       <property name="Sheetfile" value="totem-main-periph.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/RTC, haptics, SD-NAND, IMU hub/" tstamps="/6e9774bb-0284-492b-b393-3eca5b7344f7/"/>
-      <tstamps>ebcd7fd1-123e-4314-bffe-5db85d970d54</tstamps>
+      <sheetpath names="/RTC, haptics, SD-NAND, IMU hub/" tstamps="/8af3b8dd-e75a-4ca2-a4c1-6fa6cd2dd4f8/"/>
+      <tstamps>60297ecb-6a5e-4cfe-8ac2-804339f1cfdc</tstamps>
     </comp>
     <comp ref="C59">
+      <value>100n</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <datasheet>~</datasheet>
+      <fields>
+        <field name="Note">BHI260AP VDD</field>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet">~</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Note" value="BHI260AP VDD"/>
+      <property name="Sheetname" value="RTC, haptics, SD-NAND, IMU hub"/>
+      <property name="Sheetfile" value="totem-main-periph.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/RTC, haptics, SD-NAND, IMU hub/" tstamps="/8af3b8dd-e75a-4ca2-a4c1-6fa6cd2dd4f8/"/>
+      <tstamps>6e5c9c0b-8975-4257-85fb-28adae1344be</tstamps>
+    </comp>
+    <comp ref="C60">
+      <value>100n</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <datasheet>~</datasheet>
+      <fields>
+        <field name="Note">IMU translator VCC</field>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet">~</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Note" value="IMU translator VCC"/>
+      <property name="Sheetname" value="RTC, haptics, SD-NAND, IMU hub"/>
+      <property name="Sheetfile" value="totem-main-periph.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/RTC, haptics, SD-NAND, IMU hub/" tstamps="/8af3b8dd-e75a-4ca2-a4c1-6fa6cd2dd4f8/"/>
+      <tstamps>9624a1e2-18d5-4a32-8c7c-191ce3547383</tstamps>
+    </comp>
+    <comp ref="C61">
+      <value>100n</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <datasheet>~</datasheet>
+      <fields>
+        <field name="Note">IMU translator VCC</field>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet">~</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Note" value="IMU translator VCC"/>
+      <property name="Sheetname" value="RTC, haptics, SD-NAND, IMU hub"/>
+      <property name="Sheetfile" value="totem-main-periph.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/RTC, haptics, SD-NAND, IMU hub/" tstamps="/8af3b8dd-e75a-4ca2-a4c1-6fa6cd2dd4f8/"/>
+      <tstamps>c4038d21-49cd-431b-866e-f3d28d8bd6b2</tstamps>
+    </comp>
+    <comp ref="C62">
       <value>100n</value>
       <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
       <datasheet>~</datasheet>
@@ -2294,8 +2353,8 @@
       <property name="Sheetfile" value="totem-main-periph.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/RTC, haptics, SD-NAND, IMU hub/" tstamps="/6e9774bb-0284-492b-b393-3eca5b7344f7/"/>
-      <tstamps>96c30041-ce7e-4eff-a216-2c01f0ff9def</tstamps>
+      <sheetpath names="/RTC, haptics, SD-NAND, IMU hub/" tstamps="/8af3b8dd-e75a-4ca2-a4c1-6fa6cd2dd4f8/"/>
+      <tstamps>dfb7563e-1511-4849-9add-a7eea6f840db</tstamps>
     </comp>
     <comp ref="M1">
       <value>LRA coin 10x3 mm</value>
@@ -2311,8 +2370,8 @@
       <property name="Sheetfile" value="totem-main-periph.kicad_sch"/>
       <property name="ki_keywords" value="DC Motor"/>
       <property name="ki_fp_filters" value="PinHeader*P2.54mm* TerminalBlock*"/>
-      <sheetpath names="/RTC, haptics, SD-NAND, IMU hub/" tstamps="/6e9774bb-0284-492b-b393-3eca5b7344f7/"/>
-      <tstamps>88703b54-9c34-485a-bb81-62643b178287</tstamps>
+      <sheetpath names="/RTC, haptics, SD-NAND, IMU hub/" tstamps="/8af3b8dd-e75a-4ca2-a4c1-6fa6cd2dd4f8/"/>
+      <tstamps>51a129f3-4c24-4e5f-87a1-97a12400766c</tstamps>
     </comp>
     <comp ref="R14">
       <value>10k</value>
@@ -2328,8 +2387,8 @@
       <property name="Sheetfile" value="totem-main-periph.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
       <property name="ki_fp_filters" value="R_*"/>
-      <sheetpath names="/RTC, haptics, SD-NAND, IMU hub/" tstamps="/6e9774bb-0284-492b-b393-3eca5b7344f7/"/>
-      <tstamps>84ceeb71-3516-42a0-9f4f-8d622a04365a</tstamps>
+      <sheetpath names="/RTC, haptics, SD-NAND, IMU hub/" tstamps="/8af3b8dd-e75a-4ca2-a4c1-6fa6cd2dd4f8/"/>
+      <tstamps>175bcd99-a1ef-401c-ae17-53e3eaf93208</tstamps>
     </comp>
     <comp ref="R15">
       <value>10k</value>
@@ -2345,25 +2404,27 @@
       <property name="Sheetfile" value="totem-main-periph.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
       <property name="ki_fp_filters" value="R_*"/>
-      <sheetpath names="/RTC, haptics, SD-NAND, IMU hub/" tstamps="/6e9774bb-0284-492b-b393-3eca5b7344f7/"/>
-      <tstamps>037db4cf-917f-465a-8ca8-a11e2e7cd819</tstamps>
+      <sheetpath names="/RTC, haptics, SD-NAND, IMU hub/" tstamps="/8af3b8dd-e75a-4ca2-a4c1-6fa6cd2dd4f8/"/>
+      <tstamps>5f201664-6678-486c-a7cd-6c569ef90206</tstamps>
     </comp>
     <comp ref="R16">
       <value>10k</value>
       <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
       <datasheet>~</datasheet>
       <fields>
+        <field name="Note">RESETN pull-up to VDDIO, not 3.3 V</field>
         <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
         <field name="Datasheet">~</field>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Note" value="RESETN pull-up to VDDIO, not 3.3 V"/>
       <property name="Sheetname" value="RTC, haptics, SD-NAND, IMU hub"/>
       <property name="Sheetfile" value="totem-main-periph.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
       <property name="ki_fp_filters" value="R_*"/>
-      <sheetpath names="/RTC, haptics, SD-NAND, IMU hub/" tstamps="/6e9774bb-0284-492b-b393-3eca5b7344f7/"/>
-      <tstamps>e9a6f189-f1af-4f72-af66-b4d32b7b6d77</tstamps>
+      <sheetpath names="/RTC, haptics, SD-NAND, IMU hub/" tstamps="/8af3b8dd-e75a-4ca2-a4c1-6fa6cd2dd4f8/"/>
+      <tstamps>6f3c4d81-c699-43d4-8278-21b0a4ff378a</tstamps>
     </comp>
     <comp ref="U9">
       <value>PCF8563T</value>
@@ -2381,8 +2442,8 @@
       <property name="Sheetfile" value="totem-main-periph.kicad_sch"/>
       <property name="ki_keywords" value="I2C RTC Clock Calendar"/>
       <property name="ki_fp_filters" value="SOIC*3.9x4.9mm*P1.27mm*"/>
-      <sheetpath names="/RTC, haptics, SD-NAND, IMU hub/" tstamps="/6e9774bb-0284-492b-b393-3eca5b7344f7/"/>
-      <tstamps>880902a6-1298-4706-8bed-c594bf7cfc9c</tstamps>
+      <sheetpath names="/RTC, haptics, SD-NAND, IMU hub/" tstamps="/8af3b8dd-e75a-4ca2-a4c1-6fa6cd2dd4f8/"/>
+      <tstamps>f6123d77-2262-407b-8a2d-821cf3503706</tstamps>
     </comp>
     <comp ref="U10">
       <value>DRV2605L</value>
@@ -2400,8 +2461,8 @@
       <property name="Sheetfile" value="totem-main-periph.kicad_sch"/>
       <property name="ki_keywords" value="haptic driver i2c"/>
       <property name="ki_fp_filters" value="VSSOP*3x3mm*P0.5mm*"/>
-      <sheetpath names="/RTC, haptics, SD-NAND, IMU hub/" tstamps="/6e9774bb-0284-492b-b393-3eca5b7344f7/"/>
-      <tstamps>61581ec1-8251-44f4-b10f-7df40421d280</tstamps>
+      <sheetpath names="/RTC, haptics, SD-NAND, IMU hub/" tstamps="/8af3b8dd-e75a-4ca2-a4c1-6fa6cd2dd4f8/"/>
+      <tstamps>4653b385-5a15-437c-9e4f-3e73b46e3446</tstamps>
     </comp>
     <comp ref="U11">
       <value>SD-NAND 4 GB (LGA-8, microSD protocol)</value>
@@ -2416,44 +2477,120 @@
       <property name="Note" value="SPI mode: DAT3=CS, CMD=MOSI, DAT0=MISO. Land pattern is an 8x6 mm LGA with pads in microSD order; confirm the chosen vendor's drawing."/>
       <property name="Sheetname" value="RTC, haptics, SD-NAND, IMU hub"/>
       <property name="Sheetfile" value="totem-main-periph.kicad_sch"/>
-      <sheetpath names="/RTC, haptics, SD-NAND, IMU hub/" tstamps="/6e9774bb-0284-492b-b393-3eca5b7344f7/"/>
-      <tstamps>e2d8581e-a121-40f5-9ca8-69751826f327</tstamps>
+      <sheetpath names="/RTC, haptics, SD-NAND, IMU hub/" tstamps="/8af3b8dd-e75a-4ca2-a4c1-6fa6cd2dd4f8/"/>
+      <tstamps>1b27ca28-f79e-4191-b141-17867e8a0adf</tstamps>
     </comp>
     <comp ref="U12">
       <value>BHI260AP</value>
-      <footprint>totem:BHI260AP_OUTLINE</footprint>
+      <footprint>totem:BHI260AP_LGA44</footprint>
       <fields>
         <field name="MPN">BHI260AP</field>
-        <field name="Note">Functional pins on a 3.6 x 4.1 mm outline. This is NOT the Bosch LGA ball map; redraw the pads from the datasheet before fab. VDD 1.8 V, VDDIO 3.3 V and PS high for SPI are assumptions to verify.</field>
-        <field name="Footprint">totem:BHI260AP_OUTLINE</field>
+        <field name="Note">Pad numbers are datasheet Table 1. Pad positions follow Figure 1 (bottom view) at 0.4 mm pitch; Figure 37's millimetre callouts did not survive text extraction, so confirm centers against that drawing. VDDIO is 1.8 V max 1.89 V. Host SPI is level-shifted. RESV pads 31/40/41 stay open.</field>
+        <field name="Footprint">totem:BHI260AP_LGA44</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
-      <libsource lib="totem" part="BHI260AP_PLACEHOLDER" description=""/>
+      <libsource lib="totem" part="BHI260AP" description=""/>
       <property name="MPN" value="BHI260AP"/>
-      <property name="Note" value="Functional pins on a 3.6 x 4.1 mm outline. This is NOT the Bosch LGA ball map; redraw the pads from the datasheet before fab. VDD 1.8 V, VDDIO 3.3 V and PS high for SPI are assumptions to verify."/>
+      <property name="Note" value="Pad numbers are datasheet Table 1. Pad positions follow Figure 1 (bottom view) at 0.4 mm pitch; Figure 37's millimetre callouts did not survive text extraction, so confirm centers against that drawing. VDDIO is 1.8 V max 1.89 V. Host SPI is level-shifted. RESV pads 31/40/41 stay open."/>
       <property name="Sheetname" value="RTC, haptics, SD-NAND, IMU hub"/>
       <property name="Sheetfile" value="totem-main-periph.kicad_sch"/>
-      <sheetpath names="/RTC, haptics, SD-NAND, IMU hub/" tstamps="/6e9774bb-0284-492b-b393-3eca5b7344f7/"/>
-      <tstamps>093c0362-23dd-4e58-94c0-9d1884153654</tstamps>
+      <sheetpath names="/RTC, haptics, SD-NAND, IMU hub/" tstamps="/8af3b8dd-e75a-4ca2-a4c1-6fa6cd2dd4f8/"/>
+      <tstamps>984c73b3-eef7-4fba-b685-7bcedcbea876</tstamps>
     </comp>
     <comp ref="U13">
-      <value>VEML7700-class ALS</value>
-      <footprint>totem:ALS_4PIN</footprint>
+      <value>VEML7700</value>
+      <footprint>totem:VEML7700</footprint>
       <fields>
-        <field name="MPN">VEML7700 (to verify)</field>
-        <field name="Note">Ambient-light sensor behind a clear bezel window. 6.8 x 2.35 mm side-view outline; confirm pin 1 against the chosen ALS datasheet before fab. VEML7700 is the class, not a locked MPN.</field>
-        <field name="Footprint">totem:ALS_4PIN</field>
+        <field name="MPN">VEML7700</field>
+        <field name="Note">Datasheet pin order. The package is 3.0 mm tall, so it sits in the bezel light window rather than adding a layer to the 1.2 mm top-side cap. I2C address 0x10.</field>
+        <field name="Footprint">totem:VEML7700</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
-      <libsource lib="totem" part="ALS_PLACEHOLDER" description=""/>
-      <property name="MPN" value="VEML7700 (to verify)"/>
-      <property name="Note" value="Ambient-light sensor behind a clear bezel window. 6.8 x 2.35 mm side-view outline; confirm pin 1 against the chosen ALS datasheet before fab. VEML7700 is the class, not a locked MPN."/>
+      <libsource lib="totem" part="VEML7700" description=""/>
+      <property name="MPN" value="VEML7700"/>
+      <property name="Note" value="Datasheet pin order. The package is 3.0 mm tall, so it sits in the bezel light window rather than adding a layer to the 1.2 mm top-side cap. I2C address 0x10."/>
       <property name="Sheetname" value="RTC, haptics, SD-NAND, IMU hub"/>
       <property name="Sheetfile" value="totem-main-periph.kicad_sch"/>
-      <sheetpath names="/RTC, haptics, SD-NAND, IMU hub/" tstamps="/6e9774bb-0284-492b-b393-3eca5b7344f7/"/>
-      <tstamps>b999704e-93b5-45c5-9263-0f502e67b493</tstamps>
+      <sheetpath names="/RTC, haptics, SD-NAND, IMU hub/" tstamps="/8af3b8dd-e75a-4ca2-a4c1-6fa6cd2dd4f8/"/>
+      <tstamps>0281ab1b-0d50-44b1-a80a-8c86ebe7fe9f</tstamps>
+    </comp>
+    <comp ref="U17">
+      <value>NLSV2T244</value>
+      <footprint>Package_DFN_QFN:OnSemi_UDFN-8_1.2x1.8mm_P0.4mm</footprint>
+      <datasheet>http://www.onsemi.com/pub/Collateral/NLSV2T244-D.PDF</datasheet>
+      <fields>
+        <field name="Note">SCK and MOSI down to 1.8 V. OE tied low (enabled). Outputs do not join the 3.3 V bus.</field>
+        <field name="Footprint">Package_DFN_QFN:OnSemi_UDFN-8_1.2x1.8mm_P0.4mm</field>
+        <field name="Datasheet">http://www.onsemi.com/pub/Collateral/NLSV2T244-D.PDF</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Logic_LevelTranslator" part="NLSV2T244MU" description="Dual-Bit Dual-Supply Non-Inverting Level Translator, Output Enable, UDFN-8"/>
+      <property name="Note" value="SCK and MOSI down to 1.8 V. OE tied low (enabled). Outputs do not join the 3.3 V bus."/>
+      <property name="Sheetname" value="RTC, haptics, SD-NAND, IMU hub"/>
+      <property name="Sheetfile" value="totem-main-periph.kicad_sch"/>
+      <property name="ki_keywords" value="Level-Shifter CMOS-TTL-Translation"/>
+      <property name="ki_fp_filters" value="OnSemi*UDFN*1.2x1.8mm*P0.4mm*"/>
+      <sheetpath names="/RTC, haptics, SD-NAND, IMU hub/" tstamps="/8af3b8dd-e75a-4ca2-a4c1-6fa6cd2dd4f8/"/>
+      <tstamps>81356e97-ec52-473e-bdd2-0d7a4dd4e0ad</tstamps>
+    </comp>
+    <comp ref="U18">
+      <value>NLSV2T244</value>
+      <footprint>Package_DFN_QFN:OnSemi_UDFN-8_1.2x1.8mm_P0.4mm</footprint>
+      <datasheet>http://www.onsemi.com/pub/Collateral/NLSV2T244-D.PDF</datasheet>
+      <fields>
+        <field name="Note">CS down to 1.8 V. Second channel left open, not tied to ground.</field>
+        <field name="Footprint">Package_DFN_QFN:OnSemi_UDFN-8_1.2x1.8mm_P0.4mm</field>
+        <field name="Datasheet">http://www.onsemi.com/pub/Collateral/NLSV2T244-D.PDF</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Logic_LevelTranslator" part="NLSV2T244MU" description="Dual-Bit Dual-Supply Non-Inverting Level Translator, Output Enable, UDFN-8"/>
+      <property name="Note" value="CS down to 1.8 V. Second channel left open, not tied to ground."/>
+      <property name="Sheetname" value="RTC, haptics, SD-NAND, IMU hub"/>
+      <property name="Sheetfile" value="totem-main-periph.kicad_sch"/>
+      <property name="ki_keywords" value="Level-Shifter CMOS-TTL-Translation"/>
+      <property name="ki_fp_filters" value="OnSemi*UDFN*1.2x1.8mm*P0.4mm*"/>
+      <sheetpath names="/RTC, haptics, SD-NAND, IMU hub/" tstamps="/8af3b8dd-e75a-4ca2-a4c1-6fa6cd2dd4f8/"/>
+      <tstamps>c739dc77-b03a-41c8-ad3a-f865a146200a</tstamps>
+    </comp>
+    <comp ref="U19">
+      <value>NLSV2T244</value>
+      <footprint>Package_DFN_QFN:OnSemi_UDFN-8_1.2x1.8mm_P0.4mm</footprint>
+      <datasheet>http://www.onsemi.com/pub/Collateral/NLSV2T244-D.PDF</datasheet>
+      <fields>
+        <field name="Note">MISO up to 3.3 V. Output is Hi-Z unless the IMU is selected.</field>
+        <field name="Footprint">Package_DFN_QFN:OnSemi_UDFN-8_1.2x1.8mm_P0.4mm</field>
+        <field name="Datasheet">http://www.onsemi.com/pub/Collateral/NLSV2T244-D.PDF</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Logic_LevelTranslator" part="NLSV2T244MU" description="Dual-Bit Dual-Supply Non-Inverting Level Translator, Output Enable, UDFN-8"/>
+      <property name="Note" value="MISO up to 3.3 V. Output is Hi-Z unless the IMU is selected."/>
+      <property name="Sheetname" value="RTC, haptics, SD-NAND, IMU hub"/>
+      <property name="Sheetfile" value="totem-main-periph.kicad_sch"/>
+      <property name="ki_keywords" value="Level-Shifter CMOS-TTL-Translation"/>
+      <property name="ki_fp_filters" value="OnSemi*UDFN*1.2x1.8mm*P0.4mm*"/>
+      <sheetpath names="/RTC, haptics, SD-NAND, IMU hub/" tstamps="/8af3b8dd-e75a-4ca2-a4c1-6fa6cd2dd4f8/"/>
+      <tstamps>1affe778-c75c-4bba-a0a3-cfdb6a1d07f6</tstamps>
+    </comp>
+    <comp ref="U20">
+      <value>NLSV2T244</value>
+      <footprint>Package_DFN_QFN:OnSemi_UDFN-8_1.2x1.8mm_P0.4mm</footprint>
+      <datasheet>http://www.onsemi.com/pub/Collateral/NLSV2T244-D.PDF</datasheet>
+      <fields>
+        <field name="Note">HIRQ up to 3.3 V, always enabled. Second channel left open.</field>
+        <field name="Footprint">Package_DFN_QFN:OnSemi_UDFN-8_1.2x1.8mm_P0.4mm</field>
+        <field name="Datasheet">http://www.onsemi.com/pub/Collateral/NLSV2T244-D.PDF</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Logic_LevelTranslator" part="NLSV2T244MU" description="Dual-Bit Dual-Supply Non-Inverting Level Translator, Output Enable, UDFN-8"/>
+      <property name="Note" value="HIRQ up to 3.3 V, always enabled. Second channel left open."/>
+      <property name="Sheetname" value="RTC, haptics, SD-NAND, IMU hub"/>
+      <property name="Sheetfile" value="totem-main-periph.kicad_sch"/>
+      <property name="ki_keywords" value="Level-Shifter CMOS-TTL-Translation"/>
+      <property name="ki_fp_filters" value="OnSemi*UDFN*1.2x1.8mm*P0.4mm*"/>
+      <sheetpath names="/RTC, haptics, SD-NAND, IMU hub/" tstamps="/8af3b8dd-e75a-4ca2-a4c1-6fa6cd2dd4f8/"/>
+      <tstamps>11e4d6c4-e4a6-48fd-b95c-c9ccc8d2ccb1</tstamps>
     </comp>
     <comp ref="Y3">
       <value>32.768 kHz 7 pF</value>
@@ -2469,10 +2606,10 @@
       <property name="Sheetfile" value="totem-main-periph.kicad_sch"/>
       <property name="ki_keywords" value="quartz ceramic resonator oscillator"/>
       <property name="ki_fp_filters" value="Crystal*"/>
-      <sheetpath names="/RTC, haptics, SD-NAND, IMU hub/" tstamps="/6e9774bb-0284-492b-b393-3eca5b7344f7/"/>
-      <tstamps>0ef7ba48-9720-472b-8c4f-1549ef13d339</tstamps>
+      <sheetpath names="/RTC, haptics, SD-NAND, IMU hub/" tstamps="/8af3b8dd-e75a-4ca2-a4c1-6fa6cd2dd4f8/"/>
+      <tstamps>8a73b7cc-f462-431f-8605-4f771372e41f</tstamps>
     </comp>
-    <comp ref="C60">
+    <comp ref="C63">
       <value>10u</value>
       <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
       <datasheet>~</datasheet>
@@ -2488,10 +2625,10 @@
       <property name="Sheetfile" value="totem-main-conn.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/Display FPC and sensor-flex connector/" tstamps="/5ff0ec36-2918-4f24-b112-0488621b8f8e/"/>
-      <tstamps>2681c7f4-2e81-451a-8491-4563c7e867f1</tstamps>
+      <sheetpath names="/Display FPC and sensor-flex connector/" tstamps="/8f1a6ff3-335a-4d75-aeab-d25bd1d9ae7c/"/>
+      <tstamps>fe15d023-d20b-436d-8010-9a14f0654051</tstamps>
     </comp>
-    <comp ref="C61">
+    <comp ref="C64">
       <value>10u</value>
       <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
       <datasheet>~</datasheet>
@@ -2507,8 +2644,8 @@
       <property name="Sheetfile" value="totem-main-conn.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/Display FPC and sensor-flex connector/" tstamps="/5ff0ec36-2918-4f24-b112-0488621b8f8e/"/>
-      <tstamps>0e604034-e847-4dd9-922f-a9340dd315e6</tstamps>
+      <sheetpath names="/Display FPC and sensor-flex connector/" tstamps="/8f1a6ff3-335a-4d75-aeab-d25bd1d9ae7c/"/>
+      <tstamps>34721e6a-d28a-4102-b7e8-f9b59a6743ee</tstamps>
     </comp>
     <comp ref="J1">
       <value>AMOLED + touch FPC (pinout per panel)</value>
@@ -2526,8 +2663,8 @@
       <property name="Sheetfile" value="totem-main-conn.kicad_sch"/>
       <property name="ki_keywords" value="connector"/>
       <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
-      <sheetpath names="/Display FPC and sensor-flex connector/" tstamps="/5ff0ec36-2918-4f24-b112-0488621b8f8e/"/>
-      <tstamps>a408245d-e91c-4409-beab-4f46aab206e9</tstamps>
+      <sheetpath names="/Display FPC and sensor-flex connector/" tstamps="/8f1a6ff3-335a-4d75-aeab-d25bd1d9ae7c/"/>
+      <tstamps>4b155a9b-0992-4a80-9893-bcd34d289cf7</tstamps>
     </comp>
     <comp ref="J2">
       <value>to sensor flex (BM24-40 plug)</value>
@@ -2545,8 +2682,8 @@
       <property name="Sheetfile" value="totem-main-conn.kicad_sch"/>
       <property name="ki_keywords" value="connector"/>
       <property name="ki_fp_filters" value="Connector*:*_2x??_*"/>
-      <sheetpath names="/Display FPC and sensor-flex connector/" tstamps="/5ff0ec36-2918-4f24-b112-0488621b8f8e/"/>
-      <tstamps>bb7fc1e2-8ea4-46a7-999f-43ee6eb88136</tstamps>
+      <sheetpath names="/Display FPC and sensor-flex connector/" tstamps="/8f1a6ff3-335a-4d75-aeab-d25bd1d9ae7c/"/>
+      <tstamps>da36602a-ea27-469f-aadf-3cc6647993fe</tstamps>
     </comp>
     <comp ref="R17">
       <value>10k</value>
@@ -2564,8 +2701,8 @@
       <property name="Sheetfile" value="totem-main-conn.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
       <property name="ki_fp_filters" value="R_*"/>
-      <sheetpath names="/Display FPC and sensor-flex connector/" tstamps="/5ff0ec36-2918-4f24-b112-0488621b8f8e/"/>
-      <tstamps>1644d48a-b3df-4f3a-a33a-2d1cca2904d6</tstamps>
+      <sheetpath names="/Display FPC and sensor-flex connector/" tstamps="/8f1a6ff3-335a-4d75-aeab-d25bd1d9ae7c/"/>
+      <tstamps>3f94717e-3e35-49ee-947b-7ce99054ca39</tstamps>
     </comp>
   </components>
   <libparts>
@@ -2850,6 +2987,30 @@
         <pin num="8" name="GND" type="power_in"/>
         <pin num="9" name="OUT-" type="output"/>
         <pin num="10" name="VDD" type="power_in"/>
+      </pins>
+    </libpart>
+    <libpart lib="Logic_LevelTranslator" part="NLSV2T244MU">
+      <description>Dual-Bit Dual-Supply Non-Inverting Level Translator, Output Enable, UDFN-8</description>
+      <docs>http://www.onsemi.com/pub/Collateral/NLSV2T244-D.PDF</docs>
+      <footprints>
+        <fp>OnSemi*UDFN*1.2x1.8mm*P0.4mm*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">NLSV2T244MU</field>
+        <field name="Footprint">Package_DFN_QFN:OnSemi_UDFN-8_1.2x1.8mm_P0.4mm</field>
+        <field name="Datasheet">http://www.onsemi.com/pub/Collateral/NLSV2T244-D.PDF</field>
+        <field name="Description">Dual-Bit Dual-Supply Non-Inverting Level Translator, Output Enable, UDFN-8</field>
+      </fields>
+      <pins>
+        <pin num="1" name="VCCA" type="power_in"/>
+        <pin num="2" name="A1" type="input"/>
+        <pin num="3" name="A2" type="input"/>
+        <pin num="4" name="~{OE}" type="input"/>
+        <pin num="5" name="GND" type="power_in"/>
+        <pin num="6" name="B2" type="output"/>
+        <pin num="7" name="B1" type="output"/>
+        <pin num="8" name="VCCB" type="power_in"/>
       </pins>
     </libpart>
     <libpart lib="Logic_LevelTranslator" part="SN74LVC1T45DCK">
@@ -3219,68 +3380,111 @@
         <pin num="8" name="VDD" type="power_in"/>
       </pins>
     </libpart>
-    <libpart lib="totem" part="ALS_PLACEHOLDER">
+    <libpart lib="totem" part="AXP2101">
       <fields>
         <field name="Reference">U</field>
-        <field name="Value">ALS_PLACEHOLDER</field>
+        <field name="Value">AXP2101</field>
         <field name="Footprint"/>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <pins>
-        <pin num="1" name="SDA" type="bidirectional"/>
-        <pin num="2" name="SCL" type="input"/>
-        <pin num="3" name="VDD" type="power_in"/>
-        <pin num="4" name="GND" type="power_in"/>
-      </pins>
-    </libpart>
-    <libpart lib="totem" part="AXP2101_PLACEHOLDER">
-      <fields>
-        <field name="Reference">U</field>
-        <field name="Value">AXP2101_PLACEHOLDER</field>
-        <field name="Footprint"/>
-        <field name="Datasheet"/>
-        <field name="Description"/>
-      </fields>
-      <pins>
-        <pin num="1" name="VBUS" type="power_in"/>
-        <pin num="2" name="VBAT" type="power_in"/>
-        <pin num="3" name="VSYS" type="power_out"/>
-        <pin num="4" name="DCDC1" type="power_out"/>
-        <pin num="5" name="DC1LX" type="passive"/>
-        <pin num="6" name="DCDC3" type="power_out"/>
-        <pin num="7" name="DC3LX" type="passive"/>
-        <pin num="8" name="SDA" type="bidirectional"/>
-        <pin num="9" name="SCL" type="input"/>
-        <pin num="10" name="IRQ" type="output"/>
-        <pin num="11" name="PWRON" type="input"/>
-        <pin num="12" name="TS" type="input"/>
-        <pin num="13" name="AGND" type="power_in"/>
-        <pin num="14" name="PGND" type="power_in"/>
-      </pins>
-    </libpart>
-    <libpart lib="totem" part="BHI260AP_PLACEHOLDER">
-      <fields>
-        <field name="Reference">U</field>
-        <field name="Value">BHI260AP_PLACEHOLDER</field>
-        <field name="Footprint"/>
-        <field name="Datasheet"/>
-        <field name="Description"/>
-      </fields>
-      <pins>
-        <pin num="1" name="VDD" type="power_in"/>
-        <pin num="2" name="VDDIO" type="power_in"/>
+        <pin num="1" name="CHGLED" type="no_connect"/>
+        <pin num="2" name="VREF" type="passive"/>
         <pin num="3" name="GND" type="power_in"/>
-        <pin num="4" name="SCx" type="input"/>
-        <pin num="5" name="SDx" type="bidirectional"/>
-        <pin num="6" name="SDO" type="tri_state"/>
-        <pin num="7" name="CSB" type="input"/>
-        <pin num="8" name="HIRQ" type="output"/>
-        <pin num="9" name="PS" type="input"/>
-        <pin num="10" name="RESETN" type="input"/>
-        <pin num="11" name="M1SCx" type="bidirectional"/>
-        <pin num="12" name="M1SDx" type="bidirectional"/>
-        <pin num="13" name="JTAG" type="no_connect"/>
+        <pin num="4" name="FB3" type="passive"/>
+        <pin num="5" name="LX3" type="passive"/>
+        <pin num="6" name="VIN3" type="power_in"/>
+        <pin num="7" name="VIN4" type="no_connect"/>
+        <pin num="8" name="LX4" type="no_connect"/>
+        <pin num="9" name="FB4" type="no_connect"/>
+        <pin num="10" name="CPULDOS" type="no_connect"/>
+        <pin num="11" name="DLDO2" type="no_connect"/>
+        <pin num="12" name="BLDO1" type="no_connect"/>
+        <pin num="13" name="BLDOIN" type="no_connect"/>
+        <pin num="14" name="BLDO2" type="no_connect"/>
+        <pin num="15" name="ALDO4" type="no_connect"/>
+        <pin num="16" name="ALDO3" type="no_connect"/>
+        <pin num="17" name="ALDOIN" type="no_connect"/>
+        <pin num="18" name="ALDO1" type="no_connect"/>
+        <pin num="19" name="ALDO2" type="no_connect"/>
+        <pin num="20" name="DLDO1" type="no_connect"/>
+        <pin num="21" name="FB1" type="passive"/>
+        <pin num="22" name="LX1" type="passive"/>
+        <pin num="23" name="VIN1" type="power_in"/>
+        <pin num="24" name="VIN2" type="power_in"/>
+        <pin num="25" name="LX2" type="no_connect"/>
+        <pin num="26" name="FB2" type="no_connect"/>
+        <pin num="27" name="VBACKUP" type="no_connect"/>
+        <pin num="28" name="VRTC" type="no_connect"/>
+        <pin num="29" name="PWROK" type="no_connect"/>
+        <pin num="30" name="PWRON" type="input"/>
+        <pin num="31" name="TS" type="input"/>
+        <pin num="32" name="GPIO1" type="no_connect"/>
+        <pin num="33" name="BAT" type="power_in"/>
+        <pin num="34" name="VSYS" type="power_out"/>
+        <pin num="35" name="SW" type="no_connect"/>
+        <pin num="36" name="VMID" type="no_connect"/>
+        <pin num="37" name="VBUS" type="power_in"/>
+        <pin num="38" name="IRQ" type="open_collector"/>
+        <pin num="39" name="SDA" type="bidirectional"/>
+        <pin num="40" name="SCK" type="input"/>
+        <pin num="41" name="EP" type="power_in"/>
+      </pins>
+    </libpart>
+    <libpart lib="totem" part="BHI260AP">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">BHI260AP</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="P1" type="passive"/>
+        <pin num="2" name="P2" type="passive"/>
+        <pin num="3" name="P3" type="passive"/>
+        <pin num="4" name="P4" type="passive"/>
+        <pin num="5" name="P5" type="passive"/>
+        <pin num="6" name="P6" type="passive"/>
+        <pin num="7" name="P7" type="passive"/>
+        <pin num="8" name="P8" type="passive"/>
+        <pin num="9" name="P9" type="passive"/>
+        <pin num="10" name="P10" type="passive"/>
+        <pin num="11" name="P11" type="passive"/>
+        <pin num="12" name="P12" type="passive"/>
+        <pin num="13" name="P13" type="passive"/>
+        <pin num="14" name="P14" type="passive"/>
+        <pin num="15" name="P15" type="passive"/>
+        <pin num="16" name="P16" type="passive"/>
+        <pin num="17" name="P17" type="passive"/>
+        <pin num="18" name="P18" type="passive"/>
+        <pin num="19" name="P19" type="passive"/>
+        <pin num="20" name="P20" type="passive"/>
+        <pin num="21" name="P21" type="passive"/>
+        <pin num="22" name="P22" type="passive"/>
+        <pin num="23" name="P23" type="passive"/>
+        <pin num="24" name="P24" type="passive"/>
+        <pin num="25" name="P25" type="passive"/>
+        <pin num="26" name="P26" type="passive"/>
+        <pin num="27" name="P27" type="passive"/>
+        <pin num="28" name="P28" type="passive"/>
+        <pin num="29" name="P29" type="passive"/>
+        <pin num="30" name="P30" type="passive"/>
+        <pin num="31" name="P31" type="passive"/>
+        <pin num="32" name="P32" type="passive"/>
+        <pin num="33" name="P33" type="passive"/>
+        <pin num="34" name="P34" type="passive"/>
+        <pin num="35" name="P35" type="passive"/>
+        <pin num="36" name="P36" type="passive"/>
+        <pin num="37" name="P37" type="passive"/>
+        <pin num="38" name="P38" type="passive"/>
+        <pin num="39" name="P39" type="passive"/>
+        <pin num="40" name="P40" type="passive"/>
+        <pin num="41" name="P41" type="passive"/>
+        <pin num="42" name="P42" type="passive"/>
+        <pin num="43" name="P43" type="passive"/>
+        <pin num="44" name="P44" type="passive"/>
       </pins>
     </libpart>
     <libpart lib="totem" part="SD_NAND">
@@ -3317,23 +3521,49 @@
         <pin num="4" name="VCC" type="passive"/>
       </pins>
     </libpart>
+    <libpart lib="totem" part="VEML7700">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">VEML7700</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="SCL" type="input"/>
+        <pin num="2" name="VDD" type="power_in"/>
+        <pin num="3" name="GND" type="power_in"/>
+        <pin num="4" name="SDA" type="bidirectional"/>
+      </pins>
+    </libpart>
   </libparts>
   <libraries/>
   <nets>
     <net code="1" name="1V8" class="Default">
       <node ref="C14" pin="1" pintype="passive"/>
-      <node ref="C48" pin="1" pintype="passive"/>
-      <node ref="C57" pin="1" pintype="passive"/>
+      <node ref="C49" pin="1" pintype="passive"/>
+      <node ref="C58" pin="1" pintype="passive"/>
+      <node ref="C59" pin="1" pintype="passive"/>
       <node ref="C60" pin="1" pintype="passive"/>
+      <node ref="C63" pin="1" pintype="passive"/>
       <node ref="J1" pin="2" pinfunction="Pin_2" pintype="passive"/>
       <node ref="J2" pin="5" pinfunction="Pin_5" pintype="passive"/>
       <node ref="J2" pin="6" pinfunction="Pin_6" pintype="passive"/>
       <node ref="L9" pin="2" pinfunction="2" pintype="passive"/>
       <node ref="R10" pin="2" pintype="passive"/>
-      <node ref="U12" pin="1" pinfunction="VDD" pintype="power_in"/>
+      <node ref="R16" pin="1" pintype="passive"/>
+      <node ref="U12" pin="12" pinfunction="P12" pintype="passive"/>
+      <node ref="U12" pin="28" pinfunction="P28" pintype="passive"/>
+      <node ref="U12" pin="3" pinfunction="P3" pintype="passive"/>
+      <node ref="U12" pin="42" pinfunction="P42" pintype="passive"/>
+      <node ref="U12" pin="7" pinfunction="P7" pintype="passive"/>
       <node ref="U14" pin="1" pinfunction="VCCA" pintype="power_in"/>
       <node ref="U14" pin="5" pinfunction="DIR" pintype="input"/>
-      <node ref="U8" pin="6" pinfunction="DCDC3" pintype="power_out"/>
+      <node ref="U17" pin="8" pinfunction="VCCB" pintype="power_in"/>
+      <node ref="U18" pin="8" pinfunction="VCCB" pintype="power_in"/>
+      <node ref="U19" pin="1" pinfunction="VCCA" pintype="power_in"/>
+      <node ref="U20" pin="1" pinfunction="VCCA" pintype="power_in"/>
+      <node ref="U8" pin="4" pinfunction="FB3" pintype="passive"/>
     </net>
     <net code="2" name="3V3" class="Default">
       <node ref="C1" pin="1" pintype="passive"/>
@@ -3349,14 +3579,14 @@
       <node ref="C29" pin="1" pintype="passive"/>
       <node ref="C3" pin="1" pintype="passive"/>
       <node ref="C4" pin="1" pintype="passive"/>
-      <node ref="C47" pin="1" pintype="passive"/>
-      <node ref="C52" pin="1" pintype="passive"/>
-      <node ref="C54" pin="1" pintype="passive"/>
+      <node ref="C48" pin="1" pintype="passive"/>
+      <node ref="C53" pin="1" pintype="passive"/>
       <node ref="C55" pin="1" pintype="passive"/>
       <node ref="C56" pin="1" pintype="passive"/>
-      <node ref="C58" pin="1" pintype="passive"/>
-      <node ref="C59" pin="1" pintype="passive"/>
+      <node ref="C57" pin="1" pintype="passive"/>
       <node ref="C61" pin="1" pintype="passive"/>
+      <node ref="C62" pin="1" pintype="passive"/>
+      <node ref="C64" pin="1" pintype="passive"/>
       <node ref="FB1" pin="1" pintype="passive"/>
       <node ref="FB2" pin="1" pintype="passive"/>
       <node ref="J1" pin="3" pinfunction="Pin_3" pintype="passive"/>
@@ -3364,7 +3594,6 @@
       <node ref="R1" pin="1" pintype="passive"/>
       <node ref="R14" pin="1" pintype="passive"/>
       <node ref="R15" pin="1" pintype="passive"/>
-      <node ref="R16" pin="1" pintype="passive"/>
       <node ref="R17" pin="1" pintype="passive"/>
       <node ref="R2" pin="1" pintype="passive"/>
       <node ref="R6" pin="1" pintype="passive"/>
@@ -3379,10 +3608,12 @@
       <node ref="U10" pin="5" pinfunction="EN" pintype="input"/>
       <node ref="U10" pin="6" pinfunction="VDD/NC" pintype="power_in"/>
       <node ref="U11" pin="4" pinfunction="VDD" pintype="power_in"/>
-      <node ref="U12" pin="2" pinfunction="VDDIO" pintype="power_in"/>
-      <node ref="U12" pin="9" pinfunction="PS" pintype="input"/>
-      <node ref="U13" pin="3" pinfunction="VDD" pintype="power_in"/>
+      <node ref="U13" pin="2" pinfunction="VDD" pintype="power_in"/>
       <node ref="U14" pin="6" pinfunction="VCCB" pintype="power_in"/>
+      <node ref="U17" pin="1" pinfunction="VCCA" pintype="power_in"/>
+      <node ref="U18" pin="1" pinfunction="VCCA" pintype="power_in"/>
+      <node ref="U19" pin="8" pinfunction="VCCB" pintype="power_in"/>
+      <node ref="U20" pin="8" pinfunction="VCCB" pintype="power_in"/>
       <node ref="U3" pin="5" pinfunction="VDD" pintype="power_in"/>
       <node ref="U4" pin="1" pinfunction="VDD_IN" pintype="power_in"/>
       <node ref="U4" pin="10" pinfunction="VBAT" pintype="power_in"/>
@@ -3393,19 +3624,19 @@
       <node ref="U6" pin="8" pinfunction="VCC" pintype="power_in"/>
       <node ref="U7" pin="1" pinfunction="VDD_IO" pintype="power_in"/>
       <node ref="U7" pin="8" pinfunction="VDD" pintype="power_in"/>
-      <node ref="U8" pin="4" pinfunction="DCDC1" pintype="power_out"/>
+      <node ref="U8" pin="21" pinfunction="FB1" pintype="passive"/>
       <node ref="U9" pin="8" pinfunction="VDD" pintype="power_in"/>
     </net>
     <net code="3" name="3V3A" class="Default">
-      <node ref="C49" pin="1" pintype="passive"/>
       <node ref="C50" pin="1" pintype="passive"/>
+      <node ref="C51" pin="1" pintype="passive"/>
       <node ref="FB2" pin="2" pintype="passive"/>
       <node ref="J2" pin="3" pinfunction="Pin_3" pintype="passive"/>
       <node ref="J2" pin="4" pinfunction="Pin_4" pintype="passive"/>
     </net>
     <net code="4" name="BAT_NTC" class="Default">
       <node ref="R13" pin="1" pintype="passive"/>
-      <node ref="U8" pin="12" pinfunction="TS" pintype="input"/>
+      <node ref="U8" pin="31" pinfunction="TS" pintype="input"/>
     </net>
     <net code="5" name="BOOT" class="Default">
       <node ref="R2" pin="2" pintype="passive"/>
@@ -3420,11 +3651,11 @@
     </net>
     <net code="7" name="BUCK1_SW" class="Default">
       <node ref="L8" pin="1" pinfunction="1" pintype="passive"/>
-      <node ref="U8" pin="5" pinfunction="DC1LX" pintype="passive"/>
+      <node ref="U8" pin="22" pinfunction="LX1" pintype="passive"/>
     </net>
     <net code="8" name="BUCK2_SW" class="Default">
       <node ref="L9" pin="1" pinfunction="1" pintype="passive"/>
-      <node ref="U8" pin="7" pinfunction="DC3LX" pintype="passive"/>
+      <node ref="U8" pin="5" pinfunction="LX3" pintype="passive"/>
     </net>
     <net code="9" name="DISP_RST" class="Default">
       <node ref="J1" pin="10" pinfunction="Pin_10" pintype="passive"/>
@@ -3522,6 +3753,9 @@
       <node ref="C6" pin="2" pintype="passive"/>
       <node ref="C60" pin="2" pintype="passive"/>
       <node ref="C61" pin="2" pintype="passive"/>
+      <node ref="C62" pin="2" pintype="passive"/>
+      <node ref="C63" pin="2" pintype="passive"/>
+      <node ref="C64" pin="2" pintype="passive"/>
       <node ref="C7" pin="2" pintype="passive"/>
       <node ref="C8" pin="2" pintype="passive"/>
       <node ref="C9" pin="2" pintype="passive"/>
@@ -3562,12 +3796,23 @@
       <node ref="U10" pin="4" pinfunction="IN/TRIG" pintype="input"/>
       <node ref="U10" pin="8" pinfunction="GND" pintype="power_in"/>
       <node ref="U11" pin="6" pinfunction="VSS" pintype="power_in"/>
-      <node ref="U12" pin="3" pinfunction="GND" pintype="power_in"/>
-      <node ref="U13" pin="4" pinfunction="GND" pintype="power_in"/>
+      <node ref="U12" pin="17" pinfunction="P17" pintype="passive"/>
+      <node ref="U12" pin="25" pinfunction="P25" pintype="passive"/>
+      <node ref="U12" pin="26" pinfunction="P26" pintype="passive"/>
+      <node ref="U12" pin="27" pinfunction="P27" pintype="passive"/>
+      <node ref="U12" pin="36" pinfunction="P36" pintype="passive"/>
+      <node ref="U13" pin="3" pinfunction="GND" pintype="power_in"/>
       <node ref="U14" pin="2" pinfunction="GND" pintype="power_in"/>
       <node ref="U16" pin="4" pinfunction="GND" pintype="power_in"/>
       <node ref="U16" pin="9" pinfunction="EP" pintype="passive"/>
+      <node ref="U17" pin="4" pinfunction="~{OE}" pintype="input"/>
+      <node ref="U17" pin="5" pinfunction="GND" pintype="power_in"/>
+      <node ref="U18" pin="4" pinfunction="~{OE}" pintype="input"/>
+      <node ref="U18" pin="5" pinfunction="GND" pintype="power_in"/>
+      <node ref="U19" pin="5" pinfunction="GND" pintype="power_in"/>
       <node ref="U2" pin="2" pinfunction="GND" pintype="passive"/>
+      <node ref="U20" pin="4" pinfunction="~{OE}" pintype="input"/>
+      <node ref="U20" pin="5" pinfunction="GND" pintype="power_in"/>
       <node ref="U3" pin="2" pinfunction="SEL" pintype="input"/>
       <node ref="U3" pin="3" pinfunction="GND" pintype="power_in"/>
       <node ref="U4" pin="2" pinfunction="GND" pintype="power_in"/>
@@ -3584,8 +3829,8 @@
       <node ref="U7" pin="26" pinfunction="VSN_A" pintype="power_in"/>
       <node ref="U7" pin="33" pinfunction="EP" pintype="power_in"/>
       <node ref="U7" pin="6" pinfunction="VSN_D" pintype="power_in"/>
-      <node ref="U8" pin="13" pinfunction="AGND" pintype="power_in"/>
-      <node ref="U8" pin="14" pinfunction="PGND" pintype="power_in"/>
+      <node ref="U8" pin="3" pinfunction="GND" pintype="power_in"/>
+      <node ref="U8" pin="41" pinfunction="EP" pintype="power_in"/>
       <node ref="U9" pin="4" pinfunction="VSS" pintype="power_in"/>
       <node ref="Y1" pin="2" pinfunction="GND" pintype="power_in"/>
     </net>
@@ -3606,517 +3851,707 @@
       <node ref="U6" pin="2" pinfunction="TXD" pintype="output"/>
     </net>
     <net code="22" name="HAP_REG" class="Default">
-      <node ref="C53" pin="1" pintype="passive"/>
+      <node ref="C54" pin="1" pintype="passive"/>
       <node ref="U10" pin="1" pinfunction="REG" pintype="passive"/>
     </net>
     <net code="23" name="IMU_CS" class="Default">
       <node ref="U1" pin="43" pinfunction="GPIO38" pintype="bidirectional"/>
-      <node ref="U12" pin="7" pinfunction="CSB" pintype="input"/>
+      <node ref="U18" pin="2" pinfunction="A1" pintype="input"/>
     </net>
-    <net code="24" name="IMU_INT" class="Default">
+    <net code="24" name="IMU_CS18" class="Default">
+      <node ref="U12" pin="34" pinfunction="P34" pintype="passive"/>
+      <node ref="U18" pin="7" pinfunction="B1" pintype="output"/>
+      <node ref="U19" pin="4" pinfunction="~{OE}" pintype="input"/>
+    </net>
+    <net code="25" name="IMU_INT" class="Default">
       <node ref="U1" pin="44" pinfunction="MTCK" pintype="bidirectional"/>
-      <node ref="U12" pin="8" pinfunction="HIRQ" pintype="output"/>
+      <node ref="U20" pin="7" pinfunction="B1" pintype="output"/>
     </net>
-    <net code="25" name="IMU_RSTN" class="Default">
+    <net code="26" name="IMU_INT18" class="Default">
+      <node ref="U12" pin="10" pinfunction="P10" pintype="passive"/>
+      <node ref="U20" pin="2" pinfunction="A1" pintype="input"/>
+    </net>
+    <net code="27" name="IMU_MISO18" class="Default">
+      <node ref="U12" pin="32" pinfunction="P32" pintype="passive"/>
+      <node ref="U19" pin="2" pinfunction="A1" pintype="input"/>
+    </net>
+    <net code="28" name="IMU_MOSI" class="Default">
+      <node ref="U12" pin="11" pinfunction="P11" pintype="passive"/>
+      <node ref="U17" pin="6" pinfunction="B2" pintype="output"/>
+    </net>
+    <net code="29" name="IMU_RSTN" class="Default">
       <node ref="R16" pin="2" pintype="passive"/>
-      <node ref="U12" pin="10" pinfunction="RESETN" pintype="input"/>
+      <node ref="U12" pin="9" pinfunction="P9" pintype="passive"/>
     </net>
-    <net code="26" name="LNA_IN" class="Default">
+    <net code="30" name="IMU_SCK" class="Default">
+      <node ref="U12" pin="33" pinfunction="P33" pintype="passive"/>
+      <node ref="U17" pin="7" pinfunction="B1" pintype="output"/>
+    </net>
+    <net code="31" name="LNA_IN" class="Default">
       <node ref="C201" pin="1" pintype="passive"/>
       <node ref="U1" pin="1" pinfunction="LNA_IN" pintype="bidirectional"/>
     </net>
-    <net code="27" name="LORA_ANT" class="Default">
+    <net code="32" name="LORA_ANT" class="Default">
       <node ref="AE1" pin="1" pinfunction="FEED" pintype="input"/>
       <node ref="C25" pin="1" pintype="passive"/>
       <node ref="L4" pin="2" pinfunction="2" pintype="passive"/>
     </net>
-    <net code="28" name="LORA_BUSY" class="Default">
+    <net code="33" name="LORA_BUSY" class="Default">
       <node ref="U1" pin="21" pinfunction="XTAL_32K_P" pintype="passive"/>
       <node ref="U4" pin="14" pinfunction="BUSY" pintype="output"/>
     </net>
-    <net code="29" name="LORA_DCC" class="Default">
+    <net code="34" name="LORA_DCC" class="Default">
       <node ref="L1" pin="1" pinfunction="1" pintype="passive"/>
       <node ref="U4" pin="9" pinfunction="DCC_SW" pintype="power_out"/>
     </net>
-    <net code="30" name="LORA_DIO1" class="Default">
+    <net code="35" name="LORA_DIO1" class="Default">
       <node ref="U1" pin="19" pinfunction="GPIO14" pintype="bidirectional"/>
       <node ref="U4" pin="13" pinfunction="DIO1" pintype="bidirectional"/>
     </net>
-    <net code="31" name="LORA_DIO2" class="Default">
+    <net code="36" name="LORA_DIO2" class="Default">
       <node ref="U4" pin="12" pinfunction="DIO2" pintype="bidirectional"/>
       <node ref="U5" pin="6" pinfunction="CTRL" pintype="input"/>
     </net>
-    <net code="32" name="LORA_NRST" class="Default">
+    <net code="37" name="LORA_NRST" class="Default">
       <node ref="U1" pin="22" pinfunction="XTAL_32K_N" pintype="passive"/>
       <node ref="U4" pin="15" pinfunction="~{RESET}" pintype="input"/>
     </net>
-    <net code="33" name="LORA_NSS" class="Default">
+    <net code="38" name="LORA_NSS" class="Default">
       <node ref="U1" pin="15" pinfunction="GPIO10" pintype="bidirectional"/>
       <node ref="U4" pin="19" pinfunction="NSS" pintype="input"/>
     </net>
-    <net code="34" name="LORA_RFC" class="Default">
+    <net code="39" name="LORA_RFC" class="Default">
       <node ref="C24" pin="1" pintype="passive"/>
       <node ref="L4" pin="1" pinfunction="1" pintype="passive"/>
       <node ref="U5" pin="5" pinfunction="RFIN" pintype="passive"/>
     </net>
-    <net code="35" name="LORA_RFI_N" class="Default">
+    <net code="40" name="LORA_RFI_N" class="Default">
       <node ref="C22" pin="1" pintype="passive"/>
       <node ref="U4" pin="22" pinfunction="RFI_N" pintype="input"/>
     </net>
-    <net code="36" name="LORA_RFI_P" class="Default">
+    <net code="41" name="LORA_RFI_P" class="Default">
       <node ref="L3" pin="1" pinfunction="1" pintype="passive"/>
       <node ref="U4" pin="21" pinfunction="RFI_P" pintype="input"/>
     </net>
-    <net code="37" name="LORA_RFO" class="Default">
+    <net code="42" name="LORA_RFO" class="Default">
       <node ref="L2" pin="1" pinfunction="1" pintype="passive"/>
       <node ref="U4" pin="23" pinfunction="RFO" pintype="output"/>
     </net>
-    <net code="38" name="LORA_RX" class="Default">
+    <net code="43" name="LORA_RX" class="Default">
       <node ref="L3" pin="2" pinfunction="2" pintype="passive"/>
       <node ref="U5" pin="1" pinfunction="RF2" pintype="passive"/>
     </net>
-    <net code="39" name="LORA_TX" class="Default">
+    <net code="44" name="LORA_TX" class="Default">
       <node ref="C21" pin="1" pintype="passive"/>
       <node ref="L2" pin="2" pinfunction="2" pintype="passive"/>
       <node ref="U5" pin="3" pinfunction="RF1" pintype="passive"/>
     </net>
-    <net code="40" name="LORA_VREG" class="Default">
+    <net code="45" name="LORA_VREG" class="Default">
       <node ref="C18" pin="1" pintype="passive"/>
       <node ref="L1" pin="2" pinfunction="2" pintype="passive"/>
       <node ref="U4" pin="7" pinfunction="VREG" pintype="power_out"/>
     </net>
-    <net code="41" name="LORA_VRPA" class="Default">
+    <net code="46" name="LORA_VRPA" class="Default">
       <node ref="C19" pin="1" pintype="passive"/>
       <node ref="U4" pin="24" pinfunction="VR_PA" pintype="power_out"/>
     </net>
-    <net code="42" name="LRA_N" class="Default">
+    <net code="47" name="LRA_N" class="Default">
       <node ref="M1" pin="2" pinfunction="-" pintype="passive"/>
       <node ref="U10" pin="9" pinfunction="OUT-" pintype="output"/>
     </net>
-    <net code="43" name="LRA_P" class="Default">
+    <net code="48" name="LRA_P" class="Default">
       <node ref="M1" pin="1" pinfunction="+" pintype="passive"/>
       <node ref="U10" pin="7" pinfunction="OUT+" pintype="output"/>
     </net>
-    <net code="44" name="MIC_CLK" class="Default">
+    <net code="49" name="MIC_CLK" class="Default">
       <node ref="U1" pin="49" pinfunction="U0TXD" pintype="bidirectional"/>
       <node ref="U3" pin="4" pinfunction="CLOCK" pintype="input"/>
     </net>
-    <net code="45" name="MIC_DATA" class="Default">
+    <net code="50" name="MIC_DATA" class="Default">
       <node ref="U1" pin="50" pinfunction="U0RXD" pintype="bidirectional"/>
       <node ref="U3" pin="1" pinfunction="DATA" pintype="output"/>
     </net>
-    <net code="46" name="NFC_AGD" class="Default">
+    <net code="51" name="NFC_AGD" class="Default">
       <node ref="C33" pin="1" pintype="passive"/>
       <node ref="U7" pin="24" pinfunction="AGD" pintype="passive"/>
     </net>
-    <net code="47" name="NFC_ANT1" class="Default">
+    <net code="52" name="NFC_ANT1" class="Default">
       <node ref="AE3" pin="1" pintype="input"/>
       <node ref="C38" pin="2" pintype="passive"/>
       <node ref="C40" pin="1" pintype="passive"/>
       <node ref="R11" pin="1" pintype="passive"/>
     </net>
-    <net code="48" name="NFC_ANT2" class="Default">
+    <net code="53" name="NFC_ANT2" class="Default">
       <node ref="AE3" pin="2" pintype="input"/>
       <node ref="C39" pin="2" pintype="passive"/>
       <node ref="C41" pin="1" pintype="passive"/>
       <node ref="R12" pin="1" pintype="passive"/>
     </net>
-    <net code="49" name="NFC_CS" class="Default">
+    <net code="54" name="NFC_CS" class="Default">
       <node ref="U1" pin="27" pinfunction="GPIO21" pintype="bidirectional"/>
       <node ref="U7" pin="32" pinfunction="/SS" pintype="input"/>
     </net>
-    <net code="50" name="NFC_F1" class="Default">
+    <net code="55" name="NFC_F1" class="Default">
       <node ref="C36" pin="1" pintype="passive"/>
       <node ref="C38" pin="1" pintype="passive"/>
       <node ref="L6" pin="2" pinfunction="2" pintype="passive"/>
     </net>
-    <net code="51" name="NFC_F2" class="Default">
+    <net code="56" name="NFC_F2" class="Default">
       <node ref="C37" pin="1" pintype="passive"/>
       <node ref="C39" pin="1" pintype="passive"/>
       <node ref="L7" pin="2" pinfunction="2" pintype="passive"/>
     </net>
-    <net code="52" name="NFC_IRQ" class="Default">
+    <net code="57" name="NFC_IRQ" class="Default">
       <node ref="TP9" pin="1" pinfunction="1" pintype="passive"/>
       <node ref="U7" pin="27" pinfunction="IRQ" pintype="output"/>
     </net>
-    <net code="53" name="NFC_RFI1" class="Default">
+    <net code="58" name="NFC_RFI1" class="Default">
       <node ref="C42" pin="2" pintype="passive"/>
       <node ref="U7" pin="22" pinfunction="RFI1" pintype="passive"/>
     </net>
-    <net code="54" name="NFC_RFI2" class="Default">
+    <net code="59" name="NFC_RFI2" class="Default">
       <node ref="C43" pin="2" pintype="passive"/>
       <node ref="U7" pin="23" pinfunction="RFI2" pintype="passive"/>
     </net>
-    <net code="55" name="NFC_RFO1" class="Default">
+    <net code="60" name="NFC_RFO1" class="Default">
       <node ref="L6" pin="1" pinfunction="1" pintype="passive"/>
       <node ref="U7" pin="10" pinfunction="RFO1" pintype="output"/>
     </net>
-    <net code="56" name="NFC_RFO2" class="Default">
+    <net code="61" name="NFC_RFO2" class="Default">
       <node ref="L7" pin="1" pinfunction="1" pintype="passive"/>
       <node ref="U7" pin="11" pinfunction="RFO2" pintype="output"/>
     </net>
-    <net code="57" name="NFC_RX1" class="Default">
+    <net code="62" name="NFC_RX1" class="Default">
       <node ref="C42" pin="1" pintype="passive"/>
       <node ref="R11" pin="2" pintype="passive"/>
     </net>
-    <net code="58" name="NFC_RX2" class="Default">
+    <net code="63" name="NFC_RX2" class="Default">
       <node ref="C43" pin="1" pintype="passive"/>
       <node ref="R12" pin="2" pintype="passive"/>
     </net>
-    <net code="59" name="NFC_VSP_A" class="Default">
+    <net code="64" name="NFC_VSP_A" class="Default">
       <node ref="C31" pin="1" pintype="passive"/>
       <node ref="U7" pin="7" pinfunction="VSP_A" pintype="power_out"/>
     </net>
-    <net code="60" name="NFC_VSP_D" class="Default">
+    <net code="65" name="NFC_VSP_D" class="Default">
       <node ref="C30" pin="1" pintype="passive"/>
       <node ref="U7" pin="3" pinfunction="VSP_D" pintype="power_out"/>
     </net>
-    <net code="61" name="NFC_VSP_RF" class="Default">
+    <net code="66" name="NFC_VSP_RF" class="Default">
       <node ref="C32" pin="1" pintype="passive"/>
       <node ref="U7" pin="9" pinfunction="VSP_RF" pintype="power_out"/>
     </net>
-    <net code="62" name="NFC_XTI" class="Default">
+    <net code="67" name="NFC_XTI" class="Default">
       <node ref="C34" pin="1" pintype="passive"/>
       <node ref="U7" pin="5" pinfunction="XTI" pintype="passive"/>
       <node ref="Y2" pin="1" pinfunction="1" pintype="passive"/>
     </net>
-    <net code="63" name="NFC_XTO" class="Default">
+    <net code="68" name="NFC_XTO" class="Default">
       <node ref="C35" pin="1" pintype="passive"/>
       <node ref="U7" pin="4" pinfunction="XTO" pintype="output"/>
       <node ref="Y2" pin="2" pinfunction="2" pintype="passive"/>
     </net>
-    <net code="64" name="PPG_CS" class="Default">
+    <net code="69" name="PPG_CS" class="Default">
       <node ref="J2" pin="14" pinfunction="Pin_14" pintype="passive"/>
       <node ref="U1" pin="37" pinfunction="SPICLK_P" pintype="bidirectional"/>
     </net>
-    <net code="65" name="PPG_MISO" class="Default">
+    <net code="70" name="PPG_MISO" class="Default">
       <node ref="U1" pin="47" pinfunction="MTDI" pintype="bidirectional"/>
       <node ref="U14" pin="4" pinfunction="B" pintype="bidirectional"/>
     </net>
-    <net code="66" name="PPG_SDO" class="Default">
+    <net code="71" name="PPG_SDO" class="Default">
       <node ref="J2" pin="13" pinfunction="Pin_13" pintype="passive"/>
       <node ref="R10" pin="1" pintype="passive"/>
       <node ref="U14" pin="3" pinfunction="A" pintype="bidirectional"/>
     </net>
-    <net code="67" name="QSPI_CLK" class="Default">
+    <net code="72" name="QSPI_CLK" class="Default">
       <node ref="J1" pin="5" pinfunction="Pin_5" pintype="passive"/>
       <node ref="U1" pin="9" pinfunction="GPIO4" pintype="bidirectional"/>
     </net>
-    <net code="68" name="QSPI_CS" class="Default">
+    <net code="73" name="QSPI_CS" class="Default">
       <node ref="J1" pin="4" pinfunction="Pin_4" pintype="passive"/>
       <node ref="U1" pin="10" pinfunction="GPIO5" pintype="bidirectional"/>
     </net>
-    <net code="69" name="QSPI_D0" class="Default">
+    <net code="74" name="QSPI_D0" class="Default">
       <node ref="J1" pin="6" pinfunction="Pin_6" pintype="passive"/>
       <node ref="U1" pin="11" pinfunction="GPIO6" pintype="bidirectional"/>
     </net>
-    <net code="70" name="QSPI_D1" class="Default">
+    <net code="75" name="QSPI_D1" class="Default">
       <node ref="J1" pin="7" pinfunction="Pin_7" pintype="passive"/>
       <node ref="U1" pin="12" pinfunction="GPIO7" pintype="bidirectional"/>
     </net>
-    <net code="71" name="QSPI_D2" class="Default">
+    <net code="76" name="QSPI_D2" class="Default">
       <node ref="J1" pin="8" pinfunction="Pin_8" pintype="passive"/>
       <node ref="U1" pin="24" pinfunction="GPIO18" pintype="bidirectional"/>
     </net>
-    <net code="72" name="QSPI_D3" class="Default">
+    <net code="77" name="QSPI_D3" class="Default">
       <node ref="J1" pin="9" pinfunction="Pin_9" pintype="passive"/>
       <node ref="U1" pin="7" pinfunction="GPIO2" pintype="bidirectional"/>
     </net>
-    <net code="73" name="RF_ANT" class="Default">
+    <net code="78" name="RF_ANT" class="Default">
       <node ref="AE4" pin="1" pinfunction="FEED" pintype="input"/>
       <node ref="C202" pin="1" pintype="passive"/>
       <node ref="L201" pin="2" pinfunction="2" pintype="passive"/>
     </net>
-    <net code="74" name="RF_N1" class="Default">
+    <net code="79" name="RF_N1" class="Default">
       <node ref="C201" pin="2" pintype="passive"/>
       <node ref="L201" pin="1" pinfunction="1" pintype="passive"/>
     </net>
-    <net code="75" name="RTC_OSCI" class="Default">
+    <net code="80" name="RTC_OSCI" class="Default">
       <node ref="U9" pin="1" pinfunction="OSCI" pintype="input"/>
       <node ref="Y3" pin="1" pinfunction="1" pintype="passive"/>
     </net>
-    <net code="76" name="RTC_OSCO" class="Default">
+    <net code="81" name="RTC_OSCO" class="Default">
       <node ref="U9" pin="2" pinfunction="OSCO" pintype="output"/>
       <node ref="Y3" pin="2" pinfunction="2" pintype="passive"/>
     </net>
-    <net code="77" name="SCL" class="Default">
+    <net code="82" name="SCL" class="Default">
       <node ref="J1" pin="13" pinfunction="Pin_13" pintype="passive"/>
       <node ref="J2" pin="20" pinfunction="Pin_20" pintype="passive"/>
       <node ref="R9" pin="2" pintype="passive"/>
       <node ref="U1" pin="14" pinfunction="GPIO9" pintype="bidirectional"/>
       <node ref="U10" pin="2" pinfunction="SCL" pintype="input"/>
-      <node ref="U13" pin="2" pinfunction="SCL" pintype="input"/>
+      <node ref="U13" pin="1" pinfunction="SCL" pintype="input"/>
       <node ref="U6" pin="17" pinfunction="SCL" pintype="input"/>
-      <node ref="U8" pin="9" pinfunction="SCL" pintype="input"/>
+      <node ref="U8" pin="40" pinfunction="SCK" pintype="input"/>
       <node ref="U9" pin="6" pinfunction="SCL" pintype="input"/>
     </net>
-    <net code="78" name="SDA" class="Default">
+    <net code="83" name="SDA" class="Default">
       <node ref="J1" pin="12" pinfunction="Pin_12" pintype="passive"/>
       <node ref="J2" pin="19" pinfunction="Pin_19" pintype="passive"/>
       <node ref="R8" pin="2" pintype="passive"/>
       <node ref="U1" pin="13" pinfunction="GPIO8" pintype="bidirectional"/>
       <node ref="U10" pin="3" pinfunction="SDA" pintype="bidirectional"/>
-      <node ref="U13" pin="1" pinfunction="SDA" pintype="bidirectional"/>
+      <node ref="U13" pin="4" pinfunction="SDA" pintype="bidirectional"/>
       <node ref="U6" pin="16" pinfunction="SDA" pintype="bidirectional"/>
-      <node ref="U8" pin="8" pinfunction="SDA" pintype="bidirectional"/>
+      <node ref="U8" pin="39" pinfunction="SDA" pintype="bidirectional"/>
       <node ref="U9" pin="5" pinfunction="SDA" pintype="bidirectional"/>
     </net>
-    <net code="79" name="SD_CS" class="Default">
+    <net code="84" name="SD_CS" class="Default">
       <node ref="U1" pin="23" pinfunction="GPIO17" pintype="bidirectional"/>
       <node ref="U11" pin="2" pinfunction="CD/DAT3" pintype="bidirectional"/>
     </net>
-    <net code="80" name="SD_DAT1" class="Default">
+    <net code="85" name="SD_DAT1" class="Default">
       <node ref="R15" pin="2" pintype="passive"/>
       <node ref="U11" pin="8" pinfunction="DAT1" pintype="bidirectional"/>
     </net>
-    <net code="81" name="SD_DAT2" class="Default">
+    <net code="86" name="SD_DAT2" class="Default">
       <node ref="R14" pin="2" pintype="passive"/>
       <node ref="U11" pin="1" pinfunction="DAT2" pintype="bidirectional"/>
     </net>
-    <net code="82" name="SHARED_INT" class="Default">
+    <net code="87" name="SHARED_INT" class="Default">
       <node ref="J2" pin="15" pinfunction="Pin_15" pintype="passive"/>
       <node ref="R7" pin="2" pintype="passive"/>
       <node ref="U1" pin="48" pinfunction="MTMS" pintype="bidirectional"/>
-      <node ref="U8" pin="10" pinfunction="IRQ" pintype="output"/>
+      <node ref="U8" pin="38" pinfunction="IRQ" pintype="open_collector"/>
       <node ref="U9" pin="3" pinfunction="~{INT}" pintype="output"/>
     </net>
-    <net code="83" name="SHPHLD" class="Default">
+    <net code="88" name="SHPHLD" class="Default">
       <node ref="SW3" pin="1" pinfunction="1" pintype="passive"/>
-      <node ref="U8" pin="11" pinfunction="PWRON" pintype="input"/>
+      <node ref="U8" pin="30" pinfunction="PWRON" pintype="input"/>
     </net>
-    <net code="84" name="SPI_MISO" class="Default">
+    <net code="89" name="SPI_MISO" class="Default">
       <node ref="U1" pin="18" pinfunction="GPIO13" pintype="bidirectional"/>
       <node ref="U11" pin="7" pinfunction="DAT0" pintype="bidirectional"/>
-      <node ref="U12" pin="6" pinfunction="SDO" pintype="tri_state"/>
+      <node ref="U19" pin="7" pinfunction="B1" pintype="output"/>
       <node ref="U4" pin="16" pinfunction="MISO" pintype="tri_state"/>
       <node ref="U7" pin="29" pinfunction="MISO" pintype="output"/>
     </net>
-    <net code="85" name="SPI_MOSI" class="Default">
+    <net code="90" name="SPI_MOSI" class="Default">
       <node ref="J2" pin="12" pinfunction="Pin_12" pintype="passive"/>
       <node ref="U1" pin="16" pinfunction="GPIO11" pintype="bidirectional"/>
       <node ref="U11" pin="3" pinfunction="CMD" pintype="bidirectional"/>
-      <node ref="U12" pin="5" pinfunction="SDx" pintype="bidirectional"/>
+      <node ref="U17" pin="3" pinfunction="A2" pintype="input"/>
       <node ref="U4" pin="17" pinfunction="MOSI" pintype="input"/>
       <node ref="U7" pin="30" pinfunction="MOSI" pintype="input"/>
     </net>
-    <net code="86" name="SPI_SCK" class="Default">
+    <net code="91" name="SPI_SCK" class="Default">
       <node ref="J2" pin="11" pinfunction="Pin_11" pintype="passive"/>
       <node ref="U1" pin="17" pinfunction="GPIO12" pintype="bidirectional"/>
       <node ref="U11" pin="5" pinfunction="CLK" pintype="input"/>
-      <node ref="U12" pin="4" pinfunction="SCx" pintype="input"/>
+      <node ref="U17" pin="2" pinfunction="A1" pintype="input"/>
       <node ref="U4" pin="18" pinfunction="SCK" pintype="input"/>
       <node ref="U7" pin="31" pinfunction="SCLK" pintype="input"/>
     </net>
-    <net code="87" name="STRAP3" class="Default">
+    <net code="92" name="STRAP3" class="Default">
       <node ref="R3" pin="1" pintype="passive"/>
       <node ref="U1" pin="8" pinfunction="GPIO3" pintype="bidirectional"/>
     </net>
-    <net code="88" name="STRAP45" class="Default">
+    <net code="93" name="STRAP45" class="Default">
       <node ref="R4" pin="1" pintype="passive"/>
       <node ref="U1" pin="51" pinfunction="GPIO45" pintype="bidirectional"/>
     </net>
-    <net code="89" name="STRAP46" class="Default">
+    <net code="94" name="STRAP46" class="Default">
       <node ref="R5" pin="1" pintype="passive"/>
       <node ref="U1" pin="52" pinfunction="GPIO46" pintype="bidirectional"/>
     </net>
-    <net code="90" name="TCXO_OUT" class="Default">
+    <net code="95" name="TCXO_OUT" class="Default">
       <node ref="U4" pin="3" pinfunction="XTA" pintype="bidirectional"/>
       <node ref="Y1" pin="3" pinfunction="OUT" pintype="output"/>
     </net>
-    <net code="91" name="TCXO_VDD" class="Default">
+    <net code="96" name="TCXO_VDD" class="Default">
       <node ref="C20" pin="1" pintype="passive"/>
       <node ref="U4" pin="6" pinfunction="DIO3" pintype="bidirectional"/>
       <node ref="Y1" pin="4" pinfunction="VCC" pintype="passive"/>
     </net>
-    <net code="92" name="TOUCH_INT" class="Default">
+    <net code="97" name="TOUCH_INT" class="Default">
       <node ref="J1" pin="14" pinfunction="Pin_14" pintype="passive"/>
       <node ref="U1" pin="45" pinfunction="MTDO" pintype="bidirectional"/>
     </net>
-    <net code="93" name="USB_DN" class="Default">
+    <net code="98" name="USB_DN" class="Default">
       <node ref="TP3" pin="1" pinfunction="1" pintype="passive"/>
       <node ref="U1" pin="25" pinfunction="GPIO19/USB_D-" pintype="bidirectional"/>
       <node ref="U2" pin="3" pinfunction="I/O2" pintype="passive"/>
       <node ref="U2" pin="4" pinfunction="I/O2" pintype="passive"/>
     </net>
-    <net code="94" name="USB_DP" class="Default">
+    <net code="99" name="USB_DP" class="Default">
       <node ref="TP2" pin="1" pinfunction="1" pintype="passive"/>
       <node ref="U1" pin="26" pinfunction="GPIO20/USB_D+" pintype="bidirectional"/>
       <node ref="U2" pin="1" pinfunction="I/O1" pintype="passive"/>
       <node ref="U2" pin="6" pinfunction="I/O1" pintype="passive"/>
     </net>
-    <net code="95" name="VBAT" class="Default">
+    <net code="100" name="VBAT" class="Default">
       <node ref="BT1" pin="1" pinfunction="+" pintype="passive"/>
-      <node ref="C45" pin="1" pintype="passive"/>
+      <node ref="C46" pin="1" pintype="passive"/>
       <node ref="FB3" pin="1" pintype="passive"/>
-      <node ref="U8" pin="2" pinfunction="VBAT" pintype="power_in"/>
+      <node ref="U8" pin="33" pinfunction="BAT" pintype="power_in"/>
     </net>
-    <net code="96" name="VBUS" class="Default">
-      <node ref="C44" pin="1" pintype="passive"/>
+    <net code="101" name="VBUS" class="Default">
+      <node ref="C45" pin="1" pintype="passive"/>
       <node ref="TP1" pin="1" pinfunction="1" pintype="passive"/>
       <node ref="U2" pin="5" pinfunction="VBUS" pintype="passive"/>
-      <node ref="U8" pin="1" pinfunction="VBUS" pintype="power_in"/>
+      <node ref="U8" pin="37" pinfunction="VBUS" pintype="power_in"/>
     </net>
-    <net code="97" name="VDDA" class="Default">
+    <net code="102" name="VDDA" class="Default">
       <node ref="C5" pin="1" pintype="passive"/>
       <node ref="C6" pin="1" pintype="passive"/>
       <node ref="FB1" pin="2" pintype="passive"/>
       <node ref="U1" pin="55" pinfunction="VDDA" pintype="power_in"/>
       <node ref="U1" pin="56" pinfunction="VDDA" pintype="passive"/>
     </net>
-    <net code="98" name="VDD_SPI" class="Default">
+    <net code="103" name="VDD_SPI" class="Default">
       <node ref="C10" pin="1" pintype="passive"/>
       <node ref="C7" pin="1" pintype="passive"/>
       <node ref="C8" pin="1" pintype="passive"/>
       <node ref="U1" pin="29" pinfunction="VDD_SPI" pintype="power_in"/>
       <node ref="U16" pin="8" pinfunction="VCC" pintype="power_in"/>
     </net>
-    <net code="99" name="VLED" class="Default">
-      <node ref="C51" pin="1" pintype="passive"/>
+    <net code="104" name="VLED" class="Default">
+      <node ref="C52" pin="1" pintype="passive"/>
       <node ref="FB3" pin="2" pintype="passive"/>
       <node ref="J2" pin="7" pinfunction="Pin_7" pintype="passive"/>
       <node ref="J2" pin="8" pinfunction="Pin_8" pintype="passive"/>
     </net>
-    <net code="100" name="VSYS" class="Default">
-      <node ref="C46" pin="1" pintype="passive"/>
-      <node ref="U8" pin="3" pinfunction="VSYS" pintype="power_out"/>
+    <net code="105" name="VREF" class="Default">
+      <node ref="C44" pin="1" pintype="passive"/>
+      <node ref="U8" pin="2" pinfunction="VREF" pintype="passive"/>
     </net>
-    <net code="101" name="XTAL_N" class="Default">
+    <net code="106" name="VSYS" class="Default">
+      <node ref="C47" pin="1" pintype="passive"/>
+      <node ref="U8" pin="23" pinfunction="VIN1" pintype="power_in"/>
+      <node ref="U8" pin="24" pinfunction="VIN2" pintype="power_in"/>
+      <node ref="U8" pin="34" pinfunction="VSYS" pintype="power_out"/>
+      <node ref="U8" pin="6" pinfunction="VIN3" pintype="power_in"/>
+    </net>
+    <net code="107" name="XTAL_N" class="Default">
       <node ref="C12" pin="1" pintype="passive"/>
       <node ref="U1" pin="53" pinfunction="XTAL_N" pintype="output"/>
       <node ref="Y4" pin="2" pinfunction="2" pintype="passive"/>
     </net>
-    <net code="102" name="XTAL_P" class="Default">
+    <net code="108" name="XTAL_P" class="Default">
       <node ref="C11" pin="1" pintype="passive"/>
       <node ref="U1" pin="54" pinfunction="XTAL_P" pintype="input"/>
       <node ref="Y4" pin="1" pinfunction="1" pintype="passive"/>
     </net>
-    <net code="103" name="unconnected-(J1-Pin_11-Pad11)" class="Default">
+    <net code="109" name="unconnected-(J1-Pin_11-Pad11)" class="Default">
       <node ref="J1" pin="11" pinfunction="Pin_11" pintype="passive+no_connect"/>
     </net>
-    <net code="104" name="unconnected-(J1-Pin_17-Pad17)" class="Default">
+    <net code="110" name="unconnected-(J1-Pin_17-Pad17)" class="Default">
       <node ref="J1" pin="17" pinfunction="Pin_17" pintype="passive+no_connect"/>
     </net>
-    <net code="105" name="unconnected-(J1-Pin_18-Pad18)" class="Default">
+    <net code="111" name="unconnected-(J1-Pin_18-Pad18)" class="Default">
       <node ref="J1" pin="18" pinfunction="Pin_18" pintype="passive+no_connect"/>
     </net>
-    <net code="106" name="unconnected-(J1-Pin_19-Pad19)" class="Default">
+    <net code="112" name="unconnected-(J1-Pin_19-Pad19)" class="Default">
       <node ref="J1" pin="19" pinfunction="Pin_19" pintype="passive+no_connect"/>
     </net>
-    <net code="107" name="unconnected-(J1-Pin_20-Pad20)" class="Default">
+    <net code="113" name="unconnected-(J1-Pin_20-Pad20)" class="Default">
       <node ref="J1" pin="20" pinfunction="Pin_20" pintype="passive+no_connect"/>
     </net>
-    <net code="108" name="unconnected-(J1-Pin_21-Pad21)" class="Default">
+    <net code="114" name="unconnected-(J1-Pin_21-Pad21)" class="Default">
       <node ref="J1" pin="21" pinfunction="Pin_21" pintype="passive+no_connect"/>
     </net>
-    <net code="109" name="unconnected-(J1-Pin_22-Pad22)" class="Default">
+    <net code="115" name="unconnected-(J1-Pin_22-Pad22)" class="Default">
       <node ref="J1" pin="22" pinfunction="Pin_22" pintype="passive+no_connect"/>
     </net>
-    <net code="110" name="unconnected-(J1-Pin_23-Pad23)" class="Default">
+    <net code="116" name="unconnected-(J1-Pin_23-Pad23)" class="Default">
       <node ref="J1" pin="23" pinfunction="Pin_23" pintype="passive+no_connect"/>
     </net>
-    <net code="111" name="unconnected-(J1-Pin_24-Pad24)" class="Default">
+    <net code="117" name="unconnected-(J1-Pin_24-Pad24)" class="Default">
       <node ref="J1" pin="24" pinfunction="Pin_24" pintype="passive+no_connect"/>
     </net>
-    <net code="112" name="unconnected-(J2-Pin_16-Pad16)" class="Default">
+    <net code="118" name="unconnected-(J2-Pin_16-Pad16)" class="Default">
       <node ref="J2" pin="16" pinfunction="Pin_16" pintype="passive+no_connect"/>
     </net>
-    <net code="113" name="unconnected-(J2-Pin_17-Pad17)" class="Default">
+    <net code="119" name="unconnected-(J2-Pin_17-Pad17)" class="Default">
       <node ref="J2" pin="17" pinfunction="Pin_17" pintype="passive+no_connect"/>
     </net>
-    <net code="114" name="unconnected-(J2-Pin_18-Pad18)" class="Default">
+    <net code="120" name="unconnected-(J2-Pin_18-Pad18)" class="Default">
       <node ref="J2" pin="18" pinfunction="Pin_18" pintype="passive+no_connect"/>
     </net>
-    <net code="115" name="unconnected-(J2-Pin_21-Pad21)" class="Default">
+    <net code="121" name="unconnected-(J2-Pin_21-Pad21)" class="Default">
       <node ref="J2" pin="21" pinfunction="Pin_21" pintype="passive+no_connect"/>
     </net>
-    <net code="116" name="unconnected-(U1-GPIO33-Pad38)" class="Default">
+    <net code="122" name="unconnected-(U1-GPIO33-Pad38)" class="Default">
       <node ref="U1" pin="38" pinfunction="GPIO33" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="117" name="unconnected-(U1-GPIO34-Pad39)" class="Default">
+    <net code="123" name="unconnected-(U1-GPIO34-Pad39)" class="Default">
       <node ref="U1" pin="39" pinfunction="GPIO34" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="118" name="unconnected-(U1-GPIO35-Pad40)" class="Default">
+    <net code="124" name="unconnected-(U1-GPIO35-Pad40)" class="Default">
       <node ref="U1" pin="40" pinfunction="GPIO35" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="119" name="unconnected-(U1-GPIO36-Pad41)" class="Default">
+    <net code="125" name="unconnected-(U1-GPIO36-Pad41)" class="Default">
       <node ref="U1" pin="41" pinfunction="GPIO36" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="120" name="unconnected-(U1-GPIO37-Pad42)" class="Default">
+    <net code="126" name="unconnected-(U1-GPIO37-Pad42)" class="Default">
       <node ref="U1" pin="42" pinfunction="GPIO37" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="121" name="unconnected-(U1-SPICS1-Pad28)" class="Default">
+    <net code="127" name="unconnected-(U1-SPICS1-Pad28)" class="Default">
       <node ref="U1" pin="28" pinfunction="SPICS1" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="122" name="unconnected-(U4-XTB-Pad4)" class="Default">
+    <net code="128" name="unconnected-(U4-XTB-Pad4)" class="Default">
       <node ref="U4" pin="4" pinfunction="XTB" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="123" name="unconnected-(U6-EXTINT-Pad5)" class="Default">
+    <net code="129" name="unconnected-(U6-EXTINT-Pad5)" class="Default">
       <node ref="U6" pin="5" pinfunction="EXTINT" pintype="input+no_connect"/>
     </net>
-    <net code="124" name="unconnected-(U6-LNA_EN-Pad13)" class="Default">
+    <net code="130" name="unconnected-(U6-LNA_EN-Pad13)" class="Default">
       <node ref="U6" pin="13" pinfunction="LNA_EN" pintype="output+no_connect"/>
     </net>
-    <net code="125" name="unconnected-(U6-TIMEPULSE-Pad4)" class="Default">
+    <net code="131" name="unconnected-(U6-TIMEPULSE-Pad4)" class="Default">
       <node ref="U6" pin="4" pinfunction="TIMEPULSE" pintype="output+no_connect"/>
     </net>
-    <net code="126" name="unconnected-(U6-VCC_RF-Pad14)" class="Default">
+    <net code="132" name="unconnected-(U6-VCC_RF-Pad14)" class="Default">
       <node ref="U6" pin="14" pinfunction="VCC_RF" pintype="power_out+no_connect"/>
     </net>
-    <net code="127" name="unconnected-(U6-VIO_SEL-Pad15)" class="Default">
+    <net code="133" name="unconnected-(U6-VIO_SEL-Pad15)" class="Default">
       <node ref="U6" pin="15" pinfunction="VIO_SEL" pintype="input+no_connect"/>
     </net>
-    <net code="128" name="unconnected-(U6-~{RESET}-Pad9)" class="Default">
+    <net code="134" name="unconnected-(U6-~{RESET}-Pad9)" class="Default">
       <node ref="U6" pin="9" pinfunction="~{RESET}" pintype="input+no_connect"/>
     </net>
-    <net code="129" name="unconnected-(U6-~{SAFEBOOT}-Pad18)" class="Default">
+    <net code="135" name="unconnected-(U6-~{SAFEBOOT}-Pad18)" class="Default">
       <node ref="U6" pin="18" pinfunction="~{SAFEBOOT}" pintype="input+no_connect"/>
     </net>
-    <net code="130" name="unconnected-(U7-CSI-Pad25)" class="Default">
+    <net code="136" name="unconnected-(U7-CSI-Pad25)" class="Default">
       <node ref="U7" pin="25" pinfunction="CSI" pintype="passive+no_connect"/>
     </net>
-    <net code="131" name="unconnected-(U7-CSO-Pad2)" class="Default">
+    <net code="137" name="unconnected-(U7-CSO-Pad2)" class="Default">
       <node ref="U7" pin="2" pinfunction="CSO" pintype="output+no_connect"/>
     </net>
-    <net code="132" name="unconnected-(U7-MCU_CLK-Pad28)" class="Default">
+    <net code="138" name="unconnected-(U7-MCU_CLK-Pad28)" class="Default">
       <node ref="U7" pin="28" pinfunction="MCU_CLK" pintype="output+no_connect"/>
     </net>
-    <net code="133" name="unconnected-(U7-TRIM1_0-Pad19)" class="Default">
+    <net code="139" name="unconnected-(U7-TRIM1_0-Pad19)" class="Default">
       <node ref="U7" pin="19" pinfunction="TRIM1_0" pintype="passive+no_connect"/>
     </net>
-    <net code="134" name="unconnected-(U7-TRIM1_1-Pad17)" class="Default">
+    <net code="140" name="unconnected-(U7-TRIM1_1-Pad17)" class="Default">
       <node ref="U7" pin="17" pinfunction="TRIM1_1" pintype="passive+no_connect"/>
     </net>
-    <net code="135" name="unconnected-(U7-TRIM1_2-Pad15)" class="Default">
+    <net code="141" name="unconnected-(U7-TRIM1_2-Pad15)" class="Default">
       <node ref="U7" pin="15" pinfunction="TRIM1_2" pintype="passive+no_connect"/>
     </net>
-    <net code="136" name="unconnected-(U7-TRIM1_3-Pad13)" class="Default">
+    <net code="142" name="unconnected-(U7-TRIM1_3-Pad13)" class="Default">
       <node ref="U7" pin="13" pinfunction="TRIM1_3" pintype="passive+no_connect"/>
     </net>
-    <net code="137" name="unconnected-(U7-TRIM2_0-Pad20)" class="Default">
+    <net code="143" name="unconnected-(U7-TRIM2_0-Pad20)" class="Default">
       <node ref="U7" pin="20" pinfunction="TRIM2_0" pintype="passive+no_connect"/>
     </net>
-    <net code="138" name="unconnected-(U7-TRIM2_1-Pad18)" class="Default">
+    <net code="144" name="unconnected-(U7-TRIM2_1-Pad18)" class="Default">
       <node ref="U7" pin="18" pinfunction="TRIM2_1" pintype="passive+no_connect"/>
     </net>
-    <net code="139" name="unconnected-(U7-TRIM2_2-Pad16)" class="Default">
+    <net code="145" name="unconnected-(U7-TRIM2_2-Pad16)" class="Default">
       <node ref="U7" pin="16" pinfunction="TRIM2_2" pintype="passive+no_connect"/>
     </net>
-    <net code="140" name="unconnected-(U7-TRIM2_3-Pad14)" class="Default">
+    <net code="146" name="unconnected-(U7-TRIM2_3-Pad14)" class="Default">
       <node ref="U7" pin="14" pinfunction="TRIM2_3" pintype="passive+no_connect"/>
     </net>
-    <net code="141" name="unconnected-(U9-CLKO-Pad7)" class="Default">
+    <net code="147" name="unconnected-(U8-ALDO1-Pad18)" class="Default">
+      <node ref="U8" pin="18" pinfunction="ALDO1" pintype="no_connect"/>
+    </net>
+    <net code="148" name="unconnected-(U8-ALDO2-Pad19)" class="Default">
+      <node ref="U8" pin="19" pinfunction="ALDO2" pintype="no_connect"/>
+    </net>
+    <net code="149" name="unconnected-(U8-ALDO3-Pad16)" class="Default">
+      <node ref="U8" pin="16" pinfunction="ALDO3" pintype="no_connect"/>
+    </net>
+    <net code="150" name="unconnected-(U8-ALDO4-Pad15)" class="Default">
+      <node ref="U8" pin="15" pinfunction="ALDO4" pintype="no_connect"/>
+    </net>
+    <net code="151" name="unconnected-(U8-ALDOIN-Pad17)" class="Default">
+      <node ref="U8" pin="17" pinfunction="ALDOIN" pintype="no_connect"/>
+    </net>
+    <net code="152" name="unconnected-(U8-BLDO1-Pad12)" class="Default">
+      <node ref="U8" pin="12" pinfunction="BLDO1" pintype="no_connect"/>
+    </net>
+    <net code="153" name="unconnected-(U8-BLDO2-Pad14)" class="Default">
+      <node ref="U8" pin="14" pinfunction="BLDO2" pintype="no_connect"/>
+    </net>
+    <net code="154" name="unconnected-(U8-BLDOIN-Pad13)" class="Default">
+      <node ref="U8" pin="13" pinfunction="BLDOIN" pintype="no_connect"/>
+    </net>
+    <net code="155" name="unconnected-(U8-CHGLED-Pad1)" class="Default">
+      <node ref="U8" pin="1" pinfunction="CHGLED" pintype="no_connect"/>
+    </net>
+    <net code="156" name="unconnected-(U8-CPULDOS-Pad10)" class="Default">
+      <node ref="U8" pin="10" pinfunction="CPULDOS" pintype="no_connect"/>
+    </net>
+    <net code="157" name="unconnected-(U8-DLDO1-Pad20)" class="Default">
+      <node ref="U8" pin="20" pinfunction="DLDO1" pintype="no_connect"/>
+    </net>
+    <net code="158" name="unconnected-(U8-DLDO2-Pad11)" class="Default">
+      <node ref="U8" pin="11" pinfunction="DLDO2" pintype="no_connect"/>
+    </net>
+    <net code="159" name="unconnected-(U8-FB2-Pad26)" class="Default">
+      <node ref="U8" pin="26" pinfunction="FB2" pintype="no_connect"/>
+    </net>
+    <net code="160" name="unconnected-(U8-FB4-Pad9)" class="Default">
+      <node ref="U8" pin="9" pinfunction="FB4" pintype="no_connect"/>
+    </net>
+    <net code="161" name="unconnected-(U8-GPIO1-Pad32)" class="Default">
+      <node ref="U8" pin="32" pinfunction="GPIO1" pintype="no_connect"/>
+    </net>
+    <net code="162" name="unconnected-(U8-LX2-Pad25)" class="Default">
+      <node ref="U8" pin="25" pinfunction="LX2" pintype="no_connect"/>
+    </net>
+    <net code="163" name="unconnected-(U8-LX4-Pad8)" class="Default">
+      <node ref="U8" pin="8" pinfunction="LX4" pintype="no_connect"/>
+    </net>
+    <net code="164" name="unconnected-(U8-PWROK-Pad29)" class="Default">
+      <node ref="U8" pin="29" pinfunction="PWROK" pintype="no_connect"/>
+    </net>
+    <net code="165" name="unconnected-(U8-SW-Pad35)" class="Default">
+      <node ref="U8" pin="35" pinfunction="SW" pintype="no_connect"/>
+    </net>
+    <net code="166" name="unconnected-(U8-VBACKUP-Pad27)" class="Default">
+      <node ref="U8" pin="27" pinfunction="VBACKUP" pintype="no_connect"/>
+    </net>
+    <net code="167" name="unconnected-(U8-VIN4-Pad7)" class="Default">
+      <node ref="U8" pin="7" pinfunction="VIN4" pintype="no_connect"/>
+    </net>
+    <net code="168" name="unconnected-(U8-VMID-Pad36)" class="Default">
+      <node ref="U8" pin="36" pinfunction="VMID" pintype="no_connect"/>
+    </net>
+    <net code="169" name="unconnected-(U8-VRTC-Pad28)" class="Default">
+      <node ref="U8" pin="28" pinfunction="VRTC" pintype="no_connect"/>
+    </net>
+    <net code="170" name="unconnected-(U9-CLKO-Pad7)" class="Default">
       <node ref="U9" pin="7" pinfunction="CLKO" pintype="output+no_connect"/>
     </net>
-    <net code="142" name="unconnected-(U12-JTAG-Pad13)" class="Default">
-      <node ref="U12" pin="13" pinfunction="JTAG" pintype="no_connect"/>
+    <net code="171" name="unconnected-(U12-P1-Pad1)" class="Default">
+      <node ref="U12" pin="1" pinfunction="P1" pintype="passive+no_connect"/>
     </net>
-    <net code="143" name="unconnected-(U12-M1SCx-Pad11)" class="Default">
-      <node ref="U12" pin="11" pinfunction="M1SCx" pintype="bidirectional+no_connect"/>
+    <net code="172" name="unconnected-(U12-P2-Pad2)" class="Default">
+      <node ref="U12" pin="2" pinfunction="P2" pintype="passive+no_connect"/>
     </net>
-    <net code="144" name="unconnected-(U12-M1SDx-Pad12)" class="Default">
-      <node ref="U12" pin="12" pinfunction="M1SDx" pintype="bidirectional+no_connect"/>
+    <net code="173" name="unconnected-(U12-P4-Pad4)" class="Default">
+      <node ref="U12" pin="4" pinfunction="P4" pintype="passive+no_connect"/>
     </net>
-    <net code="145" name="unconnected-(Y1-VC/NC-Pad1)" class="Default">
+    <net code="174" name="unconnected-(U12-P5-Pad5)" class="Default">
+      <node ref="U12" pin="5" pinfunction="P5" pintype="passive+no_connect"/>
+    </net>
+    <net code="175" name="unconnected-(U12-P6-Pad6)" class="Default">
+      <node ref="U12" pin="6" pinfunction="P6" pintype="passive+no_connect"/>
+    </net>
+    <net code="176" name="unconnected-(U12-P8-Pad8)" class="Default">
+      <node ref="U12" pin="8" pinfunction="P8" pintype="passive+no_connect"/>
+    </net>
+    <net code="177" name="unconnected-(U12-P13-Pad13)" class="Default">
+      <node ref="U12" pin="13" pinfunction="P13" pintype="passive+no_connect"/>
+    </net>
+    <net code="178" name="unconnected-(U12-P14-Pad14)" class="Default">
+      <node ref="U12" pin="14" pinfunction="P14" pintype="passive+no_connect"/>
+    </net>
+    <net code="179" name="unconnected-(U12-P15-Pad15)" class="Default">
+      <node ref="U12" pin="15" pinfunction="P15" pintype="passive+no_connect"/>
+    </net>
+    <net code="180" name="unconnected-(U12-P16-Pad16)" class="Default">
+      <node ref="U12" pin="16" pinfunction="P16" pintype="passive+no_connect"/>
+    </net>
+    <net code="181" name="unconnected-(U12-P18-Pad18)" class="Default">
+      <node ref="U12" pin="18" pinfunction="P18" pintype="passive+no_connect"/>
+    </net>
+    <net code="182" name="unconnected-(U12-P19-Pad19)" class="Default">
+      <node ref="U12" pin="19" pinfunction="P19" pintype="passive+no_connect"/>
+    </net>
+    <net code="183" name="unconnected-(U12-P20-Pad20)" class="Default">
+      <node ref="U12" pin="20" pinfunction="P20" pintype="passive+no_connect"/>
+    </net>
+    <net code="184" name="unconnected-(U12-P21-Pad21)" class="Default">
+      <node ref="U12" pin="21" pinfunction="P21" pintype="passive+no_connect"/>
+    </net>
+    <net code="185" name="unconnected-(U12-P22-Pad22)" class="Default">
+      <node ref="U12" pin="22" pinfunction="P22" pintype="passive+no_connect"/>
+    </net>
+    <net code="186" name="unconnected-(U12-P23-Pad23)" class="Default">
+      <node ref="U12" pin="23" pinfunction="P23" pintype="passive+no_connect"/>
+    </net>
+    <net code="187" name="unconnected-(U12-P24-Pad24)" class="Default">
+      <node ref="U12" pin="24" pinfunction="P24" pintype="passive+no_connect"/>
+    </net>
+    <net code="188" name="unconnected-(U12-P29-Pad29)" class="Default">
+      <node ref="U12" pin="29" pinfunction="P29" pintype="passive+no_connect"/>
+    </net>
+    <net code="189" name="unconnected-(U12-P30-Pad30)" class="Default">
+      <node ref="U12" pin="30" pinfunction="P30" pintype="passive+no_connect"/>
+    </net>
+    <net code="190" name="unconnected-(U12-P31-Pad31)" class="Default">
+      <node ref="U12" pin="31" pinfunction="P31" pintype="passive+no_connect"/>
+    </net>
+    <net code="191" name="unconnected-(U12-P35-Pad35)" class="Default">
+      <node ref="U12" pin="35" pinfunction="P35" pintype="passive+no_connect"/>
+    </net>
+    <net code="192" name="unconnected-(U12-P37-Pad37)" class="Default">
+      <node ref="U12" pin="37" pinfunction="P37" pintype="passive+no_connect"/>
+    </net>
+    <net code="193" name="unconnected-(U12-P38-Pad38)" class="Default">
+      <node ref="U12" pin="38" pinfunction="P38" pintype="passive+no_connect"/>
+    </net>
+    <net code="194" name="unconnected-(U12-P39-Pad39)" class="Default">
+      <node ref="U12" pin="39" pinfunction="P39" pintype="passive+no_connect"/>
+    </net>
+    <net code="195" name="unconnected-(U12-P40-Pad40)" class="Default">
+      <node ref="U12" pin="40" pinfunction="P40" pintype="passive+no_connect"/>
+    </net>
+    <net code="196" name="unconnected-(U12-P41-Pad41)" class="Default">
+      <node ref="U12" pin="41" pinfunction="P41" pintype="passive+no_connect"/>
+    </net>
+    <net code="197" name="unconnected-(U12-P43-Pad43)" class="Default">
+      <node ref="U12" pin="43" pinfunction="P43" pintype="passive+no_connect"/>
+    </net>
+    <net code="198" name="unconnected-(U12-P44-Pad44)" class="Default">
+      <node ref="U12" pin="44" pinfunction="P44" pintype="passive+no_connect"/>
+    </net>
+    <net code="199" name="unconnected-(U18-A2-Pad3)" class="Default">
+      <node ref="U18" pin="3" pinfunction="A2" pintype="input+no_connect"/>
+    </net>
+    <net code="200" name="unconnected-(U18-B2-Pad6)" class="Default">
+      <node ref="U18" pin="6" pinfunction="B2" pintype="output+no_connect"/>
+    </net>
+    <net code="201" name="unconnected-(U19-A2-Pad3)" class="Default">
+      <node ref="U19" pin="3" pinfunction="A2" pintype="input+no_connect"/>
+    </net>
+    <net code="202" name="unconnected-(U19-B2-Pad6)" class="Default">
+      <node ref="U19" pin="6" pinfunction="B2" pintype="output+no_connect"/>
+    </net>
+    <net code="203" name="unconnected-(U20-A2-Pad3)" class="Default">
+      <node ref="U20" pin="3" pinfunction="A2" pintype="input+no_connect"/>
+    </net>
+    <net code="204" name="unconnected-(U20-B2-Pad6)" class="Default">
+      <node ref="U20" pin="6" pinfunction="B2" pintype="output+no_connect"/>
+    </net>
+    <net code="205" name="unconnected-(Y1-VC/NC-Pad1)" class="Default">
       <node ref="Y1" pin="1" pinfunction="VC/NC" pintype="no_connect"/>
     </net>
   </nets>
