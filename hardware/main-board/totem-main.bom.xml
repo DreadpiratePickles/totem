@@ -2,7 +2,7 @@
 <export version="E">
   <design>
     <source>/workspace/hardware/main-board/totem-main.kicad_sch</source>
-    <date>2026-11-14T05:12:17+0000</date>
+    <date>2026-11-14T05:18:25+0000</date>
     <tool>Eeschema 9.0.9-9.0.9~ubuntu24.04.1</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
@@ -22,7 +22,7 @@
         <comment number="9" value=""/>
       </title_block>
     </sheet>
-    <sheet number="2" name="/Power: PMIC, battery, rails/" tstamps="/c1f853cc-3ed2-4e9b-873f-b188af910b46/">
+    <sheet number="2" name="/Power: PMIC, battery, rails/" tstamps="/f2c87d01-cf9d-4e36-bbe5-eb7472b3777c/">
       <title_block>
         <title>TOTEM main board - Power: PMIC, battery, rails</title>
         <company>TOTEM project</company>
@@ -40,7 +40,7 @@
         <comment number="9" value=""/>
       </title_block>
     </sheet>
-    <sheet number="3" name="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/310e0ff0-12f9-42c8-acd2-a4008ca2cfac/">
+    <sheet number="3" name="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/cb88ed59-44cb-4560-b2ea-cded7da7fcdb/">
       <title_block>
         <title>TOTEM main board - MCU: ESP32-S3, dock, buttons, mic</title>
         <company>TOTEM project</company>
@@ -58,7 +58,7 @@
         <comment number="9" value=""/>
       </title_block>
     </sheet>
-    <sheet number="4" name="/LoRa: SX1262, TCXO, switch, antenna/" tstamps="/209587e7-b58e-448e-bcc7-c75a7099df89/">
+    <sheet number="4" name="/LoRa: SX1262, TCXO, switch, antenna/" tstamps="/b4e33aff-5ee1-4cbd-90b2-b0b5f8ef29fd/">
       <title_block>
         <title>TOTEM main board - LoRa: SX1262, TCXO, switch, antenna</title>
         <company>TOTEM project</company>
@@ -76,7 +76,7 @@
         <comment number="9" value=""/>
       </title_block>
     </sheet>
-    <sheet number="5" name="/GNSS: MAX-M10S + antenna/" tstamps="/7d912a5a-5e3a-4d99-95a0-92f62ee4e300/">
+    <sheet number="5" name="/GNSS: MAX-M10S + antenna/" tstamps="/af7f7e4f-80ee-42b9-a9e9-63e8e403c561/">
       <title_block>
         <title>TOTEM main board - GNSS: MAX-M10S + antenna</title>
         <company>TOTEM project</company>
@@ -94,7 +94,7 @@
         <comment number="9" value=""/>
       </title_block>
     </sheet>
-    <sheet number="6" name="/NFC: ST25R39xx + coil/" tstamps="/a7b82ef7-96bc-4acc-a2ee-9152c1c1bb85/">
+    <sheet number="6" name="/NFC: ST25R39xx + coil/" tstamps="/022b0073-9feb-4625-89c7-616a422b26d6/">
       <title_block>
         <title>TOTEM main board - NFC: ST25R39xx + coil</title>
         <company>TOTEM project</company>
@@ -112,7 +112,7 @@
         <comment number="9" value=""/>
       </title_block>
     </sheet>
-    <sheet number="7" name="/RTC, haptics, SD-NAND, IMU hub/" tstamps="/a5460eb3-d65e-48cc-995a-5e0f2f8c64da/">
+    <sheet number="7" name="/RTC, haptics, SD-NAND, IMU hub/" tstamps="/ffa83bcc-de30-4644-b9b3-d756f4c5989b/">
       <title_block>
         <title>TOTEM main board - RTC, haptics, SD-NAND, IMU hub</title>
         <company>TOTEM project</company>
@@ -130,7 +130,7 @@
         <comment number="9" value=""/>
       </title_block>
     </sheet>
-    <sheet number="8" name="/Display FPC and sensor-flex connector/" tstamps="/5270eb7e-8318-46c6-bfca-02a328a45733/">
+    <sheet number="8" name="/Display FPC and sensor-flex connector/" tstamps="/424a7b8d-e570-4277-a9cb-473c2304102a/">
       <title_block>
         <title>TOTEM main board - Display FPC and sensor-flex connector</title>
         <company>TOTEM project</company>
@@ -165,8 +165,8 @@
       <property name="Sheetname" value="Power: PMIC, battery, rails"/>
       <property name="Sheetfile" value="totem-main-power.kicad_sch"/>
       <property name="ki_keywords" value="battery cell"/>
-      <sheetpath names="/Power: PMIC, battery, rails/" tstamps="/c1f853cc-3ed2-4e9b-873f-b188af910b46/"/>
-      <tstamps>07f4f4e8-214a-4cac-b41a-61edbf2f4ea4</tstamps>
+      <sheetpath names="/Power: PMIC, battery, rails/" tstamps="/f2c87d01-cf9d-4e36-bbe5-eb7472b3777c/"/>
+      <tstamps>95ff523d-46e3-45e3-b9b3-4ee385eb6a32</tstamps>
     </comp>
     <comp ref="C46">
       <value>1u</value>
@@ -184,8 +184,8 @@
       <property name="Sheetfile" value="totem-main-power.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/Power: PMIC, battery, rails/" tstamps="/c1f853cc-3ed2-4e9b-873f-b188af910b46/"/>
-      <tstamps>373d5ec8-503e-455a-a27a-d1e28c3f74a1</tstamps>
+      <sheetpath names="/Power: PMIC, battery, rails/" tstamps="/f2c87d01-cf9d-4e36-bbe5-eb7472b3777c/"/>
+      <tstamps>55f71389-5469-4fc9-8792-42c96a524ba1</tstamps>
     </comp>
     <comp ref="C47">
       <value>10u</value>
@@ -201,8 +201,8 @@
       <property name="Sheetfile" value="totem-main-power.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/Power: PMIC, battery, rails/" tstamps="/c1f853cc-3ed2-4e9b-873f-b188af910b46/"/>
-      <tstamps>957fe2b4-f312-4fa5-9f1f-7ceac86799c9</tstamps>
+      <sheetpath names="/Power: PMIC, battery, rails/" tstamps="/f2c87d01-cf9d-4e36-bbe5-eb7472b3777c/"/>
+      <tstamps>9e7cc704-b0d2-4dd7-bcc3-ade03431063f</tstamps>
     </comp>
     <comp ref="C48">
       <value>10u</value>
@@ -218,8 +218,8 @@
       <property name="Sheetfile" value="totem-main-power.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/Power: PMIC, battery, rails/" tstamps="/c1f853cc-3ed2-4e9b-873f-b188af910b46/"/>
-      <tstamps>edff4360-023a-4d9c-b2b3-ea5f38f5fd22</tstamps>
+      <sheetpath names="/Power: PMIC, battery, rails/" tstamps="/f2c87d01-cf9d-4e36-bbe5-eb7472b3777c/"/>
+      <tstamps>8992274c-40cf-4ac9-84b6-336f495d7d19</tstamps>
     </comp>
     <comp ref="C49">
       <value>22u</value>
@@ -237,8 +237,8 @@
       <property name="Sheetfile" value="totem-main-power.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/Power: PMIC, battery, rails/" tstamps="/c1f853cc-3ed2-4e9b-873f-b188af910b46/"/>
-      <tstamps>6a79174e-a649-459d-b0bc-03fb16c829c0</tstamps>
+      <sheetpath names="/Power: PMIC, battery, rails/" tstamps="/f2c87d01-cf9d-4e36-bbe5-eb7472b3777c/"/>
+      <tstamps>742dca03-9699-4af6-85d1-cd9ee7cbe0b6</tstamps>
     </comp>
     <comp ref="C50">
       <value>22u</value>
@@ -254,8 +254,8 @@
       <property name="Sheetfile" value="totem-main-power.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/Power: PMIC, battery, rails/" tstamps="/c1f853cc-3ed2-4e9b-873f-b188af910b46/"/>
-      <tstamps>5100e5d1-9d9b-4832-8cbf-a5a985e01c6c</tstamps>
+      <sheetpath names="/Power: PMIC, battery, rails/" tstamps="/f2c87d01-cf9d-4e36-bbe5-eb7472b3777c/"/>
+      <tstamps>4a81ed02-e153-4c9f-9842-0d6d9307e6de</tstamps>
     </comp>
     <comp ref="C51">
       <value>22u</value>
@@ -271,8 +271,8 @@
       <property name="Sheetfile" value="totem-main-power.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/Power: PMIC, battery, rails/" tstamps="/c1f853cc-3ed2-4e9b-873f-b188af910b46/"/>
-      <tstamps>b0538cce-2278-490f-a5b3-db7a5a3b9491</tstamps>
+      <sheetpath names="/Power: PMIC, battery, rails/" tstamps="/f2c87d01-cf9d-4e36-bbe5-eb7472b3777c/"/>
+      <tstamps>15fe9a59-66a1-4b53-a14b-788418d07661</tstamps>
     </comp>
     <comp ref="C52">
       <value>22u</value>
@@ -288,8 +288,8 @@
       <property name="Sheetfile" value="totem-main-power.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/Power: PMIC, battery, rails/" tstamps="/c1f853cc-3ed2-4e9b-873f-b188af910b46/"/>
-      <tstamps>7acf2cf8-c51c-4545-923f-f407eba8d85b</tstamps>
+      <sheetpath names="/Power: PMIC, battery, rails/" tstamps="/f2c87d01-cf9d-4e36-bbe5-eb7472b3777c/"/>
+      <tstamps>8300fb7d-95b2-40c0-af07-729dded91db8</tstamps>
     </comp>
     <comp ref="C53">
       <value>10u</value>
@@ -305,8 +305,8 @@
       <property name="Sheetfile" value="totem-main-power.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/Power: PMIC, battery, rails/" tstamps="/c1f853cc-3ed2-4e9b-873f-b188af910b46/"/>
-      <tstamps>6aa50fb8-36b3-40b7-a43b-7020785a151f</tstamps>
+      <sheetpath names="/Power: PMIC, battery, rails/" tstamps="/f2c87d01-cf9d-4e36-bbe5-eb7472b3777c/"/>
+      <tstamps>d8f1e12c-e83e-4ed0-a9f6-35180e9b7d9a</tstamps>
     </comp>
     <comp ref="C54">
       <value>1u</value>
@@ -322,8 +322,8 @@
       <property name="Sheetfile" value="totem-main-power.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/Power: PMIC, battery, rails/" tstamps="/c1f853cc-3ed2-4e9b-873f-b188af910b46/"/>
-      <tstamps>176acd73-4067-4d9a-a038-9e93a1826b05</tstamps>
+      <sheetpath names="/Power: PMIC, battery, rails/" tstamps="/f2c87d01-cf9d-4e36-bbe5-eb7472b3777c/"/>
+      <tstamps>815d1da0-682e-4d3c-a403-42d3dc8583d8</tstamps>
     </comp>
     <comp ref="C55">
       <value>1u</value>
@@ -339,8 +339,8 @@
       <property name="Sheetfile" value="totem-main-power.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/Power: PMIC, battery, rails/" tstamps="/c1f853cc-3ed2-4e9b-873f-b188af910b46/"/>
-      <tstamps>39e6d75e-7922-4ca4-b8de-6e7394f6ef0c</tstamps>
+      <sheetpath names="/Power: PMIC, battery, rails/" tstamps="/f2c87d01-cf9d-4e36-bbe5-eb7472b3777c/"/>
+      <tstamps>9fcffdf8-54b6-4e15-8a72-73757c03af4a</tstamps>
     </comp>
     <comp ref="C56">
       <value>10u</value>
@@ -356,8 +356,8 @@
       <property name="Sheetfile" value="totem-main-power.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/Power: PMIC, battery, rails/" tstamps="/c1f853cc-3ed2-4e9b-873f-b188af910b46/"/>
-      <tstamps>6739089d-6fa8-475c-a076-8bc50edc72b0</tstamps>
+      <sheetpath names="/Power: PMIC, battery, rails/" tstamps="/f2c87d01-cf9d-4e36-bbe5-eb7472b3777c/"/>
+      <tstamps>b2a93c44-c853-46a4-8627-98e2e81c6288</tstamps>
     </comp>
     <comp ref="C57">
       <value>1u</value>
@@ -373,8 +373,8 @@
       <property name="Sheetfile" value="totem-main-power.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/Power: PMIC, battery, rails/" tstamps="/c1f853cc-3ed2-4e9b-873f-b188af910b46/"/>
-      <tstamps>54e11841-6539-48a9-9482-65bed566c98e</tstamps>
+      <sheetpath names="/Power: PMIC, battery, rails/" tstamps="/f2c87d01-cf9d-4e36-bbe5-eb7472b3777c/"/>
+      <tstamps>03dbef3f-23ff-4f11-9b70-3df401dcaded</tstamps>
     </comp>
     <comp ref="C58">
       <value>1u</value>
@@ -392,8 +392,8 @@
       <property name="Sheetfile" value="totem-main-power.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/Power: PMIC, battery, rails/" tstamps="/c1f853cc-3ed2-4e9b-873f-b188af910b46/"/>
-      <tstamps>aeddf3ba-eaff-450c-a2a6-649068c1cab3</tstamps>
+      <sheetpath names="/Power: PMIC, battery, rails/" tstamps="/f2c87d01-cf9d-4e36-bbe5-eb7472b3777c/"/>
+      <tstamps>c4a75e9f-d6b2-45c1-a2d4-70ce15d13f91</tstamps>
     </comp>
     <comp ref="C59">
       <value>10u</value>
@@ -409,8 +409,8 @@
       <property name="Sheetfile" value="totem-main-power.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/Power: PMIC, battery, rails/" tstamps="/c1f853cc-3ed2-4e9b-873f-b188af910b46/"/>
-      <tstamps>02268d03-7af8-4339-a205-a25b928b2911</tstamps>
+      <sheetpath names="/Power: PMIC, battery, rails/" tstamps="/f2c87d01-cf9d-4e36-bbe5-eb7472b3777c/"/>
+      <tstamps>242e6167-a384-47a8-b103-222e744506b3</tstamps>
     </comp>
     <comp ref="C60">
       <value>100n</value>
@@ -426,8 +426,8 @@
       <property name="Sheetfile" value="totem-main-power.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/Power: PMIC, battery, rails/" tstamps="/c1f853cc-3ed2-4e9b-873f-b188af910b46/"/>
-      <tstamps>2b0e4d3b-cf20-419e-b6da-f2e1b39595cf</tstamps>
+      <sheetpath names="/Power: PMIC, battery, rails/" tstamps="/f2c87d01-cf9d-4e36-bbe5-eb7472b3777c/"/>
+      <tstamps>680661c5-17ac-4c11-b5bd-70a21a2e3003</tstamps>
     </comp>
     <comp ref="C61">
       <value>22u</value>
@@ -443,8 +443,8 @@
       <property name="Sheetfile" value="totem-main-power.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/Power: PMIC, battery, rails/" tstamps="/c1f853cc-3ed2-4e9b-873f-b188af910b46/"/>
-      <tstamps>d7103dec-f1d8-4e03-aff1-0ab695429655</tstamps>
+      <sheetpath names="/Power: PMIC, battery, rails/" tstamps="/f2c87d01-cf9d-4e36-bbe5-eb7472b3777c/"/>
+      <tstamps>1c196d0f-8c1b-4c23-89c3-65b6c3eeb800</tstamps>
     </comp>
     <comp ref="FB2">
       <value>600R@100MHz</value>
@@ -462,8 +462,8 @@
       <property name="Sheetfile" value="totem-main-power.kicad_sch"/>
       <property name="ki_keywords" value="L ferrite bead inductor filter"/>
       <property name="ki_fp_filters" value="Inductor_* L_* *Ferrite*"/>
-      <sheetpath names="/Power: PMIC, battery, rails/" tstamps="/c1f853cc-3ed2-4e9b-873f-b188af910b46/"/>
-      <tstamps>0cf1b6c1-2d7c-4a23-828c-4abc25eecde8</tstamps>
+      <sheetpath names="/Power: PMIC, battery, rails/" tstamps="/f2c87d01-cf9d-4e36-bbe5-eb7472b3777c/"/>
+      <tstamps>72c28d35-fb40-4c3e-8f27-9511463b71a2</tstamps>
     </comp>
     <comp ref="FB3">
       <value>600R@100MHz</value>
@@ -481,8 +481,8 @@
       <property name="Sheetfile" value="totem-main-power.kicad_sch"/>
       <property name="ki_keywords" value="L ferrite bead inductor filter"/>
       <property name="ki_fp_filters" value="Inductor_* L_* *Ferrite*"/>
-      <sheetpath names="/Power: PMIC, battery, rails/" tstamps="/c1f853cc-3ed2-4e9b-873f-b188af910b46/"/>
-      <tstamps>5dcb57f6-fa66-49ee-8c39-8c14e99e50a0</tstamps>
+      <sheetpath names="/Power: PMIC, battery, rails/" tstamps="/f2c87d01-cf9d-4e36-bbe5-eb7472b3777c/"/>
+      <tstamps>3312ee9b-e0db-4b86-a978-62b3af14a986</tstamps>
     </comp>
     <comp ref="L8">
       <value>2u2</value>
@@ -500,8 +500,8 @@
       <property name="Sheetfile" value="totem-main-power.kicad_sch"/>
       <property name="ki_keywords" value="inductor choke coil reactor magnetic"/>
       <property name="ki_fp_filters" value="Choke_* *Coil* Inductor_* L_*"/>
-      <sheetpath names="/Power: PMIC, battery, rails/" tstamps="/c1f853cc-3ed2-4e9b-873f-b188af910b46/"/>
-      <tstamps>945f3d59-ae26-406c-b23f-06dcfd483a77</tstamps>
+      <sheetpath names="/Power: PMIC, battery, rails/" tstamps="/f2c87d01-cf9d-4e36-bbe5-eb7472b3777c/"/>
+      <tstamps>1170c588-dd62-4edb-92cc-26719b74a10c</tstamps>
     </comp>
     <comp ref="L9">
       <value>2u2</value>
@@ -519,8 +519,8 @@
       <property name="Sheetfile" value="totem-main-power.kicad_sch"/>
       <property name="ki_keywords" value="inductor choke coil reactor magnetic"/>
       <property name="ki_fp_filters" value="Choke_* *Coil* Inductor_* L_*"/>
-      <sheetpath names="/Power: PMIC, battery, rails/" tstamps="/c1f853cc-3ed2-4e9b-873f-b188af910b46/"/>
-      <tstamps>a281e4aa-17b7-4481-a8d6-13cecf56b310</tstamps>
+      <sheetpath names="/Power: PMIC, battery, rails/" tstamps="/f2c87d01-cf9d-4e36-bbe5-eb7472b3777c/"/>
+      <tstamps>3def8030-9f05-4842-8c75-ff3296b507e5</tstamps>
     </comp>
     <comp ref="L10">
       <value>2u2</value>
@@ -538,8 +538,8 @@
       <property name="Sheetfile" value="totem-main-power.kicad_sch"/>
       <property name="ki_keywords" value="inductor choke coil reactor magnetic"/>
       <property name="ki_fp_filters" value="Choke_* *Coil* Inductor_* L_*"/>
-      <sheetpath names="/Power: PMIC, battery, rails/" tstamps="/c1f853cc-3ed2-4e9b-873f-b188af910b46/"/>
-      <tstamps>2bbde982-8932-416e-8ec7-c9fbf96e5201</tstamps>
+      <sheetpath names="/Power: PMIC, battery, rails/" tstamps="/f2c87d01-cf9d-4e36-bbe5-eb7472b3777c/"/>
+      <tstamps>9b93f447-d82b-4cdd-a9bb-b0e4d0feabdf</tstamps>
     </comp>
     <comp ref="R16">
       <value>10k</value>
@@ -557,8 +557,8 @@
       <property name="Sheetfile" value="totem-main-power.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
       <property name="ki_fp_filters" value="R_*"/>
-      <sheetpath names="/Power: PMIC, battery, rails/" tstamps="/c1f853cc-3ed2-4e9b-873f-b188af910b46/"/>
-      <tstamps>1213a1fe-3f98-4774-9da7-fb442c2eb693</tstamps>
+      <sheetpath names="/Power: PMIC, battery, rails/" tstamps="/f2c87d01-cf9d-4e36-bbe5-eb7472b3777c/"/>
+      <tstamps>e60b8927-2a10-4258-be77-1bc2d3b6a8fd</tstamps>
     </comp>
     <comp ref="SW3">
       <value>power / ship</value>
@@ -573,8 +573,8 @@
       <property name="Sheetname" value="Power: PMIC, battery, rails"/>
       <property name="Sheetfile" value="totem-main-power.kicad_sch"/>
       <property name="ki_keywords" value="switch normally-open pushbutton push-button"/>
-      <sheetpath names="/Power: PMIC, battery, rails/" tstamps="/c1f853cc-3ed2-4e9b-873f-b188af910b46/"/>
-      <tstamps>ad7c60c8-7341-48dd-a881-9c44a95a3e12</tstamps>
+      <sheetpath names="/Power: PMIC, battery, rails/" tstamps="/f2c87d01-cf9d-4e36-bbe5-eb7472b3777c/"/>
+      <tstamps>a1f53fa6-471c-49f0-b116-f72d39eef421</tstamps>
     </comp>
     <comp ref="U8">
       <value>AXP2101</value>
@@ -591,8 +591,8 @@
       <property name="Note" value="Datasheet V1.4. DCDC1 is 3.3 V. DCDC4 is 1.8 V because DCDC3 tops out at 1.54 V and stays off. DCDC5 is the display rail. ALDO1 GNSS VCC, ALDO2 GNSS V_IO, ALDO3 NFC, ALDO4 SD-NAND, BLDO1 mic. VRTC is the always-on 3.3 V RTCLDO for GNSS backup. IRQ is open-drain onto SHARED_INT."/>
       <property name="Sheetname" value="Power: PMIC, battery, rails"/>
       <property name="Sheetfile" value="totem-main-power.kicad_sch"/>
-      <sheetpath names="/Power: PMIC, battery, rails/" tstamps="/c1f853cc-3ed2-4e9b-873f-b188af910b46/"/>
-      <tstamps>1cb44bbf-1d95-431f-b7a9-16c33f4aa581</tstamps>
+      <sheetpath names="/Power: PMIC, battery, rails/" tstamps="/f2c87d01-cf9d-4e36-bbe5-eb7472b3777c/"/>
+      <tstamps>46ed1458-ba9a-4f56-a46d-4d8e34fb9258</tstamps>
     </comp>
     <comp ref="AE4">
       <value>2.4 GHz chip antenna</value>
@@ -609,8 +609,8 @@
       <property name="Sheetname" value="MCU: ESP32-S3, dock, buttons, mic"/>
       <property name="Sheetfile" value="totem-main-mcu.kicad_sch"/>
       <property name="ki_keywords" value="antenna"/>
-      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/310e0ff0-12f9-42c8-acd2-a4008ca2cfac/"/>
-      <tstamps>db9491d0-cd5e-4f6d-a253-4adb29eab611</tstamps>
+      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/cb88ed59-44cb-4560-b2ea-cded7da7fcdb/"/>
+      <tstamps>82df6487-d233-4a2b-b39b-0e7fd3d3e458</tstamps>
     </comp>
     <comp ref="C1">
       <value>10u</value>
@@ -628,8 +628,8 @@
       <property name="Sheetfile" value="totem-main-mcu.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/310e0ff0-12f9-42c8-acd2-a4008ca2cfac/"/>
-      <tstamps>094a93ee-6468-4f3f-806a-3acdd271b4ab</tstamps>
+      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/cb88ed59-44cb-4560-b2ea-cded7da7fcdb/"/>
+      <tstamps>608dd2d9-ec56-4779-a461-37daeb6e20bb</tstamps>
     </comp>
     <comp ref="C2">
       <value>100n</value>
@@ -645,8 +645,8 @@
       <property name="Sheetfile" value="totem-main-mcu.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/310e0ff0-12f9-42c8-acd2-a4008ca2cfac/"/>
-      <tstamps>3195e3ae-17ee-46a5-be20-708755da76da</tstamps>
+      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/cb88ed59-44cb-4560-b2ea-cded7da7fcdb/"/>
+      <tstamps>43cfe354-95ff-4fe2-bef2-81a6d81fa2ce</tstamps>
     </comp>
     <comp ref="C3">
       <value>100n</value>
@@ -664,8 +664,8 @@
       <property name="Sheetfile" value="totem-main-mcu.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/310e0ff0-12f9-42c8-acd2-a4008ca2cfac/"/>
-      <tstamps>5a34c643-0399-4b62-8d6c-43b8a5a9176c</tstamps>
+      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/cb88ed59-44cb-4560-b2ea-cded7da7fcdb/"/>
+      <tstamps>b964b19b-804c-424c-9260-276020e49fd1</tstamps>
     </comp>
     <comp ref="C4">
       <value>1u</value>
@@ -683,8 +683,8 @@
       <property name="Sheetfile" value="totem-main-mcu.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/310e0ff0-12f9-42c8-acd2-a4008ca2cfac/"/>
-      <tstamps>e63b0b8b-370c-48ef-8ccf-9f77982e99b9</tstamps>
+      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/cb88ed59-44cb-4560-b2ea-cded7da7fcdb/"/>
+      <tstamps>dbf244e1-b70e-4447-9916-109035214e57</tstamps>
     </comp>
     <comp ref="C5">
       <value>1u</value>
@@ -700,8 +700,8 @@
       <property name="Sheetfile" value="totem-main-mcu.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/310e0ff0-12f9-42c8-acd2-a4008ca2cfac/"/>
-      <tstamps>1701c51e-977f-406e-a9b3-76d473ea155d</tstamps>
+      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/cb88ed59-44cb-4560-b2ea-cded7da7fcdb/"/>
+      <tstamps>e720b40a-7f3a-4118-bf87-784078763337</tstamps>
     </comp>
     <comp ref="C6">
       <value>100n</value>
@@ -717,8 +717,8 @@
       <property name="Sheetfile" value="totem-main-mcu.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/310e0ff0-12f9-42c8-acd2-a4008ca2cfac/"/>
-      <tstamps>97cde6ed-73d7-4fe9-8245-cbfff5dd4926</tstamps>
+      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/cb88ed59-44cb-4560-b2ea-cded7da7fcdb/"/>
+      <tstamps>868437f6-6d01-4dc9-8312-2c11cfa10e1d</tstamps>
     </comp>
     <comp ref="C7">
       <value>1u</value>
@@ -736,8 +736,8 @@
       <property name="Sheetfile" value="totem-main-mcu.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/310e0ff0-12f9-42c8-acd2-a4008ca2cfac/"/>
-      <tstamps>6b437eb1-0b34-4694-bf42-a1e320f103e6</tstamps>
+      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/cb88ed59-44cb-4560-b2ea-cded7da7fcdb/"/>
+      <tstamps>d1599c85-9d4d-4ec5-89f4-e83f19cb98b2</tstamps>
     </comp>
     <comp ref="C8">
       <value>100n</value>
@@ -753,8 +753,8 @@
       <property name="Sheetfile" value="totem-main-mcu.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/310e0ff0-12f9-42c8-acd2-a4008ca2cfac/"/>
-      <tstamps>5286aa51-508d-40b7-9e4a-ff22faa8cc0b</tstamps>
+      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/cb88ed59-44cb-4560-b2ea-cded7da7fcdb/"/>
+      <tstamps>01b7188a-0f22-4822-b0d1-11af5af7441a</tstamps>
     </comp>
     <comp ref="C9">
       <value>1u</value>
@@ -772,8 +772,8 @@
       <property name="Sheetfile" value="totem-main-mcu.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/310e0ff0-12f9-42c8-acd2-a4008ca2cfac/"/>
-      <tstamps>482fff34-e8aa-4cc5-8542-f17e423c53a2</tstamps>
+      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/cb88ed59-44cb-4560-b2ea-cded7da7fcdb/"/>
+      <tstamps>454a2ee4-eac5-4d09-a288-fe5da6283474</tstamps>
     </comp>
     <comp ref="C10">
       <value>100n</value>
@@ -791,8 +791,8 @@
       <property name="Sheetfile" value="totem-main-mcu.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/310e0ff0-12f9-42c8-acd2-a4008ca2cfac/"/>
-      <tstamps>e2a4970a-26fb-4b87-a838-dc1f8feb4d73</tstamps>
+      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/cb88ed59-44cb-4560-b2ea-cded7da7fcdb/"/>
+      <tstamps>c06e0665-c1b9-41dc-a541-4a9a996ead5f</tstamps>
     </comp>
     <comp ref="C11">
       <value>18p</value>
@@ -810,8 +810,8 @@
       <property name="Sheetfile" value="totem-main-mcu.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/310e0ff0-12f9-42c8-acd2-a4008ca2cfac/"/>
-      <tstamps>7ce520a3-9b12-4fab-a421-125d68216e97</tstamps>
+      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/cb88ed59-44cb-4560-b2ea-cded7da7fcdb/"/>
+      <tstamps>dc231fcf-c0c4-4ff0-a03d-5d16ae75a643</tstamps>
     </comp>
     <comp ref="C12">
       <value>18p</value>
@@ -829,8 +829,8 @@
       <property name="Sheetfile" value="totem-main-mcu.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/310e0ff0-12f9-42c8-acd2-a4008ca2cfac/"/>
-      <tstamps>f5a991f7-7068-4ba6-8e68-17ecb399cc92</tstamps>
+      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/cb88ed59-44cb-4560-b2ea-cded7da7fcdb/"/>
+      <tstamps>3ca4e062-54ce-4618-a8a8-e6a170bfe0f0</tstamps>
     </comp>
     <comp ref="C13">
       <value>100n</value>
@@ -848,8 +848,8 @@
       <property name="Sheetfile" value="totem-main-mcu.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/310e0ff0-12f9-42c8-acd2-a4008ca2cfac/"/>
-      <tstamps>d20af01b-f4d9-4ed7-bbff-2693034bb575</tstamps>
+      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/cb88ed59-44cb-4560-b2ea-cded7da7fcdb/"/>
+      <tstamps>433a13c7-0b01-4721-9233-23f38b151c99</tstamps>
     </comp>
     <comp ref="C14">
       <value>100n</value>
@@ -867,8 +867,8 @@
       <property name="Sheetfile" value="totem-main-mcu.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/310e0ff0-12f9-42c8-acd2-a4008ca2cfac/"/>
-      <tstamps>6d1d4b6c-8b7e-4249-af55-c043fae92d7c</tstamps>
+      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/cb88ed59-44cb-4560-b2ea-cded7da7fcdb/"/>
+      <tstamps>1bf48c28-b68e-4c62-a364-ecbee0515f7e</tstamps>
     </comp>
     <comp ref="C15">
       <value>100n</value>
@@ -886,8 +886,8 @@
       <property name="Sheetfile" value="totem-main-mcu.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/310e0ff0-12f9-42c8-acd2-a4008ca2cfac/"/>
-      <tstamps>fc88ff02-9f92-447a-9cfd-379b8e5103fe</tstamps>
+      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/cb88ed59-44cb-4560-b2ea-cded7da7fcdb/"/>
+      <tstamps>7e447b72-32a6-4876-866a-f1141994a541</tstamps>
     </comp>
     <comp ref="C201">
       <value>2.2p</value>
@@ -905,8 +905,8 @@
       <property name="Sheetfile" value="totem-main-mcu.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/310e0ff0-12f9-42c8-acd2-a4008ca2cfac/"/>
-      <tstamps>564d767b-3be0-43c6-a6d5-96f1deeb7d07</tstamps>
+      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/cb88ed59-44cb-4560-b2ea-cded7da7fcdb/"/>
+      <tstamps>ead925e4-1bd9-461d-a623-f373de6f9cad</tstamps>
     </comp>
     <comp ref="C202">
       <value>0.5p</value>
@@ -924,8 +924,8 @@
       <property name="Sheetfile" value="totem-main-mcu.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/310e0ff0-12f9-42c8-acd2-a4008ca2cfac/"/>
-      <tstamps>eb5e4901-872d-4d0b-9526-ec76e2d4d2a7</tstamps>
+      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/cb88ed59-44cb-4560-b2ea-cded7da7fcdb/"/>
+      <tstamps>9f674326-e38d-4a0a-a573-c59889d8c7a0</tstamps>
     </comp>
     <comp ref="FB1">
       <value>600R@100MHz</value>
@@ -943,8 +943,8 @@
       <property name="Sheetfile" value="totem-main-mcu.kicad_sch"/>
       <property name="ki_keywords" value="L ferrite bead inductor filter"/>
       <property name="ki_fp_filters" value="Inductor_* L_* *Ferrite*"/>
-      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/310e0ff0-12f9-42c8-acd2-a4008ca2cfac/"/>
-      <tstamps>59261825-2cfc-4f42-a147-c36276209eee</tstamps>
+      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/cb88ed59-44cb-4560-b2ea-cded7da7fcdb/"/>
+      <tstamps>51b4f565-8430-4025-b7d8-00a508019af6</tstamps>
     </comp>
     <comp ref="L201">
       <value>2.7n</value>
@@ -962,8 +962,8 @@
       <property name="Sheetfile" value="totem-main-mcu.kicad_sch"/>
       <property name="ki_keywords" value="inductor choke coil reactor magnetic"/>
       <property name="ki_fp_filters" value="Choke_* *Coil* Inductor_* L_*"/>
-      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/310e0ff0-12f9-42c8-acd2-a4008ca2cfac/"/>
-      <tstamps>7cb976a8-b5ba-4efc-a166-cf2f906e9bbd</tstamps>
+      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/cb88ed59-44cb-4560-b2ea-cded7da7fcdb/"/>
+      <tstamps>efca42f6-f00e-4d47-a809-ee57da964ea4</tstamps>
     </comp>
     <comp ref="R1">
       <value>10k</value>
@@ -979,8 +979,8 @@
       <property name="Sheetfile" value="totem-main-mcu.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
       <property name="ki_fp_filters" value="R_*"/>
-      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/310e0ff0-12f9-42c8-acd2-a4008ca2cfac/"/>
-      <tstamps>e12c26eb-4788-46aa-a57c-75db6491a826</tstamps>
+      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/cb88ed59-44cb-4560-b2ea-cded7da7fcdb/"/>
+      <tstamps>e61bc3ab-716d-4445-9d5d-e618ebd98efd</tstamps>
     </comp>
     <comp ref="R2">
       <value>10k</value>
@@ -998,8 +998,8 @@
       <property name="Sheetfile" value="totem-main-mcu.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
       <property name="ki_fp_filters" value="R_*"/>
-      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/310e0ff0-12f9-42c8-acd2-a4008ca2cfac/"/>
-      <tstamps>8ca7fe2b-e540-4924-98c9-74fd34e7f241</tstamps>
+      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/cb88ed59-44cb-4560-b2ea-cded7da7fcdb/"/>
+      <tstamps>025bd343-4a15-49f1-9b96-11dabd7c8c7a</tstamps>
     </comp>
     <comp ref="R3">
       <value>10k</value>
@@ -1017,8 +1017,8 @@
       <property name="Sheetfile" value="totem-main-mcu.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
       <property name="ki_fp_filters" value="R_*"/>
-      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/310e0ff0-12f9-42c8-acd2-a4008ca2cfac/"/>
-      <tstamps>ee31bdf4-69e9-441b-8612-58a2e64d893e</tstamps>
+      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/cb88ed59-44cb-4560-b2ea-cded7da7fcdb/"/>
+      <tstamps>f6d950a1-a258-4330-bf19-66ea47c7d0ef</tstamps>
     </comp>
     <comp ref="R4">
       <value>10k</value>
@@ -1036,8 +1036,8 @@
       <property name="Sheetfile" value="totem-main-mcu.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
       <property name="ki_fp_filters" value="R_*"/>
-      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/310e0ff0-12f9-42c8-acd2-a4008ca2cfac/"/>
-      <tstamps>a470cbf4-afc4-43b2-a9b8-b15c576052b4</tstamps>
+      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/cb88ed59-44cb-4560-b2ea-cded7da7fcdb/"/>
+      <tstamps>847553a2-73d0-4d49-a40e-2984e6b0b681</tstamps>
     </comp>
     <comp ref="R5">
       <value>10k</value>
@@ -1055,8 +1055,8 @@
       <property name="Sheetfile" value="totem-main-mcu.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
       <property name="ki_fp_filters" value="R_*"/>
-      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/310e0ff0-12f9-42c8-acd2-a4008ca2cfac/"/>
-      <tstamps>35c4a3f4-045a-4408-ab65-b2996f6cf36f</tstamps>
+      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/cb88ed59-44cb-4560-b2ea-cded7da7fcdb/"/>
+      <tstamps>ac117946-7b19-490c-90b7-86e8f478a9f2</tstamps>
     </comp>
     <comp ref="R6">
       <value>10k</value>
@@ -1072,8 +1072,8 @@
       <property name="Sheetfile" value="totem-main-mcu.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
       <property name="ki_fp_filters" value="R_*"/>
-      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/310e0ff0-12f9-42c8-acd2-a4008ca2cfac/"/>
-      <tstamps>96d60729-e7c5-4614-b949-76bb042535f6</tstamps>
+      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/cb88ed59-44cb-4560-b2ea-cded7da7fcdb/"/>
+      <tstamps>8cc7259a-ea09-42ea-aeda-85ab35679842</tstamps>
     </comp>
     <comp ref="R7">
       <value>10k</value>
@@ -1091,8 +1091,8 @@
       <property name="Sheetfile" value="totem-main-mcu.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
       <property name="ki_fp_filters" value="R_*"/>
-      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/310e0ff0-12f9-42c8-acd2-a4008ca2cfac/"/>
-      <tstamps>2c048a81-d1a4-47a4-840c-c1742cf55008</tstamps>
+      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/cb88ed59-44cb-4560-b2ea-cded7da7fcdb/"/>
+      <tstamps>a6243b03-c05d-4937-aef1-ed7ab69e1c20</tstamps>
     </comp>
     <comp ref="R8">
       <value>4k7</value>
@@ -1108,8 +1108,8 @@
       <property name="Sheetfile" value="totem-main-mcu.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
       <property name="ki_fp_filters" value="R_*"/>
-      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/310e0ff0-12f9-42c8-acd2-a4008ca2cfac/"/>
-      <tstamps>87b0c9ee-c033-436a-b73e-c788f5969ed1</tstamps>
+      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/cb88ed59-44cb-4560-b2ea-cded7da7fcdb/"/>
+      <tstamps>19e72c52-77a0-4483-a291-f125580cb6c8</tstamps>
     </comp>
     <comp ref="R9">
       <value>4k7</value>
@@ -1125,8 +1125,8 @@
       <property name="Sheetfile" value="totem-main-mcu.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
       <property name="ki_fp_filters" value="R_*"/>
-      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/310e0ff0-12f9-42c8-acd2-a4008ca2cfac/"/>
-      <tstamps>8bea5a2c-32a5-4105-8b36-d6a629b5b872</tstamps>
+      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/cb88ed59-44cb-4560-b2ea-cded7da7fcdb/"/>
+      <tstamps>b9967404-9673-491d-8233-f1acd09cee6b</tstamps>
     </comp>
     <comp ref="R10">
       <value>100k</value>
@@ -1144,8 +1144,8 @@
       <property name="Sheetfile" value="totem-main-mcu.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
       <property name="ki_fp_filters" value="R_*"/>
-      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/310e0ff0-12f9-42c8-acd2-a4008ca2cfac/"/>
-      <tstamps>c453f86c-10f6-446e-8473-48081932c865</tstamps>
+      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/cb88ed59-44cb-4560-b2ea-cded7da7fcdb/"/>
+      <tstamps>a76a9166-6589-4002-9863-27dc1ea9b41b</tstamps>
     </comp>
     <comp ref="SW1">
       <value>BOOT / menu</value>
@@ -1160,8 +1160,8 @@
       <property name="Sheetname" value="MCU: ESP32-S3, dock, buttons, mic"/>
       <property name="Sheetfile" value="totem-main-mcu.kicad_sch"/>
       <property name="ki_keywords" value="switch normally-open pushbutton push-button"/>
-      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/310e0ff0-12f9-42c8-acd2-a4008ca2cfac/"/>
-      <tstamps>da8c436e-f0f9-4d8d-a251-210286f232ac</tstamps>
+      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/cb88ed59-44cb-4560-b2ea-cded7da7fcdb/"/>
+      <tstamps>7ba30e07-ee90-4789-a2d8-efc413c8caeb</tstamps>
     </comp>
     <comp ref="SW2">
       <value>select</value>
@@ -1176,8 +1176,8 @@
       <property name="Sheetname" value="MCU: ESP32-S3, dock, buttons, mic"/>
       <property name="Sheetfile" value="totem-main-mcu.kicad_sch"/>
       <property name="ki_keywords" value="switch normally-open pushbutton push-button"/>
-      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/310e0ff0-12f9-42c8-acd2-a4008ca2cfac/"/>
-      <tstamps>9bed3656-dc5e-4ec6-855c-3eb2b3dae1c9</tstamps>
+      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/cb88ed59-44cb-4560-b2ea-cded7da7fcdb/"/>
+      <tstamps>bc26e65f-bc8b-4f8c-b765-789afe26bfad</tstamps>
     </comp>
     <comp ref="TP1">
       <value>POGO 5V_DOCK</value>
@@ -1193,8 +1193,8 @@
       <property name="Sheetfile" value="totem-main-mcu.kicad_sch"/>
       <property name="ki_keywords" value="test point tp"/>
       <property name="ki_fp_filters" value="Pin* Test*"/>
-      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/310e0ff0-12f9-42c8-acd2-a4008ca2cfac/"/>
-      <tstamps>f1373dc8-e553-4368-b9b6-d7d01778bcdd</tstamps>
+      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/cb88ed59-44cb-4560-b2ea-cded7da7fcdb/"/>
+      <tstamps>208dbbfb-c78c-4b3b-adb0-7c4e06844cce</tstamps>
     </comp>
     <comp ref="TP2">
       <value>POGO USB_DP</value>
@@ -1210,8 +1210,8 @@
       <property name="Sheetfile" value="totem-main-mcu.kicad_sch"/>
       <property name="ki_keywords" value="test point tp"/>
       <property name="ki_fp_filters" value="Pin* Test*"/>
-      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/310e0ff0-12f9-42c8-acd2-a4008ca2cfac/"/>
-      <tstamps>0ea35b40-1cbe-43d6-b045-48b441077b2f</tstamps>
+      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/cb88ed59-44cb-4560-b2ea-cded7da7fcdb/"/>
+      <tstamps>742747d0-a733-4de6-bf51-27cd173302e6</tstamps>
     </comp>
     <comp ref="TP3">
       <value>POGO USB_DN</value>
@@ -1227,8 +1227,8 @@
       <property name="Sheetfile" value="totem-main-mcu.kicad_sch"/>
       <property name="ki_keywords" value="test point tp"/>
       <property name="ki_fp_filters" value="Pin* Test*"/>
-      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/310e0ff0-12f9-42c8-acd2-a4008ca2cfac/"/>
-      <tstamps>807bd6ec-d9bf-41fd-887f-31ecfa0d4364</tstamps>
+      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/cb88ed59-44cb-4560-b2ea-cded7da7fcdb/"/>
+      <tstamps>c2cbdd08-6616-4b2e-b7a9-f8df0da45790</tstamps>
     </comp>
     <comp ref="TP4">
       <value>POGO GND</value>
@@ -1244,8 +1244,8 @@
       <property name="Sheetfile" value="totem-main-mcu.kicad_sch"/>
       <property name="ki_keywords" value="test point tp"/>
       <property name="ki_fp_filters" value="Pin* Test*"/>
-      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/310e0ff0-12f9-42c8-acd2-a4008ca2cfac/"/>
-      <tstamps>7a751e15-9454-447c-a727-4533d0d8ae0c</tstamps>
+      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/cb88ed59-44cb-4560-b2ea-cded7da7fcdb/"/>
+      <tstamps>3e0f0a0d-0417-440e-bb37-fa0f53865701</tstamps>
     </comp>
     <comp ref="TP5">
       <value>POGO EN</value>
@@ -1261,8 +1261,8 @@
       <property name="Sheetfile" value="totem-main-mcu.kicad_sch"/>
       <property name="ki_keywords" value="test point tp"/>
       <property name="ki_fp_filters" value="Pin* Test*"/>
-      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/310e0ff0-12f9-42c8-acd2-a4008ca2cfac/"/>
-      <tstamps>29eeb05c-7146-4a5b-9b72-a8b06f58c342</tstamps>
+      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/cb88ed59-44cb-4560-b2ea-cded7da7fcdb/"/>
+      <tstamps>c42a6520-fe07-4b55-b288-c7d00e6e358a</tstamps>
     </comp>
     <comp ref="TP6">
       <value>POGO BOOT</value>
@@ -1278,8 +1278,8 @@
       <property name="Sheetfile" value="totem-main-mcu.kicad_sch"/>
       <property name="ki_keywords" value="test point tp"/>
       <property name="ki_fp_filters" value="Pin* Test*"/>
-      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/310e0ff0-12f9-42c8-acd2-a4008ca2cfac/"/>
-      <tstamps>021e91ed-d7fc-4dfe-a504-763bddb843fa</tstamps>
+      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/cb88ed59-44cb-4560-b2ea-cded7da7fcdb/"/>
+      <tstamps>852dc0cd-c083-4fa4-b192-94ff1f78db7d</tstamps>
     </comp>
     <comp ref="U1">
       <value>ESP32-S3R8</value>
@@ -1299,8 +1299,8 @@
       <property name="Sheetfile" value="totem-main-mcu.kicad_sch"/>
       <property name="ki_keywords" value="Microcontroller Wi-Fi BT ESP ESP32 Espressif"/>
       <property name="ki_fp_filters" value="QFN*1EP*7x7mm*P0.4mm*"/>
-      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/310e0ff0-12f9-42c8-acd2-a4008ca2cfac/"/>
-      <tstamps>6d2ef4c4-813e-48be-915d-a6c7e5fc9cfd</tstamps>
+      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/cb88ed59-44cb-4560-b2ea-cded7da7fcdb/"/>
+      <tstamps>4547557b-36f0-41e9-b42d-88eb40dafad9</tstamps>
     </comp>
     <comp ref="U2">
       <value>USBLC6-2SC6</value>
@@ -1318,8 +1318,8 @@
       <property name="Sheetfile" value="totem-main-mcu.kicad_sch"/>
       <property name="ki_keywords" value="usb ethernet video"/>
       <property name="ki_fp_filters" value="SOT?23*"/>
-      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/310e0ff0-12f9-42c8-acd2-a4008ca2cfac/"/>
-      <tstamps>8a5ba5a8-de71-4cd8-9b1b-f841e469f7ed</tstamps>
+      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/cb88ed59-44cb-4560-b2ea-cded7da7fcdb/"/>
+      <tstamps>42cd437d-dad5-46ce-b238-458c55b0388f</tstamps>
     </comp>
     <comp ref="U3">
       <value>SPH0641LU4H-1</value>
@@ -1337,8 +1337,8 @@
       <property name="Sheetfile" value="totem-main-mcu.kicad_sch"/>
       <property name="ki_keywords" value="Microphone MEMS"/>
       <property name="ki_fp_filters" value="Knowles*LGA*3.5x2.65mm*"/>
-      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/310e0ff0-12f9-42c8-acd2-a4008ca2cfac/"/>
-      <tstamps>2fc9f678-8737-499d-b2e1-c52b59b37996</tstamps>
+      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/cb88ed59-44cb-4560-b2ea-cded7da7fcdb/"/>
+      <tstamps>dc0196af-778b-44fc-b98e-2bc5cc8fda50</tstamps>
     </comp>
     <comp ref="U14">
       <value>SN74LVC1T45</value>
@@ -1356,8 +1356,8 @@
       <property name="Sheetfile" value="totem-main-mcu.kicad_sch"/>
       <property name="ki_keywords" value="Level-Shifter CMOS-TTL-Translation"/>
       <property name="ki_fp_filters" value="*SC?70*"/>
-      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/310e0ff0-12f9-42c8-acd2-a4008ca2cfac/"/>
-      <tstamps>5a1f2a03-7018-48ff-9003-d9715d1d9d4f</tstamps>
+      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/cb88ed59-44cb-4560-b2ea-cded7da7fcdb/"/>
+      <tstamps>ad65c9f2-d222-473b-818a-43d901592e9b</tstamps>
     </comp>
     <comp ref="U16">
       <value>W25Q128JVP</value>
@@ -1377,8 +1377,8 @@
       <property name="Sheetfile" value="totem-main-mcu.kicad_sch"/>
       <property name="ki_keywords" value="flash memory SPI QPI DTR"/>
       <property name="ki_fp_filters" value="WSON*1EP*6x5mm*P1.27mm*EP3.4x4.3mm*"/>
-      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/310e0ff0-12f9-42c8-acd2-a4008ca2cfac/"/>
-      <tstamps>49c294bc-a594-428d-8b80-aa79d8df5c61</tstamps>
+      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/cb88ed59-44cb-4560-b2ea-cded7da7fcdb/"/>
+      <tstamps>ce71c502-8a6a-4747-8221-a32e54aa688c</tstamps>
     </comp>
     <comp ref="Y4">
       <value>40 MHz</value>
@@ -1396,8 +1396,8 @@
       <property name="Sheetfile" value="totem-main-mcu.kicad_sch"/>
       <property name="ki_keywords" value="quartz ceramic resonator oscillator"/>
       <property name="ki_fp_filters" value="Crystal*"/>
-      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/310e0ff0-12f9-42c8-acd2-a4008ca2cfac/"/>
-      <tstamps>13d7c2b3-af27-4acb-bdba-e3bd60d2a5e5</tstamps>
+      <sheetpath names="/MCU: ESP32-S3, dock, buttons, mic/" tstamps="/cb88ed59-44cb-4560-b2ea-cded7da7fcdb/"/>
+      <tstamps>a86dcc3d-5705-4f50-94ab-21a03e5748fb</tstamps>
     </comp>
     <comp ref="AE1">
       <value>sub-GHz chip antenna 915 MHz</value>
@@ -1414,8 +1414,8 @@
       <property name="Sheetname" value="LoRa: SX1262, TCXO, switch, antenna"/>
       <property name="Sheetfile" value="totem-main-lora.kicad_sch"/>
       <property name="ki_keywords" value="antenna"/>
-      <sheetpath names="/LoRa: SX1262, TCXO, switch, antenna/" tstamps="/209587e7-b58e-448e-bcc7-c75a7099df89/"/>
-      <tstamps>7800fd46-9d5b-425b-9b75-5f81db5bab2c</tstamps>
+      <sheetpath names="/LoRa: SX1262, TCXO, switch, antenna/" tstamps="/b4e33aff-5ee1-4cbd-90b2-b0b5f8ef29fd/"/>
+      <tstamps>b063a1b1-1034-4a41-8198-3d319aea4981</tstamps>
     </comp>
     <comp ref="C16">
       <value>10u</value>
@@ -1431,8 +1431,8 @@
       <property name="Sheetfile" value="totem-main-lora.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/LoRa: SX1262, TCXO, switch, antenna/" tstamps="/209587e7-b58e-448e-bcc7-c75a7099df89/"/>
-      <tstamps>5dd384d9-011c-4dae-b099-7332654bc2b5</tstamps>
+      <sheetpath names="/LoRa: SX1262, TCXO, switch, antenna/" tstamps="/b4e33aff-5ee1-4cbd-90b2-b0b5f8ef29fd/"/>
+      <tstamps>08c9d799-bfcb-427a-9875-98f43836a45c</tstamps>
     </comp>
     <comp ref="C17">
       <value>100n</value>
@@ -1448,8 +1448,8 @@
       <property name="Sheetfile" value="totem-main-lora.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/LoRa: SX1262, TCXO, switch, antenna/" tstamps="/209587e7-b58e-448e-bcc7-c75a7099df89/"/>
-      <tstamps>be7ff517-c7dc-4b04-b3d0-efa9f08417fe</tstamps>
+      <sheetpath names="/LoRa: SX1262, TCXO, switch, antenna/" tstamps="/b4e33aff-5ee1-4cbd-90b2-b0b5f8ef29fd/"/>
+      <tstamps>88717a4e-8b18-4457-bda4-bfe99b3a80aa</tstamps>
     </comp>
     <comp ref="C18">
       <value>470n</value>
@@ -1465,8 +1465,8 @@
       <property name="Sheetfile" value="totem-main-lora.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/LoRa: SX1262, TCXO, switch, antenna/" tstamps="/209587e7-b58e-448e-bcc7-c75a7099df89/"/>
-      <tstamps>4b912ec9-7bf3-4e63-97e4-4f1f28eafddd</tstamps>
+      <sheetpath names="/LoRa: SX1262, TCXO, switch, antenna/" tstamps="/b4e33aff-5ee1-4cbd-90b2-b0b5f8ef29fd/"/>
+      <tstamps>9d1fe1cf-50a4-41ae-acaa-7bac397d9513</tstamps>
     </comp>
     <comp ref="C19">
       <value>47n</value>
@@ -1484,8 +1484,8 @@
       <property name="Sheetfile" value="totem-main-lora.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/LoRa: SX1262, TCXO, switch, antenna/" tstamps="/209587e7-b58e-448e-bcc7-c75a7099df89/"/>
-      <tstamps>2e28b52e-5e12-4415-9c5d-007273d754e8</tstamps>
+      <sheetpath names="/LoRa: SX1262, TCXO, switch, antenna/" tstamps="/b4e33aff-5ee1-4cbd-90b2-b0b5f8ef29fd/"/>
+      <tstamps>27973157-8475-4e2d-b0ec-f084a9e23e0a</tstamps>
     </comp>
     <comp ref="C20">
       <value>100n</value>
@@ -1501,8 +1501,8 @@
       <property name="Sheetfile" value="totem-main-lora.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/LoRa: SX1262, TCXO, switch, antenna/" tstamps="/209587e7-b58e-448e-bcc7-c75a7099df89/"/>
-      <tstamps>11bd8e23-e363-48cd-b386-90b3a4d0b7a4</tstamps>
+      <sheetpath names="/LoRa: SX1262, TCXO, switch, antenna/" tstamps="/b4e33aff-5ee1-4cbd-90b2-b0b5f8ef29fd/"/>
+      <tstamps>2cd8f8ff-ec6d-4a03-9d95-971cf21911b4</tstamps>
     </comp>
     <comp ref="C21">
       <value>1p5</value>
@@ -1520,8 +1520,8 @@
       <property name="Sheetfile" value="totem-main-lora.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/LoRa: SX1262, TCXO, switch, antenna/" tstamps="/209587e7-b58e-448e-bcc7-c75a7099df89/"/>
-      <tstamps>6d64a71d-60fe-40dc-8848-74fae3b04169</tstamps>
+      <sheetpath names="/LoRa: SX1262, TCXO, switch, antenna/" tstamps="/b4e33aff-5ee1-4cbd-90b2-b0b5f8ef29fd/"/>
+      <tstamps>e55e2518-e6aa-4870-beb3-212b50bccba6</tstamps>
     </comp>
     <comp ref="C22">
       <value>1p5</value>
@@ -1539,8 +1539,8 @@
       <property name="Sheetfile" value="totem-main-lora.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/LoRa: SX1262, TCXO, switch, antenna/" tstamps="/209587e7-b58e-448e-bcc7-c75a7099df89/"/>
-      <tstamps>be6da9c2-f6ff-4931-a9aa-6d94a03b6e0a</tstamps>
+      <sheetpath names="/LoRa: SX1262, TCXO, switch, antenna/" tstamps="/b4e33aff-5ee1-4cbd-90b2-b0b5f8ef29fd/"/>
+      <tstamps>e9745f57-fc76-4f50-a277-017562c04f2b</tstamps>
     </comp>
     <comp ref="C23">
       <value>100n</value>
@@ -1558,8 +1558,8 @@
       <property name="Sheetfile" value="totem-main-lora.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/LoRa: SX1262, TCXO, switch, antenna/" tstamps="/209587e7-b58e-448e-bcc7-c75a7099df89/"/>
-      <tstamps>0192b5d3-badb-4360-9ddd-a84273d3601e</tstamps>
+      <sheetpath names="/LoRa: SX1262, TCXO, switch, antenna/" tstamps="/b4e33aff-5ee1-4cbd-90b2-b0b5f8ef29fd/"/>
+      <tstamps>49fbb394-0c53-4a73-958d-e3a2082bd8a7</tstamps>
     </comp>
     <comp ref="C24">
       <value>1p</value>
@@ -1577,8 +1577,8 @@
       <property name="Sheetfile" value="totem-main-lora.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/LoRa: SX1262, TCXO, switch, antenna/" tstamps="/209587e7-b58e-448e-bcc7-c75a7099df89/"/>
-      <tstamps>5812a0a1-5bcf-413b-b1d5-b43f711c82a7</tstamps>
+      <sheetpath names="/LoRa: SX1262, TCXO, switch, antenna/" tstamps="/b4e33aff-5ee1-4cbd-90b2-b0b5f8ef29fd/"/>
+      <tstamps>aa29243c-bbd8-40d1-ae8d-c9da8b4dd122</tstamps>
     </comp>
     <comp ref="C25">
       <value>1p</value>
@@ -1596,8 +1596,8 @@
       <property name="Sheetfile" value="totem-main-lora.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/LoRa: SX1262, TCXO, switch, antenna/" tstamps="/209587e7-b58e-448e-bcc7-c75a7099df89/"/>
-      <tstamps>4a270a18-f9b8-45c9-ad04-f913a6de872b</tstamps>
+      <sheetpath names="/LoRa: SX1262, TCXO, switch, antenna/" tstamps="/b4e33aff-5ee1-4cbd-90b2-b0b5f8ef29fd/"/>
+      <tstamps>e9af7fc3-dfb9-42c0-9fc4-4f0d2656f3c2</tstamps>
     </comp>
     <comp ref="L1">
       <value>15u</value>
@@ -1615,8 +1615,8 @@
       <property name="Sheetfile" value="totem-main-lora.kicad_sch"/>
       <property name="ki_keywords" value="inductor choke coil reactor magnetic"/>
       <property name="ki_fp_filters" value="Choke_* *Coil* Inductor_* L_*"/>
-      <sheetpath names="/LoRa: SX1262, TCXO, switch, antenna/" tstamps="/209587e7-b58e-448e-bcc7-c75a7099df89/"/>
-      <tstamps>37274bd2-f8b3-42c0-9bf7-ef2c105f3619</tstamps>
+      <sheetpath names="/LoRa: SX1262, TCXO, switch, antenna/" tstamps="/b4e33aff-5ee1-4cbd-90b2-b0b5f8ef29fd/"/>
+      <tstamps>296cb31d-b919-4c72-88e7-9c72acc55d6f</tstamps>
     </comp>
     <comp ref="L2">
       <value>11n</value>
@@ -1634,8 +1634,8 @@
       <property name="Sheetfile" value="totem-main-lora.kicad_sch"/>
       <property name="ki_keywords" value="inductor choke coil reactor magnetic"/>
       <property name="ki_fp_filters" value="Choke_* *Coil* Inductor_* L_*"/>
-      <sheetpath names="/LoRa: SX1262, TCXO, switch, antenna/" tstamps="/209587e7-b58e-448e-bcc7-c75a7099df89/"/>
-      <tstamps>47b0b61d-403e-46fd-9716-0fb87e563a9e</tstamps>
+      <sheetpath names="/LoRa: SX1262, TCXO, switch, antenna/" tstamps="/b4e33aff-5ee1-4cbd-90b2-b0b5f8ef29fd/"/>
+      <tstamps>ea68199c-7eba-49f6-aefb-9f5911788c6e</tstamps>
     </comp>
     <comp ref="L3">
       <value>11n</value>
@@ -1653,8 +1653,8 @@
       <property name="Sheetfile" value="totem-main-lora.kicad_sch"/>
       <property name="ki_keywords" value="inductor choke coil reactor magnetic"/>
       <property name="ki_fp_filters" value="Choke_* *Coil* Inductor_* L_*"/>
-      <sheetpath names="/LoRa: SX1262, TCXO, switch, antenna/" tstamps="/209587e7-b58e-448e-bcc7-c75a7099df89/"/>
-      <tstamps>632d2353-dc2e-41cc-8196-2095fa18cda1</tstamps>
+      <sheetpath names="/LoRa: SX1262, TCXO, switch, antenna/" tstamps="/b4e33aff-5ee1-4cbd-90b2-b0b5f8ef29fd/"/>
+      <tstamps>fece1024-b549-49d1-86ff-2deb68ee3904</tstamps>
     </comp>
     <comp ref="L4">
       <value>12n</value>
@@ -1672,8 +1672,8 @@
       <property name="Sheetfile" value="totem-main-lora.kicad_sch"/>
       <property name="ki_keywords" value="inductor choke coil reactor magnetic"/>
       <property name="ki_fp_filters" value="Choke_* *Coil* Inductor_* L_*"/>
-      <sheetpath names="/LoRa: SX1262, TCXO, switch, antenna/" tstamps="/209587e7-b58e-448e-bcc7-c75a7099df89/"/>
-      <tstamps>bdcec275-39fd-4ed4-8bc2-fd2af9e6712b</tstamps>
+      <sheetpath names="/LoRa: SX1262, TCXO, switch, antenna/" tstamps="/b4e33aff-5ee1-4cbd-90b2-b0b5f8ef29fd/"/>
+      <tstamps>7b18a6cf-fb27-4999-ae37-dab54eef3582</tstamps>
     </comp>
     <comp ref="U4">
       <value>SX1262</value>
@@ -1693,8 +1693,8 @@
       <property name="Sheetfile" value="totem-main-lora.kicad_sch"/>
       <property name="ki_keywords" value="low-power lora transceiver"/>
       <property name="ki_fp_filters" value="QFN*1EP*4x4mm*P0.5mm*"/>
-      <sheetpath names="/LoRa: SX1262, TCXO, switch, antenna/" tstamps="/209587e7-b58e-448e-bcc7-c75a7099df89/"/>
-      <tstamps>9b5e76dd-6063-4ee9-9759-a3b958bb05b0</tstamps>
+      <sheetpath names="/LoRa: SX1262, TCXO, switch, antenna/" tstamps="/b4e33aff-5ee1-4cbd-90b2-b0b5f8ef29fd/"/>
+      <tstamps>7160cc8c-9d6b-4212-9665-f24c1c57da5e</tstamps>
     </comp>
     <comp ref="U5">
       <value>BGS12WN6E6327</value>
@@ -1712,8 +1712,8 @@
       <property name="Sheetfile" value="totem-main-lora.kicad_sch"/>
       <property name="ki_keywords" value="RF Mux SPDT switch CMOS"/>
       <property name="ki_fp_filters" value="*PG?TSNP*0.7x1.1mm*P0.4mm*"/>
-      <sheetpath names="/LoRa: SX1262, TCXO, switch, antenna/" tstamps="/209587e7-b58e-448e-bcc7-c75a7099df89/"/>
-      <tstamps>8baaf024-8f04-4aa7-bd0b-3355adba811e</tstamps>
+      <sheetpath names="/LoRa: SX1262, TCXO, switch, antenna/" tstamps="/b4e33aff-5ee1-4cbd-90b2-b0b5f8ef29fd/"/>
+      <tstamps>e00ca944-9b66-49e6-a1b9-60298f368823</tstamps>
     </comp>
     <comp ref="Y1">
       <value>32 MHz TCXO 2520</value>
@@ -1728,8 +1728,8 @@
       <property name="Note" value="pin numbering varies by vendor: verify against the chosen TCXO datasheet. VCC is typed passive because it is fed by the SX1262 DIO3 regulator (a GPIO), not a power rail -- avoids a false ERC power-tree error."/>
       <property name="Sheetname" value="LoRa: SX1262, TCXO, switch, antenna"/>
       <property name="Sheetfile" value="totem-main-lora.kicad_sch"/>
-      <sheetpath names="/LoRa: SX1262, TCXO, switch, antenna/" tstamps="/209587e7-b58e-448e-bcc7-c75a7099df89/"/>
-      <tstamps>046c5675-15ca-46e2-add2-18af43e5b0d6</tstamps>
+      <sheetpath names="/LoRa: SX1262, TCXO, switch, antenna/" tstamps="/b4e33aff-5ee1-4cbd-90b2-b0b5f8ef29fd/"/>
+      <tstamps>050afe2d-3b0d-4664-abf4-f4cc2471b4c9</tstamps>
     </comp>
     <comp ref="AE2">
       <value>GNSS L1 chip antenna</value>
@@ -1746,8 +1746,8 @@
       <property name="Sheetname" value="GNSS: MAX-M10S + antenna"/>
       <property name="Sheetfile" value="totem-main-gnss.kicad_sch"/>
       <property name="ki_keywords" value="antenna"/>
-      <sheetpath names="/GNSS: MAX-M10S + antenna/" tstamps="/7d912a5a-5e3a-4d99-95a0-92f62ee4e300/"/>
-      <tstamps>85431403-35da-46ab-a5d4-2fe08ffe1bd2</tstamps>
+      <sheetpath names="/GNSS: MAX-M10S + antenna/" tstamps="/af7f7e4f-80ee-42b9-a9e9-63e8e403c561/"/>
+      <tstamps>417935dc-26eb-4c9a-ac94-55d63ed1ef5a</tstamps>
     </comp>
     <comp ref="C26">
       <value>10u</value>
@@ -1763,8 +1763,8 @@
       <property name="Sheetfile" value="totem-main-gnss.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/GNSS: MAX-M10S + antenna/" tstamps="/7d912a5a-5e3a-4d99-95a0-92f62ee4e300/"/>
-      <tstamps>16f50b5e-98cd-41a8-ba37-90370fcdd78a</tstamps>
+      <sheetpath names="/GNSS: MAX-M10S + antenna/" tstamps="/af7f7e4f-80ee-42b9-a9e9-63e8e403c561/"/>
+      <tstamps>58677440-ed38-45c1-8d62-dc856375e760</tstamps>
     </comp>
     <comp ref="C27">
       <value>100n</value>
@@ -1780,8 +1780,8 @@
       <property name="Sheetfile" value="totem-main-gnss.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/GNSS: MAX-M10S + antenna/" tstamps="/7d912a5a-5e3a-4d99-95a0-92f62ee4e300/"/>
-      <tstamps>675e8345-5cb2-4441-b3ba-ac8adc2dda92</tstamps>
+      <sheetpath names="/GNSS: MAX-M10S + antenna/" tstamps="/af7f7e4f-80ee-42b9-a9e9-63e8e403c561/"/>
+      <tstamps>5cabd8ee-52fe-4a85-870b-92c6105df351</tstamps>
     </comp>
     <comp ref="C28">
       <value>100n</value>
@@ -1797,8 +1797,8 @@
       <property name="Sheetfile" value="totem-main-gnss.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/GNSS: MAX-M10S + antenna/" tstamps="/7d912a5a-5e3a-4d99-95a0-92f62ee4e300/"/>
-      <tstamps>f3b18fb6-9e3b-4229-bfa9-8a20a49fe850</tstamps>
+      <sheetpath names="/GNSS: MAX-M10S + antenna/" tstamps="/af7f7e4f-80ee-42b9-a9e9-63e8e403c561/"/>
+      <tstamps>eab734b3-c613-49af-afc0-363f1859c1ed</tstamps>
     </comp>
     <comp ref="C29">
       <value>100n</value>
@@ -1814,8 +1814,8 @@
       <property name="Sheetfile" value="totem-main-gnss.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/GNSS: MAX-M10S + antenna/" tstamps="/7d912a5a-5e3a-4d99-95a0-92f62ee4e300/"/>
-      <tstamps>b94ab80e-e784-40f4-a918-5db1d4ae3a55</tstamps>
+      <sheetpath names="/GNSS: MAX-M10S + antenna/" tstamps="/af7f7e4f-80ee-42b9-a9e9-63e8e403c561/"/>
+      <tstamps>545caf12-4d6c-4b49-b3c2-bc807d1a1398</tstamps>
     </comp>
     <comp ref="L5">
       <value>10n</value>
@@ -1833,8 +1833,8 @@
       <property name="Sheetfile" value="totem-main-gnss.kicad_sch"/>
       <property name="ki_keywords" value="inductor choke coil reactor magnetic"/>
       <property name="ki_fp_filters" value="Choke_* *Coil* Inductor_* L_*"/>
-      <sheetpath names="/GNSS: MAX-M10S + antenna/" tstamps="/7d912a5a-5e3a-4d99-95a0-92f62ee4e300/"/>
-      <tstamps>31c02838-94f9-4fd3-aee6-b5ecaa9f2af9</tstamps>
+      <sheetpath names="/GNSS: MAX-M10S + antenna/" tstamps="/af7f7e4f-80ee-42b9-a9e9-63e8e403c561/"/>
+      <tstamps>7541d5e4-fac1-4c86-840f-daa65d62a159</tstamps>
     </comp>
     <comp ref="R11">
       <value>10k</value>
@@ -1852,8 +1852,8 @@
       <property name="Sheetfile" value="totem-main-gnss.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
       <property name="ki_fp_filters" value="R_*"/>
-      <sheetpath names="/GNSS: MAX-M10S + antenna/" tstamps="/7d912a5a-5e3a-4d99-95a0-92f62ee4e300/"/>
-      <tstamps>03f26cba-3164-47c3-8d30-d8e4755a43fa</tstamps>
+      <sheetpath names="/GNSS: MAX-M10S + antenna/" tstamps="/af7f7e4f-80ee-42b9-a9e9-63e8e403c561/"/>
+      <tstamps>3f34b272-0b45-4e15-b782-cc0afefced4e</tstamps>
     </comp>
     <comp ref="R12">
       <value>10k</value>
@@ -1871,8 +1871,8 @@
       <property name="Sheetfile" value="totem-main-gnss.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
       <property name="ki_fp_filters" value="R_*"/>
-      <sheetpath names="/GNSS: MAX-M10S + antenna/" tstamps="/7d912a5a-5e3a-4d99-95a0-92f62ee4e300/"/>
-      <tstamps>0d5ef825-442c-4ccf-9906-6c4aefbdc01a</tstamps>
+      <sheetpath names="/GNSS: MAX-M10S + antenna/" tstamps="/af7f7e4f-80ee-42b9-a9e9-63e8e403c561/"/>
+      <tstamps>25ee60bf-ac3c-4a4c-a5fd-f49413f2e6e6</tstamps>
     </comp>
     <comp ref="TP7">
       <value>GNSS_TXD</value>
@@ -1888,8 +1888,8 @@
       <property name="Sheetfile" value="totem-main-gnss.kicad_sch"/>
       <property name="ki_keywords" value="test point tp"/>
       <property name="ki_fp_filters" value="Pin* Test*"/>
-      <sheetpath names="/GNSS: MAX-M10S + antenna/" tstamps="/7d912a5a-5e3a-4d99-95a0-92f62ee4e300/"/>
-      <tstamps>1922937e-fc38-49ac-9ace-9dd97a58c3af</tstamps>
+      <sheetpath names="/GNSS: MAX-M10S + antenna/" tstamps="/af7f7e4f-80ee-42b9-a9e9-63e8e403c561/"/>
+      <tstamps>63af5941-90f2-4a55-b20b-4c812ef6996c</tstamps>
     </comp>
     <comp ref="TP8">
       <value>GNSS_RXD</value>
@@ -1905,8 +1905,8 @@
       <property name="Sheetfile" value="totem-main-gnss.kicad_sch"/>
       <property name="ki_keywords" value="test point tp"/>
       <property name="ki_fp_filters" value="Pin* Test*"/>
-      <sheetpath names="/GNSS: MAX-M10S + antenna/" tstamps="/7d912a5a-5e3a-4d99-95a0-92f62ee4e300/"/>
-      <tstamps>19932ebd-a8aa-4fe0-97ec-636a7c272ba6</tstamps>
+      <sheetpath names="/GNSS: MAX-M10S + antenna/" tstamps="/af7f7e4f-80ee-42b9-a9e9-63e8e403c561/"/>
+      <tstamps>53957d0f-489e-418c-afa1-16dc4d62a39e</tstamps>
     </comp>
     <comp ref="TP9">
       <value>GNSS_TP</value>
@@ -1922,8 +1922,8 @@
       <property name="Sheetfile" value="totem-main-gnss.kicad_sch"/>
       <property name="ki_keywords" value="test point tp"/>
       <property name="ki_fp_filters" value="Pin* Test*"/>
-      <sheetpath names="/GNSS: MAX-M10S + antenna/" tstamps="/7d912a5a-5e3a-4d99-95a0-92f62ee4e300/"/>
-      <tstamps>6f08519d-c438-4338-9b01-d9418bc3cca0</tstamps>
+      <sheetpath names="/GNSS: MAX-M10S + antenna/" tstamps="/af7f7e4f-80ee-42b9-a9e9-63e8e403c561/"/>
+      <tstamps>09ed4f92-7b0a-4d4e-a107-d9631b3a2661</tstamps>
     </comp>
     <comp ref="U6">
       <value>MAX-M10S</value>
@@ -1943,8 +1943,8 @@
       <property name="Sheetfile" value="totem-main-gnss.kicad_sch"/>
       <property name="ki_keywords" value="ublox GPS GNSS module"/>
       <property name="ki_fp_filters" value="ublox?MAX*"/>
-      <sheetpath names="/GNSS: MAX-M10S + antenna/" tstamps="/7d912a5a-5e3a-4d99-95a0-92f62ee4e300/"/>
-      <tstamps>0edd1e5c-7b89-4c5f-8eb0-e24307b57202</tstamps>
+      <sheetpath names="/GNSS: MAX-M10S + antenna/" tstamps="/af7f7e4f-80ee-42b9-a9e9-63e8e403c561/"/>
+      <tstamps>ec510a99-d288-41f3-aa9f-ccd05ecdb1f3</tstamps>
     </comp>
     <comp ref="AE3">
       <value>NFC coil (flex loop under bezel)</value>
@@ -1961,8 +1961,8 @@
       <property name="Sheetname" value="NFC: ST25R39xx + coil"/>
       <property name="Sheetfile" value="totem-main-nfc.kicad_sch"/>
       <property name="ki_keywords" value="loop antenna"/>
-      <sheetpath names="/NFC: ST25R39xx + coil/" tstamps="/a7b82ef7-96bc-4acc-a2ee-9152c1c1bb85/"/>
-      <tstamps>2de80b2a-de9f-4c15-ad04-3a3ef1a7a246</tstamps>
+      <sheetpath names="/NFC: ST25R39xx + coil/" tstamps="/022b0073-9feb-4625-89c7-616a422b26d6/"/>
+      <tstamps>b4edc16c-3b3e-492a-bebf-88fef54b44fb</tstamps>
     </comp>
     <comp ref="C30">
       <value>10u</value>
@@ -1978,8 +1978,8 @@
       <property name="Sheetfile" value="totem-main-nfc.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/NFC: ST25R39xx + coil/" tstamps="/a7b82ef7-96bc-4acc-a2ee-9152c1c1bb85/"/>
-      <tstamps>9af197ed-b838-458f-992e-514f617bb147</tstamps>
+      <sheetpath names="/NFC: ST25R39xx + coil/" tstamps="/022b0073-9feb-4625-89c7-616a422b26d6/"/>
+      <tstamps>14b34677-5732-446f-b21a-9c2038912fab</tstamps>
     </comp>
     <comp ref="C31">
       <value>100n</value>
@@ -1995,8 +1995,8 @@
       <property name="Sheetfile" value="totem-main-nfc.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/NFC: ST25R39xx + coil/" tstamps="/a7b82ef7-96bc-4acc-a2ee-9152c1c1bb85/"/>
-      <tstamps>3500953d-ce47-4757-b61f-d311d717c0cb</tstamps>
+      <sheetpath names="/NFC: ST25R39xx + coil/" tstamps="/022b0073-9feb-4625-89c7-616a422b26d6/"/>
+      <tstamps>4ab8cbc0-0142-4c56-809e-3e83f5007a5c</tstamps>
     </comp>
     <comp ref="C32">
       <value>1u</value>
@@ -2014,8 +2014,8 @@
       <property name="Sheetfile" value="totem-main-nfc.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/NFC: ST25R39xx + coil/" tstamps="/a7b82ef7-96bc-4acc-a2ee-9152c1c1bb85/"/>
-      <tstamps>8664dbef-5f7c-42a1-9fcb-5ad8f6696e2a</tstamps>
+      <sheetpath names="/NFC: ST25R39xx + coil/" tstamps="/022b0073-9feb-4625-89c7-616a422b26d6/"/>
+      <tstamps>dbbe6ec5-7abd-4666-b50a-49df345e2a26</tstamps>
     </comp>
     <comp ref="C33">
       <value>1u</value>
@@ -2033,8 +2033,8 @@
       <property name="Sheetfile" value="totem-main-nfc.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/NFC: ST25R39xx + coil/" tstamps="/a7b82ef7-96bc-4acc-a2ee-9152c1c1bb85/"/>
-      <tstamps>ca8070b8-4e58-4f3e-adf3-54937eba210b</tstamps>
+      <sheetpath names="/NFC: ST25R39xx + coil/" tstamps="/022b0073-9feb-4625-89c7-616a422b26d6/"/>
+      <tstamps>994c7ca5-600b-47f8-859f-b33a48324375</tstamps>
     </comp>
     <comp ref="C34">
       <value>1u</value>
@@ -2052,8 +2052,8 @@
       <property name="Sheetfile" value="totem-main-nfc.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/NFC: ST25R39xx + coil/" tstamps="/a7b82ef7-96bc-4acc-a2ee-9152c1c1bb85/"/>
-      <tstamps>f60bd66e-448d-44ac-8078-2c6896e3d01d</tstamps>
+      <sheetpath names="/NFC: ST25R39xx + coil/" tstamps="/022b0073-9feb-4625-89c7-616a422b26d6/"/>
+      <tstamps>576de130-85bf-4914-96cd-a3e10bb8407a</tstamps>
     </comp>
     <comp ref="C35">
       <value>1u</value>
@@ -2071,8 +2071,8 @@
       <property name="Sheetfile" value="totem-main-nfc.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/NFC: ST25R39xx + coil/" tstamps="/a7b82ef7-96bc-4acc-a2ee-9152c1c1bb85/"/>
-      <tstamps>a518bce6-b397-4328-9f81-3034d343ca87</tstamps>
+      <sheetpath names="/NFC: ST25R39xx + coil/" tstamps="/022b0073-9feb-4625-89c7-616a422b26d6/"/>
+      <tstamps>c00ca092-c5f3-4f9b-a749-2d9f23a068f3</tstamps>
     </comp>
     <comp ref="C36">
       <value>12p</value>
@@ -2090,8 +2090,8 @@
       <property name="Sheetfile" value="totem-main-nfc.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/NFC: ST25R39xx + coil/" tstamps="/a7b82ef7-96bc-4acc-a2ee-9152c1c1bb85/"/>
-      <tstamps>666966af-30cd-4f11-a80c-3a9236a62f41</tstamps>
+      <sheetpath names="/NFC: ST25R39xx + coil/" tstamps="/022b0073-9feb-4625-89c7-616a422b26d6/"/>
+      <tstamps>790bb58f-ab4b-4c15-b2aa-ff52f7140651</tstamps>
     </comp>
     <comp ref="C37">
       <value>12p</value>
@@ -2109,8 +2109,8 @@
       <property name="Sheetfile" value="totem-main-nfc.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/NFC: ST25R39xx + coil/" tstamps="/a7b82ef7-96bc-4acc-a2ee-9152c1c1bb85/"/>
-      <tstamps>f58a6b93-9922-4ec9-a164-9c0e38c272f5</tstamps>
+      <sheetpath names="/NFC: ST25R39xx + coil/" tstamps="/022b0073-9feb-4625-89c7-616a422b26d6/"/>
+      <tstamps>e73d3d42-e613-41ed-9716-f44b20bc9992</tstamps>
     </comp>
     <comp ref="C38">
       <value>220p</value>
@@ -2128,8 +2128,8 @@
       <property name="Sheetfile" value="totem-main-nfc.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/NFC: ST25R39xx + coil/" tstamps="/a7b82ef7-96bc-4acc-a2ee-9152c1c1bb85/"/>
-      <tstamps>f8346e4f-032e-4c94-8279-40cf9ac9533a</tstamps>
+      <sheetpath names="/NFC: ST25R39xx + coil/" tstamps="/022b0073-9feb-4625-89c7-616a422b26d6/"/>
+      <tstamps>80a9ded5-a710-41b1-a7a0-75e8e938d8cb</tstamps>
     </comp>
     <comp ref="C39">
       <value>220p</value>
@@ -2147,8 +2147,8 @@
       <property name="Sheetfile" value="totem-main-nfc.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/NFC: ST25R39xx + coil/" tstamps="/a7b82ef7-96bc-4acc-a2ee-9152c1c1bb85/"/>
-      <tstamps>07b9f5bb-255d-4876-90f5-202faf5af5dc</tstamps>
+      <sheetpath names="/NFC: ST25R39xx + coil/" tstamps="/022b0073-9feb-4625-89c7-616a422b26d6/"/>
+      <tstamps>49e2f28e-7e1f-4801-915c-7b3b3c39eedc</tstamps>
     </comp>
     <comp ref="C40">
       <value>100p</value>
@@ -2166,8 +2166,8 @@
       <property name="Sheetfile" value="totem-main-nfc.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/NFC: ST25R39xx + coil/" tstamps="/a7b82ef7-96bc-4acc-a2ee-9152c1c1bb85/"/>
-      <tstamps>b2f46270-3970-4c72-835b-ba9ee4a85004</tstamps>
+      <sheetpath names="/NFC: ST25R39xx + coil/" tstamps="/022b0073-9feb-4625-89c7-616a422b26d6/"/>
+      <tstamps>72192d08-9515-497a-8a20-41e094a7750b</tstamps>
     </comp>
     <comp ref="C41">
       <value>100p</value>
@@ -2185,8 +2185,8 @@
       <property name="Sheetfile" value="totem-main-nfc.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/NFC: ST25R39xx + coil/" tstamps="/a7b82ef7-96bc-4acc-a2ee-9152c1c1bb85/"/>
-      <tstamps>1986aa16-4328-42a6-acc1-33d24567de6d</tstamps>
+      <sheetpath names="/NFC: ST25R39xx + coil/" tstamps="/022b0073-9feb-4625-89c7-616a422b26d6/"/>
+      <tstamps>4a2867ce-f15b-4b7c-9e40-cba571b32fd1</tstamps>
     </comp>
     <comp ref="C42">
       <value>47p</value>
@@ -2204,8 +2204,8 @@
       <property name="Sheetfile" value="totem-main-nfc.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/NFC: ST25R39xx + coil/" tstamps="/a7b82ef7-96bc-4acc-a2ee-9152c1c1bb85/"/>
-      <tstamps>44c13014-d025-4d4c-bcb9-236780cdb87b</tstamps>
+      <sheetpath names="/NFC: ST25R39xx + coil/" tstamps="/022b0073-9feb-4625-89c7-616a422b26d6/"/>
+      <tstamps>909b40db-a37b-471d-bc32-e5215d6e9c05</tstamps>
     </comp>
     <comp ref="C43">
       <value>47p</value>
@@ -2223,8 +2223,8 @@
       <property name="Sheetfile" value="totem-main-nfc.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/NFC: ST25R39xx + coil/" tstamps="/a7b82ef7-96bc-4acc-a2ee-9152c1c1bb85/"/>
-      <tstamps>5742275f-0034-4d26-8648-66f896bc1433</tstamps>
+      <sheetpath names="/NFC: ST25R39xx + coil/" tstamps="/022b0073-9feb-4625-89c7-616a422b26d6/"/>
+      <tstamps>c38119de-1a4d-4ca0-83dd-c582486b7227</tstamps>
     </comp>
     <comp ref="C44">
       <value>27p</value>
@@ -2242,8 +2242,8 @@
       <property name="Sheetfile" value="totem-main-nfc.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/NFC: ST25R39xx + coil/" tstamps="/a7b82ef7-96bc-4acc-a2ee-9152c1c1bb85/"/>
-      <tstamps>5709fca9-8885-4d4d-954c-fb66698fa917</tstamps>
+      <sheetpath names="/NFC: ST25R39xx + coil/" tstamps="/022b0073-9feb-4625-89c7-616a422b26d6/"/>
+      <tstamps>ebbf5b65-4dbb-40fb-b6c6-95db9dbd6537</tstamps>
     </comp>
     <comp ref="C45">
       <value>27p</value>
@@ -2261,8 +2261,8 @@
       <property name="Sheetfile" value="totem-main-nfc.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/NFC: ST25R39xx + coil/" tstamps="/a7b82ef7-96bc-4acc-a2ee-9152c1c1bb85/"/>
-      <tstamps>227c9063-3971-4beb-928d-66a53262f107</tstamps>
+      <sheetpath names="/NFC: ST25R39xx + coil/" tstamps="/022b0073-9feb-4625-89c7-616a422b26d6/"/>
+      <tstamps>59c51c29-d5d4-4452-b20f-affd93975e8a</tstamps>
     </comp>
     <comp ref="L6">
       <value>560n</value>
@@ -2280,8 +2280,8 @@
       <property name="Sheetfile" value="totem-main-nfc.kicad_sch"/>
       <property name="ki_keywords" value="inductor choke coil reactor magnetic"/>
       <property name="ki_fp_filters" value="Choke_* *Coil* Inductor_* L_*"/>
-      <sheetpath names="/NFC: ST25R39xx + coil/" tstamps="/a7b82ef7-96bc-4acc-a2ee-9152c1c1bb85/"/>
-      <tstamps>9a0ca2e1-7bf8-4307-9acf-2273b9bf4843</tstamps>
+      <sheetpath names="/NFC: ST25R39xx + coil/" tstamps="/022b0073-9feb-4625-89c7-616a422b26d6/"/>
+      <tstamps>bc7417cc-7da8-4f75-bbaf-5f49631a648d</tstamps>
     </comp>
     <comp ref="L7">
       <value>560n</value>
@@ -2299,8 +2299,8 @@
       <property name="Sheetfile" value="totem-main-nfc.kicad_sch"/>
       <property name="ki_keywords" value="inductor choke coil reactor magnetic"/>
       <property name="ki_fp_filters" value="Choke_* *Coil* Inductor_* L_*"/>
-      <sheetpath names="/NFC: ST25R39xx + coil/" tstamps="/a7b82ef7-96bc-4acc-a2ee-9152c1c1bb85/"/>
-      <tstamps>cde4c019-8048-4ef8-a703-1bfc936f7a1a</tstamps>
+      <sheetpath names="/NFC: ST25R39xx + coil/" tstamps="/022b0073-9feb-4625-89c7-616a422b26d6/"/>
+      <tstamps>7b5eef3c-2417-4eda-97cd-0c9ece9d3b02</tstamps>
     </comp>
     <comp ref="R13">
       <value>1k</value>
@@ -2318,8 +2318,8 @@
       <property name="Sheetfile" value="totem-main-nfc.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
       <property name="ki_fp_filters" value="R_*"/>
-      <sheetpath names="/NFC: ST25R39xx + coil/" tstamps="/a7b82ef7-96bc-4acc-a2ee-9152c1c1bb85/"/>
-      <tstamps>9c3d0b0c-5ca2-461e-b687-8754a54cc077</tstamps>
+      <sheetpath names="/NFC: ST25R39xx + coil/" tstamps="/022b0073-9feb-4625-89c7-616a422b26d6/"/>
+      <tstamps>f25fbacf-9133-48a6-9157-9c8c5d41eb9f</tstamps>
     </comp>
     <comp ref="R14">
       <value>1k</value>
@@ -2337,8 +2337,8 @@
       <property name="Sheetfile" value="totem-main-nfc.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
       <property name="ki_fp_filters" value="R_*"/>
-      <sheetpath names="/NFC: ST25R39xx + coil/" tstamps="/a7b82ef7-96bc-4acc-a2ee-9152c1c1bb85/"/>
-      <tstamps>eba7b0d9-18b8-4716-a4e1-88c5ab0df3c1</tstamps>
+      <sheetpath names="/NFC: ST25R39xx + coil/" tstamps="/022b0073-9feb-4625-89c7-616a422b26d6/"/>
+      <tstamps>6fdf2349-e853-4dc6-b47b-18478bacd0a8</tstamps>
     </comp>
     <comp ref="R15">
       <value>1k</value>
@@ -2356,8 +2356,8 @@
       <property name="Sheetfile" value="totem-main-nfc.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
       <property name="ki_fp_filters" value="R_*"/>
-      <sheetpath names="/NFC: ST25R39xx + coil/" tstamps="/a7b82ef7-96bc-4acc-a2ee-9152c1c1bb85/"/>
-      <tstamps>ecd46c1a-668e-4627-b918-026aec327bfb</tstamps>
+      <sheetpath names="/NFC: ST25R39xx + coil/" tstamps="/022b0073-9feb-4625-89c7-616a422b26d6/"/>
+      <tstamps>4ab9b382-6755-4526-9233-c0b2c0ed546a</tstamps>
     </comp>
     <comp ref="TP10">
       <value>NFC_IRQ</value>
@@ -2375,8 +2375,8 @@
       <property name="Sheetfile" value="totem-main-nfc.kicad_sch"/>
       <property name="ki_keywords" value="test point tp"/>
       <property name="ki_fp_filters" value="Pin* Test*"/>
-      <sheetpath names="/NFC: ST25R39xx + coil/" tstamps="/a7b82ef7-96bc-4acc-a2ee-9152c1c1bb85/"/>
-      <tstamps>ff54e832-a9ab-4267-a156-6c2f98e7691b</tstamps>
+      <sheetpath names="/NFC: ST25R39xx + coil/" tstamps="/022b0073-9feb-4625-89c7-616a422b26d6/"/>
+      <tstamps>5e429041-951c-4338-8442-0833f136bf69</tstamps>
     </comp>
     <comp ref="U7">
       <value>ST25R3911B (stand-in for ST25R3916)</value>
@@ -2396,8 +2396,8 @@
       <property name="Sheetfile" value="totem-main-nfc.kicad_sch"/>
       <property name="ki_keywords" value="NFC"/>
       <property name="ki_fp_filters" value="*QFN*1EP*5x5mm*P0.5mm*"/>
-      <sheetpath names="/NFC: ST25R39xx + coil/" tstamps="/a7b82ef7-96bc-4acc-a2ee-9152c1c1bb85/"/>
-      <tstamps>b9b30496-0de5-40ad-846a-90e9bdc5457a</tstamps>
+      <sheetpath names="/NFC: ST25R39xx + coil/" tstamps="/022b0073-9feb-4625-89c7-616a422b26d6/"/>
+      <tstamps>8066cc36-4b82-492f-9878-5770a5309711</tstamps>
     </comp>
     <comp ref="Y2">
       <value>27.12 MHz</value>
@@ -2413,8 +2413,8 @@
       <property name="Sheetfile" value="totem-main-nfc.kicad_sch"/>
       <property name="ki_keywords" value="quartz ceramic resonator oscillator"/>
       <property name="ki_fp_filters" value="Crystal*"/>
-      <sheetpath names="/NFC: ST25R39xx + coil/" tstamps="/a7b82ef7-96bc-4acc-a2ee-9152c1c1bb85/"/>
-      <tstamps>22e7ad2f-b89e-4842-a438-ead6092d9e10</tstamps>
+      <sheetpath names="/NFC: ST25R39xx + coil/" tstamps="/022b0073-9feb-4625-89c7-616a422b26d6/"/>
+      <tstamps>a913844c-cc8e-4762-beac-4c19f715a389</tstamps>
     </comp>
     <comp ref="C62">
       <value>100n</value>
@@ -2432,8 +2432,8 @@
       <property name="Sheetfile" value="totem-main-periph.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/RTC, haptics, SD-NAND, IMU hub/" tstamps="/a5460eb3-d65e-48cc-995a-5e0f2f8c64da/"/>
-      <tstamps>66021c53-0670-4e58-bcc5-3477ad1151c4</tstamps>
+      <sheetpath names="/RTC, haptics, SD-NAND, IMU hub/" tstamps="/ffa83bcc-de30-4644-b9b3-d756f4c5989b/"/>
+      <tstamps>05c8b80b-c796-4c1e-970f-befeaa80381a</tstamps>
     </comp>
     <comp ref="C63">
       <value>1u</value>
@@ -2449,8 +2449,8 @@
       <property name="Sheetfile" value="totem-main-periph.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/RTC, haptics, SD-NAND, IMU hub/" tstamps="/a5460eb3-d65e-48cc-995a-5e0f2f8c64da/"/>
-      <tstamps>595b78a8-2ca7-4668-a515-69d724b95aa9</tstamps>
+      <sheetpath names="/RTC, haptics, SD-NAND, IMU hub/" tstamps="/ffa83bcc-de30-4644-b9b3-d756f4c5989b/"/>
+      <tstamps>ac11ea7f-c972-4012-8271-2439a9e5e057</tstamps>
     </comp>
     <comp ref="C64">
       <value>1u</value>
@@ -2468,8 +2468,8 @@
       <property name="Sheetfile" value="totem-main-periph.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/RTC, haptics, SD-NAND, IMU hub/" tstamps="/a5460eb3-d65e-48cc-995a-5e0f2f8c64da/"/>
-      <tstamps>681d6200-227e-4afc-b36c-73288667dbc0</tstamps>
+      <sheetpath names="/RTC, haptics, SD-NAND, IMU hub/" tstamps="/ffa83bcc-de30-4644-b9b3-d756f4c5989b/"/>
+      <tstamps>4737b8f5-6e40-4dc0-b291-ff9edd920839</tstamps>
     </comp>
     <comp ref="C65">
       <value>100n</value>
@@ -2487,8 +2487,8 @@
       <property name="Sheetfile" value="totem-main-periph.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/RTC, haptics, SD-NAND, IMU hub/" tstamps="/a5460eb3-d65e-48cc-995a-5e0f2f8c64da/"/>
-      <tstamps>8ac51857-da8c-414d-b113-334ef6f89a1f</tstamps>
+      <sheetpath names="/RTC, haptics, SD-NAND, IMU hub/" tstamps="/ffa83bcc-de30-4644-b9b3-d756f4c5989b/"/>
+      <tstamps>996edc29-0fe9-4119-842a-522c23c50a63</tstamps>
     </comp>
     <comp ref="C66">
       <value>10u</value>
@@ -2506,8 +2506,8 @@
       <property name="Sheetfile" value="totem-main-periph.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/RTC, haptics, SD-NAND, IMU hub/" tstamps="/a5460eb3-d65e-48cc-995a-5e0f2f8c64da/"/>
-      <tstamps>48024ace-4202-44fa-93dc-d07a09e52c6f</tstamps>
+      <sheetpath names="/RTC, haptics, SD-NAND, IMU hub/" tstamps="/ffa83bcc-de30-4644-b9b3-d756f4c5989b/"/>
+      <tstamps>3579e243-0208-4070-b1bc-0c4e3ec8526a</tstamps>
     </comp>
     <comp ref="C67">
       <value>1u</value>
@@ -2525,8 +2525,8 @@
       <property name="Sheetfile" value="totem-main-periph.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/RTC, haptics, SD-NAND, IMU hub/" tstamps="/a5460eb3-d65e-48cc-995a-5e0f2f8c64da/"/>
-      <tstamps>642d66fe-588c-426c-83e7-c360b1f19338</tstamps>
+      <sheetpath names="/RTC, haptics, SD-NAND, IMU hub/" tstamps="/ffa83bcc-de30-4644-b9b3-d756f4c5989b/"/>
+      <tstamps>c5ecb533-a8d4-4e2f-8e79-28dda237cf73</tstamps>
     </comp>
     <comp ref="C68">
       <value>100n</value>
@@ -2544,8 +2544,8 @@
       <property name="Sheetfile" value="totem-main-periph.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/RTC, haptics, SD-NAND, IMU hub/" tstamps="/a5460eb3-d65e-48cc-995a-5e0f2f8c64da/"/>
-      <tstamps>c446d02d-9017-4c79-9627-1ac2ea68ff38</tstamps>
+      <sheetpath names="/RTC, haptics, SD-NAND, IMU hub/" tstamps="/ffa83bcc-de30-4644-b9b3-d756f4c5989b/"/>
+      <tstamps>da16fafe-5d2c-45f2-916a-6823cfbe89e2</tstamps>
     </comp>
     <comp ref="C69">
       <value>100n</value>
@@ -2563,8 +2563,8 @@
       <property name="Sheetfile" value="totem-main-periph.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/RTC, haptics, SD-NAND, IMU hub/" tstamps="/a5460eb3-d65e-48cc-995a-5e0f2f8c64da/"/>
-      <tstamps>7bfa35b9-2667-4207-b625-8d5bdc71374d</tstamps>
+      <sheetpath names="/RTC, haptics, SD-NAND, IMU hub/" tstamps="/ffa83bcc-de30-4644-b9b3-d756f4c5989b/"/>
+      <tstamps>f93131f2-8a88-4a2e-be35-6d56532b0a1d</tstamps>
     </comp>
     <comp ref="C70">
       <value>100n</value>
@@ -2582,8 +2582,8 @@
       <property name="Sheetfile" value="totem-main-periph.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/RTC, haptics, SD-NAND, IMU hub/" tstamps="/a5460eb3-d65e-48cc-995a-5e0f2f8c64da/"/>
-      <tstamps>edd3ccc7-517a-42b7-a701-df81cb9bed20</tstamps>
+      <sheetpath names="/RTC, haptics, SD-NAND, IMU hub/" tstamps="/ffa83bcc-de30-4644-b9b3-d756f4c5989b/"/>
+      <tstamps>cfceb3ac-318b-438d-984a-6124ea4dfb0c</tstamps>
     </comp>
     <comp ref="C71">
       <value>100n</value>
@@ -2601,8 +2601,8 @@
       <property name="Sheetfile" value="totem-main-periph.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/RTC, haptics, SD-NAND, IMU hub/" tstamps="/a5460eb3-d65e-48cc-995a-5e0f2f8c64da/"/>
-      <tstamps>b62b6262-a4db-4459-8559-305b7ced2885</tstamps>
+      <sheetpath names="/RTC, haptics, SD-NAND, IMU hub/" tstamps="/ffa83bcc-de30-4644-b9b3-d756f4c5989b/"/>
+      <tstamps>fd01354b-5b11-41d7-8cb1-a51ced849feb</tstamps>
     </comp>
     <comp ref="C72">
       <value>2u2</value>
@@ -2620,8 +2620,8 @@
       <property name="Sheetfile" value="totem-main-periph.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/RTC, haptics, SD-NAND, IMU hub/" tstamps="/a5460eb3-d65e-48cc-995a-5e0f2f8c64da/"/>
-      <tstamps>dc7e3acc-f526-40f8-884b-7651f5ce2b31</tstamps>
+      <sheetpath names="/RTC, haptics, SD-NAND, IMU hub/" tstamps="/ffa83bcc-de30-4644-b9b3-d756f4c5989b/"/>
+      <tstamps>717993ba-210b-419a-bfd8-256595a3d773</tstamps>
     </comp>
     <comp ref="C73">
       <value>100n</value>
@@ -2639,8 +2639,8 @@
       <property name="Sheetfile" value="totem-main-periph.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/RTC, haptics, SD-NAND, IMU hub/" tstamps="/a5460eb3-d65e-48cc-995a-5e0f2f8c64da/"/>
-      <tstamps>97e3abab-962f-4808-9163-c9c10938f019</tstamps>
+      <sheetpath names="/RTC, haptics, SD-NAND, IMU hub/" tstamps="/ffa83bcc-de30-4644-b9b3-d756f4c5989b/"/>
+      <tstamps>e0438557-9dcb-4d94-82e4-f12d8a378aba</tstamps>
     </comp>
     <comp ref="C74">
       <value>100n</value>
@@ -2658,8 +2658,8 @@
       <property name="Sheetfile" value="totem-main-periph.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/RTC, haptics, SD-NAND, IMU hub/" tstamps="/a5460eb3-d65e-48cc-995a-5e0f2f8c64da/"/>
-      <tstamps>8e156577-ba05-4996-ac8d-5c7c27065ce8</tstamps>
+      <sheetpath names="/RTC, haptics, SD-NAND, IMU hub/" tstamps="/ffa83bcc-de30-4644-b9b3-d756f4c5989b/"/>
+      <tstamps>9f2ec4e9-cb3d-40c7-8998-df356917fbb6</tstamps>
     </comp>
     <comp ref="C75">
       <value>100n</value>
@@ -2677,8 +2677,8 @@
       <property name="Sheetfile" value="totem-main-periph.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/RTC, haptics, SD-NAND, IMU hub/" tstamps="/a5460eb3-d65e-48cc-995a-5e0f2f8c64da/"/>
-      <tstamps>a910eb3c-3045-4ff0-b3da-31ecc326e86a</tstamps>
+      <sheetpath names="/RTC, haptics, SD-NAND, IMU hub/" tstamps="/ffa83bcc-de30-4644-b9b3-d756f4c5989b/"/>
+      <tstamps>d859692f-ea05-4f74-ac4b-193b8d71e314</tstamps>
     </comp>
     <comp ref="M1">
       <value>LRA coin 10x3 mm</value>
@@ -2694,8 +2694,8 @@
       <property name="Sheetfile" value="totem-main-periph.kicad_sch"/>
       <property name="ki_keywords" value="DC Motor"/>
       <property name="ki_fp_filters" value="PinHeader*P2.54mm* TerminalBlock*"/>
-      <sheetpath names="/RTC, haptics, SD-NAND, IMU hub/" tstamps="/a5460eb3-d65e-48cc-995a-5e0f2f8c64da/"/>
-      <tstamps>93e07a75-b28f-4a15-aeb6-bb1f4b340307</tstamps>
+      <sheetpath names="/RTC, haptics, SD-NAND, IMU hub/" tstamps="/ffa83bcc-de30-4644-b9b3-d756f4c5989b/"/>
+      <tstamps>ffe9626f-b692-463d-870c-482d9aaebaf0</tstamps>
     </comp>
     <comp ref="R17">
       <value>10k</value>
@@ -2713,8 +2713,8 @@
       <property name="Sheetfile" value="totem-main-periph.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
       <property name="ki_fp_filters" value="R_*"/>
-      <sheetpath names="/RTC, haptics, SD-NAND, IMU hub/" tstamps="/a5460eb3-d65e-48cc-995a-5e0f2f8c64da/"/>
-      <tstamps>460b446b-84ce-433d-9171-82aa36008854</tstamps>
+      <sheetpath names="/RTC, haptics, SD-NAND, IMU hub/" tstamps="/ffa83bcc-de30-4644-b9b3-d756f4c5989b/"/>
+      <tstamps>ac3921dd-cc3e-4938-8966-1cbeb989b0de</tstamps>
     </comp>
     <comp ref="R18">
       <value>100k</value>
@@ -2732,8 +2732,8 @@
       <property name="Sheetfile" value="totem-main-periph.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
       <property name="ki_fp_filters" value="R_*"/>
-      <sheetpath names="/RTC, haptics, SD-NAND, IMU hub/" tstamps="/a5460eb3-d65e-48cc-995a-5e0f2f8c64da/"/>
-      <tstamps>81b058cf-4732-4a83-9f1d-7486e634cc09</tstamps>
+      <sheetpath names="/RTC, haptics, SD-NAND, IMU hub/" tstamps="/ffa83bcc-de30-4644-b9b3-d756f4c5989b/"/>
+      <tstamps>d7659bca-42a4-46bc-9979-29639510639f</tstamps>
     </comp>
     <comp ref="R19">
       <value>100k</value>
@@ -2751,8 +2751,8 @@
       <property name="Sheetfile" value="totem-main-periph.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
       <property name="ki_fp_filters" value="R_*"/>
-      <sheetpath names="/RTC, haptics, SD-NAND, IMU hub/" tstamps="/a5460eb3-d65e-48cc-995a-5e0f2f8c64da/"/>
-      <tstamps>c7351813-ecae-493a-84f9-8a5abb14201e</tstamps>
+      <sheetpath names="/RTC, haptics, SD-NAND, IMU hub/" tstamps="/ffa83bcc-de30-4644-b9b3-d756f4c5989b/"/>
+      <tstamps>4222cab4-4547-4942-8834-c845e601833b</tstamps>
     </comp>
     <comp ref="R20">
       <value>1k</value>
@@ -2770,8 +2770,8 @@
       <property name="Sheetfile" value="totem-main-periph.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
       <property name="ki_fp_filters" value="R_*"/>
-      <sheetpath names="/RTC, haptics, SD-NAND, IMU hub/" tstamps="/a5460eb3-d65e-48cc-995a-5e0f2f8c64da/"/>
-      <tstamps>63427085-165e-459b-bb9a-6f49f44dce94</tstamps>
+      <sheetpath names="/RTC, haptics, SD-NAND, IMU hub/" tstamps="/ffa83bcc-de30-4644-b9b3-d756f4c5989b/"/>
+      <tstamps>59b3afd2-e8ea-4711-a834-5506c146fbc8</tstamps>
     </comp>
     <comp ref="R21">
       <value>10k</value>
@@ -2787,8 +2787,8 @@
       <property name="Sheetfile" value="totem-main-periph.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
       <property name="ki_fp_filters" value="R_*"/>
-      <sheetpath names="/RTC, haptics, SD-NAND, IMU hub/" tstamps="/a5460eb3-d65e-48cc-995a-5e0f2f8c64da/"/>
-      <tstamps>9cb2f380-a66d-4da2-88c0-52f4fe3a253a</tstamps>
+      <sheetpath names="/RTC, haptics, SD-NAND, IMU hub/" tstamps="/ffa83bcc-de30-4644-b9b3-d756f4c5989b/"/>
+      <tstamps>f14e3885-56e1-4334-b95a-3d956526c069</tstamps>
     </comp>
     <comp ref="R22">
       <value>10k</value>
@@ -2804,8 +2804,8 @@
       <property name="Sheetfile" value="totem-main-periph.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
       <property name="ki_fp_filters" value="R_*"/>
-      <sheetpath names="/RTC, haptics, SD-NAND, IMU hub/" tstamps="/a5460eb3-d65e-48cc-995a-5e0f2f8c64da/"/>
-      <tstamps>9f783608-8dc9-47d3-9417-3a6cfc870546</tstamps>
+      <sheetpath names="/RTC, haptics, SD-NAND, IMU hub/" tstamps="/ffa83bcc-de30-4644-b9b3-d756f4c5989b/"/>
+      <tstamps>516562ca-6f4b-4ebd-b9c4-4ad26780ec06</tstamps>
     </comp>
     <comp ref="R23">
       <value>10k</value>
@@ -2823,8 +2823,8 @@
       <property name="Sheetfile" value="totem-main-periph.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
       <property name="ki_fp_filters" value="R_*"/>
-      <sheetpath names="/RTC, haptics, SD-NAND, IMU hub/" tstamps="/a5460eb3-d65e-48cc-995a-5e0f2f8c64da/"/>
-      <tstamps>1db3bcc2-6161-49c0-812f-b15fd02124b7</tstamps>
+      <sheetpath names="/RTC, haptics, SD-NAND, IMU hub/" tstamps="/ffa83bcc-de30-4644-b9b3-d756f4c5989b/"/>
+      <tstamps>d47e45ab-2772-465d-a808-a89e14cb9af5</tstamps>
     </comp>
     <comp ref="R24">
       <value>4k7</value>
@@ -2840,8 +2840,8 @@
       <property name="Sheetfile" value="totem-main-periph.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
       <property name="ki_fp_filters" value="R_*"/>
-      <sheetpath names="/RTC, haptics, SD-NAND, IMU hub/" tstamps="/a5460eb3-d65e-48cc-995a-5e0f2f8c64da/"/>
-      <tstamps>c8926a5e-783d-40d7-a902-2eb9cf082a16</tstamps>
+      <sheetpath names="/RTC, haptics, SD-NAND, IMU hub/" tstamps="/ffa83bcc-de30-4644-b9b3-d756f4c5989b/"/>
+      <tstamps>2648f9a7-887e-4e22-9b56-17be5ff1d171</tstamps>
     </comp>
     <comp ref="R25">
       <value>4k7</value>
@@ -2857,8 +2857,8 @@
       <property name="Sheetfile" value="totem-main-periph.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
       <property name="ki_fp_filters" value="R_*"/>
-      <sheetpath names="/RTC, haptics, SD-NAND, IMU hub/" tstamps="/a5460eb3-d65e-48cc-995a-5e0f2f8c64da/"/>
-      <tstamps>4c5890c9-3c85-4916-b88a-01b764eac7b3</tstamps>
+      <sheetpath names="/RTC, haptics, SD-NAND, IMU hub/" tstamps="/ffa83bcc-de30-4644-b9b3-d756f4c5989b/"/>
+      <tstamps>8894c787-e112-499c-97e4-bcfdc885192a</tstamps>
     </comp>
     <comp ref="R26">
       <value>10k</value>
@@ -2876,8 +2876,8 @@
       <property name="Sheetfile" value="totem-main-periph.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
       <property name="ki_fp_filters" value="R_*"/>
-      <sheetpath names="/RTC, haptics, SD-NAND, IMU hub/" tstamps="/a5460eb3-d65e-48cc-995a-5e0f2f8c64da/"/>
-      <tstamps>76628f53-5c4b-4766-a98a-04a34c9e9a49</tstamps>
+      <sheetpath names="/RTC, haptics, SD-NAND, IMU hub/" tstamps="/ffa83bcc-de30-4644-b9b3-d756f4c5989b/"/>
+      <tstamps>375e6b11-eb83-4978-8845-668099cf3498</tstamps>
     </comp>
     <comp ref="R27">
       <value>10k</value>
@@ -2895,8 +2895,8 @@
       <property name="Sheetfile" value="totem-main-periph.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
       <property name="ki_fp_filters" value="R_*"/>
-      <sheetpath names="/RTC, haptics, SD-NAND, IMU hub/" tstamps="/a5460eb3-d65e-48cc-995a-5e0f2f8c64da/"/>
-      <tstamps>a89af46b-8919-45ab-a35a-85503471033b</tstamps>
+      <sheetpath names="/RTC, haptics, SD-NAND, IMU hub/" tstamps="/ffa83bcc-de30-4644-b9b3-d756f4c5989b/"/>
+      <tstamps>908db5cd-c0f0-45c1-a210-958d0e7e5236</tstamps>
     </comp>
     <comp ref="SW4">
       <value>case tamper</value>
@@ -2913,8 +2913,8 @@
       <property name="Sheetname" value="RTC, haptics, SD-NAND, IMU hub"/>
       <property name="Sheetfile" value="totem-main-periph.kicad_sch"/>
       <property name="ki_keywords" value="switch normally-open pushbutton push-button"/>
-      <sheetpath names="/RTC, haptics, SD-NAND, IMU hub/" tstamps="/a5460eb3-d65e-48cc-995a-5e0f2f8c64da/"/>
-      <tstamps>1c6dc21a-b55f-4f0a-be0e-63fdabfe9430</tstamps>
+      <sheetpath names="/RTC, haptics, SD-NAND, IMU hub/" tstamps="/ffa83bcc-de30-4644-b9b3-d756f4c5989b/"/>
+      <tstamps>a2040e91-3833-4858-a21b-f4641e9b19be</tstamps>
     </comp>
     <comp ref="U9">
       <value>RV-3028-C7</value>
@@ -2932,8 +2932,8 @@
       <property name="Sheetfile" value="totem-main-periph.kicad_sch"/>
       <property name="ki_keywords" value="Low-power RTC I2C"/>
       <property name="ki_fp_filters" value="MicroCrystal*C7*1.5x3.2mm*"/>
-      <sheetpath names="/RTC, haptics, SD-NAND, IMU hub/" tstamps="/a5460eb3-d65e-48cc-995a-5e0f2f8c64da/"/>
-      <tstamps>acb7b502-090c-47c6-96a5-f0616b7c2fc0</tstamps>
+      <sheetpath names="/RTC, haptics, SD-NAND, IMU hub/" tstamps="/ffa83bcc-de30-4644-b9b3-d756f4c5989b/"/>
+      <tstamps>5486b915-c9c8-43ed-a3aa-a43869a679de</tstamps>
     </comp>
     <comp ref="U10">
       <value>DRV2605L</value>
@@ -2951,8 +2951,8 @@
       <property name="Sheetfile" value="totem-main-periph.kicad_sch"/>
       <property name="ki_keywords" value="haptic driver i2c"/>
       <property name="ki_fp_filters" value="VSSOP*3x3mm*P0.5mm*"/>
-      <sheetpath names="/RTC, haptics, SD-NAND, IMU hub/" tstamps="/a5460eb3-d65e-48cc-995a-5e0f2f8c64da/"/>
-      <tstamps>4adad415-84aa-4de8-ade8-f280b008bd34</tstamps>
+      <sheetpath names="/RTC, haptics, SD-NAND, IMU hub/" tstamps="/ffa83bcc-de30-4644-b9b3-d756f4c5989b/"/>
+      <tstamps>c8608077-b55a-41fe-b627-d69b8c5280ee</tstamps>
     </comp>
     <comp ref="U11">
       <value>SD-NAND 4 GB (LGA-8, microSD protocol)</value>
@@ -2967,8 +2967,8 @@
       <property name="Note" value="SPI mode: DAT3=CS, CMD=MOSI, DAT0=MISO. Land pattern is an 8x6 mm LGA with pads in microSD order; confirm the chosen vendor's drawing."/>
       <property name="Sheetname" value="RTC, haptics, SD-NAND, IMU hub"/>
       <property name="Sheetfile" value="totem-main-periph.kicad_sch"/>
-      <sheetpath names="/RTC, haptics, SD-NAND, IMU hub/" tstamps="/a5460eb3-d65e-48cc-995a-5e0f2f8c64da/"/>
-      <tstamps>f7770607-7354-4939-8f93-490094167394</tstamps>
+      <sheetpath names="/RTC, haptics, SD-NAND, IMU hub/" tstamps="/ffa83bcc-de30-4644-b9b3-d756f4c5989b/"/>
+      <tstamps>04cdb4fd-6bc3-4ac8-9307-6f10d4eeab9b</tstamps>
     </comp>
     <comp ref="U12">
       <value>BHI260AP</value>
@@ -2985,8 +2985,8 @@
       <property name="Note" value="Kept instead of the BHI385: the BHI385 is 0.95 mm tall versus 0.83 mm, and its land pattern was not available to redraw. Pad positions follow Figure 1 at 0.4 mm pitch; Figure 37's callouts did not extract as numbers. VDDIO is 1.8 V. Master 3 is the 1.8 V aux I2C bus. RESV pads 31/40/41 stay open."/>
       <property name="Sheetname" value="RTC, haptics, SD-NAND, IMU hub"/>
       <property name="Sheetfile" value="totem-main-periph.kicad_sch"/>
-      <sheetpath names="/RTC, haptics, SD-NAND, IMU hub/" tstamps="/a5460eb3-d65e-48cc-995a-5e0f2f8c64da/"/>
-      <tstamps>bcc48d49-c89f-4f32-a3c3-bb4550ba0fcf</tstamps>
+      <sheetpath names="/RTC, haptics, SD-NAND, IMU hub/" tstamps="/ffa83bcc-de30-4644-b9b3-d756f4c5989b/"/>
+      <tstamps>4f981caa-77f6-4f84-98e1-fb6f0398586a</tstamps>
     </comp>
     <comp ref="U13">
       <value>VEML6035</value>
@@ -3003,8 +3003,8 @@
       <property name="Note" value="Replaces the 3.0 mm VEML7700. Body is 2.0 x 2.0 x 0.4 mm. INT is open-drain onto SHARED_INT."/>
       <property name="Sheetname" value="RTC, haptics, SD-NAND, IMU hub"/>
       <property name="Sheetfile" value="totem-main-periph.kicad_sch"/>
-      <sheetpath names="/RTC, haptics, SD-NAND, IMU hub/" tstamps="/a5460eb3-d65e-48cc-995a-5e0f2f8c64da/"/>
-      <tstamps>aac0f2d5-03fe-4c3c-a718-48084886c614</tstamps>
+      <sheetpath names="/RTC, haptics, SD-NAND, IMU hub/" tstamps="/ffa83bcc-de30-4644-b9b3-d756f4c5989b/"/>
+      <tstamps>962a2be1-c8f3-4a6b-880f-80b3b87e5b7d</tstamps>
     </comp>
     <comp ref="U17">
       <value>NLSV2T244</value>
@@ -3022,8 +3022,8 @@
       <property name="Sheetfile" value="totem-main-periph.kicad_sch"/>
       <property name="ki_keywords" value="Level-Shifter CMOS-TTL-Translation"/>
       <property name="ki_fp_filters" value="OnSemi*UDFN*1.2x1.8mm*P0.4mm*"/>
-      <sheetpath names="/RTC, haptics, SD-NAND, IMU hub/" tstamps="/a5460eb3-d65e-48cc-995a-5e0f2f8c64da/"/>
-      <tstamps>d6911085-7ef3-4462-a6dc-390892dc2aee</tstamps>
+      <sheetpath names="/RTC, haptics, SD-NAND, IMU hub/" tstamps="/ffa83bcc-de30-4644-b9b3-d756f4c5989b/"/>
+      <tstamps>0f510ab2-952c-4517-8473-bbe629054e27</tstamps>
     </comp>
     <comp ref="U18">
       <value>NLSV2T244</value>
@@ -3041,8 +3041,8 @@
       <property name="Sheetfile" value="totem-main-periph.kicad_sch"/>
       <property name="ki_keywords" value="Level-Shifter CMOS-TTL-Translation"/>
       <property name="ki_fp_filters" value="OnSemi*UDFN*1.2x1.8mm*P0.4mm*"/>
-      <sheetpath names="/RTC, haptics, SD-NAND, IMU hub/" tstamps="/a5460eb3-d65e-48cc-995a-5e0f2f8c64da/"/>
-      <tstamps>10d17cc6-484e-44cb-98b2-bfcfa3a4249c</tstamps>
+      <sheetpath names="/RTC, haptics, SD-NAND, IMU hub/" tstamps="/ffa83bcc-de30-4644-b9b3-d756f4c5989b/"/>
+      <tstamps>19cc973c-da00-45fe-8a81-46af5498a1a3</tstamps>
     </comp>
     <comp ref="U19">
       <value>NLSV2T244</value>
@@ -3060,8 +3060,8 @@
       <property name="Sheetfile" value="totem-main-periph.kicad_sch"/>
       <property name="ki_keywords" value="Level-Shifter CMOS-TTL-Translation"/>
       <property name="ki_fp_filters" value="OnSemi*UDFN*1.2x1.8mm*P0.4mm*"/>
-      <sheetpath names="/RTC, haptics, SD-NAND, IMU hub/" tstamps="/a5460eb3-d65e-48cc-995a-5e0f2f8c64da/"/>
-      <tstamps>365b20f0-0806-49d4-8a63-bc4e97071ba3</tstamps>
+      <sheetpath names="/RTC, haptics, SD-NAND, IMU hub/" tstamps="/ffa83bcc-de30-4644-b9b3-d756f4c5989b/"/>
+      <tstamps>08d5e15c-062a-403f-8812-3d4ce683969e</tstamps>
     </comp>
     <comp ref="U20">
       <value>NLSV2T244</value>
@@ -3079,8 +3079,8 @@
       <property name="Sheetfile" value="totem-main-periph.kicad_sch"/>
       <property name="ki_keywords" value="Level-Shifter CMOS-TTL-Translation"/>
       <property name="ki_fp_filters" value="OnSemi*UDFN*1.2x1.8mm*P0.4mm*"/>
-      <sheetpath names="/RTC, haptics, SD-NAND, IMU hub/" tstamps="/a5460eb3-d65e-48cc-995a-5e0f2f8c64da/"/>
-      <tstamps>c3d78523-008c-4298-ad3b-a3a620bf15aa</tstamps>
+      <sheetpath names="/RTC, haptics, SD-NAND, IMU hub/" tstamps="/ffa83bcc-de30-4644-b9b3-d756f4c5989b/"/>
+      <tstamps>0290ac19-0324-4d8c-8759-83fe4607585f</tstamps>
     </comp>
     <comp ref="U21">
       <value>BMM350</value>
@@ -3097,8 +3097,8 @@
       <property name="Note" value="Optional. Balls from the marking-side table, mirrored into a top-view footprint at 0.4 mm. Confirm the mirror against the mechanical drawing before stuffing. ADSEL to GND selects 0x14. BYPASS to GND."/>
       <property name="Sheetname" value="RTC, haptics, SD-NAND, IMU hub"/>
       <property name="Sheetfile" value="totem-main-periph.kicad_sch"/>
-      <sheetpath names="/RTC, haptics, SD-NAND, IMU hub/" tstamps="/a5460eb3-d65e-48cc-995a-5e0f2f8c64da/"/>
-      <tstamps>7759b030-1ca4-4527-b507-2f5cc2406f0f</tstamps>
+      <sheetpath names="/RTC, haptics, SD-NAND, IMU hub/" tstamps="/ffa83bcc-de30-4644-b9b3-d756f4c5989b/"/>
+      <tstamps>1e345911-eb92-4238-b610-a90f579325cd</tstamps>
     </comp>
     <comp ref="U22">
       <value>BMP581</value>
@@ -3115,8 +3115,8 @@
       <property name="Note" value="Optional. SDO tied low selects address 0x46. CSB tied to VDDIO selects I2C. Pad centers are a 2.0 mm ring and must be checked against BST-BMP581-DS004 before stuffing."/>
       <property name="Sheetname" value="RTC, haptics, SD-NAND, IMU hub"/>
       <property name="Sheetfile" value="totem-main-periph.kicad_sch"/>
-      <sheetpath names="/RTC, haptics, SD-NAND, IMU hub/" tstamps="/a5460eb3-d65e-48cc-995a-5e0f2f8c64da/"/>
-      <tstamps>69b686ce-6e94-4282-b203-eeb4976c61f3</tstamps>
+      <sheetpath names="/RTC, haptics, SD-NAND, IMU hub/" tstamps="/ffa83bcc-de30-4644-b9b3-d756f4c5989b/"/>
+      <tstamps>485b587d-1246-4583-8b6f-ca47c0e5b261</tstamps>
     </comp>
     <comp ref="U23">
       <value>TCA6408A</value>
@@ -3136,8 +3136,8 @@
       <property name="Sheetfile" value="totem-main-periph.kicad_sch"/>
       <property name="ki_keywords" value="Texas-Instruments"/>
       <property name="ki_fp_filters" value="*VQFN*3x3mm?P0.5mm?EP1.45x1.45mm*"/>
-      <sheetpath names="/RTC, haptics, SD-NAND, IMU hub/" tstamps="/a5460eb3-d65e-48cc-995a-5e0f2f8c64da/"/>
-      <tstamps>e3e5b9c4-81bd-4286-af95-3df08d23b972</tstamps>
+      <sheetpath names="/RTC, haptics, SD-NAND, IMU hub/" tstamps="/ffa83bcc-de30-4644-b9b3-d756f4c5989b/"/>
+      <tstamps>5ebcbe59-4fbf-4fd6-a798-4bfb47a4c42b</tstamps>
     </comp>
     <comp ref="C76">
       <value>10u</value>
@@ -3155,8 +3155,8 @@
       <property name="Sheetfile" value="totem-main-conn.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/Display FPC and sensor-flex connector/" tstamps="/5270eb7e-8318-46c6-bfca-02a328a45733/"/>
-      <tstamps>85108b59-5954-4843-810e-f58bc574dd3b</tstamps>
+      <sheetpath names="/Display FPC and sensor-flex connector/" tstamps="/424a7b8d-e570-4277-a9cb-473c2304102a/"/>
+      <tstamps>cc8c6a7f-d290-4338-a736-de99724a78d4</tstamps>
     </comp>
     <comp ref="C77">
       <value>10u</value>
@@ -3174,8 +3174,8 @@
       <property name="Sheetfile" value="totem-main-conn.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/Display FPC and sensor-flex connector/" tstamps="/5270eb7e-8318-46c6-bfca-02a328a45733/"/>
-      <tstamps>5042a7a3-a0da-4d85-98ae-7ac271747ceb</tstamps>
+      <sheetpath names="/Display FPC and sensor-flex connector/" tstamps="/424a7b8d-e570-4277-a9cb-473c2304102a/"/>
+      <tstamps>2ed8879e-d437-48e2-92fe-5136335c6da5</tstamps>
     </comp>
     <comp ref="J1">
       <value>AMOLED + touch FPC (pinout per panel)</value>
@@ -3193,8 +3193,8 @@
       <property name="Sheetfile" value="totem-main-conn.kicad_sch"/>
       <property name="ki_keywords" value="connector"/>
       <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
-      <sheetpath names="/Display FPC and sensor-flex connector/" tstamps="/5270eb7e-8318-46c6-bfca-02a328a45733/"/>
-      <tstamps>8fbdc8e3-81f3-49e1-95cc-5da0fa4c5f63</tstamps>
+      <sheetpath names="/Display FPC and sensor-flex connector/" tstamps="/424a7b8d-e570-4277-a9cb-473c2304102a/"/>
+      <tstamps>1b5f3eb2-d18a-4ecd-a6e5-ffa5383a5cd2</tstamps>
     </comp>
     <comp ref="J2">
       <value>to sensor flex (BM24-40 plug)</value>
@@ -3212,8 +3212,8 @@
       <property name="Sheetfile" value="totem-main-conn.kicad_sch"/>
       <property name="ki_keywords" value="connector"/>
       <property name="ki_fp_filters" value="Connector*:*_2x??_*"/>
-      <sheetpath names="/Display FPC and sensor-flex connector/" tstamps="/5270eb7e-8318-46c6-bfca-02a328a45733/"/>
-      <tstamps>1cffe2bb-44f1-48ac-a691-3f2c03703901</tstamps>
+      <sheetpath names="/Display FPC and sensor-flex connector/" tstamps="/424a7b8d-e570-4277-a9cb-473c2304102a/"/>
+      <tstamps>6e4df963-568e-4829-8b30-44bfb40116db</tstamps>
     </comp>
     <comp ref="TP11">
       <value>PPG GPIO1</value>
@@ -3231,8 +3231,8 @@
       <property name="Sheetfile" value="totem-main-conn.kicad_sch"/>
       <property name="ki_keywords" value="test point tp"/>
       <property name="ki_fp_filters" value="Pin* Test*"/>
-      <sheetpath names="/Display FPC and sensor-flex connector/" tstamps="/5270eb7e-8318-46c6-bfca-02a328a45733/"/>
-      <tstamps>efe7502e-309b-4497-89e0-1186d864c710</tstamps>
+      <sheetpath names="/Display FPC and sensor-flex connector/" tstamps="/424a7b8d-e570-4277-a9cb-473c2304102a/"/>
+      <tstamps>2d092d3e-c7f8-4f23-a6c6-bb80ec02dfc9</tstamps>
     </comp>
     <comp ref="TP12">
       <value>PPG GPIO2</value>
@@ -3250,8 +3250,8 @@
       <property name="Sheetfile" value="totem-main-conn.kicad_sch"/>
       <property name="ki_keywords" value="test point tp"/>
       <property name="ki_fp_filters" value="Pin* Test*"/>
-      <sheetpath names="/Display FPC and sensor-flex connector/" tstamps="/5270eb7e-8318-46c6-bfca-02a328a45733/"/>
-      <tstamps>1e2119b7-7d25-4618-a51b-26b2ff5c49bb</tstamps>
+      <sheetpath names="/Display FPC and sensor-flex connector/" tstamps="/424a7b8d-e570-4277-a9cb-473c2304102a/"/>
+      <tstamps>1b0e61d0-002e-44a3-9baa-a81658561921</tstamps>
     </comp>
   </components>
   <libparts>

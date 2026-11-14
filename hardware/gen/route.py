@@ -245,6 +245,18 @@ def prepare(board: Board, grid: Grid, names: dict[str, int]) -> dict[int, list[l
         ys = [p.Y for p in poly]
         for iy, ix in grid.cells_in(min(xs), min(ys), max(xs), max(ys), 0.0):
             grid.keep[iy, ix] = 1
+    # Stay 0.30 mm inside the rounded outline so copper clears the edge rule.
+    # Pad copper that already sits there is left alone so the part can still be reached.
+    for iy in range(grid.h):
+        for ix in range(grid.w):
+            x, y = grid.xy(ix, iy)
+            lx, ly = abs(x - 100.0), abs(y - 100.0)
+            outside = lx > 21.6 or ly > 21.6 or (lx > 16.6 and ly > 16.6 and (lx - 16.6) ** 2 + (ly - 16.6) ** 2 > 4.7 ** 2)
+            if not outside:
+                continue
+            for L in range(4):
+                if int(grid.owner[L, iy, ix]) == 0:
+                    grid.owner[L, iy, ix] = SHARED
     # A net with a pad inside a keep-out is the antenna feed and may cross it.
     for nid, groups in terminals.items():
         for cells in groups:
@@ -279,6 +291,21 @@ def paint_via(grid: Grid, ix: int, iy: int, nid: int) -> None:
                     grid.owner[L, y, x] = -nid
 
 
+def via_ok(grid: Grid, iy: int, ix: int, nid: int) -> bool:
+    """A through via occupies every copper layer. The drill plus the 0.10 mm
+    hole clearance must miss every other net, and the via must stay out of a
+    keep-out (antenna feeds are tracks, not vias)."""
+    if not grid.inside(ix, iy) or grid.keep[iy, ix]:
+        return False
+    y0, y1 = max(0, iy - 1), min(grid.h, iy + 2)
+    x0, x1 = max(0, ix - 1), min(grid.w, ix + 2)
+    for L in grid.allowed:
+        window = grid.owner[L, y0:y1, x0:x1]
+        if np.any((window != 0) & (window != nid) & (window != -nid)):
+            return False
+    return True
+
+
 def enterable(grid: Grid, L, iy, ix, nid: int, loose: bool = False) -> bool:
     if L not in grid.allowed or not grid.inside(ix, iy):
         return False
@@ -301,6 +328,7 @@ def astar(grid: Grid, start: list[tuple[int, int, int]], reached: np.ndarray, ni
     def pack(L, iy, ix):
         return (L * hgt + iy) * wid + ix
     pq = []
+    via_cache: dict[int, bool] = {}
     for L, iy, ix in start:
         if lock_layer is not None and L != lock_layer:
             continue
@@ -349,7 +377,15 @@ def astar(grid: Grid, start: list[tuple[int, int, int]], reached: np.ndarray, ni
             nL, ny, nx = L + dL, iy + dy, ix + dx
             if lock_layer is not None and nL != lock_layer:
                 continue
-            if not enterable(grid, nL, ny, nx, nid, loose):
+            if dL != 0:
+                key = iy * grid.w + ix
+                ok = via_cache.get(key)
+                if ok is None:
+                    ok = via_ok(grid, iy, ix, nid)
+                    via_cache[key] = ok
+                if not ok:
+                    continue
+            elif not enterable(grid, nL, ny, nx, nid, loose):
                 continue
             ns = pack(nL, ny, nx)
             if seen[ns] or parent[ns] != -1:
@@ -386,7 +422,7 @@ def emit(board: Board, grid: Grid, path: list[tuple[int, int, int]], nid: int, w
         if cur[0] != prev[0]:
             _flush(board, grid, run, nid, width)
             x, y = grid.xy(cur[2], cur[1])
-            board.traceItems.append(Via(position=Position(x, y), size=0.5, drill=0.25, layers=["F.Cu", "B.Cu"], net=code_ok, tstamp=uid()))
+            board.traceItems.append(Via(position=Position(x, y), size=0.45, drill=0.2, layers=["F.Cu", "B.Cu"], net=code_ok, tstamp=uid()))
             run = [cur]
         else:
             run.append(cur)
@@ -410,9 +446,12 @@ def _flush(board, grid, run, nid, width) -> None:
 
 
 def width_for(name: str) -> float:
-    if name.startswith(("LNA", "RF_", "LORA_RF", "LORA_ANT", "GNSS")) or "ANT" in name:
-        return 0.25
-    if name in {"1V8", "3V3A", "VBAT", "VSYS", "VBUS", "VDD_SPI", "VDDA", "VLED", "VREF"} or name.startswith("BUCK"):
+    # RF feeds and the switched power rails are drawn first, so they can be
+    # wider without threading through a finished maze. 0.20 mm still clears
+    # the 0.10 mm rule when the halo below is respected.
+    if name.startswith(("LNA", "RF_", "LORA_RF", "LORA_ANT", "GNSS_RF", "GNSS_ANT", "NFC_RF", "NFC_ANT")) or name in {"RF_ANT", "RF_N1"}:
+        return 0.2
+    if name in {"1V8", "3V3A", "VBAT", "VSYS", "VBUS", "VDD_SPI", "VDDA", "VLED", "VREF", "DISP_3V3", "GNSS_VCC", "GNSS_VIO", "NFC_VDD", "SD_VDD", "MIC_VDD", "GNSS_VBCKP"} or name.startswith("BUCK") or name.startswith("DISP_SW"):
         return 0.2
     return 0.1
 

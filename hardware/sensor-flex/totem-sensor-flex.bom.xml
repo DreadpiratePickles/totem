@@ -2,7 +2,7 @@
 <export version="E">
   <design>
     <source>/workspace/hardware/sensor-flex/totem-sensor-flex.kicad_sch</source>
-    <date>2026-11-14T05:12:19+0000</date>
+    <date>2026-11-14T05:18:26+0000</date>
     <tool>Eeschema 9.0.9-9.0.9~ubuntu24.04.1</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
@@ -22,7 +22,7 @@
         <comment number="9" value=""/>
       </title_block>
     </sheet>
-    <sheet number="2" name="/Sensor flex: MAX86141 PPG optical AFE, optics, temperature/" tstamps="/8b4d71fb-1146-46ce-b950-de79bd54a187/">
+    <sheet number="2" name="/Sensor flex: MAX86141 PPG optical AFE, optics, temperature/" tstamps="/6b9e05f0-f290-4538-a17b-c82220fd65cd/">
       <title_block>
         <title>TOTEM caseback sensor flex - Sensor flex: MAX86141 PPG optical AFE, optics, temperature</title>
         <company>TOTEM project</company>
@@ -56,8 +56,8 @@
       <property name="Sheetfile" value="totem-sensor-flex-flex.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/Sensor flex: MAX86141 PPG optical AFE, optics, temperature/" tstamps="/8b4d71fb-1146-46ce-b950-de79bd54a187/"/>
-      <tstamps>3faf70b4-5bf9-4317-bdd2-3eb5491b10a4</tstamps>
+      <sheetpath names="/Sensor flex: MAX86141 PPG optical AFE, optics, temperature/" tstamps="/6b9e05f0-f290-4538-a17b-c82220fd65cd/"/>
+      <tstamps>45575da7-f60d-4d93-834c-0bb3444c2514</tstamps>
     </comp>
     <comp ref="C2">
       <value>1u</value>
@@ -73,8 +73,8 @@
       <property name="Sheetfile" value="totem-sensor-flex-flex.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/Sensor flex: MAX86141 PPG optical AFE, optics, temperature/" tstamps="/8b4d71fb-1146-46ce-b950-de79bd54a187/"/>
-      <tstamps>66ee6b15-fe05-4341-b6b4-5bc5d9aac69a</tstamps>
+      <sheetpath names="/Sensor flex: MAX86141 PPG optical AFE, optics, temperature/" tstamps="/6b9e05f0-f290-4538-a17b-c82220fd65cd/"/>
+      <tstamps>b5d13510-c8bc-4dc2-bf08-1e9a10e5dfd5</tstamps>
     </comp>
     <comp ref="C3">
       <value>22u</value>
@@ -92,8 +92,8 @@
       <property name="Sheetfile" value="totem-sensor-flex-flex.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/Sensor flex: MAX86141 PPG optical AFE, optics, temperature/" tstamps="/8b4d71fb-1146-46ce-b950-de79bd54a187/"/>
-      <tstamps>d709bd96-6219-47e7-852e-454e0cefa078</tstamps>
+      <sheetpath names="/Sensor flex: MAX86141 PPG optical AFE, optics, temperature/" tstamps="/6b9e05f0-f290-4538-a17b-c82220fd65cd/"/>
+      <tstamps>88c8c65b-6d0a-4672-a8c2-17a0497c6836</tstamps>
     </comp>
     <comp ref="C4">
       <value>10u</value>
@@ -111,8 +111,8 @@
       <property name="Sheetfile" value="totem-sensor-flex-flex.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/Sensor flex: MAX86141 PPG optical AFE, optics, temperature/" tstamps="/8b4d71fb-1146-46ce-b950-de79bd54a187/"/>
-      <tstamps>f86324b0-1ab7-4602-a07c-3c4a65831cce</tstamps>
+      <sheetpath names="/Sensor flex: MAX86141 PPG optical AFE, optics, temperature/" tstamps="/6b9e05f0-f290-4538-a17b-c82220fd65cd/"/>
+      <tstamps>954e8cfc-690a-4e06-b8f8-925581416fea</tstamps>
     </comp>
     <comp ref="C5">
       <value>100n</value>
@@ -130,8 +130,8 @@
       <property name="Sheetfile" value="totem-sensor-flex-flex.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/Sensor flex: MAX86141 PPG optical AFE, optics, temperature/" tstamps="/8b4d71fb-1146-46ce-b950-de79bd54a187/"/>
-      <tstamps>15071175-6657-4884-8ca6-65f6abb8ba69</tstamps>
+      <sheetpath names="/Sensor flex: MAX86141 PPG optical AFE, optics, temperature/" tstamps="/6b9e05f0-f290-4538-a17b-c82220fd65cd/"/>
+      <tstamps>25d4fae0-8be5-4bde-86ea-da691826bca3</tstamps>
     </comp>
     <comp ref="C6">
       <value>10u</value>
@@ -149,8 +149,8 @@
       <property name="Sheetfile" value="totem-sensor-flex-flex.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/Sensor flex: MAX86141 PPG optical AFE, optics, temperature/" tstamps="/8b4d71fb-1146-46ce-b950-de79bd54a187/"/>
-      <tstamps>f7c0dadc-fb24-40cc-be03-7ef60cf77f8a</tstamps>
+      <sheetpath names="/Sensor flex: MAX86141 PPG optical AFE, optics, temperature/" tstamps="/6b9e05f0-f290-4538-a17b-c82220fd65cd/"/>
+      <tstamps>e5e82456-8889-43dc-aaf4-539af2630d3c</tstamps>
     </comp>
     <comp ref="C7">
       <value>1u</value>
@@ -168,8 +168,8 @@
       <property name="Sheetfile" value="totem-sensor-flex-flex.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/Sensor flex: MAX86141 PPG optical AFE, optics, temperature/" tstamps="/8b4d71fb-1146-46ce-b950-de79bd54a187/"/>
-      <tstamps>9f290b6a-0d6e-4212-b9dd-177fe19cb387</tstamps>
+      <sheetpath names="/Sensor flex: MAX86141 PPG optical AFE, optics, temperature/" tstamps="/6b9e05f0-f290-4538-a17b-c82220fd65cd/"/>
+      <tstamps>a8c754bc-385c-4b27-82f1-fde77a5c809b</tstamps>
     </comp>
     <comp ref="C8">
       <value>100n</value>
@@ -187,8 +187,8 @@
       <property name="Sheetfile" value="totem-sensor-flex-flex.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/Sensor flex: MAX86141 PPG optical AFE, optics, temperature/" tstamps="/8b4d71fb-1146-46ce-b950-de79bd54a187/"/>
-      <tstamps>056d9c99-dc78-45c2-a326-10d933330833</tstamps>
+      <sheetpath names="/Sensor flex: MAX86141 PPG optical AFE, optics, temperature/" tstamps="/6b9e05f0-f290-4538-a17b-c82220fd65cd/"/>
+      <tstamps>3f5f2036-a597-4e92-a634-c991bc73138f</tstamps>
     </comp>
     <comp ref="C9">
       <value>100n</value>
@@ -206,8 +206,8 @@
       <property name="Sheetfile" value="totem-sensor-flex-flex.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/Sensor flex: MAX86141 PPG optical AFE, optics, temperature/" tstamps="/8b4d71fb-1146-46ce-b950-de79bd54a187/"/>
-      <tstamps>40c9ba65-a9c8-4f3b-95c9-dad039e692e7</tstamps>
+      <sheetpath names="/Sensor flex: MAX86141 PPG optical AFE, optics, temperature/" tstamps="/6b9e05f0-f290-4538-a17b-c82220fd65cd/"/>
+      <tstamps>816cfd3b-4861-4386-981a-64a099441dd8</tstamps>
     </comp>
     <comp ref="D1">
       <value>PPG LED green 525 nm</value>
@@ -225,8 +225,8 @@
       <property name="Sheetfile" value="totem-sensor-flex-flex.kicad_sch"/>
       <property name="ki_keywords" value="LED diode"/>
       <property name="ki_fp_filters" value="LED* LED_SMD:* LED_THT:*"/>
-      <sheetpath names="/Sensor flex: MAX86141 PPG optical AFE, optics, temperature/" tstamps="/8b4d71fb-1146-46ce-b950-de79bd54a187/"/>
-      <tstamps>40d90967-e288-4d0f-8de0-56bff1f7cc9c</tstamps>
+      <sheetpath names="/Sensor flex: MAX86141 PPG optical AFE, optics, temperature/" tstamps="/6b9e05f0-f290-4538-a17b-c82220fd65cd/"/>
+      <tstamps>7b71507d-e04d-4abb-9d98-51d42ce52ff5</tstamps>
     </comp>
     <comp ref="D2">
       <value>PPG LED red 660 nm</value>
@@ -244,8 +244,8 @@
       <property name="Sheetfile" value="totem-sensor-flex-flex.kicad_sch"/>
       <property name="ki_keywords" value="LED diode"/>
       <property name="ki_fp_filters" value="LED* LED_SMD:* LED_THT:*"/>
-      <sheetpath names="/Sensor flex: MAX86141 PPG optical AFE, optics, temperature/" tstamps="/8b4d71fb-1146-46ce-b950-de79bd54a187/"/>
-      <tstamps>d6f0788c-6584-4d38-b6df-dccf6927fb2d</tstamps>
+      <sheetpath names="/Sensor flex: MAX86141 PPG optical AFE, optics, temperature/" tstamps="/6b9e05f0-f290-4538-a17b-c82220fd65cd/"/>
+      <tstamps>0a944e31-75a8-4ac9-8706-aec78cd532fc</tstamps>
     </comp>
     <comp ref="D3">
       <value>PPG LED IR 940 nm</value>
@@ -263,8 +263,8 @@
       <property name="Sheetfile" value="totem-sensor-flex-flex.kicad_sch"/>
       <property name="ki_keywords" value="LED diode"/>
       <property name="ki_fp_filters" value="LED* LED_SMD:* LED_THT:*"/>
-      <sheetpath names="/Sensor flex: MAX86141 PPG optical AFE, optics, temperature/" tstamps="/8b4d71fb-1146-46ce-b950-de79bd54a187/"/>
-      <tstamps>82cf3bc4-3a54-49f5-ae72-218fb644dd08</tstamps>
+      <sheetpath names="/Sensor flex: MAX86141 PPG optical AFE, optics, temperature/" tstamps="/6b9e05f0-f290-4538-a17b-c82220fd65cd/"/>
+      <tstamps>71e7852f-d0dc-47e2-aaf9-3103a7398eee</tstamps>
     </comp>
     <comp ref="J1">
       <value>to main board (BM24-40 receptacle)</value>
@@ -280,8 +280,8 @@
       <property name="Sheetfile" value="totem-sensor-flex-flex.kicad_sch"/>
       <property name="ki_keywords" value="connector"/>
       <property name="ki_fp_filters" value="Connector*:*_2x??_*"/>
-      <sheetpath names="/Sensor flex: MAX86141 PPG optical AFE, optics, temperature/" tstamps="/8b4d71fb-1146-46ce-b950-de79bd54a187/"/>
-      <tstamps>f16a1835-0c1d-4776-80ee-cbe9637388a2</tstamps>
+      <sheetpath names="/Sensor flex: MAX86141 PPG optical AFE, optics, temperature/" tstamps="/6b9e05f0-f290-4538-a17b-c82220fd65cd/"/>
+      <tstamps>72152b3e-5d53-4d8f-b689-55dac7657e84</tstamps>
     </comp>
     <comp ref="PD1">
       <value>photodiode #1</value>
@@ -298,8 +298,8 @@
       <property name="Sheetname" value="Sensor flex: MAX86141 PPG optical AFE, optics, temperature"/>
       <property name="Sheetfile" value="totem-sensor-flex-flex.kicad_sch"/>
       <property name="ki_keywords" value="photodiode diode opto"/>
-      <sheetpath names="/Sensor flex: MAX86141 PPG optical AFE, optics, temperature/" tstamps="/8b4d71fb-1146-46ce-b950-de79bd54a187/"/>
-      <tstamps>b8e4d2b6-10c0-4480-8b68-d1d110c9018c</tstamps>
+      <sheetpath names="/Sensor flex: MAX86141 PPG optical AFE, optics, temperature/" tstamps="/6b9e05f0-f290-4538-a17b-c82220fd65cd/"/>
+      <tstamps>631d8193-cdc2-4637-bd6b-8e754e211171</tstamps>
     </comp>
     <comp ref="PD2">
       <value>photodiode #2</value>
@@ -314,8 +314,8 @@
       <property name="Sheetname" value="Sensor flex: MAX86141 PPG optical AFE, optics, temperature"/>
       <property name="Sheetfile" value="totem-sensor-flex-flex.kicad_sch"/>
       <property name="ki_keywords" value="photodiode diode opto"/>
-      <sheetpath names="/Sensor flex: MAX86141 PPG optical AFE, optics, temperature/" tstamps="/8b4d71fb-1146-46ce-b950-de79bd54a187/"/>
-      <tstamps>983ccda6-10a4-4f0d-aa00-fce0755e9381</tstamps>
+      <sheetpath names="/Sensor flex: MAX86141 PPG optical AFE, optics, temperature/" tstamps="/6b9e05f0-f290-4538-a17b-c82220fd65cd/"/>
+      <tstamps>8a8c6d7a-5819-4541-a297-08f1422d804b</tstamps>
     </comp>
     <comp ref="U1">
       <value>MAX86141</value>
@@ -332,8 +332,8 @@
       <property name="Note" value="Ball names are the datasheet pin table. Supplies are 1.8 V, not 3.3 V. Confirm the A1 corner against the mechanical drawing before fab; the land pattern centers a 0.4 mm grid in the 2.05 x 1.85 mm body."/>
       <property name="Sheetname" value="Sensor flex: MAX86141 PPG optical AFE, optics, temperature"/>
       <property name="Sheetfile" value="totem-sensor-flex-flex.kicad_sch"/>
-      <sheetpath names="/Sensor flex: MAX86141 PPG optical AFE, optics, temperature/" tstamps="/8b4d71fb-1146-46ce-b950-de79bd54a187/"/>
-      <tstamps>53364284-f7a6-4b6a-be51-3f1ff431dfc9</tstamps>
+      <sheetpath names="/Sensor flex: MAX86141 PPG optical AFE, optics, temperature/" tstamps="/6b9e05f0-f290-4538-a17b-c82220fd65cd/"/>
+      <tstamps>3e868c44-2f10-4128-9cfb-b4e9ada7b2f9</tstamps>
     </comp>
     <comp ref="U2">
       <value>TMP117 skin</value>
@@ -351,8 +351,8 @@
       <property name="Sheetfile" value="totem-sensor-flex-flex.kicad_sch"/>
       <property name="ki_keywords" value="digital temperature sensor i2c smbus nist"/>
       <property name="ki_fp_filters" value="WSON*1EP?2x2mm?P0.65mm?EP1x1.6mm*"/>
-      <sheetpath names="/Sensor flex: MAX86141 PPG optical AFE, optics, temperature/" tstamps="/8b4d71fb-1146-46ce-b950-de79bd54a187/"/>
-      <tstamps>518a4f57-ab60-422d-9012-426328844567</tstamps>
+      <sheetpath names="/Sensor flex: MAX86141 PPG optical AFE, optics, temperature/" tstamps="/6b9e05f0-f290-4538-a17b-c82220fd65cd/"/>
+      <tstamps>d1c2fbf6-f88a-4004-99e0-c41b35f112b1</tstamps>
     </comp>
     <comp ref="U3">
       <value>TMP117 ambient</value>
@@ -368,8 +368,8 @@
       <property name="Sheetfile" value="totem-sensor-flex-flex.kicad_sch"/>
       <property name="ki_keywords" value="digital temperature sensor i2c smbus nist"/>
       <property name="ki_fp_filters" value="WSON*1EP?2x2mm?P0.65mm?EP1x1.6mm*"/>
-      <sheetpath names="/Sensor flex: MAX86141 PPG optical AFE, optics, temperature/" tstamps="/8b4d71fb-1146-46ce-b950-de79bd54a187/"/>
-      <tstamps>741abeee-272e-45ee-9976-3e2d3c7387ff</tstamps>
+      <sheetpath names="/Sensor flex: MAX86141 PPG optical AFE, optics, temperature/" tstamps="/6b9e05f0-f290-4538-a17b-c82220fd65cd/"/>
+      <tstamps>1406d510-2c5e-4ddc-bd31-ef02d351b5a2</tstamps>
     </comp>
   </components>
   <libparts>
