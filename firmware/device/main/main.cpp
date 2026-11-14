@@ -1,4 +1,8 @@
 #include "core/drivers/axp2101.hpp"
+#include "core/drivers/rv3028.hpp"
+#include "core/drivers/tca6408.hpp"
+#include "core/drivers/tmp117.hpp"
+#include "core/drivers/veml6035.hpp"
 #include "core/features/audit_features.hpp"
 #include "core/hal/rev_c_pins.hpp"
 #include "i2c_bus.hpp"
@@ -40,6 +44,23 @@ extern "C" void app_main(void) {
         gauge.drawMa = 6.2f;
         ESP_LOGI("totem", "battery %u percent, about %.1f h", percent, gauge.hoursLeft());
     }
+
+    totem::drivers::Rv3028 rtc(bus);
+    totem::drivers::RtcTime now;
+    if (rtc.readTime(now)) {
+        ESP_LOGI("totem", "rtc %04d-%02d-%02d %02d:%02d:%02d", now.year, now.month, now.day, now.hour, now.minute, now.second);
+    }
+    totem::drivers::Tca6408 io(bus);
+    io.configureOutputs();
+    totem::drivers::Veml6035 light(bus);
+    uint16_t counts = 0;
+    if (light.readAls(counts)) {
+        const int level = totem::features::brightnessFromLux(totem::drivers::Veml6035::luxFromCounts(counts));
+        ESP_LOGI("totem", "als %u counts, brightness %d", counts, level);
+    }
+    totem::drivers::Tmp117 skin(bus, totem::drivers::Tmp117::kAddrSkin);
+    float celsius = 0;
+    if (skin.readCelsius(celsius)) ESP_LOGI("totem", "skin %.2f C", celsius);
 
     totem::features::BleSleep ble;
     ble.clock32k = true;
