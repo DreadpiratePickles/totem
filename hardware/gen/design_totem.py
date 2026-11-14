@@ -1,26 +1,44 @@
 """TOTEM Rev C: netlist-level design of the square main board and the caseback sensor flex.
 
-Rev C (2026-11-08) vs Rev B: SQUARE case + 2.16" 480x480 square AMOLED (CO5300 + CST9220, was the
-custom tonneau + 410x502); ESP32-S3-WROOM-1-N16R8 (8MB octal PSRAM / 16MB flash, was MINI-1-N4R2) with
-the IO33-IO37 signals repinned off the octal-PSRAM lines; AXP2101 PMU (was nPM1300); PCF8563T RTC (was
-PCF85063A); MAX86141 PPG-only AFE (was AFE4500 PPG+ECG/EDA); ADS1220 heat-flux path dropped; ambient-
-light sensor added; 500 mAh cell (was 400). See `docs/pcb-rev-c-bom.md` and
-`docs/display-square-panel-selection.md`.
+Rev C (square case, 2.16" 480x480 AMOLED) and the slimness pass:
+
+* Compute is a bare ESP32-S3R8 (QFN-56, 7x7x0.85 mm, 8 MB octal PSRAM in the package) plus a
+  W25Q128JVP (WSON-8, 6x5x0.8 mm, 16 MB quad flash) and a 2.4 GHz chip antenna. This replaces the
+  ESP32-S3-WROOM-1-N16R8 module (18x25.5x3.1 mm), which set the thickness of the whole watch.
+  The tradeoff is that the module's modular radio certification is gone: the pi-match is a starting
+  network and has to be tuned on a VNA before this board is a radio. GPIO33-GPIO37 stay unconnected
+  because the in-package octal PSRAM owns them.
+* GPIO0, GPIO3, GPIO45 and GPIO46 are strapping pins. GPIO0 is the BOOT pin and keeps its pull-up.
+  GPIO3, GPIO45 and GPIO46 have pull-downs only and no other load. A pull-up on GPIO45 would select
+  the 1.8 V flash rail (the WSON is 3.3 V). A pull-up on GPIO46 makes the download combination
+  GPIO0-low + GPIO46-high, which the datasheet calls invalid. GPIO3 has no internal resistor and
+  must not float, because it selects the JTAG source.
+* RTC, PMIC and PPG interrupts are open-drain and share one GPIO (SHARED_INT) with a 3.3 V pull-up.
+  The firmware reads all three status registers on that line. NFC IRQ is brought to a test point
+  and polled; it is push-pull and cannot join the wire-OR.
+* Display reset and touch reset share one GPIO. PPG MISO is a dedicated GPIO after a 1.8 V to 3.3 V
+  translator, because the MAX86141 SDO high is only VDD (1.8 V) and the translator does not tri-state.
+* MAX86141 VDD_ANA and VDD_DIG are 1.7-2.0 V (absolute max 2.2 V). They are on the 1.8 V rail.
+  SCLK, SDI and CSB are 3.3 V tolerant (VIH 1.4 V, absolute max 6 V). INT is open-drain and is
+  pulled up to 3.3 V. VLED stays on the cell (3.1 V minimum, so optical measurements stop when the
+  cell is below that).
+* The cell is a flat pouch for the square case, not a curved tonneau cell.
+
+See `docs/pcb-rev-c-bom.md` and `docs/display-square-panel-selection.md`.
 
 Run `python build.py` (same folder) to generate the KiCad projects, netlists, PDFs and BOMs. It needs
 kiutils and kicad-cli; on macOS/KiCad 10 set KICAD_SYMBOL_DIR / KICAD_FOOTPRINT_DIR to the app bundle
 (see kigen.py / boardgen.py) and put kicad-cli on PATH.
 
 Pin tables for KiCad library parts are resolved from the installed symbol library and are verified.
-Four ICs are PLACEHOLDERS whose pin numbering is NOT from a datasheet: BHI260AP, AXP2101, MAX86141 and
-the VEML7700-class ALS. Their pins are functional names numbered 1..n and their footprints are
-courtyard-only outlines. Replace each with the real symbol and footprint from the datasheet before
-layout; the nets around them are the design intent.
+MAX86141 uses the datasheet WLP ball names. BHI260AP, the AXP2101, and the ALS still use functional
+pin numbers on a correctly sized body, not the vendor ball map. Redraw those three from the datasheet
+before fabrication. The nets around them are the design intent.
 
 The RF match networks (LoRa/GNSS/NFC) and crystal load caps carry reference-design STARTING values
 tagged "[est.]" in their notes -- they depend on the (still placeholder) antennas and must be tuned on
-a VNA/bench before fab (HW-008); grep "\[est.\]" lists them. The board OUTLINE is square but its exact
-size is a placeholder pending the panel 2D drawing + calipers.
+a VNA/bench before fab (HW-008); search the notes for "[est.]" to list them. The 44 mm outline
+is the square-case target; confirm it against the panel drawing before fab.
 """
 from __future__ import annotations
 
@@ -40,7 +58,9 @@ TP_BIG = "TestPoint:TestPoint_Pad_4.0x4.0mm"
 XTAL_3215 = "Crystal:Crystal_SMD_3215-2Pin_3.2x1.5mm"
 XTAL_2012 = "Crystal:Crystal_SMD_2012-2Pin_2.0x1.2mm"
 TCXO_2520 = "Oscillator:Oscillator_SMD_ECS_2520MV-xxx-xx-4Pin_2.5x2.0mm"
-ANT_CHIP = "RF_Antenna:Johanson_2450AT43F0100"    # placeholder outline; replace with the chosen 915 MHz / GNSS antenna
+ANT_CHIP = "RF_Antenna:Johanson_2450AT43F0100"    # 2.4 GHz land pattern used as a size stand-in for the sub-GHz and GNSS chip antennas
+WIFI_ANT = "RF_Antenna:Johanson_2450AT18x100"     # 2450AT18A100, 2.4 GHz, about 1.6 x 0.8 mm, low profile
+WLP_MAX86141 = "totem:MAX86141_WLP20"             # generated from the WLP ball map; see boardgen.max86141_wlp
 BM24_PLUG = "Connector_Hirose:Hirose_BM24_BM24-40DP-2-0.35V_2x20_P0.35mm_PowerPin2_Vertical"
 BM24_RECEPT = "Connector_Hirose:Hirose_BM24_BM24-40DS-2-0.35V_2x20_P0.35mm_PowerPin2_Vertical"
 FH12_24 = "Connector_FFC-FPC:Hirose_FH12-24S-0.5SH_1x24-1MP_P0.50mm_Horizontal"
@@ -85,34 +105,76 @@ def main_design() -> Design:
     # ---- MCU sheet ----------------------------------------------------------------------------
     sh = "mcu"
     C, R, L, FB = passives(P, cnt, sh)
-    # Rev C: ESP32-S3-WROOM-1-N16R8 (8 MB octal PSRAM / 16 MB flash). The octal PSRAM claims IO33-IO37
-    # internally, and the WROOM-1 does not even bond out IO33/IO34, so the five Rev B signals that lived
-    # on IO33-IO37 are relocated (see the note). USB is on the dedicated USB_D-/USB_D+ pins, not IO19/20.
+    # Bare ESP32-S3R8. Pin names are the KiCad MCU_Espressif:ESP32-S3 symbol, which follows the
+    # QFN-56 datasheet pin numbers (pin 1 = LNA_IN). GPIO15/16 are the symbol's XTAL_32K pins and
+    # are used here as GPIO (the RTC has its own crystal). GPIO33-37 are NC: in-package octal PSRAM.
     esp = {
-        "GND": "GND", "3V3": "3V3", "EN": "ESP_EN",
-        "IO0": "BOOT", "IO1": "BTN2", "IO2": "QSPI_D3", "IO3": "RTC_INT", "IO4": "QSPI_CLK", "IO5": "QSPI_CS",
-        "IO6": "QSPI_D0", "IO7": "QSPI_D1", "IO8": "SDA", "IO9": "SCL", "IO10": "LORA_NSS", "IO11": "SPI_MOSI",
-        "IO12": "SPI_SCK", "IO13": "SPI_MISO", "IO14": "LORA_DIO1", "IO15": "LORA_BUSY", "IO16": "LORA_NRST",
-        "IO17": "SD_CS", "IO18": "QSPI_D2", "IO21": "NFC_CS",
-        "USB_D-": "USB_DN", "USB_D+": "USB_DP",
-        "IO35": "NC", "IO36": "NC", "IO37": "NC",       # octal-PSRAM lines on N16R8 -> leave unconnected
-        "IO38": "IMU_CS", "IO39": "IMU_INT", "IO40": "TOUCH_INT", "IO41": "TOUCH_RST", "IO42": "NFC_IRQ",
-        "IO45": "PMIC_INT", "IO46": "PPG_INT", "IO47": "DISP_RST", "IO48": "PPG_CS",
-        "TXD0": "MIC_CLK", "RXD0": "MIC_DATA",          # UART0 repurposed; console runs over USB-CDC (dock)
+        "LNA_IN": "LNA_IN",
+        "VDD3P3": "3V3", "VDD3P3_CPU": "3V3", "VDD3P3_RTC": "3V3", "VDDA": "VDDA", "GND": "GND",
+        "CHIP_PU": "ESP_EN", "VDD_SPI": "VDD_SPI",
+        "GPIO0": "BOOT", "GPIO1": "BTN2", "GPIO2": "QSPI_D3", "GPIO3": "STRAP3",
+        "GPIO4": "QSPI_CLK", "GPIO5": "QSPI_CS", "GPIO6": "QSPI_D0", "GPIO7": "QSPI_D1",
+        "GPIO8": "SDA", "GPIO9": "SCL", "GPIO10": "LORA_NSS", "GPIO11": "SPI_MOSI",
+        "GPIO12": "SPI_SCK", "GPIO13": "SPI_MISO", "GPIO14": "LORA_DIO1",
+        "XTAL_32K_P": "LORA_BUSY", "XTAL_32K_N": "LORA_NRST",   # GPIO15, GPIO16
+        "GPIO17": "SD_CS", "GPIO18": "QSPI_D2",
+        "GPIO19/USB_D-": "USB_DN", "GPIO20/USB_D+": "USB_DP", "GPIO21": "NFC_CS",
+        "SPICS1": "NC",                                          # GPIO26, unused
+        "SPIHD": "FLASH_HD", "SPIWP": "FLASH_WP", "SPICS0": "FLASH_CS",
+        "SPICLK": "FLASH_CLK", "SPIQ": "FLASH_Q", "SPID": "FLASH_D",
+        "SPICLK_N": "DISP_RST", "SPICLK_P": "PPG_CS",            # GPIO47, GPIO48 (3.3 V on the R8, not the R8V)
+        "GPIO33": "NC", "GPIO34": "NC", "GPIO35": "NC", "GPIO36": "NC", "GPIO37": "NC",
+        "GPIO38": "IMU_CS", "MTCK": "IMU_INT", "MTDO": "TOUCH_INT",   # GPIO39, GPIO40
+        "MTDI": "PPG_MISO", "MTMS": "SHARED_INT",                     # GPIO41, GPIO42
+        "U0TXD": "MIC_CLK", "U0RXD": "MIC_DATA",                      # GPIO43, GPIO44
+        "GPIO45": "STRAP45", "GPIO46": "STRAP46",
+        "XTAL_P": "XTAL_P", "XTAL_N": "XTAL_N",
     }
-    P.append(part_by_names("U1", "RF_Module", "ESP32-S3-WROOM-1", "ESP32-S3-WROOM-1-N16R8", esp, sheet=sh,
-                           fields={"MPN": "ESP32-S3-WROOM-1-N16R8"},
-                           note="Rev C: octal-PSRAM N16R8. Repin off IO33-IO37 (octal PSRAM): MIC_CLK/MIC_DATA -> "
-                                "TXD0/RXD0 (console moves to USB-CDC over the dock), PMIC_INT -> IO45, PPG_INT -> IO46, "
-                                "PPG_CS -> IO48 (IO46/IO48 freed by dropping the ADS1220 heat-flux path). IO45/IO46 are "
-                                "strapping pins used as idle-high interrupt inputs (verify boot levels); IO0 = BOOT strap."))
-    C("3V3", "GND", "10u", C0603, note="at module 3V3 pin, WiFi TX bursts")
-    C("3V3", "GND", "100n")
-    R("3V3", "ESP_EN", "10k"); C("ESP_EN", "GND", "1u")
-    R("3V3", "BOOT", "10k")
+    P.append(part_by_names("U1", "MCU_Espressif", "ESP32-S3", "ESP32-S3R8", esp, sheet=sh,
+                           fields={"MPN": "ESP32-S3R8"},
+                           note="Bare QFN-56, 7x7x0.85 mm, 8 MB octal PSRAM in package, no flash in package. "
+                                "Replaces the 18x25.5x3.1 mm WROOM-1 so the top side can stay under 1.2 mm. "
+                                "GPIO33-37 are the octal PSRAM bus and must be left open. GPIO3/45/46 are "
+                                "strap pins with pull-downs only (see the resistors). SHARED_INT is the "
+                                "open-drain wire-OR of the RTC, the PMIC and the PPG AFE. PPG_MISO is the "
+                                "level-shifted SDO and is not the shared SPI MISO. Radio match is [est.]."))
+    C("3V3", "GND", "10u", C0603, note="at VDD3P3, WiFi TX bursts")
+    C("3V3", "GND", "100n"); C("3V3", "GND", "100n", note="second VDD3P3 pin")
+    C("3V3", "GND", "1u", note="VDD3P3_RTC, Espressif ref")
+    FB("3V3", "VDDA", "600R@100MHz", note="VDDA ferrite, Espressif analog supply")
+    C("VDDA", "GND", "1u"); C("VDDA", "GND", "100n")
+    C("VDD_SPI", "GND", "1u", note="flash rail decoupling; VDD_SPI is a chip output at 3.3 V on the R8, do not tie it to 3V3")
+    C("VDD_SPI", "GND", "100n")
+    R("3V3", "ESP_EN", "10k"); C("ESP_EN", "GND", "1u", note="EN delay, Espressif ref")
+    R("3V3", "BOOT", "10k", note="GPIO0 strap pull-up: high selects SPI boot, the button selects download")
+    R("STRAP3", "GND", "10k", note="HARD RULE: GPIO3 pulldown only. No pull-up. JTAG source must be a defined low.")
+    R("STRAP45", "GND", "10k", note="HARD RULE: GPIO45 pulldown only. A pull-up selects 1.8 V VDD_SPI and the 3.3 V flash will not run.")
+    R("STRAP46", "GND", "10k", note="HARD RULE: GPIO46 pulldown only. GPIO0 low with GPIO46 high is an invalid boot combination.")
     R("3V3", "BTN2", "10k")
-    R("3V3", "RTC_INT", "10k")
+    R("3V3", "SHARED_INT", "10k", note="open-drain wire-OR: PCF8563 INT, AXP2101 IRQ, MAX86141 INT")
     R("3V3", "SDA", "4k7"); R("3V3", "SCL", "4k7")
+    # 16 MB quad flash on the chip's SPI0 pins. VCC is VDD_SPI, not the 3V3 plane.
+    P.append(part_by_names("U16", "Memory_Flash", "W25Q128JVP", "W25Q128JVP", {
+        "~{CS}": "FLASH_CS", "CLK": "FLASH_CLK", "DI/IO_{0}": "FLASH_D", "DO/IO_{1}": "FLASH_Q",
+        "~{WP}/IO_{2}": "FLASH_WP", "~{HOLD}/~{RESET}/IO_{3}": "FLASH_HD", "VCC": "VDD_SPI", "GND": "GND", "EP": "GND",
+    }, sheet=sh, fields={"MPN": "W25Q128JVPIQ"},
+        note="16 MB quad SPI, WSON-8 6x5x0.8 mm. Quad so GPIO33-37 stay free for the in-package octal PSRAM."))
+    C("VDD_SPI", "GND", "100n", note="flash VCC")
+    P.append(Part("Y4", "Device", "Crystal", "40 MHz", {"1": "XTAL_P", "2": "XTAL_N"}, XTAL_2012, sh,
+                  note="ESP32-S3 main crystal. Load caps are a starting value for a 40 MHz 8 pF part."))
+    C("XTAL_P", "GND", "18p", note="40 MHz load [est.; set from the crystal CL and the trace]")
+    C("XTAL_N", "GND", "18p", note="40 MHz load [est.]")
+    # 2.4 GHz chip antenna on the 3 o'clock edge. Values are a starting pi, not a tuned match.
+    # Fixed refs so the floorplan can put them on the short run from LNA_IN to the antenna.
+    P.append(Part("C201", "Device", "C", "2.2p", {"1": "LNA_IN", "2": "RF_N1"}, C0402, sh,
+                  note="ESP32-S3 LNA series [est.; VNA tune against the 2450AT18]"))
+    P.append(Part("L201", "Device", "L", "2.7n", {"1": "RF_N1", "2": "RF_ANT"}, L0402, sh,
+                  note="ESP32-S3 antenna series [est.; VNA tune]"))
+    P.append(Part("C202", "Device", "C", "0.5p", {"1": "RF_ANT", "2": "GND"}, C0402, sh,
+                  note="ESP32-S3 antenna shunt [est.; VNA tune]"))
+    P.append(Part("AE4", "Device", "Antenna_Chip", "2.4 GHz chip antenna", {"1": "RF_ANT", "2": "GND"}, WIFI_ANT, sh,
+                  note="Johanson 2450AT18A100 class. Keep-out is the copper-free region out to the board edge. "
+                       "This is the part that makes a bare ESP32-S3 a radio, and it is not pre-certified."))
     P.append(Part(cnt("SW"), "Switch", "SW_Push", "BOOT / menu", {"1": "BOOT", "2": "GND"}, SW_SIDE, sh))
     P.append(Part(cnt("SW"), "Switch", "SW_Push", "select", {"1": "BTN2", "2": "GND"}, SW_SIDE, sh))
     # USB over the pogo dock, through ESD
@@ -129,6 +191,13 @@ def main_design() -> Design:
                            {"DATA": "MIC_DATA", "SEL": "GND", "GND": "GND", "CLOCK": "MIC_CLK", "VDD": "3V3"}, sheet=sh,
                            note="needs an acoustic port + waterproof membrane in the case"))
     C("3V3", "GND", "100n", note="mic")
+    # MAX86141 SDO is a 1.8 V push-pull. A dedicated translator output (not the shared MISO) because
+    # the 1T45 does not tri-state when CS is high. DIR tied to VCCA means A (1.8 V) drives B (3.3 V).
+    P.append(part_by_names("U14", "Logic_LevelTranslator", "SN74LVC1T45DCK", "SN74LVC1T45", {
+        "A": "PPG_SDO", "B": "PPG_MISO", "DIR": "1V8", "VCCA": "1V8", "VCCB": "3V3", "GND": "GND",
+    }, sheet=sh, note="SDO 1.8 V -> GPIO 3.3 V. Dedicated PPG_MISO (GPIO41). SC-70, about 1.1 mm."))
+    R("PPG_SDO", "1V8", "100k", note="holds SDO idle-high while CS is high so the translator input does not float")
+    C("1V8", "GND", "100n", note="translator VCCA"); C("3V3", "GND", "100n", note="translator VCCB")
 
     # ---- LoRa sheet ---------------------------------------------------------------------------
     sh = "lora"
@@ -185,7 +254,9 @@ def main_design() -> Design:
         "MISO": "SPI_MISO", "MOSI": "SPI_MOSI", "SCLK": "SPI_SCK", "/SS": "NFC_CS",
         "TRIM1_0": "NC", "TRIM1_1": "NC", "TRIM1_2": "NC", "TRIM1_3": "NC", "TRIM2_0": "NC", "TRIM2_1": "NC", "TRIM2_2": "NC", "TRIM2_3": "NC"},
         sheet=sh, fields={"MPN": "ST25R3916-AQWT (target)"},
-        note="library-verified ST25R3911B symbol as stand-in; swap to ST25R3916 from its datasheet (same QFN32 family, pin map to verify). AAT trim pins unused."))
+        note="library-verified ST25R3911B symbol as stand-in; swap to ST25R3916 from its datasheet (same QFN32 family, pin map to verify). AAT trim pins unused. IRQ is push-pull, so it goes to a test point and the host polls; it does not join the open-drain SHARED_INT wire-OR."))
+    P.append(Part(cnt("TP"), "Connector", "TestPoint", "NFC_IRQ", {"1": "NFC_IRQ"}, TP, sh,
+                  note="bring-up pad; firmware polls the ST25 rather than taking an interrupt"))
     C("3V3", "GND", "10u", C0603); C("3V3", "GND", "100n")
     for n in ("NFC_VSP_D", "NFC_VSP_A", "NFC_VSP_RF", "NFC_AGD"):
         C(n, "GND", "1u", note="regulator output decoupling, ST ref")
@@ -214,7 +285,7 @@ def main_design() -> Design:
     ]
     P.append(Part("U8", "totem", "AXP2101_PLACEHOLDER", "PLACEHOLDER AXP2101 (pins NOT from datasheet)", {
         "1": "VBUS", "2": "VBAT", "3": "VSYS", "4": "3V3", "5": "BUCK1_SW", "6": "1V8", "7": "BUCK2_SW",
-        "8": "SDA", "9": "SCL", "10": "PMIC_INT", "11": "SHPHLD", "12": "BAT_NTC", "13": "GND", "14": "GND"},
+        "8": "SDA", "9": "SCL", "10": "SHARED_INT", "11": "SHPHLD", "12": "BAT_NTC", "13": "GND", "14": "GND"},
         "Package_DFN_QFN:QFN-40-1EP_5x5mm_P0.4mm_EP3.6x3.6mm", sh,
         custom=CustomSymbol("AXP2101_PLACEHOLDER", pmic_pins, reference="U", description="PLACEHOLDER"),
         fields={"MPN": "AXP2101 (to verify)"},
@@ -227,7 +298,8 @@ def main_design() -> Design:
     L("BUCK2_SW", "1V8", "2u2", L_BUCK, note="buck2 inductor per PMIC ref"); C("1V8", "GND", "22u", C0603)
     R("BAT_NTC", "GND", "10k", note="NTC on the cell, or 10k fixed if the cell has none")
     P.append(Part(cnt("SW"), "Switch", "SW_Push", "power / ship", {"1": "SHPHLD", "2": "GND"}, SW_SIDE, sh))
-    P.append(Part("BT1", "Device", "Battery_Cell", "Li-Po 1S 500 mAh (curved) + PCM", {"1": "VBAT", "2": "GND"}, JST_SH2, sh))
+    P.append(Part("BT1", "Device", "Battery_Cell", "Li-Po 1S flat pouch ~300 mAh + PCM", {"1": "VBAT", "2": "GND"}, JST_SH2, sh,
+                  note="Square-case flat pouch, about 30 x 24 x 3.0 mm, sitting in the bottom pocket. Not a curved tonneau cell. ~300 mAh at ~0.14 mAh/mm3."))
     FB("3V3", "3V3A", "600R@100MHz", note="quiet analog rail for PPG/EDA/temperature"); C("3V3A", "GND", "10u", C0603); C("3V3A", "GND", "100n")
     FB("VBAT", "VLED", "600R@100MHz", note="LED driver supply straight from the cell"); C("VLED", "GND", "22u", C0603)
 
@@ -235,21 +307,23 @@ def main_design() -> Design:
     sh = "periph"
     C, R, L, FB = passives(P, cnt, sh)
     P.append(part_by_names("U9", "Timer_RTC", "PCF8563T", "PCF8563T", {
-        "OSCI": "RTC_OSCI", "OSCO": "RTC_OSCO", "~{INT}": "RTC_INT", "VSS": "GND", "SDA": "SDA", "SCL": "SCL",
+        "OSCI": "RTC_OSCI", "OSCO": "RTC_OSCO", "~{INT}": "SHARED_INT", "VSS": "GND", "SDA": "SDA", "SCL": "SCL",
         "CLKO": "NC", "VDD": "3V3"}, sheet=sh, note="Rev C: PCF8563T (owner spec); I2C, 32.768 kHz. CLKO unused."))
     P.append(Part("Y3", "Device", "Crystal", "32.768 kHz 7 pF", {"1": "RTC_OSCI", "2": "RTC_OSCO"}, XTAL_3215, sh))
     C("3V3", "GND", "100n", note="RTC")
-    P.append(part_by_names("U10", "Driver", "DRV2605LDGS", "DRV2605L", {
+    P.append(part_by_names("U10", "Driver_Haptic", "DRV2605LDGS", "DRV2605L", {
         "REG": "HAP_REG", "SCL": "SCL", "SDA": "SDA", "IN/TRIG": "GND", "EN": "3V3", "VDD/NC": "3V3", "OUT+": "LRA_P", "GND": "GND",
         "OUT-": "LRA_N", "VDD": "3V3"}, sheet=sh, note="I2C-only control; EN tied high (use a GPIO later if standby current matters)"))
     C("HAP_REG", "GND", "1u"); C("3V3", "GND", "1u", note="DRV2605 VDD")
     P.append(Part("M1", "Motor", "Motor_DC", "LRA coin 10x3 mm", {"1": "LRA_P", "2": "LRA_N"}, PAD2, sh))
     P.append(Part("U11", "totem", "SD_NAND", "SD-NAND 4 GB (LGA-8, microSD protocol)", {
-        "1": "SD_DAT2", "2": "SD_CS", "3": "SPI_MOSI", "4": "3V3", "5": "SPI_SCK", "6": "GND", "7": "SPI_MISO", "8": "SD_DAT1"}, "", sh,
+        "1": "SD_DAT2", "2": "SD_CS", "3": "SPI_MOSI", "4": "3V3", "5": "SPI_SCK", "6": "GND", "7": "SPI_MISO", "8": "SD_DAT1"},
+        "totem:SD_NAND_LGA8", sh,
         custom=CustomSymbol("SD_NAND", [("1", "DAT2", "bidirectional", "R"), ("2", "CD/DAT3", "bidirectional", "L"), ("3", "CMD", "bidirectional", "L"),
                                         ("4", "VDD", "power_in", "T"), ("5", "CLK", "input", "L"), ("6", "VSS", "power_in", "B"),
                                         ("7", "DAT0", "bidirectional", "R"), ("8", "DAT1", "bidirectional", "R")]),
-        note="SPI mode: DAT3=CS, CMD=MOSI, DAT0=MISO; pads follow the microSD signal set, footprint from the chosen SD-NAND datasheet (8x6 LGA)"))
+        fields={"Footprint": "totem:SD_NAND_LGA8"},
+        note="SPI mode: DAT3=CS, CMD=MOSI, DAT0=MISO. Land pattern is an 8x6 mm LGA with pads in microSD order; confirm the chosen vendor's drawing."))
     R("3V3", "SD_DAT2", "10k"); R("3V3", "SD_DAT1", "10k"); C("3V3", "GND", "100n", note="SD-NAND"); C("3V3", "GND", "10u", C0603, note="SD-NAND")
     imu_pins = [
         ("1", "VDD", "power_in", "T"), ("2", "VDDIO", "power_in", "T"), ("3", "GND", "power_in", "B"),
@@ -257,42 +331,42 @@ def main_design() -> Design:
         ("8", "HIRQ", "output", "R"), ("9", "PS", "input", "L"), ("10", "RESETN", "input", "L"),
         ("11", "M1SCx", "bidirectional", "R"), ("12", "M1SDx", "bidirectional", "R"), ("13", "JTAG", "no_connect", "R"),
     ]
-    P.append(Part("U12", "totem", "BHI260AP_PLACEHOLDER", "PLACEHOLDER BHI260AP (pins NOT from datasheet)", {
+    P.append(Part("U12", "totem", "BHI260AP_PLACEHOLDER", "BHI260AP", {
         "1": "1V8", "2": "3V3", "3": "GND", "4": "SPI_SCK", "5": "SPI_MOSI", "6": "SPI_MISO", "7": "IMU_CS", "8": "IMU_INT",
-        "9": "3V3", "10": "IMU_RSTN", "11": "NC", "12": "NC", "13": "NC"}, "", sh,
+        "9": "3V3", "10": "IMU_RSTN", "11": "NC", "12": "NC", "13": "NC"}, "totem:BHI260AP_OUTLINE", sh,
         custom=CustomSymbol("BHI260AP_PLACEHOLDER", imu_pins, description="PLACEHOLDER"), fields={"MPN": "BHI260AP"},
-        note="PLACEHOLDER: functional pins; LGA-44 3.6x4.1 courtyard. VDD 1.8 V, VDDIO 3.3 V and PS=high for SPI are assumptions to verify."))
+        note="Functional pins on a 3.6 x 4.1 mm outline. This is NOT the Bosch LGA ball map; redraw the pads from the datasheet before fab. VDD 1.8 V, VDDIO 3.3 V and PS high for SPI are assumptions to verify."))
     C("1V8", "GND", "100n", note="IMU VDD"); C("3V3", "GND", "100n", note="IMU VDDIO"); R("3V3", "IMU_RSTN", "10k")
     # Ambient-light sensor (Rev C add) for auto-brightness; I2C on the shared SDA/SCL bus.
-    P.append(Part("U13", "totem", "ALS_PLACEHOLDER", "PLACEHOLDER VEML7700-class ALS (pins NOT from datasheet)", {
-        "1": "SDA", "2": "SCL", "3": "3V3", "4": "GND"}, "", sh,
+    P.append(Part("U13", "totem", "ALS_PLACEHOLDER", "VEML7700-class ALS", {
+        "1": "SDA", "2": "SCL", "3": "3V3", "4": "GND"}, "totem:ALS_4PIN", sh,
         custom=CustomSymbol("ALS_PLACEHOLDER", [("1", "SDA", "bidirectional", "L"), ("2", "SCL", "input", "L"),
                                                 ("3", "VDD", "power_in", "T"), ("4", "GND", "power_in", "B")], description="PLACEHOLDER"),
         fields={"MPN": "VEML7700 (to verify)"},
-        note="Rev C ADD: ambient-light sensor (I2C 0x10), VEML7700-class placeholder; mount behind a clear bezel "
-             "window. Real package is a 4-pin side-view 6.8x2.35mm (no KiCad stock footprint) -- correctly-sized "
-             "courtyard here; use the Vishay footprint."))
+        note="Ambient-light sensor behind a clear bezel window. 6.8 x 2.35 mm side-view outline; confirm pin 1 "
+             "against the chosen ALS datasheet before fab. VEML7700 is the class, not a locked MPN."))
     C("3V3", "GND", "100n", note="ALS")
 
     # ---- Display + sensor-flex connector sheet -------------------------------------------------
     sh = "conn"
     C, R, L, FB = passives(P, cnt, sh)
     disp = ["GND", "1V8", "3V3", "QSPI_CS", "QSPI_CLK", "QSPI_D0", "QSPI_D1", "QSPI_D2", "QSPI_D3", "DISP_RST", "NC",
-            "SDA", "SCL", "TOUCH_INT", "TOUCH_RST", "GND"] + ["NC"] * 8
+            "SDA", "SCL", "TOUCH_INT", "DISP_RST", "GND"] + ["NC"] * 8
     P.append(Part("J1", "Connector_Generic", "Conn_01x24", "AMOLED + touch FPC (pinout per panel)",
                   {str(i + 1): n for i, n in enumerate(disp)}, FH12_24, sh,
                   note="Rev C: 2.16\" 480x480 square AMOLED (CO5300 QSPI driver, CST9220 I2C touch). Generic 24-pin "
                        "assignment -- replace with the chosen panel's actual FPC pinout. See docs/display-square-panel-selection.md"))
     C("1V8", "GND", "10u", C0603, note="display"); C("3V3", "GND", "10u", C0603, note="display")
-    R("3V3", "TOUCH_RST", "10k"); R("3V3", "DISP_RST", "10k")
+    R("3V3", "DISP_RST", "10k", note="panel reset and touch reset are the same GPIO (GPIO47)")
     flex = {1: "GND", 2: "GND", 3: "3V3A", 4: "3V3A", 5: "1V8", 6: "1V8", 7: "VLED", 8: "VLED", 9: "GND", 10: "GND",
-            11: "SPI_SCK", 12: "SPI_MOSI", 13: "SPI_MISO", 14: "PPG_CS", 15: "PPG_INT", 16: "NC", 17: "NC", 18: "NC",
+            11: "SPI_SCK", 12: "SPI_MOSI", 13: "PPG_SDO", 14: "PPG_CS", 15: "SHARED_INT", 16: "NC", 17: "NC", 18: "NC",
             19: "SDA", 20: "SCL", 21: "NC", 22: "GND"}
     P.append(Part("J2", "Connector_Generic", "Conn_02x20_Odd_Even", "to sensor flex (BM24-40 plug)",
                   {str(i): flex.get(i, "GND") for i in range(1, 41)}, BM24_PLUG, sh,
                   note="mates with J1 on the sensor flex; unused pins grounded for shielding"))
 
-    rails = {"3V3": False, "1V8": False, "VSYS": False, "3V3A": True, "VLED": True, "VBAT": True, "VBUS": True}
+    rails = {"3V3": False, "1V8": False, "VSYS": False, "3V3A": True, "VLED": True, "VBAT": True, "VBUS": True,
+             "VDD_SPI": True, "VDDA": True}
     return Design(name="totem-main", parts=P, title="TOTEM main board", rails=rails, rev="C", company="TOTEM project",
                   sheets=[("power", "Power: PMIC, battery, rails"), ("mcu", "MCU: ESP32-S3, dock, buttons, mic"),
                           ("lora", "LoRa: SX1262, TCXO, switch, antenna"), ("gnss", "GNSS: MAX-M10S + antenna"),
@@ -309,30 +383,40 @@ def flex_design() -> Design:
     sh = "flex"
     C, R, L, FB = passives(P, cnt, sh)
     flex = {1: "GND", 2: "GND", 3: "3V3A", 4: "3V3A", 5: "1V8", 6: "1V8", 7: "VLED", 8: "VLED", 9: "GND", 10: "GND",
-            11: "SPI_SCK", 12: "SPI_MOSI", 13: "SPI_MISO", 14: "PPG_CS", 15: "PPG_INT", 16: "NC", 17: "NC", 18: "NC",
+            11: "SPI_SCK", 12: "SPI_MOSI", 13: "PPG_SDO", 14: "PPG_CS", 15: "PPG_INT", 16: "NC", 17: "NC", 18: "NC",
             19: "SDA", 20: "SCL", 21: "NC", 22: "GND"}
     P.append(Part("J1", "Connector_Generic", "Conn_02x20_Odd_Even", "to main board (BM24-40 receptacle)",
                   {str(i): flex.get(i, "GND") for i in range(1, 41)}, BM24_RECEPT, sh))
     C("3V3A", "GND", "10u", C0603); C("1V8", "GND", "1u"); C("VLED", "GND", "22u", C0603, note="LED pulse reservoir")
 
-    # Rev C: MAX86141 PPG-only optical AFE (ECG/EDA dropped). 3 LED drivers + 2 photodiodes + SPI + INT.
+    # MAX86141 ball map from the datasheet pin table (WLP-20, 2.048 x 1.848 mm, 0.4 mm pitch).
+    # VDD_ANA and VDD_DIG are 1.7-2.0 V (absolute maximum 2.2 V). SCLK/SDI/CSB tolerate 3.3 V
+    # (VIH is 1.4 V and the pin absolute maximum is 6 V). SDO high is only VDD, so it leaves the
+    # flex as PPG_SDO and is translated on the main board. INT is open-drain and 6 V tolerant.
+    # There is no reset pin. The datasheet says to short the three grounds at the part.
     afe_pins = [
-        ("1", "VDD_ANA", "power_in", "T"), ("2", "VLED", "power_in", "T"), ("3", "VDD_IO", "power_in", "T"), ("4", "GND", "power_in", "B"),
-        ("5", "LED1", "output", "R"), ("6", "LED2", "output", "R"), ("7", "LED3", "output", "R"),
-        ("8", "PD1_IN", "input", "L"), ("9", "PD2_IN", "input", "L"),
-        ("10", "SCLK", "input", "L"), ("11", "SDI", "input", "L"), ("12", "SDO", "tri_state", "R"), ("13", "CSB", "input", "L"),
-        ("14", "INTB", "output", "R"), ("15", "RESETB", "input", "L"),
+        ("A1", "VLED", "power_in", "T"), ("A2", "SCLK", "input", "L"), ("A3", "SDO", "tri_state", "R"),
+        ("A4", "SDI", "input", "L"), ("A5", "CSB", "input", "L"),
+        ("B1", "LED3", "output", "R"), ("B2", "INT", "open_collector", "R"), ("B3", "GPIO1", "no_connect", "R"),
+        ("B4", "GPIO2", "no_connect", "R"), ("B5", "VREF", "passive", "R"),
+        ("C1", "LED2", "output", "R"), ("C2", "VDD_DIG", "power_in", "T"), ("C3", "GND_DIG", "power_in", "B"),
+        ("C4", "GND_ANA", "power_in", "B"), ("C5", "PD_GND", "power_in", "B"),
+        ("D1", "LED1", "output", "R"), ("D2", "VDD_ANA", "power_in", "T"), ("D3", "PGND", "power_in", "B"),
+        ("D4", "PD2_IN", "input", "L"), ("D5", "PD1_IN", "input", "L"),
     ]
-    P.append(Part("U1", "totem", "MAX86141_PLACEHOLDER", "PLACEHOLDER MAX86141 (pins NOT from datasheet)", {
-        "1": "3V3A", "2": "VLED", "3": "3V3A", "4": "GND", "5": "LED_G_K", "6": "LED_R_K", "7": "LED_IR_K",
-        "8": "PD1_K", "9": "PD2_K",
-        "10": "SPI_SCK", "11": "SPI_MOSI", "12": "SPI_MISO", "13": "PPG_CS", "14": "PPG_INT", "15": "PPG_RESETB"}, "", sh,
-        custom=CustomSymbol("MAX86141_PLACEHOLDER", afe_pins, description="PLACEHOLDER"), fields={"MPN": "MAX86141"},
-        note="Rev C PLACEHOLDER: PPG-only optical AFE (3 LED drivers, 2 PD, SPI + INT); pin names/numbers and supply "
-             "pinning to verify against the ADI/Maxim datasheet. ECG/EDA and heat-flux removed vs Rev B. Real package "
-             "is THIN-WLP-20 (2.0x1.85mm, 0.4mm, matrix balls) -- kept as a correctly-sized courtyard; use the vendor footprint."))
-    C("3V3A", "GND", "1u", note="MAX86141 VDD_ANA"); C("3V3A", "GND", "100n"); C("VLED", "GND", "1u", note="MAX86141 VLED")
-    R("3V3A", "PPG_RESETB", "10k")
+    P.append(Part("U1", "totem", "MAX86141", "MAX86141", {
+        "A1": "VLED", "A2": "SPI_SCK", "A3": "PPG_SDO", "A4": "SPI_MOSI", "A5": "PPG_CS",
+        "B1": "LED_IR_K", "B2": "PPG_INT", "B3": "NC", "B4": "NC", "B5": "VREF",
+        "C1": "LED_R_K", "C2": "1V8", "C3": "GND", "C4": "GND", "C5": "GND",
+        "D1": "LED_G_K", "D2": "1V8", "D3": "GND", "D4": "PD2_K", "D5": "PD1_K",
+    }, WLP_MAX86141, sh, custom=CustomSymbol("MAX86141", afe_pins, footprint=WLP_MAX86141, description="MAX86141 WLP-20"),
+        fields={"MPN": "MAX86141ENP+"},
+        note="Ball names are the datasheet pin table. Supplies are 1.8 V, not 3.3 V. Confirm the A1 corner "
+             "against the mechanical drawing before fab; the land pattern centers a 0.4 mm grid in the 2.05 x 1.85 mm body."))
+    C("1V8", "GND", "10u", C0603, note="MAX86141 VDD_ANA/VDD_DIG, datasheet wants 10 uF plus 0.1 uF")
+    C("1V8", "GND", "100n", note="MAX86141 digital/analog, short VDD_ANA to VDD_DIG at the part")
+    C("VLED", "GND", "10u", C0603, note="MAX86141 VLED. Cell must stay at or above 3.1 V for the LED driver spec.")
+    C("VREF", "GND", "1u", note="MAX86141 VREF, datasheet 1 uF to GND_ANA")
     for ref_v, k in [("green 525 nm", "LED_G_K"), ("red 660 nm", "LED_R_K"), ("IR 940 nm", "LED_IR_K")]:
         P.append(Part(cnt("D"), "Device", "LED", f"PPG LED {ref_v}", {"1": k, "2": "VLED"}, LED0603, sh, note="K->MAX86141 LEDn driver, A->VLED; OSRAM SFH-class emitter"))
     P.append(Part(cnt("PD"), "Device", "D_Photo", "photodiode #1", {"1": "PD1_K", "2": "GND"}, LED0805, sh, note="e.g. OSRAM SFH 2704-class, behind an opaque barrier"))

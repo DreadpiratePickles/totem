@@ -63,6 +63,21 @@ ShellLvgl::ShellLvgl(hal::IBoard& board) : board_(board) {
     lv_obj_set_style_bg_opa(scr, LV_OPA_COVER, 0);
     lv_obj_set_style_pad_all(scr, 0, 0);
 
+    // Rounded bezel so the square face reads as a watch, not a phone screen.
+    {
+        lv_obj_t* frame = lv_obj_create(scr);
+        lv_obj_remove_style_all(frame);
+        lv_obj_clear_flag(frame, LV_OBJ_FLAG_SCROLLABLE);
+        const int inset = 10;
+        lv_obj_set_size(frame, tk::kScreenW - inset * 2, tk::kScreenH - inset * 2);
+        lv_obj_align(frame, LV_ALIGN_CENTER, 0, 0);
+        lv_obj_set_style_radius(frame, tk::kCornerRadius, 0);
+        lv_obj_set_style_border_width(frame, tk::kStrokeThin, 0);
+        lv_obj_set_style_border_color(frame, lv_color_hex(tk::kAccent), 0);
+        lv_obj_set_style_border_opa(frame, LV_OPA_30, 0);
+        lv_obj_set_style_bg_opa(frame, LV_OPA_TRANSP, 0);
+    }
+
     // A transparent full-screen content layer so the crown can translate the whole face.
     content_ = lv_obj_create(scr);
     lv_obj_remove_style_all(content_);

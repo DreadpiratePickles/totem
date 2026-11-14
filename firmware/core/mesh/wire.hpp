@@ -6,6 +6,9 @@
 // decided at adapter time) and may later become canonical CBOR. The interface below
 // (Frame / encode / decode) stays the same either way; only the byte layout changes.
 //
+// These bytes are not encrypted and not authenticated. MeshCore (or a later AEAD
+// wrapper over core/crypto) has to provide that. Do not treat a decoded Frame as trusted.
+//
 // Current layout (fixed, little-endian, packed field by field - never by reinterpreting
 // structs, so it is identical on the host and the device):
 //

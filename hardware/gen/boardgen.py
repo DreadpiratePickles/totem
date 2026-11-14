@@ -8,21 +8,22 @@ left for the GUI (KiCad 8+/10 for DRC).
 from __future__ import annotations
 
 import copy
+import json
 import math
 import re
 import os
 import subprocess
 import uuid as _uuid
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
 from kiutils.board import Board
-from kiutils.footprint import Footprint
+from kiutils.footprint import Footprint, Pad
 from kiutils.items.brditems import LayerToken
 from kiutils.items.common import Effects, Font, Justify, Net, Position, Stroke
 from kiutils.items.fpitems import FpRect, FpText
 from kiutils.items.gritems import GrArc, GrLine, GrText
-from kiutils.items.zones import Hatch, KeepoutSettings, Zone, ZonePolygon
+from kiutils.items.zones import FillSettings, Hatch, KeepoutSettings, Zone, ZonePolygon
 
 from kigen import Design, Part, read_netlist
 
@@ -72,6 +73,13 @@ class BoardSpec:
     grids: dict[str, Grid]               # sheet key -> grid for its unplaced parts
     keepouts: list[tuple[str, float, float, float, float]] = None   # (label, x0, y0, x1, y1) board frame
     notes: list[tuple[str, float, float]] = None                     # (text, x, y)
+    # ref -> which outline edge its center must sit near: "x+", "x-", "y+", "y-".
+    edge_parts: dict[str, str] = field(default_factory=dict)
+    edge_max_mm: float = 4.0
+    # Bottom-side rectangle (board frame) that is the battery pocket: parts are shoved out of it.
+    pocket: tuple[float, float, float, float] | None = None
+    # (net name, layer) copper pours. Antenna keepouts punch these on every copper layer.
+    pours: list[tuple[str, str]] = field(default_factory=list)
 
 
 # ------------------------------------------------------------------------------------------------
@@ -111,6 +119,91 @@ def load_footprint(lib_id: str) -> Footprint:
     return fp
 
 
+def _outline(fp: Footprint, w: float, h: float) -> None:
+    fp.graphicItems = [g for g in fp.graphicItems if isinstance(g, FpText)]
+    for layer, inset, width in (("F.CrtYd", 0.25, 0.05), ("F.Fab", 0.0, 0.10), ("F.SilkS", 0.12, 0.12)):
+        fp.graphicItems.append(FpRect(start=Position(-w / 2 - inset, -h / 2 - inset), end=Position(w / 2 + inset, h / 2 + inset),
+                                      layer=layer, width=width, fill="none", tstamp=_uid()))
+
+
+def _smd(num: str, x: float, y: float, pw: float, ph: float, shape: str = "rect") -> Pad:
+    return Pad(number=str(num), type="smd", shape=shape, position=Position(x, y), size=Position(pw, ph),
+               layers=["F.Cu", "F.Mask", "F.Paste"])
+
+
+def _generated(lib_id: str, value: str, w: float, h: float, pads: list[Pad], description: str) -> Footprint:
+    fp = Footprint.create_new(library_id=lib_id, value=value, reference="U**")
+    nick, _, name = lib_id.partition(":")
+    fp.libraryNickname, fp.entryName = nick, name
+    _outline(fp, w, h)
+    fp.pads = pads
+    fp.description = description
+    return fp
+
+
+def max86141_wlp() -> Footprint:
+    """WLP-20 land pattern from the MAX86141 pin table. 0.4 mm pitch, body 2.05 x 1.85 mm.
+
+    A1 is the corner at (-x, +y). The datasheet mechanical drawing must confirm that corner
+    before fabrication; the electrical ball names match the pin table either way.
+    """
+    pads = []
+    for ri, row in enumerate("ABCD"):
+        for col in range(1, 6):
+            pads.append(_smd(f"{row}{col}", -0.8 + (col - 1) * 0.4, 0.6 - ri * 0.4, 0.22, 0.22, "circle"))
+    return _generated("totem:MAX86141_WLP20", "MAX86141", 2.05, 1.85, pads,
+                      "MAX86141 WLP-20, 0.4 mm pitch, ball names from the datasheet pin table")
+
+
+def sd_nand_lga() -> Footprint:
+    """8 x 6 mm LGA, eight pads in microSD signal order. Confirm the vendor drawing before fab."""
+    xs = [-1.905, -0.635, 0.635, 1.905]
+    pads = [_smd(n, x, 2.0, 0.7, 0.9) for n, x in zip((1, 2, 3, 4), xs)]
+    pads += [_smd(n, x, -2.0, 0.7, 0.9) for n, x in zip((8, 7, 6, 5), xs)]
+    return _generated("totem:SD_NAND_LGA8", "SD-NAND", 8.0, 6.0, pads,
+                      "8x6 mm LGA, pads numbered in microSD order; confirm the chosen SD-NAND drawing")
+
+
+def bhi_outline() -> Footprint:
+    """3.6 x 4.1 mm body with the schematic's 13 functional pads around the edge.
+
+    This is a fit outline, not the Bosch LGA ball map. The pads exist so the part is not a
+    3 mm placeholder; the ball map has to be redrawn from the datasheet before fab.
+    """
+    pads = []
+    # Spread pads 1..13 around a rectangle inset from the 3.6 x 4.1 body.
+    w, h = 2.4, 2.9
+    pts = []
+    for i in range(4):
+        pts.append((-w / 2 + i * w / 3, h / 2))
+    for i in range(3):
+        pts.append((w / 2, h / 2 - (i + 1) * h / 4))
+    for i in range(3):
+        pts.append((w / 2 - (i + 1) * w / 4, -h / 2))
+    for i in range(3):
+        pts.append((-w / 2, -h / 2 + (i + 1) * h / 4))
+    for n, (x, y) in enumerate(pts[:13], start=1):
+        pads.append(_smd(n, x, y, 0.28, 0.28))
+    return _generated("totem:BHI260AP_OUTLINE", "BHI260AP", 3.6, 4.1, pads,
+                      "3.6x4.1 mm fit outline with functional pad numbers, not the Bosch ball map")
+
+
+def als_4pin() -> Footprint:
+    """6.8 x 2.35 mm side-view body, four pads. Pin 1 must be confirmed against the chosen ALS."""
+    xs = [-2.25, -0.75, 0.75, 2.25]
+    pads = [_smd(i + 1, x, -0.55, 0.6, 0.8) for i, x in enumerate(xs)]
+    return _generated("totem:ALS_4PIN", "ALS", 6.8, 2.35, pads,
+                      "6.8x2.35 mm side-view ALS outline; confirm pin 1 against the datasheet")
+
+
+GENERATED_FOOTPRINTS = {
+    "totem:MAX86141_WLP20": max86141_wlp,
+    "totem:SD_NAND_LGA8": sd_nand_lga,
+    "totem:BHI260AP_OUTLINE": bhi_outline,
+    "totem:ALS_4PIN": als_4pin,
+}
+
+
 def placeholder_footprint(name: str, w: float, h: float) -> Footprint:
     fp = Footprint.create_new(library_id=f"totem:{name}_PLACEHOLDER", value=name, reference="U**")
     fp.libraryNickname, fp.entryName = "totem", f"{name}_PLACEHOLDER"
@@ -124,7 +217,14 @@ def placeholder_footprint(name: str, w: float, h: float) -> Footprint:
     return fp
 
 
-def _set_texts(fp: Footprint, ref: str, value: str) -> None:
+def _set_texts(fp: Footprint, ref: str, value: str, sheet: str, note: str) -> None:
+    props = dict(fp.properties or {})
+    props["Reference"] = ref
+    props["Value"] = value
+    props["Sheetname"] = sheet
+    if note:
+        props["Note"] = note
+    fp.properties = props
     for g in fp.graphicItems:
         if isinstance(g, FpText):
             if g.type == "reference":
@@ -164,11 +264,110 @@ def copper_layers(board: Board, n: int) -> None:
     board.layers = [LayerToken(0, "F.Cu", "signal")] + inner + [LayerToken(31, "B.Cu", "signal")] + others
 
 
+def _rect_poly(x0: float, y0: float, x1: float, y1: float) -> ZonePolygon:
+    return ZonePolygon(coordinates=[Position(x0, y0), Position(x1, y0), Position(x1, y1), Position(x0, y1)])
+
+
+def pour(board: Board, net_name: str, net_code: int, layer: str, x0: float, y0: float, x1: float, y1: float) -> None:
+    """Solid copper pour. KiCad refills it; antenna keepout zones punch the same copper layers."""
+    ox, oy = ORIGIN
+    board.zones.append(Zone(
+        net=net_code, netName=net_name, layers=[layer], tstamp=_uid(), name=f"pour {net_name} {layer}",
+        hatch=Hatch(style="edge", pitch=0.5), priority=0, connectPads=None, clearance=0.3, minThickness=0.2,
+        filledAreasThickness="no", keepoutSettings=None,
+        fillSettings=FillSettings(yes=True, thermalGap=0.25, thermalBridgeWidth=0.3, islandRemovalMode=0),
+        polygons=[_rect_poly(ox + x0, oy + y0, ox + x1, oy + y1)]))
+
+
+def _bbox(fp: Footprint) -> tuple[float, float, float, float]:
+    xs, ys = [0.0], [0.0]
+    for pad in fp.pads:
+        xs += [pad.position.X - abs(pad.size.X) / 2, pad.position.X + abs(pad.size.X) / 2]
+        ys += [pad.position.Y - abs(pad.size.Y) / 2, pad.position.Y + abs(pad.size.Y) / 2]
+    for g in fp.graphicItems:
+        if isinstance(g, FpRect) and g.layer and "CrtYd" in g.layer:
+            xs += [g.start.X, g.end.X]
+            ys += [g.start.Y, g.end.Y]
+    return min(xs), min(ys), max(xs), max(ys)
+
+
+def _in_round(x: float, y: float, hw: float, hh: float, r: float) -> bool:
+    ax, ay = abs(x), abs(y)
+    if ax > hw or ay > hh:
+        return False
+    if r and ax > hw - r and ay > hh - r:
+        return (ax - (hw - r)) ** 2 + (ay - (hh - r)) ** 2 <= r * r + 1e-6
+    return True
+
+
+def _contain(fp: Footprint, pl: Place, spec: BoardSpec) -> Place:
+    """Pull a placement inside the rounded outline. Bottom-side parts are mirrored before rotation,
+    matching flip_to_back, and the courtyard is not assumed to be centered on the footprint origin."""
+    x0, y0, x1, y1 = _bbox(fp)
+    a = math.radians(pl.rot or 0.0)
+    c, s = math.cos(a), math.sin(a)
+
+    def xf(lx: float, ly: float) -> tuple[float, float]:
+        if pl.side == "B":
+            ly = -ly
+        return lx * c - ly * s, lx * s + ly * c
+
+    local = [xf(lx, ly) for lx, ly in ((x0, y0), (x1, y0), (x1, y1), (x0, y1))]
+    xs = [p[0] for p in local]
+    ys = [p[1] for p in local]
+    hw, hh = spec.size[0] / 2, spec.size[1] / 2
+    m = 0.4
+    lo_x, hi_x = -hw + m - min(xs), hw - m - max(xs)
+    lo_y, hi_y = -hh + m - min(ys), hh - m - max(ys)
+    x = pl.x if lo_x > hi_x else min(max(pl.x, lo_x), hi_x)
+    y = pl.y if lo_y > hi_y else min(max(pl.y, lo_y), hi_y)
+    for _ in range(18):
+        if all(_in_round(x + cx, y + cy, hw, hh, spec.radius) for cx, cy in local):
+            break
+        x *= 0.92
+        y *= 0.92
+    return Place(x, y, pl.rot, pl.side)
+
+
+def _shove_out_of_keepouts(pl: Place, keepouts: list, seq: int) -> Place:
+    """Non-antenna parts do not sit in an antenna keep-out. The antenna itself is allowed to."""
+    for _label, x0, y0, x1, y1 in keepouts:
+        if not (x0 < pl.x < x1 and y0 < pl.y < y1):
+            continue
+        # Step just inside the keep-out's inner edge and walk along it.
+        gap = 2.2
+        slot = seq % 6
+        if (x1 - x0) >= (y1 - y0):
+            return Place(x0 + 1.5 + slot * gap, y0 - 2.2, pl.rot, pl.side)
+        return Place(x0 - 2.2, y0 + 1.5 + slot * gap, pl.rot, pl.side)
+    return pl
+
+
+def _shove_out_of_pocket(pl: Place, pocket: tuple[float, float, float, float], seq: int) -> Place:
+    """Bottom parts whose center falls in the battery pocket are walked out to the nearest rim."""
+    x0, y0, x1, y1 = pocket
+    if not (x0 < pl.x < x1 and y0 < pl.y < y1):
+        return pl
+    gap = 2.2
+    slot = seq % 8
+    dl, dr, db, dt = pl.x - x0, x1 - pl.x, pl.y - y0, y1 - pl.y
+    nearest = min(dl, dr, db, dt)
+    if nearest == dl:
+        return Place(x0 - 2.0, y0 + 1.2 + slot * gap, pl.rot, pl.side)
+    if nearest == dr:
+        return Place(x1 + 2.0, y0 + 1.2 + slot * gap, pl.rot, pl.side)
+    if nearest == db:
+        return Place(x0 + 1.2 + slot * gap, y0 - 2.0, pl.rot, pl.side)
+    return Place(x0 + 1.2 + slot * gap, y1 + 2.0, pl.rot, pl.side)
+
+
 def keepout(board: Board, label: str, x0: float, y0: float, x1: float, y1: float, layers: list[str]) -> None:
     ox, oy = ORIGIN
     z = Zone(net=0, netName="", layers=layers, tstamp=_uid(), name=f"keepout {label}", hatch=Hatch(style="edge", pitch=0.5),
              connectPads=None, clearance=0, minThickness=0.25, filledAreasThickness="no",
-             keepoutSettings=KeepoutSettings(tracks="not_allowed", vias="not_allowed", pads="not_allowed", copperpour="not_allowed", footprints="allowed"),
+             # Pads stay allowed so the antenna land pattern can sit in the keep-out. Pours,
+             # tracks and vias cannot. Other parts are shoved out before this zone is written.
+             keepoutSettings=KeepoutSettings(tracks="not_allowed", vias="not_allowed", pads="allowed", copperpour="not_allowed", footprints="allowed"),
              polygons=[ZonePolygon(coordinates=[Position(ox + x0, oy + y0), Position(ox + x1, oy + y0), Position(ox + x1, oy + y1), Position(ox + x0, oy + y1)])])
     board.zones.append(z)
 
@@ -182,6 +381,8 @@ def build_board(design: Design, netlist_path: Path, spec: BoardSpec, out: Path) 
 
     board = Board.create_new()
     board.generator = "boardgen"
+    board.setup.solderMaskMinWidth = 0.0
+    board.setup.packToMaskClearance = 0.0
     board.general.thickness = spec.thickness_mm
     board.titleBlock = None
     copper_layers(board, spec.copper_layers)
@@ -191,15 +392,17 @@ def build_board(design: Design, netlist_path: Path, spec: BoardSpec, out: Path) 
 
     grid_cursor: dict[str, int] = {}
     unplaced: list[str] = []
+    pocket_seq = 0
     for part in design.parts:
-        if part.footprint:
+        if part.footprint in GENERATED_FOOTPRINTS:
+            fp = GENERATED_FOOTPRINTS[part.footprint]()
+        elif part.footprint:
             fp = load_footprint(part.footprint)
         else:
             w, h = PLACEHOLDER_SIZES.get(part.custom.name if part.custom else part.name, (3.0, 3.0))
             fp = placeholder_footprint(part.custom.name if part.custom else part.name, w, h)
-        _set_texts(fp, part.ref, part.value)
+        _set_texts(fp, part.ref, part.value, part.sheet, part.note)
         fp.tstamp = _uid()
-        fp.properties = {"Sheetname": part.sheet, "Note": part.note} if part.note else {"Sheetname": part.sheet}
         pl = spec.places.get(part.ref)
         if pl is None:
             g = spec.grids.get(part.sheet)
@@ -212,6 +415,14 @@ def build_board(design: Design, netlist_path: Path, spec: BoardSpec, out: Path) 
                 w, h = _fp_bbox(fp)
                 pitch = max(g.pitch, w + 0.4, h + 0.4)
                 pl = Place(g.x + (k % g.cols) * pitch, g.y + (k // g.cols) * pitch, 0, g.side)
+        if spec.keepouts and not part.ref.startswith("AE"):
+            pl = _shove_out_of_keepouts(pl, spec.keepouts, pocket_seq)
+        if spec.pocket and pl.side == "B":
+            shoved = _shove_out_of_pocket(pl, spec.pocket, pocket_seq)
+            if shoved is not pl:
+                pocket_seq += 1
+                pl = shoved
+        pl = _contain(fp, pl, spec)
         if pl.side == "B":
             flip_to_back(fp)
         fp.position = Position(ox + pl.x, oy + pl.y, pl.rot)
@@ -223,8 +434,23 @@ def build_board(design: Design, netlist_path: Path, spec: BoardSpec, out: Path) 
                 pad.net = None
         board.footprints.append(fp)
 
+    cu_layers = [l.name for l in board.layers if l.name.endswith(".Cu")]
     for label, x0, y0, x1, y1 in (spec.keepouts or []):
-        keepout(board, label, x0, y0, x1, y1, [l.name for l in board.layers if l.name.endswith(".Cu")])
+        keepout(board, label, x0, y0, x1, y1, cu_layers)
+    inset = 2.5
+    for net_name, layer in (spec.pours or []):
+        if net_name not in code:
+            continue
+        pour(board, net_name, code[net_name], layer,
+             -spec.size[0] / 2 + inset, -spec.size[1] / 2 + inset,
+             spec.size[0] / 2 - inset, spec.size[1] / 2 - inset)
+    if spec.pocket:
+        x0, y0, x1, y1 = spec.pocket
+        silk = lambda a, b: GrLine(start=Position(ox + a[0], oy + a[1]), end=Position(ox + b[0], oy + b[1]),
+                                   layer="B.SilkS", width=0.15, tstamp=_uid())
+        board.graphicItems += [silk((x0, y0), (x1, y0)), silk((x1, y0), (x1, y1)), silk((x1, y1), (x0, y1)), silk((x0, y1), (x0, y0))]
+        board.graphicItems.append(GrText(text="BATTERY POCKET", knockout=False, position=Position(ox + (x0 + x1) / 2, oy + (y0 + y1) / 2, 0),
+                                         layer="B.SilkS", effects=Effects(font=Font(height=1.2, width=1.2, thickness=0.18), justify=Justify()), tstamp=_uid()))
     for text, x, y in (spec.notes or []):
         board.graphicItems.append(GrText(text=text, knockout=False, position=Position(ox + x, oy + y, 0), layer="Cmts.User",
                                          effects=Effects(font=Font(height=0.8, width=0.8, thickness=0.12), justify=Justify()), tstamp=_uid()))
@@ -232,6 +458,15 @@ def build_board(design: Design, netlist_path: Path, spec: BoardSpec, out: Path) 
                                      layer="F.SilkS", effects=Effects(font=Font(height=1.0, width=1.0, thickness=0.15), justify=Justify()), tstamp=_uid()))
     out.parent.mkdir(parents=True, exist_ok=True)
     board.to_file(str(out))
+    rules = {
+        "origin": list(ORIGIN),
+        "size": list(spec.size),
+        "radius": spec.radius,
+        "edge_parts": spec.edge_parts or {},
+        "edge_max_mm": spec.edge_max_mm,
+        "antenna_keepouts": [label for label, *_ in (spec.keepouts or []) if "antenna" in label.lower()],
+    }
+    out.with_suffix(".boardcheck.json").write_text(json.dumps(rules, indent=2) + "\n")
     if unplaced:
         print(f"  unplaced (no place, no grid): {unplaced}")
     return out
@@ -252,35 +487,89 @@ def export_board_svg(board_path: Path, layers: str) -> Path:
 # ------------------------------------------------------------------------------------------------
 # Floorplans. Board frame: x runs 12 o'clock (-) -> 6 o'clock (+), y runs 9 o'clock (-) -> 3 o'clock (+).
 # ------------------------------------------------------------------------------------------------
-MAIN_SPEC = BoardSpec(
-    # Rev C: SQUARE outline (was 44x32 tonneau) for the 2.16" 480x480 square panel + square case.
-    # 44x44 is a PLACEHOLDER [MEASURE] -- width kept so the tuned placements/antenna keepouts stay inside;
-    # set the real square size from the panel 2D drawing + case calipers before fab.
-    name="totem-main", size=(44.0, 44.0), radius=5.0, copper_layers=6, thickness_mm=0.8,
-    places={
-        # top side: compute, GNSS, mic, display connector, pushers
-        "U1": Place(6.0, 7.0, 90, "F"),          # ESP32-S3 module; rotate so the antenna end faces the 3 o'clock edge
-        "U6": Place(-14.0, 4.0, 0, "F"),         # MAX-M10S
-        "AE2": Place(-18.6, -8.0, 0, "F"),       # GNSS chip antenna, 12 o'clock edge
-        "U3": Place(0.0, -13.6, 0, "F"),         # PDM mic at the 9 o'clock edge (acoustic port)
-        "J1": Place(-7.0, -12.5, 0, "F"),        # display FPC
-        "U13": Place(12.0, -6.0, 0, "F"),        # ambient-light sensor (front, under a clear bezel window)
-        "SW1": Place(-12.0, 13.8, 90, "F"), "SW3": Place(0.0, 13.8, 90, "F"), "SW2": Place(12.0, 13.8, 90, "F"),
-        # bottom side: radios, power, storage, haptics, flex connector
-        "U4": Place(15.0, 4.0, 0, "B"), "Y1": Place(15.0, -2.5, 0, "B"), "U5": Place(18.5, 8.0, 0, "B"),
-        "AE1": Place(19.8, -4.0, 90, "B"),       # LoRa chip antenna, 6 o'clock edge
-        "U7": Place(-6.0, 2.0, 0, "B"), "Y2": Place(-6.0, -3.5, 0, "B"), "AE3": Place(-6.0, 7.0, 0, "B"),
-        "U8": Place(6.0, -9.0, 0, "B"), "U12": Place(-1.0, -9.0, 0, "B"),
-        "U11": Place(-15.0, -8.0, 0, "B"), "U9": Place(-16.0, 10.0, 0, "B"), "Y3": Place(-16.0, 6.0, 0, "B"),
-        "U10": Place(10.0, 10.0, 0, "B"), "M1": Place(14.0, 13.0, 0, "B"),
-        "J2": Place(0.0, 9.0, 0, "B"), "BT1": Place(-10.0, 13.5, 0, "B"),
-        **{f"TP{i}": Place(2.0 * i, 14.5, 0, "B") for i in range(1, 11)},
-    },
-    grids={"mcu": Grid(-2.0, -6.0, "F", 8), "gnss": Grid(-20.0, 10.0, "F", 4), "conn": Grid(-20.0, -4.0, "F", 4),
-           "lora": Grid(10.0, -14.0, "B", 6), "nfc": Grid(-20.0, -4.0, "B", 5), "power": Grid(-2.0, -15.0, "B", 8), "periph": Grid(-21.0, 1.0, "B", 3)},
-    keepouts=[("LoRa antenna", 17.5, -8.0, 22.0, 0.0), ("GNSS antenna", -22.0, -12.0, -15.5, -4.0), ("module antenna end", 2.0, 14.0, 14.0, 16.0)],
-    notes=[("12 o'clock", -21.0, -15.0), ("6 o'clock", 19.0, -15.0), ("3 o'clock edge: pushers", 0.0, 17.5), ("9 o'clock edge: display FPC, mic port", 0.0, -17.5)],
-)
+def _main_spec() -> BoardSpec:
+    """44 mm square floorplan. Edge parts and antenna keepouts are derived from the outline,
+    so a later size change moves them with the edge instead of leaving them at the old tonneau rim.
+
+    Board frame: x is 12 o'clock (negative) to 6 o'clock (positive), y is 9 o'clock (negative)
+    to 3 o'clock (positive). The bottom center is a battery pocket; tall parts live in the rim
+    and the top side stays low (bare QFN, WSON flash, chip antenna).
+    """
+    w, h = 44.0, 44.0
+    hx, hy = w / 2.0, h / 2.0
+    edge = 2.6
+    ye, xe = hy - edge, hx - edge
+    return BoardSpec(
+        name="totem-main", size=(w, h), radius=5.0, copper_layers=4, thickness_mm=0.6,
+        places={
+            # Top. U1 rotation 270 turns footprint -X (LNA_IN, pad 1) toward +Y, the 3 o'clock edge.
+            "U1": Place(0.0, 3.2, 270, "F"),
+            "U16": Place(9.4, 3.2, 0, "F"),
+            "Y4": Place(-8.4, 1.2, 0, "F"),
+            "U14": Place(10.0, -6.0, 0, "F"),
+            "C201": Place(0.0, 9.0, 0, "F"),
+            "L201": Place(0.0, 12.0, 0, "F"),
+            "C202": Place(4.5, 14.0, 0, "F"),
+            "AE4": Place(0.0, hy - 1.8, 0, "F"),
+            "U3": Place(-8.0, -ye, 0, "F"),
+            "U6": Place(-12.5, -2.0, 0, "F"),
+            "AE2": Place(-hx + 1.8, -8.0, 0, "F"),
+            "U13": Place(-xe, 8.0, 90, "F"),
+            "U2": Place(14.0, -12.0, 0, "F"),
+            "SW1": Place(-14.0, ye, 90, "F"),
+            "SW2": Place(14.0, ye, 90, "F"),
+            "SW3": Place(15.5, -ye, 90, "F"),
+            # Bottom rim, outside the battery pocket.
+            "U4": Place(16.5, -3.0, 0, "B"),
+            "Y1": Place(16.5, -8.0, 0, "B"),
+            "U5": Place(16.5, 4.5, 0, "B"),
+            "AE1": Place(hx - 1.8, 5.5, 90, "B"),
+            "U8": Place(-16.4, 14.6, 0, "B"),
+            "BT1": Place(-16.4, 8.0, 0, "B"),
+            "Y3": Place(-16.4, -4.0, 0, "B"),
+            "U9": Place(16.4, 15.2, 0, "B"),
+            "U10": Place(16.4, 11.4, 0, "B"),
+            "M1": Place(19.4, 8.0, 0, "B"),
+            "U11": Place(-16.4, -15.2, 0, "B"),
+            "U12": Place(-16.4, 5.0, 0, "B"),
+            "U7": Place(9.0, -15.4, 0, "B"),
+            "Y2": Place(9.0, -18.6, 0, "B"),
+            "AE3": Place(14.5, -18.4, 0, "B"),
+            "J1": Place(0.0, -hy + 3.0, 0, "B"),
+            "J2": Place(-8.5, -15.6, 0, "B"),
+            **{f"TP{i}": Place(-18.8, -1.5 + (i - 1) * 0.9, 0, "B") for i in range(1, 11)},
+        },
+        grids={
+            "mcu": Grid(-6.0, -10.0, "F", 8, 2.0),
+            "gnss": Grid(-8.0, -16.0, "F", 4, 2.0),
+            "conn": Grid(8.0, -8.0, "F", 4, 2.0),
+            "lora": Grid(8.0, 15.5, "B", 4, 2.2),
+            "nfc": Grid(-2.0, -18.2, "B", 4, 2.2),
+            "power": Grid(-10.0, -18.0, "B", 5, 2.2),
+            "periph": Grid(4.0, 16.5, "B", 4, 2.2),
+        },
+        keepouts=[
+            ("LoRa antenna", hx - 6.0, 1.0, hx, 10.0),
+            ("GNSS antenna", -hx, -12.0, -hx + 6.5, -3.0),
+            ("Wi-Fi antenna", -8.0, hy - 7.0, 8.0, hy),
+        ],
+        notes=[
+            ("12 o'clock  GNSS", -hx + 10.0, 1.5),
+            ("6 o'clock  LoRa", hx - 10.0, -12.0),
+            ("3 o'clock  Wi-Fi", -6.0, hy - 4.5),
+            ("9 o'clock  mic / display", 2.0, -hy + 5.5),
+        ],
+        edge_parts={
+            "SW1": "y+", "SW2": "y+", "SW3": "y-", "U3": "y-", "J1": "y-",
+            "AE4": "y+", "AE1": "x+", "AE2": "x-", "U13": "x-",
+        },
+        edge_max_mm=6.0,
+        pocket=(-13.0, -10.0, 13.0, 10.0),
+        pours=[("GND", "In1.Cu"), ("3V3", "In2.Cu")],
+    )
+
+
+MAIN_SPEC = _main_spec()
 
 FLEX_SPEC = BoardSpec(
     name="totem-sensor-flex", size=(30.0, 24.0), radius=8.0, copper_layers=2, thickness_mm=0.2,

@@ -45,6 +45,11 @@ TEST(Tokens, CategoryResolver) {
 TEST(Tokens, ScreenGeometry) {
     EXPECT_EQ(t::kScreenW, 480);
     EXPECT_EQ(t::kScreenH, 480);
+    EXPECT_EQ(t::kScreenW, t::kScreenH);
+    // The content box corner has to sit inside the rounded bezel, not in the clipped corner.
+    EXPECT_GT(t::kSafeInset, t::kCornerRadius * 29 / 100);
+    EXPECT_LT(t::kSafeInset, t::kScreenW / 5);
+    EXPECT_GT(t::kCornerRadius, t::kSafeInset);
 }
 
 TEST(Tokens, LegacyAliasesPreserved) {

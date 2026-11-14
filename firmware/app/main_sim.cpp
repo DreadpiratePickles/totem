@@ -11,6 +11,7 @@
 
 #include <cstdint>
 #include <cstdio>
+#include <cstdlib>
 #include <ctime>
 #include <memory>
 #include <string>
@@ -64,6 +65,22 @@ namespace {
 // readout for the face (Phase 0 has no fuel gauge).
 constexpr float kBatteryMah = 300.0f;
 constexpr int kBatteryPct = 100;
+
+// RGB565 framebuffer to a binary PPM so a headless run can be diffed without libpng.
+void saveFramebuffer(const std::string& path, const std::vector<uint16_t>& fb, int w, int h) {
+    FILE* f = std::fopen(path.c_str(), "wb");
+    if (!f) return;
+    std::fprintf(f, "P6\n%d %d\n255\n", w, h);
+    for (uint16_t p : fb) {
+        const uint8_t r = static_cast<uint8_t>(((p >> 11) & 31) * 255 / 31);
+        const uint8_t g = static_cast<uint8_t>(((p >> 5) & 63) * 255 / 63);
+        const uint8_t b = static_cast<uint8_t>((p & 31) * 255 / 31);
+        std::fputc(r, f);
+        std::fputc(g, f);
+        std::fputc(b, f);
+    }
+    std::fclose(f);
+}
 
 std::string clockHHMM() {
     std::time_t t = std::time(nullptr);
@@ -296,6 +313,14 @@ int main(int /*argc*/, char** /*argv*/) {
 
     // Monotonic id for demo-injected inbound frames (a fresh id each tap avoids Rx dedup).
     uint64_t injectId = 1000;
+
+    // TOTEM_SHOTS=/dir renders the face, a seeded mesh list, and a seeded Armory, writes
+    // face.ppm / mesh.ppm / armory.ppm, then exits. Used for before/after layout captures.
+    const char* shotDir = std::getenv("TOTEM_SHOTS");
+    int shotFrame = 0;
+    auto shotPath = [&](const char* name) {
+        return std::string(shotDir) + "/" + name;
+    };
 
     // --- Loop -----------------------------------------------------------------------
     bool running = true;
@@ -568,6 +593,41 @@ int main(int /*argc*/, char** /*argv*/) {
         SDL_RenderClear(renderer);
         SDL_RenderCopy(renderer, texture, nullptr, nullptr);
         SDL_RenderPresent(renderer);
+
+        if (shotDir) {
+            ++shotFrame;
+            if (shotFrame == 3) {
+                saveFramebuffer(shotPath("face.ppm"), board.framebuffer(), W, H);
+                std::string body = "on the ridge";
+                std::vector<uint8_t> frame = totem::mesh::encode(
+                    {totem::mesh::kCurrentVersion, totem::mesh::FrameType::Text, injectId++,
+                     peerIdent.id, self.id, 0, body});
+                adapter.injectInbound(peerIdent.id, frame);
+                std::vector<uint8_t> card = totem::mesh::encodeCard(
+                    peerIdent.pub, totem::mesh::peerIdOf(peerIdent.pub), "Ada");
+                meshPtr->onNfcCard(card);
+                screen = Screen::Mesh;
+                applyScreen();
+            } else if (shotFrame == 8) {
+                saveFramebuffer(shotPath("mesh.ppm"), board.framebuffer(), W, H);
+                armorySvc->enable(totem::armory::Submode::Watchlist);
+                totem::armory::BleAdv dji;
+                dji.addr = {0x60, 0x60, 0x1F, 0xAA, 0xBB, 0xCC};
+                dji.rssi = -58;
+                dji.name = "DJI Mavic";
+                armoryScan.injectBle(dji, board.clock().now_ms());
+                totem::armory::BleAdv axon;
+                axon.addr = {0x00, 0x25, 0xDF, 0x01, 0x02, 0x03};
+                axon.rssi = -72;
+                axon.name = "Axon Body";
+                armoryScan.injectBle(axon, board.clock().now_ms());
+                screen = Screen::Armory;
+                applyScreen();
+            } else if (shotFrame == 14) {
+                saveFramebuffer(shotPath("armory.ppm"), board.framebuffer(), W, H);
+                running = false;
+            }
+        }
 
         SDL_Delay(16);
     }

@@ -1,41 +1,47 @@
-"""Area, height and power budget for the think2watch smartwatch in a Richard Mille-class tonneau case.
+"""Area, height and power budget for the TOTEM square-case smartwatch.
 
 Every number is a datasheet-order-of-magnitude estimate for a feasibility pass, marked `~` in the
 tables. Verify each against the current datasheet before layout. Edit PARTS and ENVELOPE and rerun:
 
-    python scripts/watch_budget.py            # markdown tables on stdout
+    python tools/watch_budget.py
 """
 from __future__ import annotations
 
 from dataclasses import dataclass
 
 # --- Envelope -----------------------------------------------------------------------------------
-# NOTE (2026-11-08): the case pivoted from this custom tonneau to a SQUARE case sized to the 2.16"
-# 480x480 square AMOLED (see docs/display-square-panel-selection.md). The numbers below are the
-# ORIGINAL tonneau reference and are kept for comparison; a square re-run needs the measured panel
-# + case dimensions (outline [est.]: ~47-50 mm realistic width), which are not yet calipered.
-# Richard Mille RM 011-class tonneau: ~50 x 40 x 16 mm external. The curved tonneau outline and a
-# ~1.5 mm wall leave an inner rectangle of roughly 44 x 32 mm for rigid PCB, plus crescents for flex.
+# Square case for the 2.16" 480x480 panel. The PCB is the 44 mm rounded square from boardgen.
+# The previous RM 011 tonneau (50 x 40 x 16 mm, 44 x 32 mm PCB, 400 mAh, 4.5 mm cell) is the
+# comparison printed at the bottom; it is no longer the design.
 ENVELOPE = {
-    "name": "RM 011-class tonneau",
-    "ext_l_mm": 50.0, "ext_w_mm": 40.0, "ext_h_mm": 16.0,
-    "pcb_l_mm": 44.0, "pcb_w_mm": 32.0,          # usable rigid-board rectangle per layer
-    "battery_mm": (35.0, 25.0, 4.5),             # Li-Po pouch that fits beside/below the PCB stack
-    "battery_mah": 400,                          # ~0.10 mAh/mm^3 for a small pouch cell
+    "name": "square case, 2.16 in panel",
+    "ext_l_mm": 46.0, "ext_w_mm": 46.0, "ext_h_mm": 9.5,
+    "pcb_l_mm": 44.0, "pcb_w_mm": 44.0,
+    "battery_mm": (30.0, 24.0, 3.0),             # flat pouch in the bottom pocket, not a curved cell
+    "battery_mah": 300,                          # 30*24*3 mm3 * ~0.14 mAh/mm3
 }
 
-# --- Height stack (mm), top to bottom -------------------------------------------------------------
+# Nested height stack (mm), top to bottom. Bottom parts sit in the same 3.0 mm as the cell,
+# beside it, so they are not added again. A series stack (cell under the parts) is printed too.
 STACK = [
-    ("sapphire / glass crystal", 1.0),
-    ("AMOLED + on-cell touch (flex panel)", 1.2),
-    ("gap / adhesive", 0.3),
-    ("main PCB top-side components (module is the tallest)", 2.5),
-    ("main PCB (rigid-flex, 6-8 layer)", 0.8),
-    ("main PCB bottom-side components", 1.6),
-    ("battery pouch (400 mAh)", 4.5),
-    ("sensor caseback flex + optics + heat-flux sensor", 1.6),
-    ("caseback window / electrodes / wall", 1.0),
+    ("sapphire / glass crystal", 0.8),
+    ("AMOLED + on-cell touch", 1.0),
+    ("OCA / adhesive", 0.15),
+    ("top components (QFN 0.85, WSON flash 0.8, chip antenna ~1.0; cap 1.2)", 1.2),
+    ("main PCB, 4-layer", 0.6),
+    ("bottom pocket: 3.0 mm cell, parts beside it at or under 2.0 mm", 3.0),
+    ("caseback wall / sensor window", 0.6),
 ]
+
+# The tonneau script this file used to print, kept so the delta is visible.
+PREVIOUS = {
+    "name": "RM 011-class tonneau (previous script)",
+    "ext": (50.0, 40.0, 16.0),
+    "pcb": (44.0, 32.0),
+    "battery_mah": 400,
+    "stack_mm": 14.5,             # that script's sum, with the module entered as 2.5 mm
+    "stack_mm_corrected": 15.1,   # same stack with the real WROOM-1 height of 3.1 mm
+}
 
 
 @dataclass
@@ -70,25 +76,24 @@ PARTS: list[Part] = [
     Part("LRA coin motor", "haptic actuator", 10.0, 10.0, 3.0, "case", 0.0, "needed", "Ø10 x 3 mm LRA; the DRV2605 drives it; sits in a case pocket, not on the PCB"),
     Part("SD-NAND (soldered microSD)", "local storage", 8.0, 6.0, 1.0, "main-bottom", 0.05, "alt",
          "same SPI/SDIO + FatFS as a card; a physical slot is 15x14.5x1.8 mm and a water path - not in this envelope"),
-    Part("ESP32-S3-MINI-1 (Wi-Fi + BLE 5 + MCU)", "SoC module, 2.4 GHz antenna on-module", 15.4, 15.4, 2.4, "main-top", 3.5, "listed",
-         "covers your Wi-Fi/BLE line AND the missing main processor; bare ESP32-S3R8 7x7 saves ~150 mm2 at RF-layout risk"),
+    Part("ESP32-S3R8 + W25Q128 + chip antenna", "bare SoC, 16 MB flash, 2.4 GHz antenna", 7.0, 7.0, 0.85, "main-top", 3.5, "listed",
+         "QFN-56 is 0.85 mm versus the WROOM-1 at 18 x 25.5 x 3.1 mm. Flash is a 0.8 mm WSON. The match is uncertified and must be VNA tuned"),
     Part("PDM MEMS mic", "digital microphone", 3.5, 2.7, 1.0, "main-top", 0.1, "listed", "push-to-talk budget; wake-word listening costs ~1-2 mA more; needs an acoustic port + membrane for IP"),
-    Part("AFE4500", "PPG + EDA/GSR + optional ECG analog front end", 3.0, 3.0, 0.7, "back", 0.0, "listed",
-         "one AFE for two of your sensor lines; verify package/channel count in the TI datasheet"),
+    Part("MAX86141", "PPG-only optical AFE, 1.8 V", 2.05, 1.85, 0.5, "back", 0.0, "listed",
+         "VDD_ANA and VDD_DIG are 1.7-2.0 V. SDO is level-shifted. VLED needs the cell at or above 3.1 V"),
     Part("PPG optics: 4 LEDs + 2 PDs", "multi-wavelength PPG (2 green, red, IR)", 10.0, 10.0, 1.0, "back", 1.0, "listed",
          "osram SFH-class emitters + photodiodes around a central window; ~1 mA average with duty-cycled LEDs"),
-    Part("EDA electrodes (2)", "skin conductance pads", 0.0, 0.0, 0.0, "case", 0.15, "listed", "two Ti or stainless pads on the caseback (and/or bezel), wired to the AFE4500"),
+    Part("EDA electrodes", "dropped in Rev C", 0.0, 0.0, 0.0, "case", 0.0, "alt", "PPG-only flex; no EDA electrodes"),
     Part("MAX30208 x2", "skin + ambient temperature (0.1 C)", 4.0, 2.0, 0.8, "back", 0.01, "listed", "one against the skin, one on the far side of the heat-flux sensor"),
-    Part("gSKIN XM heat-flux", "core-temperature estimation", 4.4, 4.4, 0.6, "back", 0.01, "listed",
-         "core temp = skin temp + f(heat flux); greenTEG's algorithm is licensed, you can fit your own"),
+    Part("heat-flux path", "dropped in Rev C", 0.0, 0.0, 0.0, "back", 0.0, "alt", "skin TMP117 feeds the ECTemp model; ADS1220 is gone"),
     # ---- missing from your list ---------------------------------------------------------------
-    Part("Rect AMOLED 1.6-1.9 in + CST9217 touch", "display", 0.0, 0.0, 1.2, "case", 3.0, "needed",
-         "QSPI panel (SH8601/CO5300 class, what the T-Watch Ultra uses); ~3 mA budget assumes an always-on dim face"),
+    Part("Square AMOLED 2.16 in 480x480 + CST9220", "display", 0.0, 0.0, 1.0, "case", 3.0, "needed",
+         "CO5300 QSPI. ~3 mA assumes an always-on dim face"),
     Part("Display FPC connectors x2", "panel + touch", 15.0, 6.0, 1.0, "main-top", 0.0, "needed", ""),
-    Part("nPM1300 PMIC + passives", "charger, 2 bucks, fuel gauge, ship mode", 10.0, 6.0, 1.2, "main-bottom", 0.02, "needed",
-         "or AXP2101 as LilyGO does; add a 1.8 V LDO for the BHI260AP domain"),
+    Part("AXP2101 PMIC + passives", "charger, bucks, fuel gauge, ship mode", 5.0, 5.0, 0.9, "main-bottom", 0.02, "needed",
+         "QFN-40. Pin-to-pad map is still functional, not the datasheet ball map. 1.8 V buck feeds the AFE and the IMU core"),
     Part("1.8 V LDO + level shift", "1.8 V sensor domain", 4.0, 3.0, 0.8, "main-bottom", 0.01, "needed", ""),
-    Part("Li-Po 400 mAh 352545", "battery", 0.0, 0.0, 4.5, "case", 0.0, "needed", "the T-Watch Ultra's 1100 mAh cell does not fit; this is the single biggest trade"),
+    Part("Li-Po flat pouch ~300 mAh", "battery", 30.0, 24.0, 3.0, "case", 0.0, "needed", "square-case pocket under the PCB. A 1000 mAh cell does not fit this thickness"),
     Part("LoRa chip antenna + keepout", "sub-GHz antenna", 20.0, 8.0, 1.5, "main-bottom", 0.0, "needed",
          "needs a non-conductive case body; carbon TPT and titanium cases kill it"),
     Part("GNSS chip antenna + keepout", "L1 antenna, sky side", 12.0, 8.0, 1.5, "main-top", 0.0, "needed", "at 12 o'clock under a non-metal bezel"),
@@ -110,7 +115,7 @@ def area_by_side() -> dict[str, float]:
 def main() -> None:
     e = ENVELOPE
     pcb_area = e["pcb_l_mm"] * e["pcb_w_mm"]
-    print(f"## Envelope: {e['name']}  {e['ext_l_mm']:.0f} x {e['ext_w_mm']:.0f} x {e['ext_h_mm']:.0f} mm external\n")
+    print(f"## Envelope: {e['name']}  {e['ext_l_mm']:.0f} x {e['ext_w_mm']:.0f} x {e['ext_h_mm']:.1f} mm external\n")
     print(f"Usable rigid PCB per layer: {e['pcb_l_mm']:.0f} x {e['pcb_w_mm']:.0f} mm = {pcb_area:.0f} mm2 (two sides = {2 * pcb_area:.0f} mm2).  "
           f"Battery pocket: {e['battery_mm'][0]:.0f} x {e['battery_mm'][1]:.0f} x {e['battery_mm'][2]:.1f} mm ~ {e['battery_mah']} mAh.\n")
 
@@ -121,8 +126,9 @@ def main() -> None:
         total += mm
         print(f"| {name} | {mm:.1f} |")
     print(f"| **total** | **{total:.1f}** |")
-    print(f"\nExternal height {e['ext_h_mm']:.0f} mm, stack {total:.1f} mm -> {e['ext_h_mm'] - total:.1f} mm margin for case walls/curvature. "
-          f"(A 12 mm RM 035-class case would need the 2.5 mm module replaced by a bare 7x7 SoC and a 3.5 mm battery.)\n")
+    print(f"\nNested stack {total:.1f} mm inside a {e['ext_h_mm']:.1f} mm external target "
+          f"({e['ext_h_mm'] - total:.1f} mm left for the gasket, the crystal retainer and tolerance). "
+          f"If the cell were stacked under the bottom parts instead of beside them, add about 1.6 mm.\n")
 
     print("## Footprint budget\n")
     print("| part | role | footprint mm | mm2 | side | ~mA avg | status |\n|---|---|---|---:|---|---:|---|")
@@ -157,7 +163,15 @@ def main() -> None:
     print(f"- Items from your spec, as placed parts: {len(listed)}")
     print(f"- Form changes to make your spec fit: {len(alt)} ({', '.join(p.name for p in alt)})")
     print(f"- Distinct additional component types required: {len(needed)}")
-    print("- Plus ~200 passives/ESD placements, 2 PCBs (main rigid-flex + sensor flex), gaskets, crystal, caseback window, strap hardware.")
+    print("- Plus ~200 passives/ESD placements, 2 PCBs (4-layer main + sensor flex), gaskets, crystal, caseback window, strap hardware.")
+    p = PREVIOUS
+    print("\n## Previous envelope\n")
+    print(f"- {p['name']}: {p['ext'][0]:.0f} x {p['ext'][1]:.0f} x {p['ext'][2]:.0f} mm, "
+          f"PCB {p['pcb'][0]:.0f} x {p['pcb'][1]:.0f} mm, {p['battery_mah']} mAh.")
+    print(f"- That script's stack was {p['stack_mm']:.1f} mm, or {p['stack_mm_corrected']:.1f} mm once the "
+          f"WROOM-1 is counted at its real 3.1 mm instead of 2.5 mm.")
+    print(f"- This square re-run is a {p['stack_mm_corrected'] - total:.1f} mm thinner material stack than that corrected tonneau, "
+          f"at {e['battery_mah']} mAh instead of {p['battery_mah']}.")
 
 
 if __name__ == "__main__":

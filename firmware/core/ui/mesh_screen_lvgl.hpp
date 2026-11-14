@@ -34,10 +34,12 @@ public:
 
 private:
     _lv_obj_t* root_ = nullptr;     // full-screen layer, shown/hidden as a unit
-    _lv_obj_t* content_ = nullptr;  // holds the title + row labels; translated by scrollY
+    _lv_obj_t* content_ = nullptr;  // holds the title + row cards; translated by scrollY
     _lv_obj_t* title_ = nullptr;    // "MESH" header in brass
+    _lv_obj_t* footer_ = nullptr;   // pinned status, stays inside the bottom safe area
     _lv_obj_t* empty_ = nullptr;    // shown when there are no conversations yet
-    std::vector<_lv_obj_t*> rowLabels_;  // one label per rendered row (grown as needed)
+    std::vector<_lv_obj_t*> rowCards_;   // one card per rendered row
+    std::vector<_lv_obj_t*> rowLabels_;  // label inside the matching card
     bool visible_ = false;
 };
 

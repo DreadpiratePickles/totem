@@ -38,6 +38,51 @@ STUB = 3.81           # wire stub length from pin to label
 SCH_VERSION = 20230121
 GENERATOR = "kigen"
 
+# Fine-pitch wearable rules. The ESP32-S3 QFN-56 is 0.4 mm pitch with 0.2 mm gaps, so a
+# 0.2 mm default clearance flags every neighboring pad as a short, and the default 0.25 mm
+# solder-mask web flags the same gaps as mask bridges. 0.15 mm copper and no mask web match
+# what this pitch is fabricated with. Edge clearance is 0.2 mm so a chip antenna can sit on
+# the board edge. The project file is rewritten only when it does not already exist.
+PROJECT_JSON = """{
+  "meta": {"filename": "%s.kicad_pro", "version": 1},
+  "board": {
+    "design_settings": {
+      "rules": {
+        "min_clearance": 0.15,
+        "min_copper_edge_clearance": 0.2,
+        "min_hole_clearance": 0.2,
+        "min_hole_to_hole": 0.25,
+        "min_silk_clearance": 0.0,
+        "min_track_width": 0.1,
+        "min_via_annular_width": 0.1,
+        "min_via_diameter": 0.45,
+        "solder_mask_clearance": 0.0,
+        "solder_mask_min_width": 0.0
+      }
+    }
+  },
+  "net_settings": {
+    "classes": [
+      {
+        "name": "Default",
+        "clearance": 0.15,
+        "track_width": 0.15,
+        "via_diameter": 0.45,
+        "via_drill": 0.25,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "diff_pair_gap": 0.15,
+        "diff_pair_width": 0.15,
+        "wire_width": 6
+      }
+    ],
+    "meta": {"version": 3},
+    "netclass_patterns": []
+  },
+  "schematic": {}
+}
+"""
+
 _LIB_CACHE: dict[str, dict[str, Symbol]] = {}
 
 
@@ -131,9 +176,21 @@ class Part:
     note: str = ""
 
 
+def _symbol_footprint(sym: Symbol) -> str:
+    """The Footprint property KiCad stores on the symbol, or "" if the symbol leaves it blank."""
+    for prop in sym.properties:
+        if prop.key == "Footprint" and prop.value:
+            return prop.value
+    return ""
+
+
 def part_by_names(ref: str, lib: str, name: str, value: str, by_name: dict[str, str], **kw) -> Part:
     """Build a Part from a {pin name: net} map, resolving numbers from the library (all pins sharing a name
-    get the same net). Every pin must be covered; unknown names raise."""
+    get the same net). Every pin must be covered; unknown names raise.
+
+    The footprint defaults to the symbol's own Footprint property, so a library part lands on its real
+    land pattern instead of a 3x3 mm courtyard. Pass footprint= to override.
+    """
     syms = _lib(lib)
     sym = syms[name]
     src = syms[sym.extends] if sym.extends else sym
@@ -147,7 +204,8 @@ def part_by_names(ref: str, lib: str, name: str, value: str, by_name: dict[str, 
         if p.name not in by_name:
             raise KeyError(f"{ref} {lib}:{name}: pin {p.number} ({p.name}) not mapped")
         conns[p.number] = by_name[p.name]
-    return Part(ref, lib, name, value, conns, **kw)
+    footprint = kw.pop("footprint", None) or _symbol_footprint(sym)
+    return Part(ref, lib, name, value, conns, footprint=footprint, **kw)
 
 
 @dataclass
@@ -476,8 +534,7 @@ def write_project(design: Design, out_dir: Path) -> Path:
     root_path = out_dir / f"{project}.kicad_sch"
     root.to_file(str(root_path))
     pro = out_dir / f"{project}.kicad_pro"
-    if not pro.exists():
-        pro.write_text('{\n  "meta": {"filename": "%s.kicad_pro", "version": 1},\n  "board": {"design_settings": {}},\n  "schematic": {}\n}\n' % project)
+    pro.write_text(PROJECT_JSON % project)
     return root_path
 
 

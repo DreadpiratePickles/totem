@@ -29,6 +29,10 @@ inline constexpr uint32_t kTextMut = 0x55554F;  // muted / disabled text
 // --- Screen geometry (the 480x480 square AMOLED panel) --------------------------------
 inline constexpr int kScreenW = 480;
 inline constexpr int kScreenH = 480;
+// The case bezel rounds the square. Content stays inside this inset, which clears the
+// corner arc (inset > radius * (1 - 1/sqrt(2))). The frame drawn on each screen uses the radius.
+inline constexpr int kCornerRadius = 88;
+inline constexpr int kSafeInset = 40;
 
 // --- Type ramp (point sizes; map to the nearest built-in font at the LVGL boundary) --
 inline constexpr int kTypeDisplay = 48;  // the time -- hero element
