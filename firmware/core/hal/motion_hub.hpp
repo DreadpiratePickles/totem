@@ -17,6 +17,12 @@ enum class MotionKind : uint8_t {
     ActivityRun,
     ActivityVehicle,
     WristRaise,      // wake gesture
+    Glance,          // look-at-watch, same wake class as a raise
+    Pickup,
+    SignificantMotion,
+    Rep,             // self-learned repetition; count in MotionEvent::count
+    SwimLap,         // one pool length; count in MotionEvent::count
+    Pdr,             // pedestrian dead-reckoning step, centimetres in count
     FallCandidate,   // impact that passed the hub pre-trigger; host confirms (R4)
 };
 

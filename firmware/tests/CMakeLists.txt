@@ -71,6 +71,7 @@ add_executable(totem_tests
     security/test_sealed_log.cpp
     security/test_real_sealer.cpp
     security/test_device_policy.cpp
+    features/test_audit_features.cpp
 )
 target_link_libraries(totem_tests PRIVATE totem_core GTest::gtest_main)
 gtest_discover_tests(totem_tests)
