@@ -19,6 +19,8 @@
 
 namespace totem::hal::revc {
 
+inline constexpr int kGpioSda = 8;
+inline constexpr int kGpioScl = 9;
 inline constexpr int kGpioBoot = 0;            // strap, external pull-up, button to ground
 inline constexpr int kGpioNfcIrq = 3;          // strap only if the JTAG eFuse is burned; pull-down
 inline constexpr int kGpioRtcClock = 15;       // RV-3028 CLKOUT, 32.768 kHz, XTAL_32K_P

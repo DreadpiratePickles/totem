@@ -72,6 +72,7 @@ add_executable(totem_tests
     security/test_real_sealer.cpp
     security/test_device_policy.cpp
     features/test_audit_features.cpp
+    drivers/test_axp2101.cpp
 )
 target_link_libraries(totem_tests PRIVATE totem_core GTest::gtest_main)
 gtest_discover_tests(totem_tests)
