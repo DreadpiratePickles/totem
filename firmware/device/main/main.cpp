@@ -11,6 +11,7 @@
 #include "driver/i2c.h"
 #include "esp_log.h"
 #include "freertos/FreeRTOS.h"
+#include "freertos/task.h"
 
 namespace {
 
@@ -49,18 +50,31 @@ extern "C" void app_main(void) {
     totem::drivers::RtcTime now;
     if (rtc.readTime(now)) {
         ESP_LOGI("totem", "rtc %04d-%02d-%02d %02d:%02d:%02d", now.year, now.month, now.day, now.hour, now.minute, now.second);
+    } else {
+        ESP_LOGW("totem", "rtc read failed");
     }
     totem::drivers::Tca6408 io(bus);
-    io.configureOutputs();
+    if (!io.configureOutputs()) ESP_LOGE("totem", "io expander configure failed");
     totem::drivers::Veml6035 light(bus);
     uint16_t counts = 0;
-    if (light.readAls(counts)) {
-        const int level = totem::features::brightnessFromLux(totem::drivers::Veml6035::luxFromCounts(counts));
-        ESP_LOGI("totem", "als %u counts, brightness %d", counts, level);
+    if (!light.begin()) {
+        ESP_LOGW("totem", "als begin failed");
+    } else {
+        vTaskDelay(pdMS_TO_TICKS(totem::drivers::Veml6035::kIntegrationMs + 10));
+        if (light.readAls(counts)) {
+            const int level = totem::features::brightnessFromLux(totem::drivers::Veml6035::luxFromCounts(counts));
+            ESP_LOGI("totem", "als %u counts, brightness %d", counts, level);
+        } else {
+            ESP_LOGW("totem", "als read failed");
+        }
     }
     totem::drivers::Tmp117 skin(bus, totem::drivers::Tmp117::kAddrSkin);
     float celsius = 0;
-    if (skin.readCelsius(celsius)) ESP_LOGI("totem", "skin %.2f C", celsius);
+    if (skin.readCelsius(celsius)) {
+        ESP_LOGI("totem", "skin %.2f C", celsius);
+    } else {
+        ESP_LOGW("totem", "skin temperature read failed");
+    }
 
     totem::features::BleSleep ble;
     ble.clock32k = true;

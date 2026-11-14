@@ -23,6 +23,8 @@ public:
     static constexpr uint8_t kHapticEn = 1u << 3;
     static constexpr uint8_t kGnssReset = 1u << 4;
     static constexpr uint8_t kGnssExtint = 1u << 5;
+    // Resets released (high); haptic enable and GNSS EXTINT low.
+    static constexpr uint8_t kIdle = kLoraReset | kDispReset | kImuReset | kGnssReset;
 
     explicit Tca6408(RegisterBus& bus) : bus_(bus) {}
 
@@ -32,7 +34,7 @@ public:
 
 private:
     RegisterBus& bus_;
-    uint8_t out_ = 0;
+    uint8_t out_ = kIdle;
 };
 
 }  // namespace totem::drivers
