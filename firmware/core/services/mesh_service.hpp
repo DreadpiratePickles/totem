@@ -94,7 +94,9 @@
 #include "core/hal/hal.hpp"
 #include "core/mesh/contact_store.hpp"
 #include "core/mesh/conversation_store.hpp"
+#include "core/crypto/primitives.hpp"
 #include "core/mesh/identity.hpp"
+#include <optional>
 #include "core/mesh/mesh_stack.hpp"
 #include "core/mesh/radio_arbiter.hpp"
 #include "core/mesh/wire.hpp"
@@ -146,6 +148,11 @@ public:
     // This node's identity (read-only; reset is Tier-3 and inert in Phase 0).
     const mesh::Identity& identity() const { return identity_; }
 
+    // 32-byte mesh link key. When set, every frame on the air is version 2
+    // (XChaCha20-Poly1305). A release build refuses to start without one.
+    void setLinkKey(crypto::Key32 key);
+    bool hasLinkKey() const { return linkKey_.has_value(); }
+
 private:
     struct Pending {
         mesh::MsgId id;
@@ -173,6 +180,8 @@ private:
     hal::IClock* clock_ = nullptr;
     hal::IHaptics* haptics_ = nullptr;
     mesh::MsgId nextId_ = 1;
+    uint32_t linkNonce_ = 1;
+    std::optional<crypto::Key32> linkKey_;
     std::vector<Pending> pending_;  // outbound messages awaiting an ack, in send order
 };
 

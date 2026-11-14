@@ -1,5 +1,7 @@
 #include "core/mesh/wire.hpp"
 
+#include "core/crypto/primitives.hpp"
+
 namespace totem::mesh {
 
 namespace {
@@ -63,6 +65,35 @@ std::optional<Frame> decode(const std::vector<uint8_t>& bytes) {
 
     f.body.assign(reinterpret_cast<const char*>(p + kHeaderSize), len);
     return f;
+}
+
+std::vector<uint8_t> encodeSecure(const Frame& f, const crypto::Key32& key, const crypto::Nonce24& nonce) {
+    const std::vector<uint8_t> plain = encode(f);
+    if (plain.empty()) return {};
+    std::vector<uint8_t> cipher;
+    crypto::Mac16 mac{};
+    crypto::aeadLock(cipher, mac, key, nonce, {}, plain);
+    std::vector<uint8_t> out;
+    out.reserve(1 + nonce.size() + mac.size() + cipher.size());
+    out.push_back(kSecureVersion);
+    out.insert(out.end(), nonce.begin(), nonce.end());
+    out.insert(out.end(), mac.begin(), mac.end());
+    out.insert(out.end(), cipher.begin(), cipher.end());
+    return out;
+}
+
+std::optional<Frame> decodeSecure(const std::vector<uint8_t>& bytes, const crypto::Key32& key) {
+    constexpr size_t kPrefix = 1 + 24 + 16;
+    if (bytes.size() < kPrefix) return std::nullopt;
+    if (bytes[0] != kSecureVersion) return std::nullopt;
+    crypto::Nonce24 nonce{};
+    crypto::Mac16 mac{};
+    for (size_t i = 0; i < nonce.size(); ++i) nonce[i] = bytes[1 + i];
+    for (size_t i = 0; i < mac.size(); ++i) mac[i] = bytes[1 + nonce.size() + i];
+    const std::vector<uint8_t> cipher(bytes.begin() + static_cast<std::ptrdiff_t>(kPrefix), bytes.end());
+    std::vector<uint8_t> plain;
+    if (!crypto::aeadUnlock(plain, key, nonce, {}, mac, cipher)) return std::nullopt;
+    return decode(plain);
 }
 
 }  // namespace totem::mesh

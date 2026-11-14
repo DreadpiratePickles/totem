@@ -34,7 +34,13 @@ MeshService::MeshService(mesh::Identity self, mesh::IContactStore& contacts,
                          mesh::IConversationStore& conversations, mesh::RadioArbiter& radio)
     : identity_(std::move(self)), contacts_(contacts), conversations_(conversations), radio_(radio) {}
 
+void MeshService::setLinkKey(crypto::Key32 key) { linkKey_ = key; }
+
 void MeshService::start(ServiceContext& ctx) {
+    // A release image has no plaintext mesh. Dev and host tests may omit the key.
+#if defined(TOTEM_RELEASE)
+    if (!linkKey_) return;
+#endif
     bus_ = &ctx.bus;
     clock_ = &ctx.board.clock();
     haptics_ = &ctx.board.haptics();
@@ -196,14 +202,29 @@ bool MeshService::sendFrame_(mesh::FrameType type, mesh::MsgId id, const mesh::P
                              const std::string& body) {
     mesh::IMeshStack& stack = radio_.current();
     mesh::Frame f{mesh::kCurrentVersion, type, id, stack.self(), to, clock_ ? clock_->now_ms() : 0, body};
-    std::vector<uint8_t> bytes = mesh::encode(f);
+    std::vector<uint8_t> bytes;
+    if (linkKey_) {
+        crypto::Nonce24 nonce{};
+        for (int i = 0; i < 8; ++i) nonce[static_cast<size_t>(i)] = static_cast<uint8_t>((id >> (8 * i)) & 0xFF);
+        for (size_t i = 0; i < to.size(); ++i) nonce[8 + i] = to[i];
+        const uint32_t n = linkNonce_++;
+        for (int i = 0; i < 4; ++i) nonce[20 + i] = static_cast<uint8_t>((n >> (8 * i)) & 0xFF);
+        bytes = mesh::encodeSecure(f, *linkKey_, nonce);
+    } else {
+        bytes = mesh::encode(f);
+    }
     if (bytes.empty()) return false;  // encode() signals an oversize body with an empty vector
     return stack.send(bytes, to);
 }
 
 void MeshService::onReceive_(const mesh::MeshPacket& pkt) {
-    // Malformed / wrong-version / truncated => nullopt => silently ignored.
-    auto f = mesh::decode(pkt.bytes);
+    // Malformed / wrong-version / truncated / bad mac => nullopt => silently ignored.
+    std::optional<mesh::Frame> f;
+    if (linkKey_ && !pkt.bytes.empty() && pkt.bytes[0] == mesh::kSecureVersion) {
+        f = mesh::decodeSecure(pkt.bytes, *linkKey_);
+    } else if (!linkKey_) {
+        f = mesh::decode(pkt.bytes);
+    }
     if (!f) return;
     // Anti-spoof: the frame's claimed sender must be the transport-level sender, and the
     // frame must be addressed to us. Otherwise it cannot create or alter any state.

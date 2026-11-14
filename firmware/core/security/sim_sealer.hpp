@@ -1,5 +1,11 @@
 #pragma once
 
+// Release images are built with -DTOTEM_RELEASE. That path must not even compile
+// this stand-in: the toy keystream is reversible by anyone who reads the source.
+#if defined(TOTEM_RELEASE)
+#error "SimSealer must not be compiled into release firmware. Use RealSealer."
+#endif
+
 #include "core/security/sealer.hpp"
 
 namespace totem::security {

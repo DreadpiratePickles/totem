@@ -7,6 +7,7 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 option(TOTEM_TESTS "Build the totem_tests unit-test target" OFF)
+option(TOTEM_RELEASE "Release image: no SimSealer, mesh link key required" OFF)
 
 include(cmake/deps.cmake)
 
@@ -15,6 +16,9 @@ include(cmake/deps.cmake)
 # totem_tests links it WITHOUT needing a display or the LVGL UI code. All LVGL rendering
 # lives in totem_ui below. Both totem_sim and totem_tests link totem_core.
 add_library(totem_core INTERFACE)
+if(TOTEM_RELEASE)
+    target_compile_definitions(totem_core INTERFACE TOTEM_RELEASE)
+endif()
 target_include_directories(totem_core INTERFACE ${CMAKE_CURRENT_SOURCE_DIR})
 target_compile_features(totem_core INTERFACE cxx_std_20)
 # Sources compiled into every consumer of totem_core (absolute paths: required for
@@ -77,8 +81,9 @@ target_sources(totem_core INTERFACE
     ${CMAKE_CURRENT_SOURCE_DIR}/core/security/trust_machine.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core/security/confirmation.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core/security/config_lock.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/core/security/sim_sealer.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core/security/real_sealer.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/core/security/device_policy.cpp
+    $<$<NOT:$<BOOL:${TOTEM_RELEASE}>>:${CMAKE_CURRENT_SOURCE_DIR}/core/security/sim_sealer.cpp>
     ${CMAKE_CURRENT_SOURCE_DIR}/core/security/sealed_log.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core/services/security_service.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/boards/sim/sim_board.cpp

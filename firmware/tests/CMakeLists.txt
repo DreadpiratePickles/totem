@@ -70,6 +70,9 @@ add_executable(totem_tests
     security/test_config_lock.cpp
     security/test_sealed_log.cpp
     security/test_real_sealer.cpp
+    security/test_device_policy.cpp
 )
 target_link_libraries(totem_tests PRIVATE totem_core GTest::gtest_main)
 gtest_discover_tests(totem_tests)
+add_test(NAME SimSealerExcludedFromRelease
+         COMMAND sh ${CMAKE_CURRENT_SOURCE_DIR}/check_sim_sealer_release.sh)
