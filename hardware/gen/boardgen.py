@@ -195,19 +195,48 @@ def bhi_lga() -> Footprint:
                       "BHI260AP LGA-44 from datasheet Figure 1 and Table 1, 0.4 mm pitch")
 
 
-def veml7700() -> Footprint:
-    """VEML7700: 6.8 x 2.35 mm body, 3.0 mm tall. Pins 1 SCL, 2 VDD, 3 GND, 4 SDA along one edge."""
-    xs = [-2.25, -0.75, 0.75, 2.25]
-    pads = [_smd(i + 1, x, -0.70, 0.7, 0.9) for i, x in enumerate(xs)]
-    return _generated("totem:VEML7700", "VEML7700", 6.8, 2.35, pads,
-                      "VEML7700 datasheet pin order. Package height is 3.0 mm; mount in the bezel window.")
+def veml6035() -> Footprint:
+    """VEML6035 OPLGA 2.0 x 2.0 x 0.4 mm. Top view: 1 GND, 2 SDA, 3 INT on one side, 6 VDD, 5 SCL, 4 NC opposite."""
+    left = [_smd(n, -0.75, y, 0.35, 0.45) for n, y in ((1, 0.65), (2, 0.0), (3, -0.65))]
+    right = [_smd(n, 0.75, y, 0.35, 0.45) for n, y in ((6, 0.65), (5, 0.0), (4, -0.65))]
+    return _generated("totem:VEML6035", "VEML6035", 2.0, 2.0, left + right,
+                      "VEML6035 datasheet pin order. 0.4 mm tall. Confirm the 0.65 mm pitch against the drawing.")
+
+
+def bmm350_wlcsp() -> Footprint:
+    """3x3 WLCSP, 0.4 mm pitch. Marking-side row A is the top row; A1 is top-left in this top view."""
+    rows = {"A": 0.4, "B": 0.0, "C": -0.4}
+    cols = {"1": -0.4, "2": 0.0, "3": 0.4}
+    names = ["A1", "A2", "A3", "B1", "B2", "B3", "C1", "C2", "C3"]
+    pads = []
+    for name in names:
+        pads.append(Pad(number=name, type="smd", shape="circle", position=Position(cols[name[1]], rows[name[0]]),
+                        size=Position(0.22, 0.22), layers=["F.Cu", "F.Mask", "F.Paste"], tstamp=_uid()))
+    return _generated("totem:BMM350_WLCSP9", "BMM350", 1.28, 1.28, pads,
+                      "BMM350 9-ball map. Confirm the mirror against the mechanical drawing before stuffing.")
+
+
+def bmp581_lga() -> Footprint:
+    """2.0 mm LGA-10 ring. Pin order is the datasheet table; the exact land centers are not from a dimensioned figure."""
+    # Left 1-3, bottom 4-5, right 6-8, top 9-10. Y up.
+    spots = {
+        1: (-0.75, 0.55), 2: (-0.75, 0.0), 3: (-0.75, -0.55),
+        4: (-0.30, -0.75), 5: (0.30, -0.75),
+        6: (0.75, -0.55), 7: (0.75, 0.0), 8: (0.75, 0.55),
+        9: (0.30, 0.75), 10: (-0.30, 0.75),
+    }
+    pads = [_smd(n, xy[0], xy[1], 0.30, 0.40) for n, xy in spots.items()]
+    return _generated("totem:BMP581_LGA10", "BMP581", 2.0, 2.0, pads,
+                      "BMP581 pin numbers from the datasheet table. Confirm centers against the land drawing before stuffing.")
 
 
 GENERATED_FOOTPRINTS = {
     "totem:MAX86141_WLP20": max86141_wlp,
     "totem:SD_NAND_LGA8": sd_nand_lga,
     "totem:BHI260AP_LGA44": bhi_lga,
-    "totem:VEML7700": veml7700,
+    "totem:VEML6035": veml6035,
+    "totem:BMM350_WLCSP9": bmm350_wlcsp,
+    "totem:BMP581_LGA10": bmp581_lga,
 }
 
 

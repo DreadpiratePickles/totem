@@ -51,8 +51,8 @@ Design phase. The Rev C schematic and a placed board are generated from
 | Compute | Bare ESP32-S3R8 (8 MB octal PSRAM in package) + W25Q128JVP 16 MB quad flash + 2.4 GHz chip antenna. The WROOM-1 module was dropped for thickness. The match is not certified. |
 | Radios | LoRa SX1262, ESP32-S3 Wi-Fi/BLE, GNSS (MAX-M10S stand-in for MIA-M10Q), NFC (ST25R3911B stand-in for ST25R3916). CC1101 stays dropped. |
 | Antennas | Chip antennas on the board edge: Wi-Fi at 3 o'clock, LoRa at 6 o'clock, GNSS at 12 o'clock. NFC is a flex loop. All matches are starting values. |
-| Sensors | BHI260AP (IMU hub), MAX86141 (PPG only, 1.8 V), two TMP117 (skin and ambient), VEML7700-class light. No ECG, no EDA, no heat-flux. BMP390 is not on this board. |
-| Storage | Soldered SD-NAND + PCF8563 RTC |
+| Sensors | BHI260AP (IMU hub, kept over the taller BHI385), optional BMM350 and BMP581 on its aux bus, MAX86141 (PPG only, 1.8 V), two TMP117, VEML6035 light. No ECG, no EDA, no heat-flux. |
+| Storage | Soldered SD-NAND on its own LDO + RV-3028-C7 RTC (32.768 kHz CLKOUT into GPIO15) |
 | Display | **2.16" 480×480 square QSPI AMOLED** (CO5300 driver, CST9220 I²C touch). See `docs/display-square-panel-selection.md` |
 | Case | **Square**, 44 mm PCB, external target about 46 × 46 × 9.5 mm. Confirm the outline against the panel drawing. |
 | Power | AXP2101, flat pouch about 300 mAh in a bottom pocket. A 1000 mAh cell does not fit this thickness. |
