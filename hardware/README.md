@@ -14,20 +14,23 @@ the 0.40 mm pitch has a 0.22 mm gap. `kicad-cli` reads the project rules (0.10 m
 fails if a footprint is still a placeholder, if copper leaves the outline, if an edge part sits
 too far inside, or if an antenna keep-out does not touch the edge.
 
-ERC (`kicad-cli sch erc`, errors only) has four deliberate items. AXP2101 IRQ is open-collector
-and the PCF8563 `~{INT}` symbol is typed Output, so their open-drain wire-OR is reported as
-pin-to-pin. The IMU MISO translator output and the NFC MISO output share SPI_MISO and only one
-is enabled at a time, which KiCad also reports as pin-to-pin. The VDD_SPI and VDDA power-flag
-symbols report "pin not connected" even though those nets have parts on them.
+ERC waivers: AXP2101 IRQ is open-collector and shares SHARED_INT with other open-drain
+interrupts whose library symbols are typed Output. The IMU MISO translator and the NFC MISO
+share SPI_MISO and only one is enabled at a time. VDD_SPI and VDDA power-flag symbols can
+report "pin not connected" even though those nets have parts. GPIO3 is NFC IRQ with a 10 k
+pull-down. The strap only selects the JTAG source if EFUSE_STRAP_JTAG_SEL is burned, and that
+eFuse is not burned. The 1.8 V rail is DCDC4, not DCDC3.
 
-DRC is not fabrication-clean. After `gen/route.py`, `kicad-cli pcb drc --severity-error` on the
-main board reported 1252 errors and 279 unconnected items: about 502 clearance, 199 shorts,
-199 solder-mask bridges, 199 hole-clearance, 64 keep-out, and 61 courtyard overlaps (the FH12
-display connector courtyard still covers nearby passives). The project rules are the ones the
-CLI printed (0.10 mm clearance). BHI260AP pad centers are reconstructed from the bottom-view
-figure at 0.40 mm pitch because the land-pattern drawing did not extract as numbers. MAX86141 A1
-is the VLED bump, the left end of row A in the bump-side-down figure. Do not send this board to
-fab until the remaining shorts and the BHI land pattern are checked on the drawings.
+DRC is not fabrication-clean. After the capability-audit netlist and `gen/route.py`,
+`kicad-cli pcb drc --severity-error` on the main board reported 1481 errors and 317 unconnected
+items: about 502 clearance, 199 shorts, 204 solder-mask bridges, 202 hole-clearance, 181
+courtyard overlaps, and 159 keep-out hits. 46 signal nets on the main board and 8 on the flex
+did not finish. The project rules are the ones the CLI printed (0.10 mm clearance). BHI260AP
+pad centers are reconstructed from the bottom-view figure at 0.40 mm pitch because the
+land-pattern drawing did not extract as numbers. The BHI385 was not swapped in: it is 0.95 mm
+tall against the BHI260AP at 0.83 mm, and its land pattern was not available. MAX86141 A1 is
+the VLED bump, the left end of row A in the bump-side-down figure. Do not send this board to
+fab until the shorts are gone and the BHI land pattern is checked on the drawing.
 
 ```
 gen/kigen.py          schematic-as-code library (kiutils): parts -> hierarchical .kicad_sch, netlist export,
