@@ -53,6 +53,13 @@ inline constexpr uint8_t kCurrentVersion = 1;
 // ciphertext. The version byte is authenticated. A release image must send only version 2
 // (see MeshService).
 inline constexpr uint8_t kSecureVersion = 2;
+// Version 3 (core/mesh/session.hpp) carries the v1 encoding inside a per-peer session.
+
+// LoRa carries at most 255 bytes of payload. kMaxBody text must fit in either sealed form.
+inline constexpr size_t kLoRaMaxPayload = 255;
+inline constexpr size_t kFrameHeaderSize = 1 + 1 + 8 + 6 + 6 + 8 + 2;  // 32
+inline constexpr size_t kSecureOverhead = 1 + 24 + 16;                 // 41
+static_assert(kFrameHeaderSize + kMaxBody + kSecureOverhead <= kLoRaMaxPayload);  // 253
 
 // Serialize. A body longer than kMaxBody yields an EMPTY vector (never truncates);
 // callers treat empty as an error. The version byte written is f.version as given.

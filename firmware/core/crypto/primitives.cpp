@@ -88,4 +88,15 @@ void wipe(void* p, std::size_t n) {
 
 bool equal32(const Key32& a, const Key32& b) { return crypto_verify32(a.data(), b.data()) == 0; }
 
+Mac16 blake2bMac(const Key32& key, const std::vector<uint8_t>& msg) {
+    Mac16 mac{};
+    crypto_blake2b_keyed(mac.data(), mac.size(), key.data(), key.size(), msg.empty() ? nullptr : msg.data(),
+                         msg.size());
+    return mac;
+}
+
+bool blake2bMacOk(const Key32& key, const std::vector<uint8_t>& msg, const Mac16& mac) {
+    return crypto_verify16(blake2bMac(key, msg).data(), mac.data()) == 0;
+}
+
 }  // namespace totem::crypto
