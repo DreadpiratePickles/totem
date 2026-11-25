@@ -11,7 +11,7 @@ void MemConversationStore::append(const Message& m) {
 
 bool MemConversationStore::setDelivery(MsgId id, Delivery d) {
     for (Message& m : msgs_) {
-        if (m.id == id) {
+        if (m.id == id && m.dir == Dir::Out) {
             m.delivery = d;
             return true;
         }

@@ -2,15 +2,8 @@
 
 Updated 2026-11-25. Remove an item when it is done; the session logs keep the history.
 
-## Next: finish the mesh availability fixes
-Branch `wip/mesh-availability` (8bdcd05), based on the C-2 merge. Not in main. Code in main still has review findings F1, F3, F4, F6, F7 and F9:
-a recorded Hello can block session setup (F1), a link-key holder can spend another sender's message ids (F3) or lock out a session (F4), a tapped card can rebind a Verified contact (F6), a link key stays in freed heap (F7), a clock step back strands a message (F9).
-1. The last commit was never compiled (`MeshService::rememberedTexts`, `RememberedTextIdsAreBoundedAndGoWithTheContact`). Build it, debug and release.
-2. Re-run the two mutants that never ran: "session ids unbounded" and "session ids kept after revoke".
-3. Read the test diff against main. The agent changed assertions in `test_session.cpp`: `withMac` now forges with the receiver's private key, `ALinkKeyHolderCannotImpersonateAPeer` expects no Challenge, `ALinkKeyHolderCanOnlySpendTheDiffieHellmanBudget` expects 0 from impostors.
-4. Get an independent security review of the branch (C-2 failed its first one; F4 is a new pairwise MAC).
-5. Merge, then run debug, release, web and ASan/UBSan on the merged tree.
-Known residual of F1: about 71 distinct recordings on a full SF7 channel delayed a connection by 19 s median, 183 s worst; a text fails after 20 s and may need resending.
+## Next: merge the mesh availability fixes
+Branch `wip/mesh-availability`: main is merged in, gates and review passed on 2026-11-25 (see the session log). Waits for the owner's yes to push and merge.
 
 ## Owner decisions
 - Sigmoid ECTemp: implemented on branch `hold/ectemp-sigmoid`, not merged. US 12,426,839 B2 (US Army, active to 2042) claims it. The quadratic model in main has its own Army patent family (US 10,702,165). Get advice before shipping either.
@@ -35,8 +28,16 @@ Known residual of F1: about 71 distinct recordings on a full SF7 channel delayed
 - The re-auth credential is RAM-only: after a power cycle the watch is unenrolled, so presence unlocks it and anyone can enrol. Needs encrypted NVS on the device.
 - A `seal_log` with the hybrid profile needs about 19 to 20 KB of stack (summed from -fstack-usage); size that task accordingly.
 - On an unenrolled watch each wrist bounce starts a new hybrid log segment (1130 bytes).
+- Mesh availability under replay is bounded, not absent (spec section 4): with about 71 recordings on a full SF7 channel a connection took 19 s median, 183 s worst, and one replayed Hello a second over many contacts makes texts fail. A text ends as Failed after 20 s and must be resent.
+- A link-key holder can still use up the message ids of a peer that is not bound (F3 for unbound peers): its text is acked and not shown. Tap to fix.
+- Whoever is tapped first keeps a 48-bit id: a colliding card tapped later is refused, and `IContactStore` has no removal.
+- `IContactStore::bind` is not capped at 256. Past 256 bound contacts forged frames drain the shared derivation budget and can block a contact that is not cached; the pair table can reach 368 KB, and `MeshService::tick` hashes every key.
+- A bound contact that keeps re-handshaking keeps one message to itself pending for ever. `flush_` also reports success when it transmitted nothing.
+- `MeshService::tick(now)` and the board clock must be one time base, or sessions expire early.
+- The device image compiles none of `core/mesh` or `core/crypto`: neither has been built with the Xtensa toolchain.
 - MeshCore's `MAX_PACKET_PAYLOAD` is 184: a version 3 frame leaves 126 bytes of text. Its adapter must lower `kMaxBody` or fragment.
 - A bound contact is only spoken to over version 3, so both people must tap before messages flow.
+- Any link-key holder can fill the 256-message log with version 2 texts and push stored messages out of it.
 - Version 2 frames from unbound peers carry no freshness, so a recording replays after a reboot.
 - `@noble/post-quantum` 0.7.1 (companion only) has no independent audit; it passes the draft-11 vectors.
 - ML-KEM and Noise cost on the ESP32-S3 (time, stack) is unmeasured.

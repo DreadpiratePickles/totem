@@ -40,5 +40,5 @@ Out of scope: anything that needs silicon to prove, EMG wiring, nRF54 or S31 eva
 | W-1, W-3, W-4 | Done after review fixes; residuals in `open-tasks.md` |
 | W-2 | Held on `hold/ectemp-sigmoid`: patent, owner decision |
 | C-1 | Done. Passed independent review on the host |
-| C-2 | Partial. Sessions are in; the review found no confidentiality or authentication break but failed availability. Fixes on `wip/mesh-availability`, unreviewed |
+| C-2 | Done on the host, on `wip/mesh-availability` until merged. The first review failed availability; the fixes failed a second review on one High (low-order card), fixed, and passed the third. Residuals in `open-tasks.md` |
 | M-1 | Dropped: `radio_arbiter.hpp` records the decision against it |
