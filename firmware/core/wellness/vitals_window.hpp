@@ -2,9 +2,18 @@
 
 // Rolling vitals + heart-rate variability (HRV) over time-keyed windows.
 //
-// Windows are keyed by SensorSample::t_ms. "Now" is the newest t_ms ever seen on any
-// channel; on every onSample() anything older than (now - span) is dropped. A sample whose
-// age equals the span exactly is kept.
+// Windows are keyed by SensorSample::t_ms. "Now" is the newest t_ms seen on any channel; on
+// every onSample() anything older than (now - span) is dropped. A sample whose age equals the
+// span exactly is kept. Out-of-order samples inside their span are kept.
+//
+// Bad future timestamp: "now" follows it at once (a long pause in the data looks the same), but it
+// cannot stick. Samples more than kRrSpanMs (the longest span) behind "now" are useless to every
+// window; when kResyncSamples of them arrive in a row, each within kRrSpanMs of the one before, with
+// no usable sample in between, "now" is set back to the newest of that run and every point later than
+// it is dropped. A future timestamp less than kRrSpanMs ahead heals when real time catches up.
+//
+// Count cap: eviction by time alone never fires while timestamps are frozen, so each window also
+// keeps at most kMaxPoints points (the oldest arrivals are dropped).
 //
 //   HR / SpO2 / Respiration mean : last kVitalsSpanMs  = 60000 ms  (1 min)
 //   RR intervals (RMSSD / SDNN)  : last kRrSpanMs      = 300000 ms (5 min)
@@ -34,6 +43,7 @@
 
 #include "core/wellness/rr_artifacts.hpp"
 #include "core/wellness/sample.hpp"
+#include "core/wellness/stale_run.hpp"
 
 namespace totem::wellness {
 
@@ -45,6 +55,10 @@ public:
     // A successive RR pair counts as consecutive beats only while its arrival-time gap stays
     // within this multiple of the interval; beyond it a beat was dropped (see rmssd()).
     static constexpr double kRrGapFactor = 1.5;
+
+    // Design parameters (engineering choices, not from a published study):
+    static constexpr std::size_t kMaxPoints = 1500;   // 5 min of beats at 300 bpm; 60 s of samples at 25 Hz
+    static constexpr std::size_t kResyncSamples = 8;  // consecutive stale samples that move "now" back
 
     void onSample(const SensorSample&);
 
@@ -63,6 +77,7 @@ private:
     };
 
     void evict();
+    void trackClock(uint64_t t_ms);
     // Corrected consecutive-beat runs of the RR window (artefacts classified per run).
     std::vector<std::vector<double>> correctedRuns(rr::ArtifactCounts* counts) const;
 
@@ -71,6 +86,7 @@ private:
     std::deque<Point> resp_;
     std::deque<Point> rr_;  // arrival order (successive differences depend on it)
     uint64_t now_ms_ = 0;
+    StaleRun stale_{kRrSpanMs, kResyncSamples};
 };
 
 }  // namespace totem::wellness
