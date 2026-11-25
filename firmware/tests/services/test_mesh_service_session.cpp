@@ -342,6 +342,11 @@ TEST(MeshServiceSession, UnboundPeersKeepTheSharedKeyFrame) {
     EXPECT_EQ(air.a.lastOut(), mesh::Delivery::Acked);
     EXPECT_EQ(air.b.inbox(), std::vector<std::string>{"hello stranger"});
     for (const Bytes& f : air.log) EXPECT_EQ(f[0], mesh::kSecureVersion);
+    // Plaintext is refused from them as well.
+    air.b.hear(air.a.id.id, mesh::encode({mesh::kCurrentVersion, mesh::FrameType::Text, 77, air.a.id.id,
+                                          air.b.id.id, 0, "plain"}));
+    EXPECT_EQ(air.b.inbox().size(), 1u);
+    EXPECT_TRUE(air.b.adapter.takeOutbound().empty());
     // A third peer, bound, does not change that.
     Peer c{33, &air.now};
     air.a.tap(c);

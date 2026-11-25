@@ -358,6 +358,9 @@ TEST(Session, ARecordingOfTheLastHandshakeDoesNotDisturbTheNextOne) {
     EXPECT_TRUE(silent(d.toLow(old.hs2)));
     EXPECT_EQ(d.low.s->dhMessages(), 0u);
     EXPECT_TRUE(d.toLow(d.toHigh(hs1).reply).established);
+    d.now += PeerSessions::kReplyGapMs;
+    EXPECT_TRUE(silent(d.toHigh(old.hs1)));  // only the Handshake1 that is pending is answered again
+    EXPECT_FALSE(d.toHigh(hs1).reply.empty());
 }
 
 TEST(Session, TokensAreBoundToThePeer) {
