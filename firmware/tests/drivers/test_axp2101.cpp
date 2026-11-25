@@ -49,8 +49,46 @@ TEST(Axp2101, BringUpSetsOnePointEightAndLeavesDcdc3Off) {
     EXPECT_EQ(bus.at(Axp2101::kRegDcdcOn) & Axp2101::kDcdc4, Axp2101::kDcdc4);
     EXPECT_EQ(bus.at(Axp2101::kRegDcdcOn) & Axp2101::kDcdc3, 0);
     EXPECT_EQ(bus.at(Axp2101::kRegDcdcOn) & Axp2101::kDcdc1, Axp2101::kDcdc1);
-    EXPECT_EQ(bus.at(Axp2101::kRegLdoOn) & Axp2101::kAldo3, Axp2101::kAldo3);
-    EXPECT_EQ(bus.at(Axp2101::kRegLdoOn) & Axp2101::kBldo1, Axp2101::kBldo1);
+}
+
+TEST(Axp2101, BringUpLeavesSwitchedRailsOffEvenAfterAWarmReset) {
+    MockBus bus;
+    Axp2101 pmic(bus);
+    // A previous image left every switched rail on, plus a rail this driver does not own.
+    ASSERT_TRUE(bus.write8(Axp2101::kAddr, Axp2101::kRegDcdcOn, Axp2101::kDcdc1));
+    ASSERT_TRUE(bus.write8(Axp2101::kAddr, Axp2101::kRegLdoOn, 0x40 | Axp2101::kSwitchedLdos));
+    ASSERT_TRUE(pmic.bringUpRails());
+    EXPECT_EQ(bus.at(Axp2101::kRegLdoOn), 0x40);
+}
+
+TEST(Axp2101, RailSwitchesPreserveTheHardwareState) {
+    MockBus bus;
+    Axp2101 pmic(bus);  // fresh driver object: no bringUpRails() first
+    ASSERT_TRUE(bus.write8(Axp2101::kAddr, Axp2101::kRegDcdcOn, Axp2101::kDcdc1 | Axp2101::kDcdc4));
+    ASSERT_TRUE(bus.write8(Axp2101::kAddr, Axp2101::kRegLdoOn, 0x40));
+    ASSERT_TRUE(pmic.setDcdcOn(Axp2101::kDcdc5, true));
+    EXPECT_EQ(bus.at(Axp2101::kRegDcdcOn), Axp2101::kDcdc1 | Axp2101::kDcdc4 | Axp2101::kDcdc5);
+    ASSERT_TRUE(pmic.setLdoOn(Axp2101::kAldo1, true));
+    EXPECT_EQ(bus.at(Axp2101::kRegLdoOn), 0x40 | Axp2101::kAldo1);
+}
+
+TEST(Axp2101, RefusesToTurnOffTheProcessorRail) {
+    MockBus bus;
+    Axp2101 pmic(bus);
+    ASSERT_TRUE(bus.write8(Axp2101::kAddr, Axp2101::kRegDcdcOn, Axp2101::kDcdc1 | Axp2101::kDcdc4));
+    EXPECT_FALSE(pmic.setDcdcOn(Axp2101::kDcdc1, false));
+    EXPECT_FALSE(pmic.setDcdcOn(0xFF, false));
+    EXPECT_EQ(bus.at(Axp2101::kRegDcdcOn), Axp2101::kDcdc1 | Axp2101::kDcdc4);
+}
+
+TEST(Axp2101, AFailedReadNeverWrites) {
+    class DeadReadBus : public MockBus {
+        bool read(uint8_t, uint8_t, uint8_t*, size_t) override { return false; }
+    } bus;
+    ASSERT_TRUE(bus.write8(Axp2101::kAddr, Axp2101::kRegDcdcOn, Axp2101::kDcdc1));
+    Axp2101 pmic(bus);
+    EXPECT_FALSE(pmic.setDcdcOn(Axp2101::kDcdc5, true));
+    EXPECT_EQ(bus.at(Axp2101::kRegDcdcOn), Axp2101::kDcdc1);
 }
 
 TEST(Axp2101, FuelGaugeAndIrqClearRoundTrip) {

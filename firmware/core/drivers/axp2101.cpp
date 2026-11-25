@@ -23,13 +23,23 @@ uint8_t Axp2101::dcdc5Code(int millivolts) {
 }
 
 bool Axp2101::setDcdcOn(uint8_t mask, bool on) {
-    dcdcOn_ = on ? static_cast<uint8_t>(dcdcOn_ | mask) : static_cast<uint8_t>(dcdcOn_ & ~mask);
-    return bus_.write8(kAddr, kRegDcdcOn, dcdcOn_);
+    // DCDC1 is this processor's own 3.3 V. Turning it off is never valid.
+    if (!on && (mask & kDcdc1) != 0) return false;
+    return updateBits(kRegDcdcOn, mask, on ? mask : 0);
 }
 
 bool Axp2101::setLdoOn(uint8_t mask, bool on) {
-    ldoOn_ = on ? static_cast<uint8_t>(ldoOn_ | mask) : static_cast<uint8_t>(ldoOn_ & ~mask);
-    return bus_.write8(kAddr, kRegLdoOn, ldoOn_);
+    return updateBits(kRegLdoOn, mask, on ? mask : 0);
+}
+
+// The register is the state: the rails were set by the PMIC's own power-on sequence or by an image
+// that ran before a reset, so a failed read must never be followed by a write.
+bool Axp2101::updateBits(uint8_t reg, uint8_t mask, uint8_t value) {
+    uint8_t cur = 0;
+    if (!bus_.read8(kAddr, reg, cur)) return false;
+    const uint8_t next = static_cast<uint8_t>((cur & ~mask) | (value & mask));
+    if (next == cur) return true;
+    return bus_.write8(kAddr, reg, next);
 }
 
 bool Axp2101::setDcdc4Millivolts(int millivolts) {
@@ -43,14 +53,15 @@ bool Axp2101::bringUpRails() {
     if (!bus_.write8(kAddr, kRegDcdc5V, dcdc5Code(3300))) return false;
     if (!setDcdcOn(static_cast<uint8_t>(kDcdc1 | kDcdc4), true)) return false;
     if (!setDcdcOn(kDcdc3, false)) return false;
-    // ALDOs and the microphone LDO at 3.3 V. Display buck is switched separately.
+    // Switched rails are off before their voltages change, and stay off: each one costs standby
+    // current, so the driver that owns the part turns its rail on.
+    if (!setLdoOn(kSwitchedLdos, false)) return false;
     const uint8_t v33 = aldoCode(3300);
     if (!bus_.write8(kAddr, kRegAldo1V, v33)) return false;
     if (!bus_.write8(kAddr, static_cast<uint8_t>(kRegAldo1V + 1), v33)) return false;
     if (!bus_.write8(kAddr, static_cast<uint8_t>(kRegAldo1V + 2), v33)) return false;
     if (!bus_.write8(kAddr, static_cast<uint8_t>(kRegAldo1V + 3), v33)) return false;
-    if (!bus_.write8(kAddr, static_cast<uint8_t>(kRegAldo1V + 4), v33)) return false;
-    return setLdoOn(static_cast<uint8_t>(kAldo1 | kAldo2 | kAldo3 | kAldo4 | kBldo1), true);
+    return bus_.write8(kAddr, static_cast<uint8_t>(kRegAldo1V + 4), v33);
 }
 
 bool Axp2101::batteryPercent(uint8_t& percent) {
