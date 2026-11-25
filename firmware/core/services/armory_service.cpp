@@ -118,6 +118,7 @@ void ArmoryService::start(ServiceContext& ctx) {
             // Reject an empty name: nameHits() never matches "", so it would add a dead entry.
             if (!n->is<std::string>() || n->as<std::string>().empty())
                 return ferrum::CommandResult{kBadArgs, {}};
+            if (n->as<std::string>().size() > armory::Watchlist::kMaxText) return ferrum::CommandResult{kBadArgs, {}};
             e.name = n->as<std::string>();
         }
         if (cmd.args.get("uuid")) {
@@ -132,11 +133,12 @@ void ArmoryService::start(ServiceContext& ctx) {
         }
         if (const ferrum::Value* t = cmd.args.get("tag")) {
             if (!t->is<std::string>()) return ferrum::CommandResult{kBadArgs, {}};
+            if (t->as<std::string>().size() > armory::Watchlist::kMaxText) return ferrum::CommandResult{kBadArgs, {}};
             e.tag = t->as<std::string>();
         }
         if (!e.oui && !e.mac && !e.name && !e.uuid && !e.companyId)
             return ferrum::CommandResult{kBadArgs, {}};
-        wl_.add(std::move(e));
+        if (!wl_.add(std::move(e))) return ferrum::CommandResult{kWatchlistFull, {}};
         return ferrum::CommandResult{0, {}};
     });
     bus_->registerHandler("armory.foxhunter.lock", ferrum::Tier::T1, [this](const ferrum::Command& cmd) {

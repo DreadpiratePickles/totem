@@ -208,3 +208,18 @@ TEST(ArmorySec, GarbageArgsAreRejectedSafely) {
     EXPECT_EQ(r.wl.size(), 0u);
     for (auto m : kAllModes) EXPECT_FALSE(r.svc.enabled(m));
 }
+
+TEST(ArmorySec, WatchlistAddIsBounded) {
+    Rig r;
+    int refused = 0;
+    for (size_t i = 0; i < armory::Watchlist::kMaxEntries + 5; ++i) {
+        const int code =
+            r.local("armory.watchlist.add", Value(Value::Map{{"uuid", Value(static_cast<int64_t>(i))}})).code;
+        if (code == ArmoryService::kWatchlistFull) ++refused;
+    }
+    EXPECT_EQ(refused, 5);
+    EXPECT_EQ(r.local("armory.watchlist.add",
+                      Value(Value::Map{{"uuid", Value(int64_t{1})}, {"tag", Value(std::string(500, 'x'))}}))
+                  .code,
+              400);
+}

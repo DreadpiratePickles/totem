@@ -21,7 +21,12 @@ bool entryHits(const WatchEntry& e, const BleAdv& adv) {
 
 }  // namespace
 
-void Watchlist::add(WatchEntry e) { entries_.push_back(std::move(e)); }
+bool Watchlist::add(WatchEntry e) {
+    if (entries_.size() >= kMaxEntries) return false;
+    if (e.tag.size() > kMaxText || (e.name && e.name->size() > kMaxText)) return false;
+    entries_.push_back(std::move(e));
+    return true;
+}
 
 std::optional<std::string> Watchlist::matches(const BleAdv& adv) const {
     for (const WatchEntry& e : entries_)

@@ -24,7 +24,8 @@
 //   kMinRideMs                 of kRelocationCm: a fixed tag heard within 37 m cannot bridge an out-and-back
 //                              walk long enough to count.
 //
-// Known limits: a tag that changes address faster than the criteria are met is never escalated; sharing a
+// Known limits: more than kMaxTracked fresh addresses between two sightings of a tag evict it, so a strong
+// local flood of valid separated-tracker adverts can still hide one; a tag that changes address faster than the criteria are met is never escalated; sharing a
 // train with someone else's separated tag can escalate (AirGuard reports the same); walking 400 m in long
 // uninterrupted bouts inside one tag's range can escalate.
 //
@@ -51,7 +52,7 @@ public:
     static constexpr uint64_t kMaxGapCm = kRelocationCm / 2;
     static constexpr uint64_t kMaxGapMs = 60000;
     static constexpr uint64_t kMinRideMs = 5ull * 60 * 1000;
-    static constexpr size_t kMaxTracked = 64;
+    static constexpr size_t kMaxTracked = 512;
 
     void onMotion(const hal::MotionEvent& e);
     // A separated tracker was heard. Returns escalated(addr).

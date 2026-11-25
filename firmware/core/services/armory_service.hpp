@@ -1,8 +1,8 @@
 #pragma once
 
-// ArmoryService: assembles the six passive detector submodes into one running detector.
+// ArmoryService: assembles the seven passive detector submodes into one running detector.
 //
-// Owns the six submode engines, the ScanScheduler, the enabled set, and the per-addr
+// Owns the seven submode engines, the ScanScheduler, the enabled set, and the per-addr
 // buzz-throttle set. Holds references to the scan source, signature DB and watchlist
 // (all must outlive the service). Task 11 adds the bus COMMAND surface on top: it calls
 // enable/disable/enableAll/disableAll/foxhunterLock, which are therefore public.
@@ -78,13 +78,14 @@ public:
     static constexpr size_t kMaxBuzzedAddrs = 512;
     // Command result for malformed/missing/out-of-range args (nothing is changed).
     static constexpr int kBadArgs = 400;
+    static constexpr int kWatchlistFull = 507;
     // armory.self_test is T3: the bus answers 202 before the (inert) handler could run.
     static constexpr int kSelfTestChallenge = 202;
 
     ArmoryService(armory::IScanSource& scan, armory::SignatureDb& db, armory::Watchlist& wl);
 
     const char* name() override { return "armory"; }
-    // Stores bus + board, builds the six engines (none enabled). Registers the armory.* command handlers.
+    // Stores bus + board, builds the seven engines (none enabled). Registers the armory.* command handlers.
     void start(ServiceContext& ctx) override;
 
     // Toggles. Each call publishes one armory.submode event (also when already in that state).

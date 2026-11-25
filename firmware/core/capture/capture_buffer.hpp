@@ -23,6 +23,11 @@ public:
     // same single source of truth instead of repeating the literal.
     static constexpr size_t kDefaultMaxBytes = 2u * 1024 * 1024;
 
+    // Each record costs about 100 bytes of heap besides its payload, so tiny frames are bounded by
+    // count as well. pcapng comments repeat per packet, so their total is bounded on export.
+    static constexpr size_t kMaxRecords = 8192;
+    static constexpr size_t kMaxCommentBytesTotal = 256u * 1024;
+
     explicit CaptureBuffer(uint32_t linktype, size_t maxBytes = kDefaultMaxBytes);
 
     // Appends a framed packet. If framedPacket.size() > maxBytes on its own it

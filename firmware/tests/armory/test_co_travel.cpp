@@ -236,7 +236,7 @@ TEST(CoTravel, MemoryIsBounded) {
     CoTravel c;
     for (uint32_t i = 0; i < 5000; ++i) c.onSighting(macOf(i), i);
     EXPECT_EQ(c.size(), CoTravel::kMaxTracked);
-    EXPECT_LE(sizeof(CoTravel), 8u * 1024);
+    EXPECT_LE(sizeof(CoTravel), 40u * 1024);
 }
 
 TEST(CoTravel, FloodDoesNotEvictATrackerWithEvidence) {
@@ -311,4 +311,18 @@ TEST(CoTravel, TrackerWatchEscalatesOnlyASeparatedFollower) {
             EXPECT_EQ(sink.all.back().label, sink.all.front().label);
         }
     }
+}
+
+TEST(CoTravel, AFewHundredFakesBetweenSightingsDoNotHideAFollower) {
+    Walker w;
+    uint32_t fake = 0;
+    const auto flood = [&] {
+        for (int i = 0; i < 400; ++i) w.c.onSighting(macOf(++fake), w.t);
+    };
+    // Flooded before every sighting, with no quiet spell for the tag to build up rank.
+    w.walk(5000, [&](int) {
+        flood();
+        return true;
+    });
+    EXPECT_TRUE(w.hit());
 }

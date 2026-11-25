@@ -220,3 +220,15 @@ TEST(TrackerWatch, LongitudinalAcrossGapBeyondFiveMinutes) {
     EXPECT_EQ(d.lastSeen, t1);
     EXPECT_EQ(d.hits, 2u);
 }
+
+TEST(Tracker, ANearOwnerElementDoesNotHideASeparatedOne) {
+    BleAdv a;
+    a.serviceData.push_back({kDultServiceUuid, {0x01, 0x01}});  // near owner
+    std::vector<uint8_t> fhn(21, 0);
+    fhn[0] = kFmdnFrameUnwantedTracking;
+    a.serviceData.push_back({kFmdnServiceUuid, fhn});
+    const auto m = matchTracker(a);
+    ASSERT_TRUE(m.has_value());
+    EXPECT_TRUE(m->separated);
+    EXPECT_EQ(m->type, TrackerType::Fmdn);
+}

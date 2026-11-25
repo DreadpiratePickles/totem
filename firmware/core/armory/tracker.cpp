@@ -37,15 +37,20 @@ std::optional<TrackerMatch> matchApple(const std::vector<uint8_t>& b) {
 }  // namespace
 
 std::optional<TrackerMatch> matchTracker(const BleAdv& adv) {
-    // A malformed element is skipped, so it cannot hide a valid one later in the same advert.
+    // A malformed element is skipped, and a separated element wins over a near-owner one, so neither
+    // can hide a separated tracker later in the same advert.
+    std::optional<TrackerMatch> best;
     for (const auto& sd : adv.serviceData) {
         std::optional<TrackerMatch> m;
         if (sd.uuid == kDultServiceUuid) m = matchDult(sd.bytes);
         if (sd.uuid == kFmdnServiceUuid) m = matchFhn(sd.bytes);
-        if (m) return m;
+        if (m && (!best || (m->separated && !best->separated))) best = m;
     }
-    if (adv.companyId && *adv.companyId == kAppleCompanyId) return matchApple(adv.mfrData);
-    return std::nullopt;
+    if (adv.companyId && *adv.companyId == kAppleCompanyId) {
+        const auto m = matchApple(adv.mfrData);
+        if (m && (!best || (m->separated && !best->separated))) best = m;
+    }
+    return best;
 }
 
 const char* trackerLabel(TrackerType t) {

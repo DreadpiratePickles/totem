@@ -155,3 +155,16 @@ TEST(Watchlist, OuiTargetMatchesOnlyPublicButFullMacMatchesAnyType) {
     adv.addrType = BleAddrType::RandomResolvable;
     EXPECT_EQ(w.matches(adv), "mac");
 }
+
+TEST(Watchlist, IsBounded) {
+    Watchlist w;
+    for (size_t i = 0; i < Watchlist::kMaxEntries; ++i) {
+        WatchEntry e;
+        e.companyId = static_cast<uint16_t>(i);
+        EXPECT_TRUE(w.add(std::move(e)));
+    }
+    WatchEntry extra;
+    extra.companyId = 1;
+    EXPECT_FALSE(w.add(std::move(extra)));
+    EXPECT_EQ(w.size(), Watchlist::kMaxEntries);
+}
