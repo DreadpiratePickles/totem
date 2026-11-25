@@ -183,3 +183,13 @@ TEST(CaptureService, FrameNeverTriggersOtherTopics) {
     r.svc.tick(10);
     EXPECT_EQ(other, 0);
 }
+
+TEST(CaptureService, AnExternalCallerCannotClearTheCapture) {
+    Rig r;
+    r.start(2, 6);
+    r.inject(Band::Wifi24, 6, 1000);
+    r.svc.tick(10);
+    const auto res = r.bus.dispatch({"capture.clear", Value(Value::Map{}), ferrum::Tier::T1, 1, ferrum::Source::External});
+    EXPECT_EQ(res.code, 403);
+    EXPECT_EQ(r.svc.wifiBuffer().frameCount(), 1u);
+}

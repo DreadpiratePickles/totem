@@ -4,3 +4,4 @@
 hardware/export/
 hardware/**/gerbers/
 __pycache__/
+.claude/worktrees/

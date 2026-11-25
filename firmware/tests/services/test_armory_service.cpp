@@ -11,6 +11,7 @@
 #include "core/armory/sim_scan_source.hpp"
 #include "core/armory/watchlist.hpp"
 #include "core/bus/bus.hpp"
+#include "core/hal/sim_motion_hub.hpp"
 #include "core/services/armory_service.hpp"
 
 namespace {
@@ -232,4 +233,88 @@ TEST(ArmoryService, BeforeStartIsHarmless) {
     svc.enable(Submode::Watchlist);  // not started: no-op
     svc.tick(0);
     EXPECT_FALSE(svc.enabled(Submode::Watchlist));
+}
+
+// ---- co-travel (A-4): motion hub events + tracker sightings -> escalated detection ----
+
+namespace {
+struct TrackerRig : Rig {
+    hal::SimMotionHub hub;
+    std::vector<uint8_t> effects;
+    uint64_t t = 1000;
+
+    void pumpMotion() {
+        std::vector<hal::MotionEvent> evs;
+        hub.poll(evs);
+        for (const auto& e : evs) svc.onMotion(e);
+    }
+    // Hear the tag 60 times over 35 minutes, walking `metresPerStep` between sightings.
+    void follow(uint32_t metresPerStep, int steps = 60) {
+        for (int i = 0; i < steps; ++i) {
+            t += 35000;
+            if (metresPerStep) hub.inject({hal::MotionKind::Pdr, t, metresPerStep * 100, 0});
+            pumpMotion();
+            armory::BleAdv adv;
+            adv.addr = kTarget;
+            adv.rssi = -60;
+            adv.serviceData.push_back(armory::ServiceData{0xFCB2, {0x01, 0x00}});
+            scan.injectBle(adv, t);
+            const int before = board.h.count;
+            svc.tick(t);
+            if (board.h.count != before) effects.push_back(board.h.last);
+        }
+    }
+};
+bool coTravel(const ferrum::Event& e) { return e.data.get("cotravel")->as<bool>(); }
+}  // namespace
+
+TEST(ArmoryService, CoTravelEscalatesOnceWithItsOwnHaptic) {
+    TrackerRig r;
+    r.svc.enable(Submode::TrackerWatch);
+    r.follow(10);
+    ASSERT_EQ(r.detections.size(), 60u);
+    ASSERT_NE(r.detections.front().data.get("cotravel"), nullptr);
+    EXPECT_FALSE(coTravel(r.detections.front()));
+    EXPECT_TRUE(coTravel(r.detections.back()));
+    EXPECT_EQ(r.effects, (std::vector<uint8_t>{ArmoryService::kHapticDetect, ArmoryService::kHapticCoTravel}));
+    r.follow(10, 20);  // stays escalated: no buzz per sighting
+    EXPECT_EQ(r.effects.size(), 2u);
+}
+
+TEST(ArmoryService, NoCoTravelWithoutMotionEvents) {
+    TrackerRig r;
+    r.svc.enable(Submode::TrackerWatch);
+    r.follow(0, 200);
+    ASSERT_EQ(r.detections.size(), 200u);
+    EXPECT_FALSE(coTravel(r.detections.back()));
+    EXPECT_EQ(r.effects, (std::vector<uint8_t>{ArmoryService::kHapticDetect}));
+}
+
+TEST(ArmoryService, MotionWithTrackerWatchDisabledOrBeforeStartIsHarmless) {
+    armory::SimScanSource scan;
+    auto db = armory::SignatureDb::seeded();
+    armory::Watchlist wl;
+    ArmoryService notStarted(scan, db, wl);
+    notStarted.onMotion({hal::MotionKind::Pdr, 1, 100, 0});
+    TrackerRig r;
+    r.follow(10);
+    EXPECT_TRUE(r.detections.empty());
+    EXPECT_TRUE(r.effects.empty());
+}
+
+TEST(ArmoryService, OtherSubmodesNeverReportCoTravel) {
+    Rig r;
+    r.svc.enable(Submode::Watchlist);
+    r.bleAdv(kDji, -50);
+    r.svc.tick(0);
+    ASSERT_EQ(r.detections.size(), 1u);
+    ASSERT_NE(r.detections[0].data.get("cotravel"), nullptr);
+    EXPECT_FALSE(coTravel(r.detections[0]));
+}
+
+TEST(ArmoryService, CoTravelHapticIsDistinct) {
+    for (uint8_t other : {uint8_t{1}, uint8_t{2}, ArmoryService::kHapticDetect, ArmoryService::kHapticFoxBase,
+                          ArmoryService::kHapticSentryBase})
+        EXPECT_NE(ArmoryService::kHapticCoTravel, other);
+    EXPECT_LT(ArmoryService::kHapticCoTravel, ArmoryService::kHapticFoxBase);
 }

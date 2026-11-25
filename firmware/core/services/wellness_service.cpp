@@ -76,11 +76,15 @@ void WellnessService::resetState_() {
     baseline_ = wellness::PersonalBaseline{};
     vitals_ = wellness::VitalsWindow{};
     illness_ = wellness::IllnessRadar{};
+    nights_ = wellness::NightlyAggregator{};
+    trend_ = wellness::IllnessTrend{};
     thermal_ = wellness::ThermalStrain{};
     fall_ = wellness::FallGait{};
     accel_.clear();
     accelSum_ = 0;
     newestT_ = 0;
+    leadRun_ = 0;
+    stale_ = wellness::StaleRun{wellness::VitalsWindow::kRrSpanMs, kResyncSamples};
     skinTempC_.reset();
     skinT_ = 0;
     lastStrainMs_.reset();
@@ -97,6 +101,8 @@ void WellnessService::resetState_() {
 
 void WellnessService::resetBaseline() {
     baseline_.reset();
+    nights_.reset();
+    trend_.reset();
     thermal_.setBaselines(wellness::ThermalStrain::kDefaultCt0, wellness::ThermalStrain::kDefaultRestingHr);
     illness_.update(baseline_, 0, 0, 0, 0);  // unready baseline => 0 / Normal
     snap_.readiness = wellness::ReadinessScore::kWarmingUp;
@@ -115,6 +121,25 @@ void WellnessService::onFall_(int32_t accelMilliG) {
     if (haptics_) haptics_->buzz(kHapticFall);
 }
 
+bool WellnessService::tooFarAhead_(uint64_t t_ms, uint64_t now_ms) {
+    if (t_ms <= now_ms || t_ms - now_ms <= kMaxSampleLeadMs) {
+        leadRun_ = 0;
+        return false;
+    }
+    if (leadRun_ < kResyncSamples) ++leadRun_;
+    return leadRun_ < kResyncSamples;  // a full run: the sensor clock really is ahead
+}
+
+void WellnessService::trackClock_(uint64_t t_ms) {
+    if (!stale_.observe(t_ms, newestT_)) {
+        newestT_ = std::max(newestT_, t_ms);
+        return;
+    }
+    newestT_ = stale_.newest();
+    if (skinT_ > newestT_) skinTempC_.reset();
+    nights_.rewind(static_cast<uint32_t>(newestT_ / kNightMs));
+}
+
 void WellnessService::tick(uint64_t now_ms) {
     // 1. Poll and route.
     buf_.clear();
@@ -122,13 +147,20 @@ void WellnessService::tick(uint64_t now_ms) {
     bool freshVitals = false;
     bool freshHr = false;
     for (const wellness::SensorSample& s : buf_) {
-        newestT_ = std::max(newestT_, s.t_ms);
+        if (tooFarAhead_(s.t_ms, now_ms)) continue;
+        trackClock_(s.t_ms);
         if (s.channel == SensorChannel::SkinTempC) {
-            skinTempC_ = s.value;
-            skinT_ = s.t_ms;
+            if (!skinTempC_ || s.t_ms >= skinT_) {  // a late sample never replaces a newer one
+                skinTempC_ = s.value;
+                skinT_ = s.t_ms;
+            }
         } else if (s.channel == SensorChannel::AccelMagMilliG) {
             accel_.emplace_back(s.t_ms, s.value);
             accelSum_ += s.value;
+            if (accel_.size() > kMaxAccelPoints) {
+                accelSum_ -= accel_.front().second;
+                accel_.pop_front();
+            }
         }
         if (isVitalsChannel(s.channel)) freshVitals = true;
         if (s.channel == SensorChannel::HeartRate) freshHr = true;
@@ -140,10 +172,11 @@ void WellnessService::tick(uint64_t now_ms) {
         }
     }
 
-    // Age the accel window (relative to the newest sample time).
+    // Age the accel window (relative to the newest sample time). A point later than the newest time was
+    // stamped by a clock that has since been corrected (trackClock_).
     const uint64_t cutoff = newestT_ > kRestingWindowMs ? newestT_ - kRestingWindowMs : 0;
     std::erase_if(accel_, [&](const auto& p) {
-        if (p.first >= cutoff) return false;
+        if (p.first >= cutoff && p.first <= newestT_) return false;
         accelSum_ -= p.second;
         return true;
     });
@@ -154,7 +187,7 @@ void WellnessService::tick(uint64_t now_ms) {
     const std::optional<int> resp = vitals_.respiration();
     const std::optional<int> rmssd = vitals_.rmssd();
     std::optional<int> skin;
-    if (skinTempC_ && skinT_ + wellness::VitalsWindow::kVitalsSpanMs >= newestT_) skin = skinTempC_;
+    if (skinTempC_ && newestT_ - skinT_ <= wellness::VitalsWindow::kVitalsSpanMs) skin = skinTempC_;  // skinT_ <= newestT_
 
     snap_.hr = hr.value_or(0);
     snap_.spo2 = spo2.value_or(0);
@@ -163,7 +196,13 @@ void WellnessService::tick(uint64_t now_ms) {
     snap_.skinTempC = skin.value_or(0);
 
     // 3. Baseline: only on a tick with fresh vitals, and only the resting flag lets it move.
-    if (freshVitals && (hr || rmssd || skin || resp)) baseline_.update(resting_(), hr, rmssd, skin, resp);
+    if (freshVitals && (hr || rmssd || skin || resp)) {
+        const bool rest = resting_();
+        baseline_.update(rest, hr, rmssd, skin, resp);
+        // Nightly trend: one summary per night (sample-clock day bucket); the trend judges it itself.
+        if (const auto night = nights_.add(static_cast<uint32_t>(newestT_ / kNightMs), rest, hr, rmssd, skin, resp))
+            trend_.onNight(*night);
+    }
 
     if (freshHr) lastHrMs_ = now_ms;
     const bool hrStale = !lastHrMs_ || now_ms - *lastHrMs_ >= kHrStaleMs;

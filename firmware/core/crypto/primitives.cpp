@@ -19,6 +19,14 @@ Key32 x25519Shared(const Key32& sk, const Key32& theirPub) {
     return shared;
 }
 
+bool x25519SharedChecked(Key32& out, const Key32& sk, const Key32& theirPub) {
+    crypto_x25519(out.data(), sk.data(), theirPub.data());  // straight into `out`: no stray copy
+    const Key32 zero{};
+    if (!equal32(out, zero)) return true;
+    wipe(out);
+    return false;
+}
+
 void aeadLock(std::vector<uint8_t>& cipherOut, Mac16& macOut, const Key32& key,
               const Nonce24& nonce, const std::vector<uint8_t>& ad,
               const std::vector<uint8_t>& plain) {
@@ -74,6 +82,21 @@ bool ed25519Check(const Key32& pub, const Sig64& sig, const std::vector<uint8_t>
                                 msg.size()) == 0;
 }
 
+void wipe(void* p, std::size_t n) {
+    if (n != 0) crypto_wipe(p, n);
+}
+
 bool equal32(const Key32& a, const Key32& b) { return crypto_verify32(a.data(), b.data()) == 0; }
+
+Mac16 blake2bMac(const Key32& key, const std::vector<uint8_t>& msg) {
+    Mac16 mac{};
+    crypto_blake2b_keyed(mac.data(), mac.size(), key.data(), key.size(), msg.empty() ? nullptr : msg.data(),
+                         msg.size());
+    return mac;
+}
+
+bool blake2bMacOk(const Key32& key, const std::vector<uint8_t>& msg, const Mac16& mac) {
+    return crypto_verify16(blake2bMac(key, msg).data(), mac.data()) == 0;
+}
 
 }  // namespace totem::crypto

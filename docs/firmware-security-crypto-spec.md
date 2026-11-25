@@ -40,6 +40,17 @@ closeSegment() -> SealedSegment              // flush, zeroize the file key
 - `ISealer`/`SealedRecord` stay; add `ISealer`-level `beginSegment/closeSegment` (default-adapted so the
   per-record `seal()` still compiles for the stub). `SealedLog` moves to segment framing.
 
+**As built (C-1).** The hybrid profile is X-Wing (draft-connolly-cfrg-xwing-kem-11: ML-KEM-768 + X25519),
+algorithm byte `0x02`, in `core/security/xwing_sealer.hpp`, which holds the wire layout. It is not age
+format; like `0x01` it is opened by `web/codec/sealed_log.js`. The owner key's length chooses the profile
+(32 bytes `0x01`, 1216 bytes `0x02`, anything else refused). One encapsulation opens a segment of at most
+64 records; the segment key is in RAM only and is wiped when the segment closes, including when trust
+locks. Cost with the 4-byte export frames: 1130 bytes per segment plus 22 bytes + N per record, against
+77 bytes + N per record for `0x01`. The `TSL1` envelope is unchanged: a segment header is one more chained
+entry, so the signed count counts entries. mlkem-native v2.0.0 (portable C) is built without key
+generation, decapsulation or randombytes for the firmware. Forward secrecy is per segment, not per
+record: RAM taken while a segment is open exposes that segment.
+
 ## 2. Sealed-log authentication + integrity chain (sim-implementable)
 Today anyone with the public key can forge a "sealed" record, and a plain concatenation can be
 tail-truncated undetectably.
@@ -68,6 +79,30 @@ collision / TOFU poisoning; a differing pubkey for a known id is silently droppe
 - On a known id presenting a **different** pubkey, raise a **key-change alert** (never silent).
 - Add a safety-number / SAS comparison value for non-NFC verification.
 - Replace the placeholder `peerIdOf` hash with BLAKE2b/SHA-256 (truncation for display only).
+
+## 4a. Per-peer mesh sessions (C-2, implemented on the host)
+Code: `core/crypto/noise.*`, `core/mesh/session.*`, `core/services/mesh_service.*`. Wire layout and the
+reasons for each bound are in `core/mesh/session.hpp`; the policy is in `core/services/mesh_service.hpp`.
+- `Noise_IKpsk2_25519_ChaChaPoly_BLAKE2b` between mutually bound (Verified) contacts, link key as PSK.
+  Checked against the cacophony vector and RFC 8439 2.8.2.
+- Overhead on top of the 32-byte frame header: version 2 = 41 bytes, version 3 transport = 26. 180 bytes of
+  text is 253 and 238 bytes on the air, under the 255 of LoRa. A handshake is 26 + 34 + 126 + 74 = 260 bytes.
+- IKpsk2 message 1 does not authenticate the PSK, and the responder has done a Diffie-Hellman before it can
+  reject anything. So every control frame carries a MAC under the link key, and Handshake1 a token the
+  responder issued less than 40 s ago (Hello / Challenge). Without the link key nothing reaches X25519.
+- The symmetric ratchet steps every 16 messages by the explicit counter. No skipped-message keys are kept.
+  There is no DH ratchet: it needs an answer per step, which LoRa does not give. Sessions are replaced by a
+  new handshake after 30 min or 768 messages and wiped at 60 min or 1024.
+- A bound contact is never sent, and never believed in, version 1 or 2.
+
+Open:
+- Version 2 (peers that are not bound) has no freshness: a recording is accepted again once the conversation log no
+  longer holds it (a reboot, or 256 newer messages), and any link-key holder can speak as such a peer. It lands
+  as an Unverified contact. Pinned by `ReleaseImage.KnownLimitAVersion2RecordingIsAcceptedAgainAfterAReboot`.
+- `MeshCore` `MAX_PACKET_PAYLOAD` is 184 (its `src/MeshCore.h`, read 2026-11-24), below LoRa's 255. Version 3
+  fits 126 bytes of text in that, version 2 fits 111. The adapter must lower `kMaxBody` or fragment.
+- The device clock behind `IClock` must keep counting through sleep, or lifetimes stretch.
+- The link key is still shared: whoever holds it can spend the Diffie-Hellman budget (burst 8, one per 2 s).
 
 ## 5. Re-auth after wrist-loss (design; sim models the policy)
 "On-wrist = owner" lets a thief who dons the watch pass the latch. Design: on `TrustMachine` transition

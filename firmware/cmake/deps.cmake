@@ -41,6 +41,33 @@ if(NOT TARGET monocypher)
         ${monocypher_SOURCE_DIR}/src/optional)
 endif()
 
+# --- mlkem-native v2.0.0 (commit d1b2fe782888bdb761a50336012923180be7f502, Apache-2.0 OR ISC OR
+# MIT): ML-KEM-768 and the SHA-3 it needs, portable C backend. No CMake upstream, so built here, twice:
+#   mlkem768        what the firmware links. Encapsulation only: no key generation, no decapsulation,
+#                   no randombytes (seeds come in through crypto::IEntropy).
+#   mlkem768_owner  the owner's half, for tests and fixture export only. Own symbol prefix.
+FetchContent_Declare(mlkem_native
+    GIT_REPOSITORY https://github.com/pq-code-package/mlkem-native.git
+    GIT_TAG        v2.0.0
+    GIT_SHALLOW    TRUE)
+FetchContent_MakeAvailable(mlkem_native)
+function(totem_add_mlkem768 target glue prefix)
+    set(src ${mlkem_native_SOURCE_DIR}/mlkem/src)
+    add_library(${target} STATIC ${glue}
+        ${src}/compress.c ${src}/debug.c ${src}/indcpa.c ${src}/kem.c ${src}/poly.c ${src}/poly_k.c
+        ${src}/sampling.c ${src}/verify.c
+        ${src}/fips202/fips202.c ${src}/fips202/fips202x4.c ${src}/fips202/keccakf1600.c)
+    target_include_directories(${target} PRIVATE
+        ${CMAKE_CURRENT_FUNCTION_LIST_DIR}/.. ${mlkem_native_SOURCE_DIR}/mlkem)
+    target_compile_definitions(${target} PRIVATE
+        MLK_CONFIG_PARAMETER_SET=768 MLK_CONFIG_NAMESPACE_PREFIX=${prefix}
+        MLK_CONFIG_NO_RANDOMIZED_API ${ARGN})
+endfunction()
+totem_add_mlkem768(mlkem768 ${CMAKE_CURRENT_LIST_DIR}/../core/crypto/mlkem768.c totem_mlkem
+    MLK_CONFIG_NO_KEYPAIR_API MLK_CONFIG_NO_DECAPS_API)
+totem_add_mlkem768(mlkem768_owner ${CMAKE_CURRENT_LIST_DIR}/../fixtures/mlkem768_owner.c
+    totem_owner_mlkem MLK_CONFIG_NO_ENCAPS_API)
+
 # --- GoogleTest v1.15.2 (only when tests are requested) ---------------------------
 if(TOTEM_TESTS)
     set(INSTALL_GTEST OFF CACHE BOOL "" FORCE)

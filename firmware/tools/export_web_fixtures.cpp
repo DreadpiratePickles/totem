@@ -9,7 +9,8 @@
 //     ./build/export_web_fixtures ../web/fixtures
 //
 // Outputs (into <outdir>):
-//   sealed_log.tsl1.bin   SealedLog::exportSignedBlob (TSL1 envelope)
+//   sealed_log.tsl1.bin   SealedLog::exportSignedBlob (TSL1 envelope), X25519 profile (0x01)
+//   sealed_log_hybrid.tsl1.bin   the same envelope, X-Wing profile (0x02), two segments
 //   ble.pcap              classic pcap, linktype 256 (BLE LL PHDR)
 //   wifi.pcap             classic pcap, linktype 127 (radiotap)
 //   manifest.json         the known inputs/keys/expected values the tests assert against
@@ -25,7 +26,10 @@
 #include "core/crypto/primitives.hpp"
 #include "core/security/real_sealer.hpp"
 #include "core/security/sealed_log.hpp"
+#include "core/security/xwing_sealer.hpp"
 #include "core/ui/layout.hpp"
+#include "fixtures/seeded_entropy.hpp"
+#include "fixtures/xwing_owner.hpp"
 
 namespace {
 
@@ -62,8 +66,7 @@ int main(int argc, char** argv) {
     for (int i = 0; i < 32; ++i) ownerSk[i] = static_cast<uint8_t>(0x11 + i);
     Key32 deviceSeed{};  // device's Ed25519 signing seed
     for (int i = 0; i < 32; ++i) deviceSeed[i] = static_cast<uint8_t>(0xA0 + i);
-    Key32 sealerSeed{};  // RealSealer ephemeral-key DRBG seed (fixed for reproducibility)
-    for (int i = 0; i < 32; ++i) sealerSeed[i] = static_cast<uint8_t>(i);
+    totem::fixtures::SeededEntropy entropy(1);  // fixed, so the fixtures are reproducible
 
     const Key32 ownerPub = totem::crypto::x25519PublicKey(ownerSk);
     const Key32 devicePub = totem::crypto::ed25519PublicKey(deviceSeed);
@@ -72,11 +75,29 @@ int main(int argc, char** argv) {
         "totem sealed record 0", "second entry", "the third and final record"};
 
     // --- Sealed log ---
-    totem::security::RealSealer sealer(sealerSeed);
+    totem::security::RealSealer sealer(entropy);
     totem::security::SealedLog log(sealer, std::vector<uint8_t>(ownerPub.begin(), ownerPub.end()));
     for (const auto& p : plaintexts) log.append(bytesOf(p));
     const std::vector<uint8_t> tsl1 = log.exportSignedBlob(deviceSeed);
     writeFile(outDir + "/sealed_log.tsl1.bin", tsl1);
+
+    // --- Sealed log, hybrid profile: three records, a segment boundary, two records ---
+    Key32 ownerXWingSeed{};  // owner's X-Wing decapsulation key (held only off-device)
+    for (int i = 0; i < 32; ++i) ownerXWingSeed[i] = static_cast<uint8_t>(0x51 + i);
+    const totem::fixtures::XWingOwner hybridOwner(ownerXWingSeed);
+    totem::fixtures::SeededEntropy hybridEntropy(2);
+    totem::security::XWingSealer hybridSealer(hybridEntropy);
+    totem::security::SealedLog hybridLog(hybridSealer, hybridOwner.publicKey());
+    const std::vector<std::string> hybridPlaintexts = {"hybrid record 0", "hybrid record 1", "",
+                                                       "hybrid record 3, second segment", "last"};
+    for (size_t i = 0; i < hybridPlaintexts.size(); ++i) {
+        if (i == 3) hybridLog.closeSegment();
+        if (hybridLog.append(bytesOf(hybridPlaintexts[i])) != totem::security::SealedLog::Append::Ok) {
+            std::fprintf(stderr, "hybrid log: append failed\n");
+            return 1;
+        }
+    }
+    writeFile(outDir + "/sealed_log_hybrid.tsl1.bin", hybridLog.exportSignedBlob(deviceSeed));
 
     // --- PCAPs (classic libpcap). Packet bytes are arbitrary-but-fixed; the test checks framing. ---
     struct Pkt { uint64_t t_us; std::vector<uint8_t> bytes; };
@@ -106,6 +127,18 @@ int main(int argc, char** argv) {
     for (size_t i = 0; i < plaintexts.size(); ++i) {
         m += (i ? ", " : "");
         m += "\"" + toHex(bytesOf(plaintexts[i])) + "\"";
+    }
+    m += "]\n  },\n";
+    m += "  \"ownerXWingSeedHex\": \"" + toHex(ownerXWingSeed) + "\",\n";
+    m += "  \"ownerXWingPubHex\": \"" + toHex(hybridOwner.publicKey()) + "\",\n";
+    m += "  \"hybridLog\": {\n";
+    m += "    \"file\": \"sealed_log_hybrid.tsl1.bin\",\n";
+    m += "    \"count\": " + std::to_string(hybridPlaintexts.size()) + ",\n";
+    m += "    \"segments\": 2,\n";
+    m += "    \"plaintexts\": [";
+    for (size_t i = 0; i < hybridPlaintexts.size(); ++i) {
+        m += (i ? ", " : "");
+        m += "\"" + toHex(bytesOf(hybridPlaintexts[i])) + "\"";
     }
     m += "]\n  },\n";
     auto pcapEntry = [](const std::string& file, uint32_t lt, const std::vector<Pkt>& pk) {

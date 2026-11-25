@@ -3,6 +3,8 @@ include(GoogleTest)
 add_executable(totem_tests
     test_smoke.cpp
     crypto/test_primitives.cpp
+    crypto/test_xwing.cpp
+    crypto/test_noise.cpp
     bus/test_value.cpp
     bus/test_bus_events.cpp
     bus/test_wire_codec.cpp
@@ -17,6 +19,7 @@ add_executable(totem_tests
     services/test_mesh_service_rx.cpp
     services/test_mesh_service_tx.cpp
     services/test_mesh_service_trust.cpp
+    services/test_mesh_service_session.cpp
     services/test_armory_service.cpp
     services/test_armory_service_security.cpp
     services/test_capture_service.cpp
@@ -38,6 +41,7 @@ add_executable(totem_tests
     mesh/test_contact_store.cpp
     mesh/test_conversation_store.cpp
     mesh/test_wire.cpp
+    mesh/test_session.cpp
     mesh/test_contact_card.cpp
     mesh/test_sim_mesh_adapter.cpp
     armory/test_sim_scan_source.cpp
@@ -53,13 +57,16 @@ add_executable(totem_tests
     armory/test_foxhunter.cpp
     armory/test_sentinel.cpp
     armory/test_trackerwatch.cpp
+    armory/test_co_travel.cpp
     armory/test_scan_scheduler.cpp
     capture/test_sim_capture_source.cpp
     capture/test_pcap_writer.cpp
+    capture/test_pcapng_writer.cpp
     capture/test_framers.cpp
     capture/test_capture_buffer.cpp
     wellness/test_sim_sensor_source.cpp
     wellness/test_vitals_window.cpp
+    wellness/test_rr_artifacts.cpp
     wellness/test_baseline.cpp
     wellness/test_illness_radar.cpp
     wellness/test_thermal_strain.cpp
@@ -70,11 +77,30 @@ add_executable(totem_tests
     security/test_config_lock.cpp
     security/test_sealed_log.cpp
     security/test_real_sealer.cpp
+    security/test_xwing_sealer.cpp
     security/test_device_policy.cpp
     features/test_audit_features.cpp
     drivers/test_axp2101.cpp
 )
-target_link_libraries(totem_tests PRIVATE totem_core GTest::gtest_main)
+if(TOTEM_RELEASE)
+    # These exercise the two things a release image does not have: SimSealer and plaintext mesh.
+    set_source_files_properties(
+        security/test_sealed_log.cpp
+        services/test_mesh_service_rx.cpp
+        services/test_mesh_service_trust.cpp
+        services/test_mesh_service_tx.cpp
+        PROPERTIES HEADER_FILE_ONLY ON)
+    target_sources(totem_tests PRIVATE release/test_release_image.cpp)
+endif()
+target_link_libraries(totem_tests PRIVATE totem_core mlkem768_owner GTest::gtest_main)
+set_source_files_properties(crypto/test_xwing.cpp PROPERTIES
+    COMPILE_DEFINITIONS "TOTEM_TEST_VECTORS=\"${CMAKE_CURRENT_SOURCE_DIR}/vectors\"")
 gtest_discover_tests(totem_tests)
+add_test(NAME SecureBootConfig
+         COMMAND sh ${CMAKE_CURRENT_SOURCE_DIR}/check_secure_boot_config.sh)
 add_test(NAME SimSealerExcludedFromRelease
          COMMAND sh ${CMAKE_CURRENT_SOURCE_DIR}/check_sim_sealer_release.sh)
+# The firmware's ML-KEM build must not contain the owner's half or a generator of its own.
+add_test(NAME MlKemDeviceBuildCannotDecapsulate
+         COMMAND sh ${CMAKE_CURRENT_SOURCE_DIR}/check_mlkem_device_symbols.sh
+                 ${CMAKE_NM} $<TARGET_FILE:mlkem768> $<TARGET_FILE:mlkem768_owner>)

@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
-import { verifyAndDecrypt, parseSignedLog } from '../codec/sealed_log.js';
+import { verifyAndDecrypt, parseSignedLog, decryptRecord, sodium } from '../codec/sealed_log.js';
 import { hexToBytes, bytesToHex } from '../codec/hex.js';
 
 const fx = join(dirname(fileURLToPath(import.meta.url)), '..', 'fixtures');
@@ -27,9 +27,9 @@ test('decrypts the firmware sealed log to the known plaintexts; sig + chain veri
 test('a tampered ciphertext breaks the chain and yields NO plaintext (secure by default)', async () => {
   const bad = blob.slice();
   // First record body starts at offset 8 (header) + 4 (its length field); its ciphertext begins
-  // after ephPub(32)+nonce(24)+mac(16) = 72 bytes in. Tampering it changes the record blob, so the
+  // after alg(1)+ephPub(32)+nonce(24)+mac(16) = 73 bytes in. Tampering it changes the record blob, so the
   // recomputed hash chain no longer matches chainHead.
-  bad[8 + 4 + 72] ^= 0x01;
+  bad[8 + 4 + 73] ^= 0x01;
   const r = await verifyAndDecrypt(bad, ownerSk, devicePub);
   assert.equal(r.chainOk, false);
   assert.equal(r.verified, false);
@@ -56,4 +56,19 @@ test('the wrong owner key does not decrypt', async () => {
 test('parseSignedLog rejects bad magic and truncation without reading out of bounds', () => {
   assert.throws(() => parseSignedLog(Uint8Array.from([0, 1, 2, 3, 4, 5, 6, 7])));
   assert.throws(() => parseSignedLog(blob.subarray(0, 10)));
+});
+
+test('a record with an unknown algorithm byte is refused', async () => {
+  const s = await sodium();
+  const record = parseSignedLog(blob).records[0].slice();
+  const ownerPub = s.crypto_scalarmult_base(ownerSk);
+  assert.ok(decryptRecord(s, record, ownerSk, ownerPub));
+  record[0] = 0x7f;
+  assert.throws(() => decryptRecord(s, record, ownerSk, ownerPub), /unknown algorithm/);
+});
+
+test('bytes after the signature are rejected', () => {
+  const longer = new Uint8Array(blob.length + 1);
+  longer.set(blob);
+  assert.throws(() => parseSignedLog(longer), /trailing/);
 });

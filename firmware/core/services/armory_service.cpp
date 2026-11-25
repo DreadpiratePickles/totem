@@ -74,7 +74,9 @@ void ArmoryService::start(ServiceContext& ctx) {
     engines_.push_back(std::make_unique<armory::DroneWatchSubmode>());
     engines_.push_back(std::make_unique<armory::BleSurveySubmode>(db_));
     engines_.push_back(std::make_unique<armory::SentinelSubmode>(db_));
-    engines_.push_back(std::make_unique<armory::TrackerWatchSubmode>());
+    auto tracker = std::make_unique<armory::TrackerWatchSubmode>();
+    tracker_ = tracker.get();
+    engines_.push_back(std::move(tracker));
 
     // Enabling / configuring the passive detector is an ordinary user action: T1. Dispatch's
     // effective tier is max(cmd.tier, registered), so a caller cannot lower these.
@@ -116,6 +118,7 @@ void ArmoryService::start(ServiceContext& ctx) {
             // Reject an empty name: nameHits() never matches "", so it would add a dead entry.
             if (!n->is<std::string>() || n->as<std::string>().empty())
                 return ferrum::CommandResult{kBadArgs, {}};
+            if (n->as<std::string>().size() > armory::Watchlist::kMaxText) return ferrum::CommandResult{kBadArgs, {}};
             e.name = n->as<std::string>();
         }
         if (cmd.args.get("uuid")) {
@@ -130,11 +133,12 @@ void ArmoryService::start(ServiceContext& ctx) {
         }
         if (const ferrum::Value* t = cmd.args.get("tag")) {
             if (!t->is<std::string>()) return ferrum::CommandResult{kBadArgs, {}};
+            if (t->as<std::string>().size() > armory::Watchlist::kMaxText) return ferrum::CommandResult{kBadArgs, {}};
             e.tag = t->as<std::string>();
         }
         if (!e.oui && !e.mac && !e.name && !e.uuid && !e.companyId)
             return ferrum::CommandResult{kBadArgs, {}};
-        wl_.add(std::move(e));
+        if (!wl_.add(std::move(e))) return ferrum::CommandResult{kWatchlistFull, {}};
         return ferrum::CommandResult{0, {}};
     });
     bus_->registerHandler("armory.foxhunter.lock", ferrum::Tier::T1, [this](const ferrum::Command& cmd) {
@@ -211,7 +215,8 @@ void ArmoryService::onDetection(const armory::Detection& d) {
                                   {"label", ferrum::Value(d.label)},
                                   {"submode", ferrum::Value(static_cast<int64_t>(d.source))},
                                   {"hits", ferrum::Value(static_cast<int64_t>(d.hits))},
-                                  {"category", ferrum::Value(static_cast<int64_t>(d.category))}});
+                                  {"category", ferrum::Value(static_cast<int64_t>(d.category))},
+                                  {"cotravel", ferrum::Value(d.coTravel)}});
     // BleSurvey logs *every* nearby device, so a confirm buzz per new survey row would be a
     // haptic storm in any crowded area. Buzz only for targeted detections (watchlist / signature /
     // Flock / drone / Sentinel), never for the passive survey feed.
@@ -219,6 +224,18 @@ void ArmoryService::onDetection(const armory::Detection& d) {
         if (buzzed_.size() >= kMaxBuzzedAddrs) buzzed_.clear();
         if (buzzed_.insert(d.addr).second && haptics_) haptics_->buzz(kHapticDetect);
     }
+    if (d.source == Submode::TrackerWatch) {
+        if (!d.coTravel) {
+            coTravelBuzzed_.erase(d.addr);
+        } else {
+            if (coTravelBuzzed_.size() >= kMaxBuzzedAddrs) coTravelBuzzed_.clear();
+            if (coTravelBuzzed_.insert(d.addr).second && haptics_) haptics_->buzz(kHapticCoTravel);
+        }
+    }
+}
+
+void ArmoryService::onMotion(const hal::MotionEvent& e) {
+    if (tracker_) tracker_->onMotion(e);
 }
 
 void ArmoryService::onProximity(const armory::Proximity& p) {

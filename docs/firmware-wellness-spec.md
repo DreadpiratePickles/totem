@@ -139,7 +139,7 @@ Early-warning from multi-signal deviation vs baseline (needs `baseline.ready()`)
   `a=-4.5714, b=384.4286, c=-7887.1`.
 - Extended Kalman per HR update (1/min cadence; the service decimates HR to ~1/min):
   - Predict: `CT⁻=CT_prev`, `v⁻=v_prev+γ`, process variance `γ=0.000484`.
-  - Linearize: `H = 2a·CT⁻ + b`. Observation noise `σ²=18.88`.
+  - Linearize: `H = 2a·CT⁻ + b`. Observation noise `σ=18.88` bpm, so `σ²=356.4544` (corrected 2026-11-24: 18.88 was used as the variance).
   - Gain `K = v⁻·H / (H²·v⁻ + σ²)`; Update `CT = CT⁻ + K·(HR_obs − (a·CT⁻²+b·CT⁻+c))`; `v=(1−K·H)·v⁻`.
   - Init `CT₀=37.1`, `v₀=0`.
 - `coreTempC()` returns the current CT estimate (°C, double).

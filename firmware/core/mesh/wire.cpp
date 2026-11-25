@@ -6,7 +6,7 @@ namespace totem::mesh {
 
 namespace {
 
-constexpr size_t kHeaderSize = 1 + 1 + 8 + 6 + 6 + 8 + 2;  // 32
+constexpr size_t kHeaderSize = kFrameHeaderSize;
 
 void putU64(std::vector<uint8_t>& out, uint64_t v) {
     for (int i = 0; i < 8; ++i) out.push_back(static_cast<uint8_t>((v >> (8 * i)) & 0xFF));
@@ -72,7 +72,7 @@ std::vector<uint8_t> encodeSecure(const Frame& f, const crypto::Key32& key, cons
     if (plain.empty()) return {};
     std::vector<uint8_t> cipher;
     crypto::Mac16 mac{};
-    crypto::aeadLock(cipher, mac, key, nonce, {}, plain);
+    crypto::aeadLock(cipher, mac, key, nonce, {kSecureVersion}, plain);
     std::vector<uint8_t> out;
     out.reserve(1 + nonce.size() + mac.size() + cipher.size());
     out.push_back(kSecureVersion);
@@ -83,7 +83,7 @@ std::vector<uint8_t> encodeSecure(const Frame& f, const crypto::Key32& key, cons
 }
 
 std::optional<Frame> decodeSecure(const std::vector<uint8_t>& bytes, const crypto::Key32& key) {
-    constexpr size_t kPrefix = 1 + 24 + 16;
+    constexpr size_t kPrefix = kSecureOverhead;
     if (bytes.size() < kPrefix) return std::nullopt;
     if (bytes[0] != kSecureVersion) return std::nullopt;
     crypto::Nonce24 nonce{};
@@ -92,7 +92,7 @@ std::optional<Frame> decodeSecure(const std::vector<uint8_t>& bytes, const crypt
     for (size_t i = 0; i < mac.size(); ++i) mac[i] = bytes[1 + nonce.size() + i];
     const std::vector<uint8_t> cipher(bytes.begin() + static_cast<std::ptrdiff_t>(kPrefix), bytes.end());
     std::vector<uint8_t> plain;
-    if (!crypto::aeadUnlock(plain, key, nonce, {}, mac, cipher)) return std::nullopt;
+    if (!crypto::aeadUnlock(plain, key, nonce, {kSecureVersion}, mac, cipher)) return std::nullopt;
     return decode(plain);
 }
 

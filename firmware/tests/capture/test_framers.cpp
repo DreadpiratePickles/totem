@@ -99,3 +99,31 @@ TEST(Framers, EmptyFrameIsSafe) {
     const auto ll = wrapBleLlPhdr(ble(38, -80, {}));
     EXPECT_EQ(ll.size(), 17u);
 }
+
+// Bluetooth Core, Vol 6 Part B 3.1.1, written as the spec draws it: a 24-bit LFSR with taps
+// 0x00065B, preset 0x555555, data LSB first, sent from position 23 down. Deliberately not the
+// reflected form the production code uses.
+namespace {
+uint32_t specCrc24OnAir(const std::vector<uint8_t>& pdu) {
+    uint32_t lfsr = 0x555555;
+    for (uint8_t byte : pdu) {
+        for (int b = 0; b < 8; ++b) {
+            const uint32_t fb = ((lfsr >> 23) ^ (byte >> b)) & 1u;
+            lfsr = (lfsr << 1) & 0xFFFFFF;
+            if (fb) lfsr ^= 0x00065B;
+        }
+    }
+    uint32_t onAir = 0;  // the first bit sent (position 23) is bit 0 of the first byte
+    for (int i = 0; i < 24; ++i) onAir |= ((lfsr >> (23 - i)) & 1u) << i;
+    return onAir;
+}
+}  // namespace
+
+TEST(BleLlPhdr, Crc24MatchesTheSpecLfsr) {
+    for (const std::vector<uint8_t>& pdu :
+         {std::vector<uint8_t>{}, std::vector<uint8_t>{0x40, 0x06, 1, 2, 3, 4, 5, 6},
+          std::vector<uint8_t>{0x00, 0x09, 0xA6, 0xA5, 0xA4, 0xA3, 0xA2, 0xC1, 0x01, 0x02, 0x03},
+          std::vector<uint8_t>(39, 0xFF)}) {
+        EXPECT_EQ(bleAdvCrc24(pdu), specCrc24OnAir(pdu)) << pdu.size();
+    }
+}

@@ -10,7 +10,7 @@
 //   state init   CT = 37.0, variance v = 0.02   (de Korte et al. 2022 elite-athlete validation)
 //   predict      CT_pred = CT;  v_pred = v + gamma             gamma  = 0.000484
 //   linearize    H = 2*a*CT_pred + b
-//   gain         K = (v_pred*H) / (H*H*v_pred + sigma2)        sigma2 = 18.88
+//   gain         K = (v_pred*H) / (H*H*v_pred + sigma2)        sigma2 = 18.88^2 = 356.4544
 //   innovation   y = HR - (a*CT_pred^2 + b*CT_pred + c)
 //   update       CT = CT_pred + K*y;  v = (1 - K*H) * v_pred
 //

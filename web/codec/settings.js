@@ -52,9 +52,6 @@ export function captureStop() {
 export function configSeal() {
   return cmd('config.seal');
 }
-export function sealLog() {
-  return cmd('security.seal_log');
-}
 
 export function wellnessSnapshot() {
   return cmd('wellness.snapshot');

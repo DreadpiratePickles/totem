@@ -34,7 +34,7 @@ Three layers:
 - A **Tier-3** command never auto-executes. It runs **only** when its source is `ferrum::Source::
   Confirmed`, which is minted in exactly ONE place (SecurityService) after a **Local physical
   crown-hold confirm** of a timed challenge (the Ferrum 2-phase-commit "latch"). External transports
-  can request a challenge but can never confirm.
+  can neither request nor confirm a challenge.
 - `Source::External && effective tier ≥ T2 → 403`. Command structs are **fail-closed** (default
   tier T3, source External).
 - Off-device actions (`wellness.export`, `armory.pcap.export`, `mesh.identity.reset`, `config.clear`,
@@ -55,8 +55,8 @@ order #2→#8.
 | #7 | feature/armory-pcap | Armory II: PCAP capture (radiotap 127 / BLE-LE-LL-PHDR 256) + rolling buffer; export **latch-gated** |
 | #8 | feature/design-system | Design system: tokens + tested LVGL-free formatters/layout + components; all screens migrated |
 
-Final suite: **379/379** green on the #8 tip. Known pre-existing flaky test:
-`MeshServiceTx.NoAckRetriesThenFails` (passes on isolated rerun — timing, not a defect).
+Final suite at that time: 379/379 on the #8 tip. Current status: `docs/open-tasks.md` and `docs/sessions/`.
+The `MeshServiceTx.NoAckRetriesThenFails` flake was a test bug, fixed 2026-11-24.
 
 **Full OUI-Spy parity reached**: detection submodes (#4), the boot config-lock one-way seal (#6), and
 PCAP capture + pcap/radiotap export (#7). The only OUI-Spy item permanently out is nRF52

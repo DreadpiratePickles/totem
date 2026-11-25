@@ -14,13 +14,15 @@ void TrustMachine::lockAndZeroize_() {
     zeroized_ = true;
 }
 
-void TrustMachine::enrollCredential(const std::array<uint8_t, 32>& digest) {
+bool TrustMachine::enrollCredential(const std::array<uint8_t, 32>& digest) {
+    if (enrolled_ && state_ != Trust::Unlocked) return false;
     credential_ = digest;
     enrolled_ = true;
     failedAttempts_ = 0;
     lockedOutUntil_ = 0;
     // The new credential must be required: drop any current unlock.
     if (state_ == Trust::Unlocked) lockAndZeroize_();
+    return true;
 }
 
 void TrustMachine::onWrist(bool present, uint64_t /*now_ms*/) {

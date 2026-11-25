@@ -32,10 +32,24 @@ void VitalsWindow::onSample(const SensorSample& s) {
         case SensorChannel::RrInterval: target = &rr_; break;
         default: break;  // other channels are not tracked here
     }
-    // "Now" only moves forward, so an out-of-order sample cannot underflow the cutoff.
-    now_ms_ = std::max(now_ms_, s.t_ms);
-    if (target) target->push_back(Point{s.t_ms, s.value});
+    trackClock(s.t_ms);
+    if (target) {
+        target->push_back(Point{s.t_ms, s.value});
+        if (target->size() > kMaxPoints) target->pop_front();
+    }
     evict();
+}
+
+// "Now" is the newest timestamp, so an out-of-order sample cannot underflow the cutoff; a run of stale
+// samples moves it back (see the header).
+void VitalsWindow::trackClock(uint64_t t_ms) {
+    if (!stale_.observe(t_ms, now_ms_)) {
+        now_ms_ = std::max(now_ms_, t_ms);
+        return;
+    }
+    now_ms_ = stale_.newest();
+    for (std::deque<Point>* d : {&hr_, &spo2_, &resp_, &rr_})
+        std::erase_if(*d, [this](const Point& p) { return p.t_ms > now_ms_; });
 }
 
 void VitalsWindow::evict() {
@@ -51,20 +65,53 @@ std::optional<int> VitalsWindow::hr() const { return meanOf(hr_); }
 std::optional<int> VitalsWindow::spo2() const { return meanOf(spo2_); }
 std::optional<int> VitalsWindow::respiration() const { return meanOf(resp_); }
 
+std::vector<std::vector<double>> VitalsWindow::correctedRuns(rr::ArtifactCounts* counts) const {
+    if (counts) *counts = rr::ArtifactCounts{};
+    std::vector<std::vector<double>> runs;
+    std::vector<double> cur;
+    auto flush = [&]() {
+        if (cur.empty()) return;
+        rr::ArtifactCounts c;
+        runs.push_back(rr::correctIntervals(cur, &c));  // shorter than kMinIntervals: unchanged
+        if (counts) {
+            counts->ectopic += c.ectopic;
+            counts->missed += c.missed;
+            counts->extra += c.extra;
+            counts->longshort += c.longshort;
+        }
+        cur.clear();
+    };
+    for (std::size_t i = 0; i < rr_.size(); ++i) {
+        // A run breaks where the pair is not genuinely consecutive: out of order, or the arrival gap
+        // is far larger than one interval (a beat was dropped: motion, lost contact).
+        if (i > 0) {
+            const bool outOfOrder = rr_[i].t_ms < rr_[i - 1].t_ms;
+            const bool gap = !outOfOrder && static_cast<double>(rr_[i].t_ms - rr_[i - 1].t_ms) >
+                                                kRrGapFactor * static_cast<double>(rr_[i].value);
+            if (outOfOrder || gap) flush();
+        }
+        cur.push_back(static_cast<double>(rr_[i].value));
+    }
+    flush();
+    return runs;
+}
+
+rr::ArtifactCounts VitalsWindow::rrArtifacts() const {
+    rr::ArtifactCounts c;
+    (void)correctedRuns(&c);
+    return c;
+}
+
 std::optional<int> VitalsWindow::rmssd() const {
     if (rr_.size() < kMinRr) return std::nullopt;
     double sumSq = 0.0;
     std::size_t pairs = 0;
-    for (std::size_t i = 1; i < rr_.size(); ++i) {
-        // Difference genuinely consecutive beats only. If the arrival-time gap between two RR
-        // samples is far larger than one interval, a beat was dropped (motion, lost contact):
-        // the pair is not beat-to-beat variability, and differencing across it inflates RMSSD.
-        if (rr_[i].t_ms < rr_[i - 1].t_ms) continue;  // out of order: not consecutive
-        const double dt = static_cast<double>(rr_[i].t_ms - rr_[i - 1].t_ms);
-        if (dt > kRrGapFactor * static_cast<double>(rr_[i].value)) continue;
-        const double d = static_cast<double>(rr_[i].value) - static_cast<double>(rr_[i - 1].value);
-        sumSq += d * d;
-        ++pairs;
+    for (const auto& run : correctedRuns(nullptr)) {
+        for (std::size_t i = 1; i < run.size(); ++i) {
+            const double d = run[i] - run[i - 1];
+            sumSq += d * d;
+            ++pairs;
+        }
     }
     if (pairs == 0) return std::nullopt;  // gate open but every pair spans a dropout
     return static_cast<int>(std::llround(std::sqrt(sumSq / static_cast<double>(pairs))));
@@ -72,15 +119,15 @@ std::optional<int> VitalsWindow::rmssd() const {
 
 std::optional<int> VitalsWindow::sdnn() const {
     if (rr_.size() < kMinRr) return std::nullopt;
-    const double n = static_cast<double>(rr_.size());
+    std::vector<double> all;
+    for (const auto& run : correctedRuns(nullptr)) all.insert(all.end(), run.begin(), run.end());
+    if (all.empty()) return std::nullopt;
+    const double n = static_cast<double>(all.size());
     double sum = 0.0;
-    for (const auto& p : rr_) sum += static_cast<double>(p.value);
+    for (double v : all) sum += v;
     const double mean = sum / n;
     double sq = 0.0;
-    for (const auto& p : rr_) {
-        const double d = static_cast<double>(p.value) - mean;
-        sq += d * d;
-    }
+    for (double v : all) sq += (v - mean) * (v - mean);
     return static_cast<int>(std::llround(std::sqrt(sq / n)));
 }
 

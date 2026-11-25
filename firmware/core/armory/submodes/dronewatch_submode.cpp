@@ -8,6 +8,10 @@
 
 namespace totem::armory {
 
+namespace {
+constexpr uint8_t kVendorSpecificIe = 221;
+}
+
 void DroneWatchSubmode::onObservation(const Observation& obs, DetectSink& sink) {
     const Mac* addr = nullptr;
     int8_t rssi = 0;
@@ -29,7 +33,12 @@ void DroneWatchSubmode::onObservation(const Observation& obs, DetectSink& sink) 
         addr = &f->addr2;
         rssi = f->rssi;
         band = Band::Wifi24;
-        msg = parseOdid(f->vendorIe);  // Wi-Fi sim subset: raw message sequence in the vendor IE
+        msg = parseOdidWifiVendorIe(f->vendorIe);
+        // vendorIe is only the first vendor element; Remote ID may be a later one.
+        for (const auto& e : f->ies) {
+            if (msg) break;
+            if (e.tagId == kVendorSpecificIe) msg = parseOdidWifiVendorIe(e.bytes);
+        }
     } else {
         return;
     }

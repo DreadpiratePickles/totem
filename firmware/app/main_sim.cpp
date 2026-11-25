@@ -18,6 +18,7 @@
 
 #include <vector>
 
+#include "boards/sim/host_entropy.hpp"
 #include "boards/sim/sim_board.hpp"
 #include "core/armory/observation.hpp"
 #include "core/armory/signature_db.hpp"
@@ -58,6 +59,7 @@
 #include "core/ui/wellness_screen_model.hpp"
 #include "core/wellness/sim_sensor_source.hpp"
 #include "core/wellness/wellness_demo.hpp"
+#include "fixtures/seeded_entropy.hpp"
 
 namespace {
 
@@ -135,8 +137,8 @@ int main(int /*argc*/, char** /*argv*/) {
     // holds them by reference). A second deterministic identity stands in for a remote
     // peer: its public key drives BOTH the injected inbound frames and the tapped NFC
     // card, so the "tap" verifies the very peer whose messages appear in the list.
-    totem::mesh::Identity self = totem::mesh::Identity::deterministic(1);
-    totem::mesh::Identity peerIdent = totem::mesh::Identity::deterministic(2);  // demo contact "Ada"
+    totem::mesh::Identity self = totem::fixtures::identity(1);
+    totem::mesh::Identity peerIdent = totem::fixtures::identity(2);  // demo contact "Ada"
     totem::mesh::MemContactStore contactStore;
     totem::mesh::MemConversationStore convStore;
     totem::mesh::SimMeshAdapter adapter{self.id};
@@ -171,7 +173,10 @@ int main(int /*argc*/, char** /*argv*/) {
     // The Security-Vault service: wrist trust, the crown-hold challenge/confirm latch, the
     // one-way config seal and the sealed log. Ticked every frame below (tick expires an armed
     // challenge past its window).
-    auto securitySvcOwned = std::make_unique<totem::SecurityService>();
+    // The demo owner key is public knowledge: the sim holds no real records.
+    totem::boards::HostEntropy entropy;
+    auto securitySvcOwned =
+        std::make_unique<totem::SecurityService>(entropy, totem::fixtures::ownerPublic());
     totem::SecurityService* securitySvc = securitySvcOwned.get();
 
     // --- Capture wiring -------------------------------------------------------------

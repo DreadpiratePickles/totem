@@ -31,17 +31,35 @@ void putU32(std::vector<uint8_t>& out, uint32_t v) {
 
 }  // namespace
 
-SealedLog::SealedLog(ISealer& sealer, std::vector<uint8_t> ownerPubKey)
-    : sealer_(sealer), ownerPubKey_(std::move(ownerPubKey)), chainHead_(genesis()) {}
+SealedLog::SealedLog(ISealer& sealer, std::vector<uint8_t> ownerPubKey, size_t maxBytes)
+    : sealer_(sealer),
+      ownerPubKey_(std::move(ownerPubKey)),
+      maxBytes_(maxBytes),
+      chainHead_(genesis()) {}
 
-void SealedLog::append(const std::vector<uint8_t>& plaintext) {
-    records_.push_back(sealer_.seal(ownerPubKey_, plaintext));
-    chainHead_ = chainStep(chainHead_, records_.back().blob);
+SealedLog::Append SealedLog::append(const std::vector<uint8_t>& plaintext) {
+    const size_t left = maxBytes_ - bytes_;  // bytes_ <= maxBytes_ always holds
+    SealResult r = sealer_.sealNext(ownerPubKey_, plaintext, left);
+    if (r.status == SealResult::Status::Full) return Append::Full;
+    if (r.status != SealResult::Status::Ok || r.entries.empty()) return Append::SealFailed;
+    size_t cost = 0;
+    for (const SealedRecord& e : r.entries) cost += 4 + e.blob.size();
+    if (cost > left) {  // the bound does not depend on the sealer honouring its budget
+        sealer_.closeSegment();
+        return Append::Full;
+    }
+    bytes_ += cost;
+    for (SealedRecord& e : r.entries) {
+        chainHead_ = chainStep(chainHead_, e.blob);
+        entries_.push_back(std::move(e));
+    }
+    ++count_;
+    return Append::Ok;
 }
 
 std::vector<uint8_t> SealedLog::exportBlob() const {
     std::vector<uint8_t> out;
-    for (const auto& r : records_) {
+    for (const auto& r : entries_) {
         const uint32_t len = static_cast<uint32_t>(r.blob.size());
         for (int i = 0; i < 4; ++i) {
             out.push_back(static_cast<uint8_t>((len >> (8 * i)) & 0xFF));
@@ -55,8 +73,8 @@ std::vector<uint8_t> SealedLog::exportSignedBlob(const crypto::Key32& deviceSeed
     std::vector<uint8_t> out;
     static const uint8_t kMagic[4] = {'T', 'S', 'L', '1'};
     out.insert(out.end(), kMagic, kMagic + 4);
-    putU32(out, static_cast<uint32_t>(records_.size()));
-    for (const auto& r : records_) {
+    putU32(out, static_cast<uint32_t>(entries_.size()));
+    for (const auto& r : entries_) {
         putU32(out, static_cast<uint32_t>(r.blob.size()));
         out.insert(out.end(), r.blob.begin(), r.blob.end());
     }

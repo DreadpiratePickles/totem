@@ -23,8 +23,7 @@ run on hardware — nothing has.
    - **[EXPECTED] The hardware driver layer does not exist.** Every seam (display, touch, haptics,
      IMU, sensors, scan, capture, LoRa, GNSS, NFC, power) has only a sim fake; GNSS/NFC/power have
      no interface yet. This is the documented Workstream C and is the bulk of bring-up (§2).
-3. A third item is a **security must-fix** before any device holds real data: the live
-   `SecurityService` is wired to the toy `SimSealer`, not the real crypto (§5).
+3. The security must-fix (§5) was done on 2026-11-24 except for the device TRNG and key storage.
 
 So "will the software work on the hardware" = *the logic will; the board needs a memory decision and
 is not fab-ready; and essentially none of the hardware-facing code is written yet.* The clean seam
@@ -52,7 +51,7 @@ Legend: ✅ board provides it · ⚠️ provided but unproven/placeholder · ❌
 | Crown | **none** — three SMD buttons; crown virtual | ✅ consistent (firmware treats crown as virtual) |
 | Clock `IClock` | MCU timer + PCF85063A RTC | ✅🔌 sim uses wall-clock |
 | Crypto | runs on MCU (Monocypher) | ✅ **real** — the one genuinely HW-ready component |
-| TRNG / secure boot / key storage | ESP32-S3 eFuse/DS/TRNG | ❌ design-only; identity keys are deterministic test keys today |
+| TRNG / secure boot / key storage | ESP32-S3 eFuse/DS/TRNG | ❌ no device TRNG or key storage yet; keys come from `crypto::IEntropy`, seeded ones exist only in `firmware/fixtures` |
 
 ## 2. The driver layer (Workstream C) — the bulk of bring-up
 
@@ -102,10 +101,10 @@ there regardless of PSRAM size; only measurable once an ESP-IDF build exists.
 
 ## 5. Security must-fix before a real device
 
-The live `SecurityService` is wired to **`SimSealer`** ("NOT CRYPTOGRAPHY … NEVER ship"), not the
-tested `RealSealer`; identity keys are deterministic test keys; the TRNG seed, secure boot, flash
-encryption and key storage are design-only. Wiring `RealSealer` + a TRNG-seeded identity is a
-prerequisite before any hardware build holds real user data.
+Done 2026-11-24: `SecurityService` seals with real crypto to a provisioned owner key and refuses without
+one; `SimSealer` is out of release builds; keys and nonces come from `crypto::IEntropy`; the release
+sdkconfig builds a signed image. Still needed before real data: `esp_fill_random` behind `IEntropy`,
+eFuse provisioning and encrypted NVS key storage, none of which has run on a chip.
 
 ## 6. Board fab-readiness gaps
 

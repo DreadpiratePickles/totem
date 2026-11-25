@@ -24,9 +24,11 @@ public:
     static constexpr int kMaxAttempts = 5;          // consecutive failures before a cooldown
     static constexpr uint64_t kCooldownMs = 30000;  // lockout window after too many failures
 
-    // Enroll (or re-enroll) the re-auth credential digest (e.g. BLAKE2b of a PIN/chord). Enables
-    // the secure posture and relocks, so the new credential is required before the next unlock.
-    void enrollCredential(const std::array<uint8_t, 32>& digest);
+    // Enroll the re-auth credential digest (e.g. BLAKE2b of a PIN/chord). Enables the secure posture
+    // and relocks, so the new credential is required before the next unlock. Replacing an enrolled
+    // credential is refused (false, nothing changed) unless Unlocked: otherwise whoever picks up a
+    // locked watch could set their own and clear the lockout.
+    bool enrollCredential(const std::array<uint8_t, 32>& digest);
     bool enrolled() const { return enrolled_; }
 
     // Liveness signal. Presence unlocks ONLY when no credential is enrolled; when enrolled it

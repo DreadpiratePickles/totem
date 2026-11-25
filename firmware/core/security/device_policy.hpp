@@ -2,11 +2,10 @@
 
 // Host-checkable policy for the ESP32-S3 release image. The device itself applies
 // these with ESP-IDF (see firmware/security/sdkconfig.release). This header is what
-// the tests pin, so a release config that leaves JTAG on or flash encryption in
-// development mode fails here before anyone flashes it.
+// the tests pin as rules. tests/check_secure_boot_config.sh is what checks the config file itself.
 //
 // Key provisioning (do this once, on a trusted machine, over the pogo dock):
-//   1. Generate the secure-boot v2 signing key (ECDSA P-256) offline. The private
+//   1. Generate the secure-boot v2 signing key (RSA-3072) offline. The S3 ROM accepts no other scheme. The private
 //      key never goes on the watch and never goes in the repo. Burn the public-key
 //      digest into the secure-boot eFuse (one-time).
 //   2. Generate the flash-encryption key on the device (ESP-IDF "release" mode
@@ -14,7 +13,7 @@
 //      export it. Development mode, which keeps the key readable, is not a release.
 //   3. Generate the mesh link key (32 random bytes) and the OTA signing seed
 //      (Ed25519, matching core/crypto on the host; the device secure-boot key is
-//      the separate P-256 key from step 1). Store the mesh key in an encrypted NVS
+//      the separate RSA key from step 1). Store the mesh key in an encrypted NVS
 //      namespace. The OTA private seed stays on the signing machine.
 //   4. Burn the anti-rollback eFuse app version to the version of the first
 //      release image. Later images must have a strictly greater version.

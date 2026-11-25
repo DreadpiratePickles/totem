@@ -13,6 +13,7 @@
 #include "core/mesh/wire.hpp"
 #include "core/services/mesh_service.hpp"
 #include "core/services/service.hpp"
+#include "fixtures/seeded_entropy.hpp"
 
 namespace {
 using namespace totem;
@@ -30,7 +31,7 @@ struct Rig {
     int msgs = 0, contacts = 0, deliveries = 0;
     std::vector<ferrum::Event> events;
 
-    Rig() : svc(mesh::Identity::deterministic(1), cs, ms, radio) {
+    Rig() : svc(fixtures::identity(1), cs, ms, radio) {
         radio.setStack(&adapter);
         svc.start(ctx);
         for (const char* t : {"mesh.message", "mesh.contact", "mesh.delivery"})

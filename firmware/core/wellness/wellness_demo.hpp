@@ -87,8 +87,8 @@ inline bool WellnessDemo::step() {
         src_.inject(SensorChannel::AccelMagMilliG, 300, now_);         // free-fall dip (< 400)
         src_.inject(SensorChannel::AccelMagMilliG, 3200, now_ + 300);  // impact (> 2500) -> candidate
         // Post-impact: lying still through the v2 confirmation window confirms the fall.
-        src_.inject(SensorChannel::AccelMagMilliG, 1000, now_ + 1300);
-        src_.inject(SensorChannel::AccelMagMilliG, 1000, now_ + 300 + FallGait::kConfirmMs);
+        for (uint64_t dt = 1000; dt <= FallGait::kConfirmMs; dt += 1000)
+            src_.inject(SensorChannel::AccelMagMilliG, 1000, now_ + 300 + dt);
         now_ += 300 + FallGait::kConfirmMs;
         return true;
     }

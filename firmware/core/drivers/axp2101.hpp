@@ -34,6 +34,8 @@ public:
     static constexpr uint8_t kAldo3 = 1u << 2;
     static constexpr uint8_t kAldo4 = 1u << 3;
     static constexpr uint8_t kBldo1 = 1u << 4;
+    // GNSS VCC, GNSS V_IO, NFC, SD-NAND and the microphone.
+    static constexpr uint8_t kSwitchedLdos = kAldo1 | kAldo2 | kAldo3 | kAldo4 | kBldo1;
 
     explicit Axp2101(RegisterBus& bus) : bus_(bus) {}
 
@@ -42,18 +44,21 @@ public:
     static uint8_t aldoCode(int millivolts);
     static uint8_t dcdc5Code(int millivolts);
 
+    // Read-modify-write. False, with nothing written, if the read fails or if it would turn DCDC1 off.
     bool setDcdcOn(uint8_t mask, bool on);
     bool setLdoOn(uint8_t mask, bool on);
     bool setDcdc4Millivolts(int millivolts);
+    // Turns every switched rail (the LDOs above and DCDC5) off, sets the voltages, then turns on DCDC1
+    // and DCDC4. A failure leaves the rails that could be reached off. False if any step failed.
     bool bringUpRails();
     bool batteryPercent(uint8_t& percent);
     bool readIrq(uint8_t status[3]);
     bool clearIrq(const uint8_t status[3]);
 
 private:
+    bool updateBits(uint8_t reg, uint8_t mask, uint8_t value);
+
     RegisterBus& bus_;
-    uint8_t dcdcOn_ = 0;
-    uint8_t ldoOn_ = 0;
 };
 
 }  // namespace totem::drivers

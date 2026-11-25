@@ -27,6 +27,8 @@ target_sources(totem_core INTERFACE
     ${CMAKE_CURRENT_SOURCE_DIR}/core/bus/value.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core/bus/wire_codec.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core/crypto/primitives.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/core/crypto/xwing.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/core/crypto/noise.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core/bus/bus.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core/services/container.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core/services/power_service.cpp
@@ -48,11 +50,14 @@ target_sources(totem_core INTERFACE
     ${CMAKE_CURRENT_SOURCE_DIR}/core/mesh/mem_conversation_store.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core/mesh/contact_card.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core/mesh/wire.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/core/mesh/session.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core/mesh/sim_mesh_adapter.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core/mesh/radio_arbiter.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core/armory/sim_scan_source.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core/capture/sim_capture_source.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core/capture/pcap_writer.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/core/capture/pcapng_writer.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/core/capture/transmitter.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core/capture/radiotap.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core/capture/ble_ll_phdr.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core/capture/capture_buffer.cpp
@@ -69,9 +74,11 @@ target_sources(totem_core INTERFACE
     ${CMAKE_CURRENT_SOURCE_DIR}/core/armory/submodes/sentinel_submode.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core/armory/submodes/trackerwatch_submode.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core/armory/tracker.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/core/armory/co_travel.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core/armory/scan_scheduler.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core/wellness/sim_sensor_source.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core/hal/sim_motion_hub.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/core/wellness/rr_artifacts.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core/wellness/vitals_window.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core/wellness/baseline.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core/wellness/illness_radar.cpp
@@ -82,14 +89,16 @@ target_sources(totem_core INTERFACE
     ${CMAKE_CURRENT_SOURCE_DIR}/core/security/confirmation.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core/security/config_lock.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core/security/real_sealer.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/core/security/xwing_sealer.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core/security/device_policy.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core/drivers/axp2101.cpp
     $<$<NOT:$<BOOL:${TOTEM_RELEASE}>>:${CMAKE_CURRENT_SOURCE_DIR}/core/security/sim_sealer.cpp>
     ${CMAKE_CURRENT_SOURCE_DIR}/core/security/sealed_log.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core/services/security_service.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/boards/sim/sim_board.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/boards/sim/host_entropy.cpp
 )
-target_link_libraries(totem_core INTERFACE monocypher)
+target_link_libraries(totem_core INTERFACE monocypher mlkem768)
 
 # totem_ui: the ONLY target that depends on LVGL. Holds the LVGL rendering of the face.
 # Keeping lvgl::lvgl here (instead of on totem_core, as Task 1 left it) is the deferred
@@ -100,13 +109,16 @@ add_library(totem_ui STATIC core/ui/shell_lvgl.cpp core/ui/mesh_screen_lvgl.cpp
     core/ui/components.cpp)
 target_link_libraries(totem_ui PUBLIC totem_core lvgl::lvgl)
 
-add_executable(totem_sim app/main_sim.cpp)
-target_link_libraries(totem_sim PRIVATE totem_ui SDL2::SDL2)
+# The desktop sim is a demo: fixture identities, plaintext mesh. It is never a release image.
+if(NOT TOTEM_RELEASE)
+    add_executable(totem_sim app/main_sim.cpp)
+    target_link_libraries(totem_sim PRIVATE totem_ui SDL2::SDL2)
+endif()
 
 # Golden-vector exporter for the web companion (R8a). Built on demand; links only totem_core
 # (no LVGL/SDL), so it builds without the display stack. See tools/export_web_fixtures.cpp.
 add_executable(export_web_fixtures tools/export_web_fixtures.cpp)
-target_link_libraries(export_web_fixtures PRIVATE totem_core)
+target_link_libraries(export_web_fixtures PRIVATE totem_core mlkem768_owner)
 
 if(TOTEM_TESTS)
     enable_testing()

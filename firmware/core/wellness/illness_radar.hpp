@@ -58,4 +58,70 @@ private:
     int score_ = 0;
 };
 
+// ---------------------------------------------------------------------------------------------
+// IllnessTrend (W-4): nightly z-scores against the personal NIGHTLY baseline, accumulated across
+// nights by a one-sided CuSum per channel. A wellness indicator, not a diagnosis.
+//
+//   z_c      = adverse z-score of the night (NightlyBaseline::adverseZ, computed BEFORE learning it)
+//   S_c      = min(kCusumCap, max(0, S_c + z_c - kSlack))   (Page's one-sided CuSum, adverse direction
+//                                                only, capped)
+//   alarm()  = any channel's S_c >= kAlarmH     (kSlack = 0.5, kAlarmH = 4.0: the conventional k and h
+//                                                in SD units; engineering defaults, not tuned to data)
+//
+// Cap: without one, a long illness would leave the alarm on for months after recovery. kCusumCap is set
+// so that, however long the illness, kMaxClearNights nights exactly at baseline clear the alarm (each such
+// night takes kSlack off). kMaxClearNights equals the freeze bound: both say "two weeks at most".
+//
+// Freeze: the baseline does NOT learn from an ill night, so an illness does not become the new normal.
+// onNight(night) decides that from the night itself (the live IllnessRadar state cannot: see below).
+// A night is ill when any of these holds for its z-scores against the baseline before it:
+//   - one channel reaches kFreezeZ
+//   - at least kFreezeJointChannels channels reach kFreezeJointZ
+//   - a channel whose CuSum is in alarm (this night included) rose again tonight (z_c > kSlack); this is
+//     what stops a slow rise. A recovered night does not push the CuSum, so it is learned again at once
+//     even while the alarm is still decaying.
+// kFreezeZ, kFreezeJointZ, kFreezeJointChannels, kCusumCap and kMaxClearNights are engineering choices,
+// not values from a published study.
+// onNight(night, state) lets a caller supply the decision instead (not Normal = ill).
+// The freeze is bounded: after kMaxFreezeNights consecutive frozen nights the baseline resumes learning
+// (so it cannot stick forever); the freeze counter resets as soon as a night that is not ill is seen.
+// The CuSum keeps accumulating while frozen. Until a channel's nightly baseline is ready (kMinNights
+// nights of that channel) its z is 0 and its CuSum does not grow.
+//
+// Why not the live state: PersonalBaseline moves by kAlpha = 0.05 per resting tick (about 20 s at 1 Hz),
+// so overnight it absorbs an illness within about a minute and IllnessRadar is back to Normal long before
+// the night closes. The live radar flags a CHANGE against the last minute; only this trend compares
+// against earlier nights.
+// ---------------------------------------------------------------------------------------------
+class IllnessTrend {
+public:
+    static constexpr double kSlack = 0.5;
+    static constexpr double kAlarmH = 4.0;
+    static constexpr int kMaxFreezeNights = 14;
+    static constexpr double kFreezeZ = 3.0;         // one channel this far out (SD units): ill night
+    static constexpr double kFreezeJointZ = 2.0;    // or several channels this far out ...
+    static constexpr int kFreezeJointChannels = 2;  // ... at least this many
+    static constexpr int kMaxClearNights = 14;      // baseline nights that clear any alarm
+    static constexpr double kCusumCap = kAlarmH + kSlack * (kMaxClearNights - 1);
+
+    void onNight(const NightSummary& night);                      // judges the night itself
+    void onNight(const NightSummary& night, IllnessState state);  // caller decides: not Normal = ill
+    double cusum(NightChannel c) const { return s_[static_cast<std::size_t>(c)]; }
+    bool alarm() const;
+    bool frozen() const { return lastFrozen_; }  // the most recent night was not learned
+    int freezeNights() const { return freezeNights_; }
+    const NightlyBaseline& baseline() const { return base_; }
+    void reset();
+
+private:
+    using Z = std::array<double, kNightChannels>;
+    Z accumulate_(const NightSummary& night);  // z before learning the night; advances the CuSum
+    void learn_(const NightSummary& night, bool ill);
+
+    NightlyBaseline base_;
+    std::array<double, kNightChannels> s_{};
+    int freezeNights_ = 0;
+    bool lastFrozen_ = false;
+};
+
 }  // namespace totem::wellness

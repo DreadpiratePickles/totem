@@ -141,7 +141,7 @@ Elevated≥60. If `!baseline.ready()` → score 0, Normal.
 
 **Produce:** `class ThermalStrain { void updateHr(int hr_bpm); double coreTempC() const; void
 setBaselines(double ct0, int restingHr); double psi() const; };` Implement the **ECTemp EKF** with the
-EXACT Buller constants from spec §3.4 (`a=-4.5714,b=384.4286,c=-7887.1`, `γ=0.000484`, `σ²=18.88`,
+EXACT Buller constants from spec §3.4 (`a=-4.5714,b=384.4286,c=-7887.1`, `γ=0.000484`, `σ²=18.88²` (corrected 2026-11-24),
 `CT₀=37.1`, `v₀=0`; `H=2a·CT⁻+b`; `K=v⁻H/(H²v⁻+σ²)`; `CT=CT⁻+K(HR−(aCT⁻²+bCT⁻+c))`; `v=(1−KH)v⁻`).
 **Moran PSI** = clamp(`5(CT−CT0)/(39.5−CT0)+5(HR−HR0)/(180−HR0)`, 0, 10); CT0=37.1 or set baseline,
 HR0=resting baseline or 60 fallback (document; `updateHr` stores the latest HR for PSI).

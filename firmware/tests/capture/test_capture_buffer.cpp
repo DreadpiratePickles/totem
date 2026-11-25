@@ -127,3 +127,20 @@ TEST(CaptureBuffer, Clear) {
     EXPECT_EQ(b.byteCount(), 0u);
     EXPECT_EQ(b.exportPcap().size(), 24u);
 }
+
+TEST(CaptureBuffer, TinyFramesAreBoundedByCount) {
+    CaptureBuffer b(kLinktypeRadiotap);
+    for (size_t i = 0; i < CaptureBuffer::kMaxRecords + 10; ++i) b.append(i, pkt(1, 0));
+    EXPECT_EQ(b.frameCount(), CaptureBuffer::kMaxRecords);
+    EXPECT_EQ(b.byteCount(), CaptureBuffer::kMaxRecords);
+}
+
+TEST(CaptureBuffer, PcapngCommentsAreBoundedInTotal) {
+    CaptureBuffer b(kLinktypeRadiotap);
+    const totem::armory::Mac m{1, 2, 3, 4, 5, 6};
+    for (size_t i = 0; i < CaptureBuffer::kMaxRecords; ++i) b.append(i, pkt(4, 0), m);
+    const auto with = b.exportPcapng([](const totem::armory::Mac&) { return std::string(256, 'x'); });
+    const auto without = b.exportPcapng([](const totem::armory::Mac&) { return std::string(); });
+    EXPECT_GT(with.size(), without.size());
+    EXPECT_LE(with.size() - without.size(), CaptureBuffer::kMaxCommentBytesTotal * 2);
+}

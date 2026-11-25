@@ -11,6 +11,7 @@
 #include "core/bus/bus.hpp"
 #include "core/services/security_service.hpp"
 #include "core/ui/security_screen_model.hpp"
+#include "fixtures/seeded_entropy.hpp"
 
 namespace {
 
@@ -135,7 +136,8 @@ TEST(SecurityScreenModel, ConsumesRealSecurityServiceEvents) {
     ferrum::Bus bus;
     totem::boards::SimBoard board;
     totem::ServiceContext ctx{bus, board};
-    totem::SecurityService svc;
+    totem::fixtures::SeededEntropy entropy{1};
+    totem::SecurityService svc{entropy, totem::fixtures::ownerPublic()};
     svc.start(ctx);
     bus.registerHandler("demo.privileged", ferrum::Tier::T3,
                         [](const ferrum::Command&) { return ferrum::CommandResult{0, {}}; });

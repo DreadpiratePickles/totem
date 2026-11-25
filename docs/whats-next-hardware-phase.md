@@ -85,8 +85,8 @@ services. Bring up on the **T-Watch Ultra first**.
    6. **`IMotionHub`** (BHI260AP) + migrate `FallGait` to hub events; **`ISensorSource`** (MAX86141
       PPG + TMP117 + the new ALS); add an `IAmbientLight` seam (or an ALS field) for auto-brightness.
    7. New **`IGnss`** (MIA-M10Q) and **`INfc`** (ST25R3916) interfaces + drivers.
-3. **Wire the real security path:** swap the live `SecurityService` from `SimSealer` to `RealSealer`,
-   seed identity from the **TRNG** (remove `Identity::deterministic` in production), and plan Secure
+3. **Wire the real security path:** `SecurityService` uses real sealing (2026-11-24). Remaining:
+   back `crypto::IEntropy` with the **TRNG**, provision keys, and plan Secure
    Boot v2 / flash encryption / eFuse key storage.
 4. **Migrate the single-threaded sim loop to FreeRTOS tasks** per the os-arch spec, watching the
    per-tick budgets against radio IRQs and LVGL flush.

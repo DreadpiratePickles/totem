@@ -61,4 +61,52 @@ IllnessState IllnessRadar::state() const {
     return IllnessState::Normal;
 }
 
+IllnessTrend::Z IllnessTrend::accumulate_(const NightSummary& night) {
+    const Z z = base_.adverseZ(night);
+    for (std::size_t i = 0; i < kNightChannels; ++i)
+        s_[i] = std::clamp(s_[i] + z[i] - kSlack, 0.0, kCusumCap);
+    return z;
+}
+
+void IllnessTrend::learn_(const NightSummary& night, bool ill) {
+    if (ill && freezeNights_ < kMaxFreezeNights) {
+        ++freezeNights_;  // illness flagged: do not let it become the new normal
+        lastFrozen_ = true;
+    } else {
+        base_.update(night);
+        lastFrozen_ = false;
+        if (!ill) freezeNights_ = 0;
+    }
+}
+
+void IllnessTrend::onNight(const NightSummary& night) {
+    const Z z = accumulate_(night);
+    bool ill = false;
+    int joint = 0;
+    for (std::size_t i = 0; i < kNightChannels; ++i) {
+        if (z[i] >= kFreezeZ) ill = true;
+        if (z[i] >= kFreezeJointZ) ++joint;
+        if (s_[i] >= kAlarmH && z[i] > kSlack) ill = true;
+    }
+    learn_(night, ill || joint >= kFreezeJointChannels);
+}
+
+void IllnessTrend::onNight(const NightSummary& night, IllnessState state) {
+    accumulate_(night);
+    learn_(night, state != IllnessState::Normal);
+}
+
+bool IllnessTrend::alarm() const {
+    for (double v : s_)
+        if (v >= kAlarmH) return true;
+    return false;
+}
+
+void IllnessTrend::reset() {
+    base_.reset();
+    s_ = {};
+    freezeNights_ = 0;
+    lastFrozen_ = false;
+}
+
 }  // namespace totem::wellness

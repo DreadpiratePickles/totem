@@ -5,6 +5,7 @@
 // user-added OUI / name / UUID / company id behaves identically to a signature match.
 
 #include <array>
+#include <cstddef>
 #include <cstdint>
 #include <optional>
 #include <string>
@@ -27,7 +28,11 @@ struct WatchEntry {
 
 class Watchlist {
 public:
-    void add(WatchEntry e);
+    static constexpr size_t kMaxEntries = 256;
+    static constexpr size_t kMaxText = 64;  // name and tag
+
+    // False, with nothing added, when the list is full or a text field is too long.
+    bool add(WatchEntry e);
     // Tag of the first entry (in insertion order) that matches, or nullopt.
     std::optional<std::string> matches(const BleAdv& adv) const;
 

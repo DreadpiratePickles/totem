@@ -6,6 +6,8 @@
 #include "boards/sim/sim_board.hpp"
 #include "core/bus/bus.hpp"
 #include "core/services/security_service.hpp"
+#include "fixtures/seeded_entropy.hpp"
+#include "fixtures/xwing_owner.hpp"
 
 namespace {
 using namespace totem;
@@ -18,7 +20,8 @@ struct Rig {
     ferrum::Bus bus;
     boards::SimBoard board;
     ServiceContext ctx{bus, board};
-    SecurityService svc;
+    totem::fixtures::SeededEntropy entropy{1};
+    SecurityService svc{entropy, totem::fixtures::ownerPublic()};
     std::vector<ferrum::Event> trust, sealed, config, rejected;
     uint32_t nonce = 1;
 
@@ -51,7 +54,8 @@ Value credArg(uint8_t fill) {
 }  // namespace
 
 TEST(SecurityService, NameIsSecurity) {
-    SecurityService svc;
+    totem::fixtures::SeededEntropy entropy{1};
+    SecurityService svc{entropy, totem::fixtures::ownerPublic()};
     EXPECT_STREQ(svc.name(), "security");
 }
 
@@ -205,4 +209,161 @@ TEST(SecurityService, EnrollWhileUnlockedRelocksAndEmits) {
     EXPECT_EQ(r.svc.trust(), security::Trust::Locked);
     ASSERT_EQ(r.trust.size(), 2u);
     EXPECT_EQ(intField(r.trust[1], "state"), 0);
+}
+
+TEST(SecurityService, SealLogIsLocalOnly) {
+    Rig r;
+    EXPECT_EQ(r.send("security.seal_log", dataArg({1}), Tier::T1, Source::External).code,
+              SecurityService::kRejected);
+    EXPECT_EQ(r.send("security.seal_log", dataArg({1}), Tier::T1, Source::Confirmed).code,
+              SecurityService::kRejected);
+    EXPECT_EQ(r.svc.logCount(), 0u);
+    EXPECT_TRUE(r.sealed.empty());
+}
+
+TEST(SecurityService, SealLogIsBounded) {
+    Rig r;
+    const std::vector<uint8_t> big(SecurityService::kMaxLogRecord, 7);
+    int code = 0;
+    int accepted = 0;
+    for (int i = 0; i < 1000 && code == 0; ++i) {
+        code = r.send("security.seal_log", dataArg(big)).code;
+        if (code == 0) ++accepted;
+    }
+    EXPECT_EQ(code, SecurityService::kLogFull);
+    EXPECT_EQ(r.svc.logCount(), static_cast<size_t>(accepted));
+    EXPECT_EQ(r.sealed.size(), static_cast<size_t>(accepted));
+}
+
+TEST(SecurityService, SealLogNeedsAnOwnerKeyAndEntropy) {
+    const auto codeOf = [](totem::crypto::IEntropy& e, std::optional<totem::crypto::Key32> pub) {
+        ferrum::Bus bus;
+        boards::SimBoard board;
+        ServiceContext ctx{bus, board};
+        SecurityService svc{e, pub};
+        svc.start(ctx);
+        const int code =
+            bus.dispatch(Command{"security.seal_log", dataArg({1}), Tier::T1, 1, Source::Local}).code;
+        EXPECT_EQ(svc.logCount(), 0u);
+        return code;
+    };
+    totem::fixtures::SeededEntropy ok{1};
+    totem::fixtures::FailingEntropy dead;
+    EXPECT_EQ(codeOf(ok, std::nullopt), SecurityService::kNotProvisioned);
+    EXPECT_EQ(codeOf(ok, totem::crypto::Key32{}), SecurityService::kSealFailed);  // low-order key
+    EXPECT_EQ(codeOf(dead, totem::fixtures::ownerPublic()), SecurityService::kSealFailed);
+}
+
+TEST(SecurityService, ReEnrollWhileLockedIsRefused) {
+    Rig r;
+    EXPECT_EQ(r.send("security.enroll", credArg(0x42), Tier::T2).code, 0);
+    EXPECT_EQ(r.send("security.wrist", wristArg(true)).code, 0);
+    EXPECT_EQ(r.send("security.enroll", credArg(0x43), Tier::T2).code, SecurityService::kRejected);
+    EXPECT_EQ(r.send("security.authenticate", credArg(0x43)).code, SecurityService::kRejected);
+    EXPECT_EQ(r.send("security.authenticate", credArg(0x42)).code, 0);
+    EXPECT_EQ(r.send("security.enroll", credArg(0x43), Tier::T2).code, 0);
+}
+
+// ---- Sealing profile: the provisioned owner key's length decides ------------------------------
+
+namespace {
+
+// Records what the sealer asks for: 32 bytes per record in 0x01, 64 bytes per segment in 0x02.
+class SpyEntropy final : public totem::crypto::IEntropy {
+public:
+    bool fill(uint8_t* out, std::size_t n) override {
+        asked.push_back(n);
+        return inner_.fill(out, n);
+    }
+    std::vector<std::size_t> asked;
+
+private:
+    totem::fixtures::SeededEntropy inner_{1};
+};
+
+std::vector<uint8_t> hybridOwnerKey() {
+    return totem::fixtures::XWingOwner(totem::fixtures::xwingOwnerSeed()).publicKey();
+}
+
+struct ProfileRig {
+    ferrum::Bus bus;
+    boards::SimBoard board;
+    ServiceContext ctx{bus, board};
+    SpyEntropy entropy;
+    SecurityService svc;
+    explicit ProfileRig(std::vector<uint8_t> key) : svc{entropy, std::move(key)} { svc.start(ctx); }
+    int send(const char* action, Value args, Tier tier = Tier::T1) {
+        return bus.dispatch(Command{action, std::move(args), tier, 1, Source::Local}).code;
+    }
+    int seal() { return send("security.seal_log", dataArg({1, 2, 3})); }
+};
+
+}  // namespace
+
+TEST(SecurityService, HybridOwnerKeySealsUnderOneEncapsulationPerSegment) {
+    ProfileRig r{hybridOwnerKey()};
+    for (int i = 0; i < 3; ++i) EXPECT_EQ(r.seal(), 0);
+    EXPECT_EQ(r.svc.logCount(), 3u);
+    EXPECT_EQ(r.entropy.asked, std::vector<std::size_t>{64});
+}
+
+TEST(SecurityService, ClassicalOwnerKeyKeepsThePerRecordProfile) {
+    const auto pub = totem::fixtures::ownerPublic();
+    ProfileRig r{{pub.begin(), pub.end()}};
+    for (int i = 0; i < 3; ++i) EXPECT_EQ(r.seal(), 0);
+    EXPECT_EQ(r.entropy.asked, (std::vector<std::size_t>{32, 32, 32}));
+}
+
+TEST(SecurityService, OwnerKeyOfAnyOtherLengthIsRefused) {
+    for (std::size_t n : {1u, 31u, 33u, 64u, 1184u, 1215u, 1217u, 2400u}) {
+        ProfileRig r{std::vector<uint8_t>(n, 9)};
+        EXPECT_EQ(r.seal(), SecurityService::kSealFailed) << n;
+        EXPECT_EQ(r.svc.logCount(), 0u) << n;
+        EXPECT_TRUE(r.entropy.asked.empty()) << n;
+    }
+    ProfileRig none{std::vector<uint8_t>{}};
+    EXPECT_EQ(none.seal(), SecurityService::kNotProvisioned);
+}
+
+TEST(SecurityService, HybridLogIsBounded) {
+    ProfileRig r{hybridOwnerKey()};
+    const std::vector<uint8_t> big(SecurityService::kMaxLogRecord, 7);
+    int code = 0;
+    std::size_t accepted = 0;
+    for (int i = 0; i < 1000 && code == 0; ++i) {
+        code = r.send("security.seal_log", dataArg(big));
+        if (code == 0) ++accepted;
+    }
+    EXPECT_EQ(code, SecurityService::kLogFull);
+    EXPECT_GT(accepted, 50u);
+    EXPECT_EQ(r.svc.logCount(), accepted);
+}
+
+TEST(SecurityService, WristHeartbeatsOnALockedWatchDoNotCloseTheSegment) {
+    ProfileRig r{hybridOwnerKey()};
+    EXPECT_EQ(r.send("security.enroll", credArg(0x42), Tier::T2), 0);
+    for (int i = 0; i < 10; ++i) {
+        EXPECT_EQ(r.send("security.wrist", wristArg(true)), 0);  // enrolled, so it stays Locked
+        EXPECT_EQ(r.seal(), 0);
+    }
+    EXPECT_EQ(r.entropy.asked.size(), 1u);
+}
+
+TEST(SecurityService, LockingClosesTheSegment) {
+    ProfileRig r{hybridOwnerKey()};
+    EXPECT_EQ(r.send("security.wrist", wristArg(true)), 0);
+    EXPECT_EQ(r.seal(), 0);
+    EXPECT_EQ(r.seal(), 0);
+    EXPECT_EQ(r.entropy.asked.size(), 1u);
+    EXPECT_EQ(r.send("security.wrist", wristArg(false)), 0);  // off the wrist: the key is gone
+    EXPECT_EQ(r.seal(), 0);
+    EXPECT_EQ(r.entropy.asked.size(), 2u);
+
+    EXPECT_EQ(r.send("security.wrist", wristArg(true)), 0);
+    EXPECT_EQ(r.seal(), 0);
+    EXPECT_EQ(r.entropy.asked.size(), 2u);                     // unlocking does not cost a segment
+    EXPECT_EQ(r.send("security.enroll", credArg(0x42), Tier::T2), 0);  // relocks
+    EXPECT_EQ(r.seal(), 0);
+    EXPECT_EQ(r.entropy.asked.size(), 3u);
+    EXPECT_EQ(r.svc.logCount(), 5u);
 }

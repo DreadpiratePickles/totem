@@ -28,22 +28,32 @@
 //   capture.stop  {}                       T1 -> 0; capturing=false, buffers kept
 //   capture.hop   {on:bool}                T1 -> 0, or 400; records hop-vs-locked-channel flag
 //                                             (sim: flag only; hardware phase acts on it)
-//   capture.clear {}                       T1 -> 0; clears BOTH buffers
-//   armory.pcap.export {}                  T3 -> 0. KEYSTONE: executes ONLY when the Security-Vault
+//   capture.clear {}                       T1, Local only (else 403) -> 0; clears BOTH buffers
+//   armory.pcap.export {format?:str}       T3 -> 0. KEYSTONE: executes ONLY when the Security-Vault
 //                                             re-dispatches it as Source::Confirmed after
 //                                             security.request + a Local security.confirm; a direct
 //                                             dispatch is answered 202 by the bus and exports nothing.
 //                                             Exports the ACTIVE band's buffer (band of the last
-//                                             capture.start; Wifi24 by default).
+//                                             capture.start; Wifi24 by default). format is "pcap"
+//                                             (default) or "pcapng"; anything else is 400 and exports
+//                                             nothing. It travels as the args of security.request.
 // Every capture.* command publishes one capture.state (also when nothing changed).
 //
-// Bus event: capture.exported {linktype:int (127 radiotap | 256 BLE LL PHDR), bytes:int,
-//                              pcap:Bytes (complete libpcap file, magic D4 C3 B2 A1)}
+// Bus event: capture.exported {linktype:int (127 radiotap | 256 BLE LL PHDR), bytes:int, format:str,
+//                              pcap:Bytes   (format "pcap": complete libpcap file, magic D4 C3 B2 A1)
+//                              pcapng:Bytes (format "pcapng": complete pcapng file)}
+//
+// pcapng comments: the service remembers the label of each armory.detection by (addr, submode), except
+// BleSurvey, which reports every device. At export a packet whose transmitter has labels gets the comment
+// "TOTEM: <label>; <label>". The match is by address over the whole session, not by time. Labels are
+// bounded (kMaxLabels, least recently seen evicted) and are dropped by capture.clear and start().
 
 #include <cstddef>
 #include <cstdint>
+#include <string>
 #include <vector>
 
+#include "core/armory/detection.hpp"
 #include "core/armory/observation.hpp"
 #include "core/capture/capture_buffer.hpp"
 #include "core/capture/capture_source.hpp"
@@ -55,6 +65,7 @@ class CaptureService final : public Service {
 public:
     // Command result for malformed/missing/out-of-range args (nothing is changed).
     static constexpr int kBadArgs = 400;
+    static constexpr int kRejected = 403;
 
     explicit CaptureService(capture::ICaptureSource& source);
 
@@ -74,8 +85,14 @@ public:
     capture::CaptureBuffer& bleBuffer() { return ble_; }
     ferrum::Bus* bus() const { return bus_; }
 
+    // Labels remembered from armory.detection for pcapng packet comments (bounded).
+    static constexpr size_t kMaxLabels = 128;
+    size_t labelCount() const { return labels_.size(); }
+
 private:
     void publishState_(bool force);
+    void onDetection_(const ferrum::Event& e);
+    std::string commentFor_(const armory::Mac& addr) const;
 
     capture::ICaptureSource& source_;
     ferrum::Bus* bus_ = nullptr;
@@ -86,6 +103,16 @@ private:
     armory::Band band_ = armory::Band::Wifi24;
     uint8_t channel_ = 0;
     std::vector<capture::CapturedFrame> buf_;
+
+    struct Label {
+        armory::Mac addr{};
+        armory::Submode submode{};
+        std::string text;
+        uint64_t seq = 0;  // recency, for eviction
+    };
+    std::vector<Label> labels_;
+    uint64_t labelSeq_ = 0;
+    ferrum::SubscriptionId detectionSub_ = 0;
 
     // Last published state, for change detection.
     bool havePublished_ = false;

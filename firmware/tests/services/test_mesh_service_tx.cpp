@@ -1,5 +1,6 @@
 #include <gtest/gtest.h>
 
+#include <set>
 #include <string>
 #include <vector>
 
@@ -13,6 +14,7 @@
 #include "core/mesh/wire.hpp"
 #include "core/services/mesh_service.hpp"
 #include "core/services/service.hpp"
+#include "fixtures/seeded_entropy.hpp"
 
 namespace {
 using namespace totem;
@@ -30,7 +32,7 @@ struct TxRig {
     std::vector<ferrum::Event> events;
     int msgs = 0, deliveries = 0;
 
-    TxRig() : svc(mesh::Identity::deterministic(1), cs, ms, radio) {
+    TxRig() : svc(fixtures::identity(1), cs, ms, radio) {
         radio.setStack(&adapter);
         svc.start(ctx);
         for (const char* t : {"mesh.message", "mesh.delivery"})
@@ -112,7 +114,7 @@ TEST(MeshServiceTx, NoAckRetriesThenFails) {
     ASSERT_EQ(r.send("hello").code, MeshService::kSendOk);
     ASSERT_EQ(r.adapter.takeOutbound().size(), 1u);  // initial transmit
     const mesh::MsgId id = r.ms.all()[0].id;
-    const uint64_t t0 = r.board.clock().now_ms();
+    const uint64_t t0 = r.ms.all()[0].ts_ms;  // the exact send time, not a later clock read
     const int deliveriesAfterSend = r.deliveries;
 
     // Before the timeout elapses nothing is re-sent.
@@ -171,4 +173,39 @@ TEST(MeshServiceTx, OverLongBodyNotTransmitted) {
                                               ferrum::Tier::T1, 1, ferrum::Source::Local});
     EXPECT_EQ(bad.code, MeshService::kSendBadArgs);
     EXPECT_TRUE(r.adapter.takeOutbound().empty());
+}
+
+namespace {
+// Sends one encrypted frame and returns its 24-byte nonce.
+std::vector<uint8_t> nonceOnAir(uint8_t node, totem::crypto::IEntropy& trng) {
+    ferrum::Bus bus;
+    boards::SimBoard board;
+    ServiceContext ctx{bus, board};
+    mesh::MemContactStore cs;
+    mesh::MemConversationStore ms;
+    mesh::SimMeshAdapter adapter{mesh::PeerId{{node, 1, 1, 1, 1, 1}}};
+    mesh::RadioArbiter radio;
+    radio.setStack(&adapter);
+    MeshService svc(fixtures::identity(node), cs, ms, radio);
+    crypto::Key32 key{};
+    key.fill(9);
+    svc.setLinkKey(key, trng);
+    svc.start(ctx);
+    svc.send(mesh::PeerId{{2, 2, 2, 2, 2, 2}}, "x");
+    const auto out = adapter.takeOutbound();
+    if (out.size() != 1 || out[0].second.size() < 25) return {};
+    return {out[0].second.begin() + 1, out[0].second.begin() + 25};
+}
+}  // namespace
+
+TEST(MeshServiceTx, NoncesDoNotRepeatAcrossRebootsOrNodesSharingAKey) {
+    fixtures::SeededEntropy trng(1);
+    std::set<std::vector<uint8_t>> seen;
+    for (uint8_t node : {1, 1, 1, 3, 3})  // same first message id, same recipient, same link key
+        EXPECT_TRUE(seen.insert(nonceOnAir(node, trng)).second) << int(node);
+}
+
+TEST(MeshServiceTx, NoEntropyMeansNothingOnAir) {
+    fixtures::FailingEntropy trng;
+    EXPECT_TRUE(nonceOnAir(1, trng).empty());
 }
