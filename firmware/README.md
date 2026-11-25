@@ -1,6 +1,6 @@
-# TOTEM firmware (Phase 0)
+# TOTEM firmware
 
-C++20 host-build simulator and OS skeleton. No ESP-IDF / Espressif headers.
+C++20 core and desktop simulator. ESP-IDF code lives only in `device/`.
 
 ## Build and test
 
@@ -11,6 +11,9 @@ cmake -B build -DTOTEM_TESTS=ON && cmake --build build && ctest --test-dir build
 ```
 
 `TOTEM_TESTS` (default OFF) controls whether GoogleTest is fetched and `totem_tests` is built.
+
+`TOTEM_RELEASE=ON` builds what a release image contains: no SimSealer, no plaintext mesh, no desktop
+sim. Its test run adds `tests/release` and skips the suites that need those two.
 
 ## Running the watch-face sim
 
