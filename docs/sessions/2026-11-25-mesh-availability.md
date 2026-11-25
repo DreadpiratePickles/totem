@@ -34,3 +34,6 @@ Request: "resume", following the local resume steps. No push or merge without th
   `forget` check of mine, the id range and failure-bookkeeping survivors (5/5 killed), three wording nits.
   R2 and R3 are in open-tasks. These last changes came after the second round and are not independently reviewed
   (two rounds is the limit).
+- Final gates on b1ef162: debug 828/828, release 803/803, ASan/UBSan 824/824, web 52/52, dev and release device images
+  exit 0 (they contain no mesh code). gitleaks over origin/main..HEAD: no leaks. Later commits are docs only.
+- Stopped here: push and merge need the owner's yes.
