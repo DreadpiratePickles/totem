@@ -18,6 +18,11 @@ Updated 2026-11-24. Remove an item when it is done; the session logs keep the hi
 - Field-tune: co-travel distances and times, fall impact 4000 mg, step release 1200 mg, CuSum slack and alarm.
 
 ## Known gaps
+- MeshCore's `MAX_PACKET_PAYLOAD` is 184: a version 3 frame leaves 126 bytes of text. Its adapter must lower `kMaxBody` or fragment.
+- A bound contact is only spoken to over version 3, so both people must tap before messages flow.
+- Version 2 frames from unbound peers carry no freshness, so a recording replays after a reboot.
+- `@noble/post-quantum` 0.7.1 (companion only) has no independent audit; it passes the draft-11 vectors.
+- ML-KEM and Noise cost on the ESP32-S3 (time, stack) is unmeasured.
 - Co-travel holds 512 addresses; a larger local flood between two sightings still hides a tag.
 - Two capture buffers of 2 MiB plus an export copy do not all fit comfortably in 8 MB PSRAM; stream the export at bring-up.
 - The signed log export has no boot or session id, so a 0-record export is identical after every reboot.
