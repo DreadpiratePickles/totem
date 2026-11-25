@@ -114,7 +114,7 @@ TEST(MeshServiceTx, NoAckRetriesThenFails) {
     ASSERT_EQ(r.send("hello").code, MeshService::kSendOk);
     ASSERT_EQ(r.adapter.takeOutbound().size(), 1u);  // initial transmit
     const mesh::MsgId id = r.ms.all()[0].id;
-    const uint64_t t0 = r.board.clock().now_ms();
+    const uint64_t t0 = r.ms.all()[0].ts_ms;  // the exact send time, not a later clock read
     const int deliveriesAfterSend = r.deliveries;
 
     // Before the timeout elapses nothing is re-sent.
