@@ -113,6 +113,9 @@ TEST(WellnessService, FallBuzzesDistinct) {
 
     // Lying still through the confirmation window confirms the fall.
     const uint64_t confirmT = 1500 + totem::wellness::FallGait::kConfirmMs;
+    for (uint64_t t = 2500; t < confirmT; t += 1000) r.src.inject(SensorChannel::AccelMagMilliG, 1000, t);
+    r.svc.tick(confirmT - 100);
+    EXPECT_EQ(r.fall.size(), 0u);  // still inside the confirmation window
     r.src.inject(SensorChannel::AccelMagMilliG, 1000, confirmT);
     r.svc.tick(confirmT + 100);
     ASSERT_EQ(r.fall.size(), 1u);
