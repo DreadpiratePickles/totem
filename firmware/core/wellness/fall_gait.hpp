@@ -4,17 +4,21 @@
 // Only SensorChannel::AccelMagMilliG samples are used; all timing comes from the sample's
 // t_ms (injected clock, no wall clock).
 //
+// Timestamps are monotonic-safe: a sample older than the newest accel sample is dropped.
+//
 // Fall rule (v2, with post-impact confirmation): a sample < kFreeFallMilliG records a free-fall
 // time; a later sample > kImpactMilliG within kImpactWindowMs opens a fall CANDIDATE (it does NOT
 // latch immediately). The candidate is CONFIRMED -- fallDetected() -> true -- only after the wearer
 // stays inactive (|a - kRestMilliG| <= kActivityDeltaMilliG) for kConfirmMs past the impact. Any
 // post-impact motion beyond that band cancels the candidate (they got up / it was a false hit), so a
-// lone slap-then-move no longer trips a fall. A lone dip, a lone impact, or an impact before the dip
-// is still not even a candidate. The latch stays until clearFall().
+// lone slap-then-move no longer trips a fall. A lone dip, a lone ordinary impact (kImpactMilliG..kStrongImpactMilliG), or an impact before
+// the dip is still not even a candidate. A very large impact (> kStrongImpactMilliG) opens a candidate
+// even with no preceding dip (low-rate sampling can miss the dip); it needs exactly the same post-impact
+// inactivity confirmation and is cancelled by the same motion. The latch stays until clearFall().
 //
-// Gait rule: a step is a below->above CROSSING of kStepThresholdMilliG (a sample
-// > threshold while the previous accel sample was <= threshold). A sustained plateau
-// above the threshold is therefore ONE step, not one per sample.
+// Gait rule: a step is a below->above CROSSING of kStepThresholdMilliG with hysteresis: after a step
+// the signal must drop below kStepReleaseMilliG before another crossing counts, and crossings closer
+// than kMinStepIntervalMs to the previous step are ignored. A plateau or threshold jitter is ONE step.
 // cadence() = steps whose timestamp lies within the last kCadenceWindowMs of the most
 // recent accel sample, scaled to steps/min.
 //
@@ -43,6 +47,10 @@ public:
     static constexpr int32_t kRestMilliG = 1000;           // |a| at rest (1 g)
     static constexpr int32_t kActivityDeltaMilliG = 300;   // |a - rest| above this = motion
     static constexpr uint64_t kConfirmMs = 5000;           // post-impact inactivity to confirm a fall
+    // Design parameters (engineering choices, not from a published study):
+    static constexpr int32_t kStrongImpactMilliG = 4000;   // |a| above this opens a candidate with NO free-fall dip
+    static constexpr int32_t kStepReleaseMilliG = 1200;    // |a| must fall below this before the next step (hysteresis)
+    static constexpr uint64_t kMinStepIntervalMs = 250;    // refractory period between steps (<= 4 steps/s)
 
     void onSample(const SensorSample& s);
     bool fallDetected() const { return fall_; }
@@ -61,7 +69,10 @@ private:
     bool candidate_ = false;  // impact seen after a dip, awaiting post-impact confirmation
     uint64_t impactT_ = 0;
     int32_t impactMag_ = 0;  // peak |a| of the candidate's impact
-    bool above_ = false;  // previous accel sample was above the step threshold
+    bool above_ = false;  // armed-off: above the step threshold and not yet released below kStepReleaseMilliG
+    bool haveStep_ = false;
+    uint64_t lastStepT_ = 0;
+    bool haveT_ = false;  // lastT_ valid
     uint32_t steps_ = 0;
     uint64_t lastT_ = 0;
     std::array<uint64_t, kRing> stepT_{};  // recent step timestamps (ring)

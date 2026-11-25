@@ -4,6 +4,10 @@ namespace totem::wellness {
 
 void FallGait::onSample(const SensorSample& s) {
     if (s.channel != SensorChannel::AccelMagMilliG) return;
+    // Monotonic-safe: a sample older than the newest one seen is dropped, so lastT_ never moves
+    // backwards and no `newer - older` unsigned subtraction below can wrap.
+    if (haveT_ && s.t_ms < lastT_) return;
+    haveT_ = true;
     lastT_ = s.t_ms;
 
     // Fall v2: post-impact confirmation. A pending candidate confirms after sustained inactivity,
@@ -30,18 +34,32 @@ void FallGait::onSample(const SensorSample& s) {
             impactMag_ = s.value;
         }
         haveDip_ = false;  // consumed (or expired); a new dip is needed for another candidate
+    } else if (s.value > kStrongImpactMilliG) {
+        // No free-fall dip seen (sparse/low-rate sampling can miss it): a very large impact alone
+        // opens a candidate, which still needs the same post-impact inactivity to confirm.
+        candidate_ = true;
+        impactT_ = s.t_ms;
+        impactMag_ = s.value;
     }
     if (haveDip_ && s.t_ms > dipT_ && s.t_ms - dipT_ > kImpactWindowMs) haveDip_ = false;
 
-    // Gait: count below->above crossings only.
-    const bool above = s.value > kStepThresholdMilliG;
-    if (above && !above_) {
-        ++steps_;
-        stepT_[head_] = s.t_ms;
-        head_ = (head_ + 1) % kRing;
-        if (count_ < kRing) ++count_;
+    // Gait: a step is a crossing above kStepThresholdMilliG with hysteresis (the signal must first
+    // drop below kStepReleaseMilliG to re-arm) and a refractory kMinStepIntervalMs between steps.
+    if (s.value > kStepThresholdMilliG) {
+        if (!above_) {
+            above_ = true;
+            if (!haveStep_ || s.t_ms - lastStepT_ >= kMinStepIntervalMs) {
+                ++steps_;
+                haveStep_ = true;
+                lastStepT_ = s.t_ms;
+                stepT_[head_] = s.t_ms;
+                head_ = (head_ + 1) % kRing;
+                if (count_ < kRing) ++count_;
+            }
+        }
+    } else if (s.value < kStepReleaseMilliG) {
+        above_ = false;
     }
-    above_ = above;
 }
 
 int FallGait::cadence() const {
@@ -49,7 +67,7 @@ int FallGait::cadence() const {
     for (std::size_t i = 0; i < count_; ++i) {
         // Walk newest-first; stop at the first step older than the window.
         const uint64_t t = stepT_[(head_ + kRing - 1 - i) % kRing];
-        if (lastT_ - t >= kCadenceWindowMs) break;
+        if (t > lastT_ || lastT_ - t >= kCadenceWindowMs) break;  // t <= lastT_ by construction
         ++n;
     }
     return static_cast<int>((static_cast<uint64_t>(n) * 60000u + kCadenceWindowMs / 2) /
