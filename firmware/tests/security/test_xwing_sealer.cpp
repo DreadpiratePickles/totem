@@ -5,6 +5,7 @@
 #include <new>
 #include <optional>
 #include <string>
+#include <type_traits>
 #include <vector>
 
 #include "core/crypto/primitives.hpp"
@@ -466,7 +467,7 @@ TEST(XWingSealer, LogEnforcesItsOwnBound) {
         int closed = 0;
         SealedRecord seal(const Bytes&, const Bytes&) override { return {Bytes(8, 1)}; }
         SealResult sealNext(const Bytes&, const Bytes&, std::size_t) override {
-            return {SealResult::Status::Ok, {{Bytes(8, 1)}, {Bytes(8, 2)}}};
+            return {SealResult::Status::Ok, {SealedRecord{Bytes(8, 1)}, SealedRecord{Bytes(8, 2)}}};
         }
         void closeSegment() override { ++closed; }
     } greedy;

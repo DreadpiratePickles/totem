@@ -1,6 +1,7 @@
 #include "core/crypto/xwing.hpp"
 
 #include <algorithm>
+#include <iterator>
 
 #include "core/crypto/mlkem768.h"
 
