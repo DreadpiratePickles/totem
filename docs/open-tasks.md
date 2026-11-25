@@ -18,6 +18,10 @@ Updated 2026-11-24. Remove an item when it is done; the session logs keep the hi
 - Field-tune: co-travel distances and times, fall impact 4000 mg, step release 1200 mg, CuSum slack and alarm.
 
 ## Known gaps
+- The live illness state absorbs an illness within seconds (per-tick EWMA) and reads Normal for most of an ill night. `nightlyTrend()` is the reliable signal; no event exposes it yet. A fix needs a sleep detector.
+- A lone knock above 4 g followed by 5 s of stillness still confirms a fall. `kSettleMs` is capped at 500 by a pinned cancel test.
+- `NightlyAggregator` checks samples per night, not per channel.
+- Eight or more consecutive bad timestamps that agree are believed, and can close a night early.
 - The re-auth credential is RAM-only: after a power cycle the watch is unenrolled, so presence unlocks it and anyone can enrol. Needs encrypted NVS on the device.
 - A `seal_log` with the hybrid profile needs about 19 to 20 KB of stack (summed from -fstack-usage); size that task accordingly.
 - On an unenrolled watch each wrist bounce starts a new hybrid log segment (1130 bytes).

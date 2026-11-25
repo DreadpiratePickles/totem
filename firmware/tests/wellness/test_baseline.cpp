@@ -216,3 +216,58 @@ TEST(NightlyBaseline, UpdateMovesMeanByAlphaAndResetClears) {
     EXPECT_FALSE(b.ready());
     EXPECT_EQ(b.mean(NightChannel::Hr), -1.0);
 }
+
+// ---- Adversarial review (M5): readiness counts the nights a channel was actually present ----
+
+TEST(NightlyBaseline, NightsWithoutAnyChannelDoNotCount) {
+    NightlyBaseline b;
+    const int absent = PersonalBaseline::kNotReady;
+    for (int i = 0; i < NightlyBaseline::kMinNights - 1; ++i) b.update(night(i, absent, absent, absent, absent));
+    EXPECT_EQ(b.nights(), 0);
+    b.update(night(5, 60, absent, absent, absent));
+    EXPECT_EQ(b.nights(), 1);
+    EXPECT_EQ(b.nights(NightChannel::Hr), 1);
+    EXPECT_FALSE(b.ready());
+    EXPECT_FALSE(b.ready(NightChannel::Hr));
+    EXPECT_EQ(b.adverseZ(night(6, 75))[0], 0.0);
+}
+
+TEST(NightlyBaseline, EachChannelBecomesReadyOnItsOwnNights) {
+    NightlyBaseline b;
+    const int absent = PersonalBaseline::kNotReady;
+    for (int i = 0; i < NightlyBaseline::kMinNights; ++i) b.update(night(i, 60, absent));
+    b.update(night(9, 60));  // the first HRV night
+    EXPECT_TRUE(b.ready());
+    EXPECT_TRUE(b.ready(NightChannel::Hr));
+    EXPECT_FALSE(b.ready(NightChannel::Hrv));
+    EXPECT_EQ(b.nights(NightChannel::Hrv), 1);
+    const auto z = b.adverseZ(night(10, 70, 5));
+    EXPECT_GT(z[0], 0.0);
+    EXPECT_EQ(z[1], 0.0);  // one HRV night is not an HRV baseline
+    for (int i = 0; i < NightlyBaseline::kMinNights - 1; ++i) b.update(night(11 + i, 60));
+    EXPECT_TRUE(b.ready(NightChannel::Hrv));
+    EXPECT_GT(b.adverseZ(night(20, 60, 5))[1], 0.0);
+    b.reset();
+    EXPECT_EQ(b.nights(NightChannel::Hr), 0);
+    EXPECT_FALSE(b.ready(NightChannel::Hr));
+}
+
+// H2: a resynced clock must not leave the aggregator waiting for a night id that never comes.
+TEST(NightlyAggregator, RewindReopensAnEarlierNightOnlyWhenTheOpenOneIsLater) {
+    NightlyAggregator a;
+    feedNight(a, 7, 20, 60, 40, 3650, 14);
+    a.rewind(7);  // same night: nothing lost
+    a.rewind(8);  // not a rewind
+    auto s = a.add(8, true, 60, 40, 3650, 14);
+    ASSERT_TRUE(s.has_value());
+    EXPECT_EQ(s->samples, 20);
+
+    feedNight(a, 4000000000u, 20, 99, 40, 3650, 14);
+    a.rewind(9);  // the open night came from an abandoned clock: dropped, not emitted
+    feedNight(a, 9, 20, 61, 40, 3650, 14);
+    s = a.add(10, true, 60, 40, 3650, 14);
+    ASSERT_TRUE(s.has_value());
+    EXPECT_EQ(s->nightId, 9u);
+    EXPECT_EQ(s->samples, 20);
+    EXPECT_EQ(s->hr, 61);
+}

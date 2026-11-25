@@ -116,18 +116,26 @@ void NightlyAggregator::reset() {
     hr_ = hrv_ = temp_ = resp_ = Acc{};
 }
 
+void NightlyAggregator::rewind(uint32_t nightId) {
+    if (open_ && id_ > nightId) reset();
+}
+
 void NightlyBaseline::Ch::feed(int v) {
     const double x = static_cast<double>(v);
-    if (!seeded) {
+    if (nights == 0) {
         value = x;
         variance = 0.0;
-        seeded = true;
     } else {
         const double diff = x - value;
         const double incr = kNightAlpha * diff;
         value += incr;
         variance = (1.0 - kNightAlpha) * (variance + diff * incr);
     }
+    ++nights;
+}
+
+bool NightlyBaseline::ready() const {
+    return std::any_of(ch_.begin(), ch_.end(), [](const Ch& c) { return c.nights >= kMinNights; });
 }
 
 double NightlyBaseline::floorOf(NightChannel c) {
@@ -142,7 +150,7 @@ double NightlyBaseline::floorOf(NightChannel c) {
 
 double NightlyBaseline::mean(NightChannel c) const {
     const Ch& ch = ch_[static_cast<std::size_t>(c)];
-    return ch.seeded ? ch.value : -1.0;
+    return ch.nights > 0 ? ch.value : -1.0;
 }
 
 double NightlyBaseline::sd(NightChannel c) const {
@@ -152,12 +160,11 @@ double NightlyBaseline::sd(NightChannel c) const {
 
 std::array<double, kNightChannels> NightlyBaseline::adverseZ(const NightSummary& n) const {
     std::array<double, kNightChannels> z{};
-    if (!ready()) return z;
     const int vals[kNightChannels] = {n.hr, n.hrv, n.skinTempC, n.respiration};
     for (std::size_t i = 0; i < kNightChannels; ++i) {
         const Ch& ch = ch_[i];
-        if (vals[i] < 0 || !ch.seeded) continue;  // absent channel contributes nothing
         const NightChannel c = static_cast<NightChannel>(i);
+        if (vals[i] < 0 || !ready(c)) continue;  // absent or unready channel contributes nothing
         const double dev = (c == NightChannel::Hrv) ? ch.value - vals[i] : vals[i] - ch.value;
         z[i] = dev / sd(c);
     }
@@ -166,9 +173,13 @@ std::array<double, kNightChannels> NightlyBaseline::adverseZ(const NightSummary&
 
 void NightlyBaseline::update(const NightSummary& n) {
     const int vals[kNightChannels] = {n.hr, n.hrv, n.skinTempC, n.respiration};
-    for (std::size_t i = 0; i < kNightChannels; ++i)
-        if (vals[i] >= 0) ch_[i].feed(vals[i]);
-    ++nights_;
+    bool any = false;
+    for (std::size_t i = 0; i < kNightChannels; ++i) {
+        if (vals[i] < 0) continue;
+        ch_[i].feed(vals[i]);
+        any = true;
+    }
+    if (any) ++nights_;
 }
 
 void NightlyBaseline::reset() {

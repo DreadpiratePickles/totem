@@ -13,7 +13,15 @@
 //
 // Timebase: sample t_ms and tick()'s now_ms are assumed to share one clock. Windows that
 // age data out (vitals, accel, skin temp) are keyed by the NEWEST sample t_ms seen on any
-// channel; now_ms is used only for the ECTemp decimation and the vitals-event throttle.
+// channel; now_ms is used for the ECTemp decimation, the vitals-event throttle, HR staleness and
+// the lead gate.
+//   Lead gate: a sample stamped more than kMaxSampleLeadMs ahead of now_ms is dropped whole (no
+//   analyzer sees it), so one bad future timestamp changes nothing. If kResyncSamples such samples
+//   arrive in a row the sensor clock really runs ahead of now_ms and they are believed.
+//   Resync: believed samples that were wrong after all cannot stick either. The newest-sample clock
+//   follows VitalsWindow's rule (kResyncSamples samples in a row, each more than kRrSpanMs behind);
+//   then everything stamped later than the corrected clock is dropped (accel window, skin temp, open
+//   night). FallGait has its own, stricter rule (see fall_gait.hpp).
 //
 // tick(now_ms) pipeline:
 //   1. sensor.poll(buf). Every sample goes to VitalsWindow and FallGait; the latest SkinTempC
@@ -21,7 +29,8 @@
 //      here. A fall latched by a sample is handled immediately (event + buzz + clearFall), so a
 //      fall is a rising edge by construction and two falls in one poll give two events.
 //   2. resting = the accel window is non-empty AND its mean < kRestingMeanMilliG (1200 milli-g,
-//      ~1 g still). The window is the last kRestingWindowMs (10 s) of accel sample time. No accel
+//      ~1 g still). The window is the last kRestingWindowMs (10 s) of accel sample time, at most
+//      kMaxAccelPoints samples (a frozen clock would otherwise grow it without bound). No accel
 //      data in the window => NOT resting (unknown is treated conservatively, so it never trains
 //      the baseline).
 //   3. baseline.update(resting, hr, rmssd, skinTempC, resp) once per tick that received at least
@@ -36,10 +45,12 @@
 //   3b. nightly trend (W-4): the same resting step also feeds NightlyAggregator, keyed by a night id =
 //      newest sample t_ms / kNightMs (a day bucket of the injected sample clock; there is no wall clock
 //      or sleep detector yet, so this is a stand-in for "one night"). When the night id moves on, the
-//      closed night's summary goes to IllnessTrend::onNight() together with the illness state at that
-//      moment: nightly z-scores vs the personal nightly baseline, a one-sided CuSum across nights, and
-//      the baseline is frozen (bounded) while the state is not Normal. Read-only via nightlyTrend();
-//      no bus event or command exposes it yet. resetBaseline() clears it as well.
+//      closed night's summary goes to IllnessTrend::onNight(night): nightly z-scores vs the personal
+//      nightly baseline, a one-sided CuSum across nights, and a bounded freeze that keeps ill nights out
+//      of the baseline. The trend judges the night from its own data. The live illness state (5) is NOT
+//      used: its baseline follows the last minute of resting ticks, so it is Normal again long before an
+//      ill night closes. Read-only via nightlyTrend(); no bus event or command exposes it yet.
+//      resetBaseline() clears it as well.
 //   4. ECTemp: when hr() is available and (never updated || now_ms - lastUpdate >= kStrainIntervalMs
 //      (60000 ms)), thermal.setBaselines(kDefaultCt0, baseline resting HR if ready) then
 //      thermal.updateHr(hr). Decimates HR to ~1/min as ThermalStrain requires.
@@ -90,6 +101,7 @@
 #include "core/wellness/readiness.hpp"
 #include "core/wellness/sample.hpp"
 #include "core/wellness/sensor_source.hpp"
+#include "core/wellness/stale_run.hpp"
 #include "core/wellness/thermal_strain.hpp"
 #include "core/wellness/vitals_window.hpp"
 
@@ -110,6 +122,11 @@ public:
     // staleness illness decays to 0/Normal, readiness to -1, and the Elevated buzz is re-armed;
     // the changes are published (on change) with no buzz. Strain is left at its last value.
     static constexpr uint64_t kHrStaleMs = 120000;
+
+    // Timestamp handling (see Timebase). Engineering choices, not from a published study.
+    static constexpr uint64_t kMaxSampleLeadMs = 60000;  // sample further ahead of now_ms: not believed
+    static constexpr std::size_t kResyncSamples = wellness::VitalsWindow::kResyncSamples;
+    static constexpr std::size_t kMaxAccelPoints = 2000;  // resting window count cap (10 s at 200 Hz)
 
     // Latest values the service holds (0 for a channel with no current value). For Task 9's snapshot.
     struct Snapshot {
@@ -151,6 +168,8 @@ private:
     // has never been published stays silent (decay with nothing ever reported emits nothing).
     void emitReadinessIllness_(bool onlyIfPublished);
     bool resting_() const;
+    bool tooFarAhead_(uint64_t t_ms, uint64_t now_ms);  // the lead gate
+    void trackClock_(uint64_t t_ms);                    // newestT_ and its resync
 
     wellness::ISensorSource& sensor_;
     ferrum::Bus* bus_ = nullptr;
@@ -169,6 +188,8 @@ private:
     std::deque<std::pair<uint64_t, int32_t>> accel_;
     int64_t accelSum_ = 0;
     uint64_t newestT_ = 0;                // newest sample t_ms on any channel
+    std::size_t leadRun_ = 0;             // consecutive samples beyond the lead gate
+    wellness::StaleRun stale_{wellness::VitalsWindow::kRrSpanMs, kResyncSamples};
     std::optional<int> skinTempC_;        // latest SkinTempC sample (centi-degC)
     uint64_t skinT_ = 0;                  // its t_ms
     std::optional<uint64_t> lastStrainMs_;  // now_ms of the last ECTemp update
