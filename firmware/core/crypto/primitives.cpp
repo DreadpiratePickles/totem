@@ -20,7 +20,7 @@ Key32 x25519Shared(const Key32& sk, const Key32& theirPub) {
 }
 
 bool x25519SharedChecked(Key32& out, const Key32& sk, const Key32& theirPub) {
-    out = x25519Shared(sk, theirPub);
+    crypto_x25519(out.data(), sk.data(), theirPub.data());  // straight into `out`: no stray copy
     const Key32 zero{};
     if (!equal32(out, zero)) return true;
     wipe(out);

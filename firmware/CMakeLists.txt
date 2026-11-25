@@ -27,6 +27,7 @@ target_sources(totem_core INTERFACE
     ${CMAKE_CURRENT_SOURCE_DIR}/core/bus/value.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core/bus/wire_codec.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core/crypto/primitives.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/core/crypto/xwing.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core/bus/bus.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core/services/container.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core/services/power_service.cpp
@@ -94,7 +95,7 @@ target_sources(totem_core INTERFACE
     ${CMAKE_CURRENT_SOURCE_DIR}/boards/sim/sim_board.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/boards/sim/host_entropy.cpp
 )
-target_link_libraries(totem_core INTERFACE monocypher)
+target_link_libraries(totem_core INTERFACE monocypher mlkem768)
 
 # totem_ui: the ONLY target that depends on LVGL. Holds the LVGL rendering of the face.
 # Keeping lvgl::lvgl here (instead of on totem_core, as Task 1 left it) is the deferred
@@ -114,7 +115,7 @@ endif()
 # Golden-vector exporter for the web companion (R8a). Built on demand; links only totem_core
 # (no LVGL/SDL), so it builds without the display stack. See tools/export_web_fixtures.cpp.
 add_executable(export_web_fixtures tools/export_web_fixtures.cpp)
-target_link_libraries(export_web_fixtures PRIVATE totem_core)
+target_link_libraries(export_web_fixtures PRIVATE totem_core mlkem768_owner)
 
 if(TOTEM_TESTS)
     enable_testing()
