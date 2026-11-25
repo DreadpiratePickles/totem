@@ -1,6 +1,16 @@
 # Open tasks
 
-Updated 2026-11-24. Remove an item when it is done; the session logs keep the history.
+Updated 2026-11-25. Remove an item when it is done; the session logs keep the history.
+
+## Next: finish the mesh availability fixes
+Branch `wip/mesh-availability` (8bdcd05), based on the C-2 merge. Not in main. Code in main still has review findings F1, F3, F4, F6, F7 and F9:
+a recorded Hello can block session setup (F1), a link-key holder can spend another sender's message ids (F3) or lock out a session (F4), a tapped card can rebind a Verified contact (F6), a link key stays in freed heap (F7), a clock step back strands a message (F9).
+1. The last commit was never compiled (`MeshService::rememberedTexts`, `RememberedTextIdsAreBoundedAndGoWithTheContact`). Build it, debug and release.
+2. Re-run the two mutants that never ran: "session ids unbounded" and "session ids kept after revoke".
+3. Read the test diff against main. The agent changed assertions in `test_session.cpp`: `withMac` now forges with the receiver's private key, `ALinkKeyHolderCannotImpersonateAPeer` expects no Challenge, `ALinkKeyHolderCanOnlySpendTheDiffieHellmanBudget` expects 0 from impostors.
+4. Get an independent security review of the branch (C-2 failed its first one; F4 is a new pairwise MAC).
+5. Merge, then run debug, release, web and ASan/UBSan on the merged tree.
+Known residual of F1: about 71 distinct recordings on a full SF7 channel delayed a connection by 19 s median, 183 s worst; a text fails after 20 s and may need resending.
 
 ## Owner decisions
 - Sigmoid ECTemp: implemented on branch `hold/ectemp-sigmoid`, not merged. US 12,426,839 B2 (US Army, active to 2042) claims it. The quadratic model in main has its own Army patent family (US 10,702,165). Get advice before shipping either.

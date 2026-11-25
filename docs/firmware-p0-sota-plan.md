@@ -29,3 +29,16 @@ Each row needs a failing test first. "Host" means proven by `totem_tests`. "Conf
 | M-1 | RadioArbiter switches radio modes | Host, after P0 |
 
 Out of scope: anything that needs silicon to prove, EMG wiring, nRF54 or S31 evaluation boards.
+
+## Outcome (2026-11-25)
+"Done" means host-tested or, for config rows, compiled or checked. Nothing has run on a chip.
+
+| ID | State |
+|---|---|
+| P0-1 to P0-9 | Done. P0-6 failed the first review and was redone (rails off first). P0-9 is written but Actions is billing-blocked, so it has not been seen to run |
+| A-1 to A-4 | Done. A-4 was strengthened after review (512 addresses) |
+| W-1, W-3, W-4 | Done after review fixes; residuals in `open-tasks.md` |
+| W-2 | Held on `hold/ectemp-sigmoid`: patent, owner decision |
+| C-1 | Done. Passed independent review on the host |
+| C-2 | Partial. Sessions are in; the review found no confidentiality or authentication break but failed availability. Fixes on `wip/mesh-availability`, unreviewed |
+| M-1 | Dropped: `radio_arbiter.hpp` records the decision against it |
