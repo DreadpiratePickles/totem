@@ -42,6 +42,8 @@ add_executable(totem_tests
     mesh/test_conversation_store.cpp
     mesh/test_wire.cpp
     mesh/test_session.cpp
+    mesh/test_session_liveness.cpp
+    mesh/test_session_heap.cpp
     mesh/test_contact_card.cpp
     mesh/test_sim_mesh_adapter.cpp
     armory/test_sim_scan_source.cpp

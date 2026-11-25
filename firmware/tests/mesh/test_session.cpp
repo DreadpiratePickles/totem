@@ -75,15 +75,19 @@ private:
     explicit Duo(std::pair<mesh::Identity, mesh::Identity> p) : low(p.first, 100), high(p.second, 200) {}
 };
 
-// The frame MAC, recomputed here from the documented layout, for frames an insider would forge.
-Bytes withMac(Bytes frame, const mesh::PublicKey& to, const mesh::PublicKey& from) {
-    const std::string label = "TOTEM mesh v3 frame mac";
+// The pair MAC, recomputed here from the documented layout, to get past it and test what is behind it.
+// Only the two ends can compute it; this borrows `to`'s private key.
+Bytes withMac(Bytes frame, const mesh::Identity& to, const mesh::PublicKey& from) {
+    const std::string label = "TOTEM mesh v3 pair mac";
     Bytes in(label.begin(), label.end());
-    for (const auto& part : {psk(), to, from}) in.insert(in.end(), part.begin(), part.end());
+    for (const auto& part : {psk(), crypto::x25519Shared(to.priv, from), std::min(to.pub, from), std::max(to.pub, from)})
+        in.insert(in.end(), part.begin(), part.end());
     const crypto::Hash64 h = crypto::blake2b(in);
     crypto::Key32 k{};
     std::copy_n(h.begin(), k.size(), k.begin());
-    const crypto::Mac16 m = crypto::blake2bMac(k, frame);
+    Bytes covered(to.pub.begin(), to.pub.end());
+    covered.insert(covered.end(), frame.begin(), frame.end());
+    const crypto::Mac16 m = crypto::blake2bMac(k, covered);
     frame.insert(frame.end(), m.begin(), m.end());
     return frame;
 }
@@ -286,10 +290,13 @@ TEST(Session, ALinkKeyHolderCannotImpersonateAPeer) {
     fake.id = d.low.id.id;
     Node mallory(fake, 7);
     const Bytes hello = mallory.s->initiate(d.high.id.pub, d.now);
-    const Bytes challenge = d.toHigh(hello).reply;
-    const Bytes hs1 = mallory.s->receive(d.high.id.pub, challenge, d.now).reply;
-    ASSERT_FALSE(hs1.empty());
-    EXPECT_TRUE(silent(d.toHigh(hs1)));
+    ASSERT_FALSE(hello.empty());
+    EXPECT_TRUE(silent(d.toHigh(hello)));  // not even a Challenge
+    // Nor with a Challenge that was meant for low.
+    const Bytes challenge = d.toHigh(d.low.s->initiate(d.high.id.pub, d.now)).reply;
+    ASSERT_FALSE(challenge.empty());
+    EXPECT_TRUE(silent(mallory.s->receive(d.high.id.pub, challenge, d.now)));
+    EXPECT_EQ(d.high.s->dhMessages(), 0u);
     EXPECT_EQ(d.high.s->respondingCount(), 0u);
     EXPECT_EQ(d.high.s->peerCount(), 0u);
     // Nor answer in the peer's place.
@@ -299,18 +306,34 @@ TEST(Session, ALinkKeyHolderCannotImpersonateAPeer) {
     fakeHigh.id = d.high.id.id;
     Node m2(fakeHigh, 9);
     const Bytes h = d2.s->initiate(d.high.id.pub, d.now);
-    const Bytes c = m2.s->receive(d.low.id.pub, h, d.now).reply;
-    const Bytes m1 = d2.s->receive(d.high.id.pub, c, d.now).reply;
-    EXPECT_TRUE(silent(m2.s->receive(d.low.id.pub, m1, d.now)));  // it cannot even read message 1
+    EXPECT_TRUE(silent(m2.s->receive(d.low.id.pub, h, d.now)));  // it cannot check our Hello
+    const Bytes theirs = m2.s->initiate(d.low.id.pub, d.now);
+    EXPECT_TRUE(silent(d2.s->receive(d.high.id.pub, theirs, d.now)));
+    // Behind the MAC: with a Challenge of its own it still cannot read message 1.
+    Bytes c{mesh::kSessionVersion, 1};
+    c.insert(c.end(), h.begin() + 2, h.begin() + 10);
+    c.insert(c.end(), 8, 0x5A);
+    const Bytes m1 = d2.s->receive(d.high.id.pub, withMac(c, d.low.id, d.high.id.pub), d.now).reply;
+    ASSERT_EQ(m1.size(), mesh::kHandshake1Size);
+    const std::string label = "TOTEM mesh v3";
+    Bytes prologue(label.begin(), label.end()), payload;
+    prologue.insert(prologue.end(), 8, 0x5A);
+    prologue.insert(prologue.end(), d.low.id.id.begin(), d.low.id.id.end());
+    prologue.insert(prologue.end(), d.high.id.id.begin(), d.high.id.id.end());
+    const Bytes noiseMsg(m1.begin() + 10, m1.end() - 16);
+    auto fakeSide = crypto::noise::IKpsk2::responder(prologue, fakeHigh.priv, d.high.id.pub, psk());
+    EXPECT_FALSE(fakeSide.readMessage1(payload, noiseMsg, nullptr));
+    auto realSide = crypto::noise::IKpsk2::responder(prologue, d.high.id.priv, d.high.id.pub, psk());
+    EXPECT_TRUE(realSide.readMessage1(payload, noiseMsg, nullptr));
 }
 
 TEST(Session, AHandshakeWhoseStaticIsNotTheClaimedPeersIsRefused) {
-    // Mallory holds the link key and her own valid key pair, and sends a perfectly good message 1 of her
-    // own under low's identity. The MAC, the token and the Noise message are all valid.
+    // Behind the pair MAC: suppose it is valid. Mallory holds the link key and her own valid key pair, and
+    // sends a perfectly good message 1 of her own under low's identity. Token and Noise message are valid.
     Duo d;
     const mesh::Identity mallory = fixtures::identity(666);
     Bytes hello{mesh::kSessionVersion, 0, 1, 2, 3, 4, 5, 6, 7, 8};
-    const Bytes challenge = d.toHigh(withMac(hello, d.high.id.pub, d.low.id.pub)).reply;
+    const Bytes challenge = d.toHigh(withMac(hello, d.high.id, d.low.id.pub)).reply;
     ASSERT_EQ(challenge.size(), mesh::kChallengeSize);
     const Bytes token(challenge.begin() + 10, challenge.begin() + 18);
     auto message1 = [&](const mesh::Identity& who) {
@@ -324,7 +347,7 @@ TEST(Session, AHandshakeWhoseStaticIsNotTheClaimedPeersIsRefused) {
         EXPECT_TRUE(hs.writeMessage1(msg, fixtures::identity(12345).priv, {9, 9, 9, 9}));
         f.insert(f.end(), token.begin(), token.end());
         f.insert(f.end(), msg.begin(), msg.end());
-        return withMac(f, d.high.id.pub, d.low.id.pub);
+        return withMac(f, d.high.id, d.low.id.pub);
     };
     EXPECT_TRUE(silent(d.toHigh(message1(mallory))));
     EXPECT_EQ(d.high.s->peerCount(), 0u);
@@ -337,7 +360,7 @@ TEST(Session, ALinkKeyHolderCannotSpoilAnAttemptWithABadHandshake2) {
     for (int i = 0; i < PeerSessions::kMaxHandshake2Tries - 1; ++i) {
         Bytes bad(t.hs2.begin(), t.hs2.end() - 16);
         bad[40] ^= static_cast<uint8_t>(1 + i);
-        EXPECT_TRUE(silent(d.toLow(withMac(bad, d.low.id.pub, d.high.id.pub))));
+        EXPECT_TRUE(silent(d.toLow(withMac(bad, d.low.id, d.high.id.pub))));
     }
     EXPECT_TRUE(d.toLow(t.hs2).established);
     EXPECT_TRUE(d.worksBothWays());
@@ -428,6 +451,20 @@ TEST(Session, ARecordedHandshakeNeverCostsADiffieHellmanNorMakesASession) {
     EXPECT_LE(replies, static_cast<int>((d.now - start) / PeerSessions::kReplyGapMs) + 1);
     EXPECT_EQ(d.high.s->peerCount(), 0u);
     EXPECT_EQ(d.high.s->dhMessages(), 0u);
+
+    // Through all of which the honest peer connects, with the recordings still playing.
+    const Bytes hello = d.low.s->initiate(d.high.id.pub, d.now);
+    for (const Bytes& f : {t.hello, t.hs1, tf}) d.toHigh(f);
+    const Bytes challenge = d.toHigh(hello).reply;
+    for (const Bytes& f : {t.challenge, t.hs2}) EXPECT_TRUE(silent(d.toLow(f)));
+    const Bytes hs1 = d.toLow(challenge).reply;
+    for (const Bytes& f : {t.hello, t.hs1, tf}) EXPECT_TRUE(silent(d.toHigh(f)));
+    const Bytes hs2 = d.toHigh(hs1).reply;
+    EXPECT_TRUE(silent(d.toLow(t.hs2)));
+    EXPECT_TRUE(d.toLow(hs2).established);
+    EXPECT_TRUE(d.toHigh(d.fromLow({1})).established);
+    EXPECT_TRUE(d.worksBothWays());
+    EXPECT_EQ(d.high.s->dhMessages(), 1u);
 }
 
 TEST(Session, ARetriedHandshake1IsAnsweredWithTheSameBytesAtABoundedRate) {
@@ -468,17 +505,26 @@ TEST(Session, FloodOfForgedFramesDoesNothing) {
 
 TEST(Session, ALinkKeyHolderCanOnlySpendTheDiffieHellmanBudget) {
     Duo d;
-    int tried = 0;
-    const uint64_t start = d.now;
+    // Somebody else's static key under low's name buys nothing at all.
     for (int i = 0; i < 60; ++i) {
         mesh::Identity fake = fixtures::identity(1000 + uint64_t(i));
         fake.pub = d.low.id.pub;
         fake.id = d.low.id.id;
         Node m(fake, 2000 + uint64_t(i));
+        EXPECT_TRUE(silent(d.toHigh(m.s->initiate(d.high.id.pub, d.now))));
+        d.now += 100;
+    }
+    EXPECT_EQ(d.high.s->dhMessages(), 0u);
+    EXPECT_EQ(d.high.s->pairDerivations(), 1u);
+
+    // A bound contact itself, opening over and over from new power cycles.
+    int tried = 0;
+    const uint64_t start = d.now;
+    for (int i = 0; i < 60; ++i) {
+        Node m(d.low.id, 2000 + uint64_t(i));
         const Bytes c = d.toHigh(m.s->initiate(d.high.id.pub, d.now)).reply;
         if (!c.empty()) {
-            const Bytes hs1 = m.s->receive(d.high.id.pub, c, d.now).reply;
-            EXPECT_TRUE(silent(d.toHigh(hs1)));
+            d.toHigh(m.s->receive(d.high.id.pub, c, d.now).reply);
             ++tried;
         }
         d.now += 100;
@@ -488,22 +534,31 @@ TEST(Session, ALinkKeyHolderCanOnlySpendTheDiffieHellmanBudget) {
               PeerSessions::kDhBurst + (d.now - start) / PeerSessions::kDhRefillMs + 1);
     // One token, many ephemerals: the token is not single use, so the budget is what holds.
     d.now += 60000;
-    mesh::Identity fake = fixtures::identity(5000);
-    fake.pub = d.low.id.pub;
-    fake.id = d.low.id.id;
+    d.high.s->tick(d.now);
+    d.now += PeerSessions::kReplyGapMs;
     const uint32_t before = d.high.s->dhMessages();
     Bytes challenge;
     for (size_t i = 0; i < 40; ++i) {
-        Node m(fake, 6000);  // the same seed gives the same Hello, so one Challenge serves them all
+        Node m(d.low.id, 6000);  // the same seed gives the same Hello, so one Challenge serves them all
         const Bytes hello = m.s->initiate(d.high.id.pub, d.now);
         if (i == 0) challenge = d.toHigh(hello).reply;
         Bytes skip(64 * (i + 1));  // ...and a different ephemeral
         ASSERT_TRUE(m.rng.fill(skip.data(), skip.size()));
         const Bytes hs1 = m.s->receive(d.high.id.pub, challenge, d.now).reply;
         ASSERT_FALSE(hs1.empty());
-        EXPECT_TRUE(silent(d.toHigh(hs1)));
+        d.toHigh(hs1);
     }
     EXPECT_EQ(d.high.s->dhMessages() - before, PeerSessions::kDhBurst);
+
+    // An honest peer still connects at once.
+    Node honest(fixtures::identity(77), 78);
+    const Bytes c = d.high.s->receive(honest.id.pub, honest.s->initiate(d.high.id.pub, d.now), d.now).reply;
+    const Bytes hs1 = honest.s->receive(d.high.id.pub, c, d.now).reply;
+    const Bytes hs2 = d.high.s->receive(honest.id.pub, hs1, d.now).reply;
+    EXPECT_TRUE(honest.s->receive(d.high.id.pub, hs2, d.now).established);
+    const auto first = honest.s->seal(d.high.id.pub, {1}, false, d.now);
+    ASSERT_TRUE(first);
+    EXPECT_TRUE(d.high.s->receive(honest.id.pub, *first, d.now).established);
 }
 
 TEST(Session, SimultaneousOpenConvergesInEveryDeliveryOrder) {

@@ -5,27 +5,42 @@
 // peer whose key it has bound and transmits what comes back. RAM only; a reboot re-handshakes.
 //
 // Version 3 frames. All integers little endian. Every control frame ends in a 16-byte keyed BLAKE2b
-// MAC over the rest of the frame, under a key derived from (link key, receiver pub, sender pub).
+// MAC over (receiver pub, the rest of the frame), under a key only the two ends can derive:
+// BLAKE2b-512("TOTEM mesh v3 pair mac", link key, X25519(s_a, s_b), lower pub, higher pub)[0:32].
 //
 //   Hello      26  ver type nonce[8] mac[16]
-//   Challenge  34  ver type nonce[8] token[8] mac[16]               nonce echoes the Hello
+//   Challenge  34  ver type nonce[8] token[8] nonce[8]*n mac[16]    nonces echo Hellos; n <= 7, so at most 90
 //   Handshake1 126 ver type token[8] noise[32+48+(4+16)] mac[16]    payload = initiator's index
 //   Handshake2 74  ver type index[4] noise[32+(4+16)] mac[16]       index = initiator's, payload = responder's
 //   Transport  26+n ver type index[4] counter[4] sealed[n+16]       index = receiver's, AD = first 10 bytes
 //
-// What each step costs someone without the link key, and why there is a Hello:
-//   IKpsk2 message 1 proves possession of the initiator's static key to a responder that has ALREADY
-//   done a Diffie-Hellman; the PSK is not mixed in until message 2. On its own, message 1 would let
-//   anyone who can transmit make this node do X25519. The MAC stops that for new frames, and the token
-//   stops it for recorded ones: it is a keyed hash, under a secret drawn at boot, of the peer and a
-//   20 s time slot. A recorded Handshake1 is dead after 40 s and is in seen_ until then. So without the
-//   link key no frame, forged or replayed, reaches X25519. The only thing a recording can draw out of
-//   the node is a 34-byte Challenge, at most one per peer per 4 s, or the same Handshake2 again, at the
-//   same rate, while that handshake is unconfirmed. A Hello allocates nothing.
-//   Without the link key a recording can still get in the way: a replayed Hello uses up the peer's one
-//   Challenge per 4 s, so a genuine Hello may have to be repeated. That is no more than jamming does.
-//   A forged Transport frame costs at most 8 REKEYs and one tag check.
-//   Someone WITH the link key can spend dhBudget_ (burst 8, one per 2 s), no more.
+// Why there is a MAC and a Hello. IKpsk2 message 1 reaches a responder that does a Diffie-Hellman before it
+// can reject anything, and the PSK is not mixed in until message 2. So anyone able to transmit could make
+// this node do X25519, and any holder of the link key could get in the way of any pair.
+// - The pair MAC stops new frames from anybody but the peer itself, other link-key holders included. Its
+//   key costs one X25519 per bound contact and power cycle and is then cached (pairs_, RAM only).
+// - The token stops recorded Handshake1: a keyed hash, under a secret drawn at boot, of the peer and a 20 s
+//   time slot. A recording is dead after 40 s and is in Pair::seen until then.
+// So no forged or recorded frame reaches a Diffie-Hellman except that one per contact. What a bound contact
+// itself can spend is its own Pair::dh (burst 8, one per 2 s) and one unconfirmed slot.
+//
+// Hellos are the one thing a recording can still get answered, so they are answered without keeping a slot
+// for any of them:
+// - An exact repeat of an answered Hello costs nothing: the last 32 answered nonces per contact are kept.
+// - At most one Challenge per contact per 4 s, and 1 per second over all contacts (burst 8). Contacts are
+//   served in the order of their last answer, so no contact's recordings can use up another's turn.
+// - Hellos inside the gap wait. One Challenge then answers up to 8 of them at once. When more than 8
+//   different ones wait, 8 are drawn uniformly by a keyed hash, so how often or when a recording is
+//   transmitted does not change its chance. Every genuine retry is a new Hello.
+// - A Challenge is never longer than 34 bytes plus 8 for each further 26-byte Hello heard.
+// Residual: with D different unanswered recordings of that contact arriving between two answers, a genuine
+// Hello is in the next one with probability min(1, 8/(D+1)); D is bounded by air time (about 71 per 4 s at
+// SF7/125 kHz with the channel full, 11 %). Whoever can fill the channel can jam it outright for the same
+// air time, which no protocol here prevents. With recordings of N contacts a turn takes up to N seconds.
+// A forged Transport frame costs at most 8 REKEYs and one tag check.
+//
+// Time: everything runs on time_(), which advances with the caller's clock and never goes back. A clock
+// step backwards neither stops anything nor revives a token, and lifetimes still only count elapsed time.
 //
 // Simultaneous open: the node with the lower public key wins. It ignores the peer's Hello and
 // Handshake1 while its own handshake is running; the other node answers and keeps its own attempt until
@@ -60,7 +75,8 @@ inline constexpr uint8_t kSessionVersion = 3;
 enum class SessionFrame : uint8_t { Hello = 0, Challenge = 1, Handshake1 = 2, Handshake2 = 3, Transport = 4 };
 
 inline constexpr size_t kHelloSize = 2 + 8 + 16;
-inline constexpr size_t kChallengeSize = 2 + 8 + 8 + 16;
+inline constexpr size_t kChallengeSize = 2 + 8 + 8 + 16;  // answering one Hello
+inline constexpr size_t kMaxEchoes = 8;                   // Hellos answered by one Challenge
 inline constexpr size_t kHandshake1Size = 2 + 8 + crypto::noise::IKpsk2::kMsg1Overhead + 4 + 16;
 inline constexpr size_t kHandshake2Size = 2 + 4 + crypto::noise::IKpsk2::kMsg2Overhead + 4 + 16;
 inline constexpr size_t kTransportHeader = 2 + 4 + 4;
@@ -92,8 +108,12 @@ public:
     static constexpr uint32_t kDhBurst = 8;
     static constexpr uint64_t kDhRefillMs = 2000;
     static constexpr int kMaxHandshake2Tries = 4;
-    static constexpr size_t kSeenMax = 32;
-    static constexpr size_t kGateMax = 8;
+    static constexpr size_t kSeenMax = 32;      // per contact; the budget allows 8 + 40 s / 2 s
+    static constexpr size_t kAnsweredMax = 32;  // per contact
+    static constexpr uint32_t kChallengeBurst = 8;  // over all contacts
+    static constexpr uint64_t kChallengeRefillMs = 1000;
+    static constexpr size_t kMaxPairs = 256;  // MemContactStore::kMaxContacts
+    static constexpr uint64_t kClockSlackMs = 10000;
 
     struct Rx {
         std::vector<uint8_t> reply;                   // transmit to the peer when not empty
@@ -113,22 +133,23 @@ public:
 
     // The next transport frame for the peer, or nullopt when there is no usable session.
     std::optional<std::vector<uint8_t>> seal(const PublicKey& peer, const std::vector<uint8_t>& plain,
-                                             bool expectsReply, uint64_t now);
+                                             bool expectsReply, uint64_t clock);
     // True when there is no session, or it is due for replacement, or it has gone unanswered.
-    bool needsHandshake(const PublicKey& peer, uint64_t now) const;
+    bool needsHandshake(const PublicKey& peer, uint64_t clock);
     // Starts a handshake and returns its first frame; empty when one is already running, when the peer
     // has just started one, at the cap, or without entropy.
-    std::vector<uint8_t> initiate(const PublicKey& peer, uint64_t now);
+    std::vector<uint8_t> initiate(const PublicKey& peer, uint64_t clock);
     // A version 3 frame that claims to be from `peer`.
-    Rx receive(const PublicKey& peer, const std::vector<uint8_t>& frame, uint64_t now);
-    // Retries, expiry and wiping. Returns frames to transmit.
-    std::vector<Out> tick(uint64_t now);
+    Rx receive(const PublicKey& peer, const std::vector<uint8_t>& frame, uint64_t clock);
+    // Retries, waiting Challenges, expiry and wiping. Returns frames to transmit.
+    std::vector<Out> tick(uint64_t clock);
     // Wipes everything held for the peer / for peers the predicate rejects.
     void forget(const PeerId& id);
     template <class Keep>
     void retain(Keep keep) {
         for (size_t i = slots_.size(); i-- > 0;)
             if (!keep(slots_[i].pub)) eraseSlot_(i);
+        std::erase_if(pairs_, [&](const Pair& p) { return !keep(p.pub); });
     }
 
     bool hasSession(const PublicKey& peer) const;
@@ -137,6 +158,9 @@ public:
     size_t respondingCount() const;
     // Handshake messages that have cost an X25519 operation as receiver. For tests and diagnostics.
     uint32_t dhMessages() const { return dhMessages_; }
+    // Contacts whose pair MAC key is held, and how often one was derived (one X25519 each).
+    size_t pairCount() const { return pairs_.size(); }
+    uint32_t pairDerivations() const { return pairDerivations_; }
 
 private:
     using Bytes = std::vector<uint8_t>;
@@ -185,9 +209,28 @@ private:
         crypto::Mac16 mac{};
         uint64_t ms = 0;
     };
-    struct Gate {
-        PeerId id{};
+    struct Bucket {
+        uint32_t level = 0;
         uint64_t ms = 0;
+        bool take(uint32_t cap, uint64_t refillMs, uint64_t now);
+    };
+    using Nonce8 = std::array<uint8_t, 8>;
+    struct Waiting {
+        Nonce8 rank{};
+        Nonce8 nonce{};
+    };
+    // What is kept for a bound contact whether or not there is a session.
+    struct Pair {
+        PublicKey pub{};
+        PeerId id{};
+        crypto::noise::Secret mac;
+        uint64_t usedMs = 0;
+        Bucket dh{kDhBurst, 0};
+        std::vector<Seen> seen;           // Handshake1 MACs accepted while their token is still valid
+        std::optional<uint64_t> replied;  // last Challenge
+        uint64_t round = 0;               // Challenges sent
+        std::vector<Nonce8> answered;     // oldest first
+        std::vector<Waiting> waiting;     // at most kMaxEchoes, lowest rank first
     };
 
     Slot* find_(const PublicKey& peer);
@@ -196,17 +239,20 @@ private:
     void eraseSlot_(size_t i);
     bool winsAgainst_(const PublicKey& peer) const { return self_.pub < peer; }
     bool newIndex_(uint32_t& out, const Slot* slot);
-    crypto::Key32 macKey_(const PublicKey& to, const PublicKey& from) const;
-    void appendMac_(Bytes& frame, const PublicKey& peer) const;
-    bool macOk_(const Bytes& frame, const PublicKey& peer) const;
-    bool token_(std::array<uint8_t, 8>& out, const PeerId& peer, uint64_t slot);
+    uint64_t time_(uint64_t clock);
+    Pair* pair_(const PublicKey& peer, uint64_t now);  // invalidated by the next call for another peer
+    void appendMac_(Bytes& frame, const Pair& pair) const;
+    bool macOk_(const Bytes& frame, const Pair& pair) const;
+    bool bootMac_(crypto::Mac16& out, const Bytes& in);
+    bool token_(Nonce8& out, const PeerId& peer, uint64_t slot);
+    static bool due_(const Pair& pair, uint64_t now);
+    Bytes challenge_(Pair& pair, uint64_t now);
     Bytes prologue_(const uint8_t token[8], const PeerId& initiator, const PeerId& responder) const;
-    bool startHello_(Initiator& in, const PublicKey& peer);
-    bool takeDhBudget_(uint64_t now);
+    bool startHello_(Initiator& in, const Pair& pair);
 
-    Rx onHello_(const PublicKey& peer, const Bytes& f, uint64_t now);
-    Rx onChallenge_(const PublicKey& peer, const Bytes& f, uint64_t now);
-    Rx onHandshake1_(const PublicKey& peer, const Bytes& f, uint64_t now);
+    Rx onHello_(Pair& pair, const Bytes& f, uint64_t now);
+    Rx onChallenge_(Pair& pair, const Bytes& f, uint64_t now);
+    Rx onHandshake1_(Pair& pair, const Bytes& f, uint64_t now);
     Rx onHandshake2_(const PublicKey& peer, const Bytes& f, uint64_t now);
     Rx onTransport_(const PublicKey& peer, const Bytes& f, uint64_t now);
     static bool open_(Session& s, Bytes& plain, const Bytes& frame, uint64_t now);
@@ -222,11 +268,13 @@ private:
     crypto::IEntropy& entropy_;
     std::optional<crypto::noise::Secret> bootSecret_;  // drawn on first use
     std::vector<Slot> slots_;
-    std::vector<Seen> seen_;  // Handshake1 MACs accepted while their token is still valid
-    std::vector<Gate> gates_;
-    uint32_t dhTokens_ = kDhBurst;
-    uint64_t dhRefillMs_ = 0;
+    std::vector<Pair> pairs_;
+    Bucket challenges_{kChallengeBurst, 0};
+    Bucket derivations_{static_cast<uint32_t>(kMaxPairs), 0};
+    uint64_t lastClock_ = 0;
+    uint64_t timeMs_ = 0;
     uint32_t dhMessages_ = 0;
+    uint32_t pairDerivations_ = 0;
 };
 
 }  // namespace totem::mesh
