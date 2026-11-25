@@ -119,10 +119,10 @@ Open:
   SF7, 125 kHz), where plain jamming does more. Measured over 60 seeds with all D played every 50 ms: D <= 8
   connects at the first Hello after the gap (3 s), D = 32 within 15 s, D = 71 median 19 s, p90 75 s, worst
   183 s. A text only waits 20 s before it is reported Failed, so under such a flood it may have to be resent:
-  24 of 40 texts arrived at D = 71, 15 of 40 at D = 200. With recordings of N contacts a turn takes up to N s,
-  and this is cheaper than jamming: one Hello a second (about 6 % of the air) let 9 of 12 texts through at
-  N = 40 and 5 of 12 at N = 80. Each recording costs one echo per power cycle until 32 newer ones push it out
-  of memory.
+  with one Hello every 62 ms, 24 of 40 texts arrived at D = 71, 15 of 40 at D = 200. With recordings of N
+  contacts a turn takes up to N s, and this is cheaper than jamming: one Hello a second (about 6 % of the air)
+  from 34 recordings of each contact let 9 of 12 texts through at N = 40 and 5 of 12 at N = 80. Each recording
+  costs one echo per power cycle until 32 newer ones push it out of memory.
 - Sixteen colluding bound contacts can evict another's session (16 sessions, least recently used first) and
   eight can crowd the unconfirmed slots. They were all tapped by the owner.
 - The shared link key still lets any holder speak as a peer that is NOT bound, use up that peer's message ids

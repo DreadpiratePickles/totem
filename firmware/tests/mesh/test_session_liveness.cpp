@@ -352,9 +352,32 @@ TEST(SessionLiveness, JunkUnderALowOrderKeyCostsOneDerivationAndBlocksNobody) {
     EXPECT_EQ(hub.s->pairCount(), 0u);
     EXPECT_FALSE(hub.s->receive(honest.id.pub, honest.s->initiate(hub.id.pub, kT0), kT0).reply.empty());
     EXPECT_FALSE(hub.s->initiate(fixtures::identity(88).pub, kT0).empty());
-    hub.s->forget(mesh::peerIdOf(low));
-    hub.s->receive(low, Bytes{mesh::kSessionVersion, 0}, kT0);
     EXPECT_EQ(hub.s->pairCount(), 2u);
+    EXPECT_EQ(hub.s->pairDerivations(), 3u);
+    // Forgetting the contact forgets the failure.
+    Bytes junk(mesh::kHelloSize, 0);
+    junk[0] = mesh::kSessionVersion;
+    hub.s->receive(low, junk, kT0);
+    EXPECT_EQ(hub.s->pairDerivations(), 3u);
+    hub.s->forget(mesh::peerIdOf(low));
+    hub.s->receive(low, junk, kT0);
+    EXPECT_EQ(hub.s->pairDerivations(), 4u);
+}
+
+TEST(SessionLiveness, AFailedKeyIsNotTheFirstToMakeRoom) {
+    Node hub(1, 1);
+    mesh::PublicKey low{};
+    low[0] = 1;
+    Bytes junk(mesh::kHelloSize, 0);
+    junk[0] = mesh::kSessionVersion;
+    auto forge = [&](uint64_t i, uint64_t now) { hub.s->receive(fixtures::identity(5000 + i).pub, junk, now); };
+    for (uint64_t i = 1; i < PeerSessions::kMaxPairs; ++i) forge(i, kT0);
+    const uint64_t t = kT0 + 10 * PeerSessions::kDhRefillMs;
+    hub.s->receive(low, junk, t);
+    forge(PeerSessions::kMaxPairs, t);  // pushes out one of the older ones
+    const uint32_t before = hub.s->pairDerivations();
+    hub.s->receive(low, junk, t);
+    EXPECT_EQ(hub.s->pairDerivations(), before);
 }
 
 TEST(SessionLiveness, TheLeastRecentlyHeardPairMakesRoom) {

@@ -25,3 +25,12 @@ Request: "resume", following the local resume steps. No push or merge without th
   that was right), the vacuous "as far as Handshake1" check replaced by "0 answers", two misnamed tests renamed,
   overclaims corrected in `session.hpp`, `mesh_service.hpp` and the spec. Mutants on the new lines: 13/13 killed, after
   one survivor ("old id sent after draw") got a test. N3, N5 to N8 go to open-tasks.
+- On efa4cc3: debug 826/826, release 801/801. ASan/UBSan 822/822 with no reports, web 52/52.
+- Device images on efa4cc3, IDF v6.1.1: dev exit 0 (totem.bin 0x355d0), release exit 0, signed with a
+  throwaway key outside the repo. The device image compiles only `main.cpp`, `i2c_bus.cpp` and `axp2101.cpp`: this is no
+  evidence about the mesh code on the device toolchain. Never run on a chip.
+- Review round 2 on efa4cc3: PASS. N1, N2, N4 confirmed fixed by the reviewer's own proofs; nothing weakened in the tests.
+  R1 Low, mine: a second `setLinkKey` redrew ids and stranded pending texts. Fixed, RED first. Also fixed: a vacuous
+  `forget` check of mine, the id range and failure-bookkeeping survivors (5/5 killed), three wording nits.
+  R2 and R3 are in open-tasks. These last changes came after the second round and are not independently reviewed
+  (two rounds is the limit).

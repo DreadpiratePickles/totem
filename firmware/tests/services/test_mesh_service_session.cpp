@@ -731,9 +731,10 @@ TEST(MeshServiceSession, LateEntropyDoesNotMakeIdsRepeatAcrossReboots) {
 }
 
 TEST(MeshServiceSession, ATextNumberedWithoutEntropyIsNeverTransmitted) {
-    for (const bool bound : {false, true}) {
+    for (uint64_t seed = 0; seed < 8; ++seed) {
+        const bool bound = seed % 2 == 1;
         uint64_t now = kT0;
-        LateEntropy late(2, 900);  // setLinkKey and the first send
+        LateEntropy late(2, 900 + seed);  // setLinkKey and the first send
         Peer a{11, &now, &late}, b{22, &now};
         if (bound) a.tap(b);
         mesh::MsgId first = 0, second = 0;
@@ -743,7 +744,9 @@ TEST(MeshServiceSession, ATextNumberedWithoutEntropyIsNeverTransmitted) {
         EXPECT_EQ(a.lastOut(), mesh::Delivery::Failed);
         ASSERT_EQ(a.svc->send(b.id.id, "second", &second), MeshService::kSendOk);
         EXPECT_FALSE(a.adapter.takeOutbound().empty());
-        EXPECT_GT(second, uint64_t{1} << 40);  // drawn, not counted
+        // Drawn, not counted: above every counted id, and positive as int64 with room to count up.
+        EXPECT_GE(second, uint64_t{1} << 61);
+        EXPECT_LT(second, uint64_t{1} << 62);
     }
 }
 
@@ -766,6 +769,20 @@ TEST(MeshServiceSession, ATextNumberedWithoutEntropyStaysUnsentWhenEntropyReturn
     }
     EXPECT_EQ(seconds, size_t{1} + MeshService::kMaxRetries);
     EXPECT_EQ(a.ms.all()[0].delivery, mesh::Delivery::Failed);
+}
+
+TEST(MeshServiceSession, SettingTheLinkKeyAgainDoesNotStrandAPendingText) {
+    for (uint64_t seed = 0; seed < 8; ++seed) {  // a redraw is below the first id half the time
+        uint64_t now = kT0;
+        fixtures::SeededEntropy rng(300 + seed);
+        Peer a{11, &now, &rng}, b{22, &now};
+        mesh::MsgId first = 0;
+        ASSERT_EQ(a.svc->send(b.id.id, "pending", &first), MeshService::kSendOk);
+        a.adapter.takeOutbound();  // lost
+        a.svc->setLinkKey(linkKey(), rng);
+        a.svc->tick(now += MeshService::kAckTimeoutMs);
+        EXPECT_EQ(a.adapter.takeOutbound().size(), 1u) << seed;
+    }
 }
 
 TEST(MeshServiceSession, AWrongLinkKeyIsSilence) {

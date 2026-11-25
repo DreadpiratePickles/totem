@@ -45,7 +45,7 @@ bool MeshService::setLinkKey(const crypto::Key32& key, crypto::IEntropy& entropy
     linkKey_ = crypto::noise::Secret(key);
     entropy_ = &entropy;
     sessions_ = std::make_unique<mesh::PeerSessions>(identity_, key, entropy);
-    drawIds_();
+    if (!drawnFrom_) drawIds_();  // once: texts numbered from the first draw may still be pending
     return true;
 }
 

@@ -40,12 +40,13 @@
 // SF7/125 kHz with the channel full, 12 %). Whoever can fill the channel can jam it outright for the same
 // air time, which no protocol here prevents. Recordings of many contacts are cheaper than that: the 1 per
 // second is shared, so a turn takes up to N seconds with N contacts recorded, and one Hello a second (about
-// 6 % of the air) made 3 of 12 texts fail with N = 40 and 7 of 12 with N = 80. A text waits 20 s, then Failed.
+// 6 % of the air) from 34 recordings of each made 3 of 12 texts fail with N = 40 and 7 of 12 with N = 80. A
+// text waits 20 s, then Failed.
 // A forged Transport frame costs at most 8 REKEYs and one tag check.
 //
 // Time: everything runs on time_(), which advances with the caller's clock and never goes back. All calls
 // must use one clock: two that differ by more than 10 s make it run fast, and sessions expire early. A clock
-// step backwards neither stops anything nor revives a token, and lifetimes still only count elapsed time.
+// step backwards stops nothing for longer than 10 s and revives no token; lifetimes count elapsed time only.
 //
 // Simultaneous open: the node with the lower public key wins. It ignores the peer's Hello and
 // Handshake1 while its own handshake is running; the other node answers and keeps its own attempt until
