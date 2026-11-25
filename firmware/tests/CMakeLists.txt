@@ -62,6 +62,7 @@ add_executable(totem_tests
     capture/test_capture_buffer.cpp
     wellness/test_sim_sensor_source.cpp
     wellness/test_vitals_window.cpp
+    wellness/test_rr_artifacts.cpp
     wellness/test_baseline.cpp
     wellness/test_illness_radar.cpp
     wellness/test_thermal_strain.cpp

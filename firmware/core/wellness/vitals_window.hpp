@@ -17,12 +17,22 @@
 // gap exceeds kRrGapFactor x the interval spans a dropped beat (motion / lost contact), so
 // differencing across it would corrupt the value; such a pair is skipped. rmssd() returns
 // nullopt if the gate is open but no consecutive-beat pair survives.
+//
+// Artefact handling (W-3): before RMSSD / SDNN, each run of consecutive beats (split at dropout gaps
+// and out-of-order samples) of at least rr::kMinIntervals intervals is classified with the Lipponen &
+// Tarvainen 2019 algorithm (see rr_artifacts.hpp: ectopic, long/short, missed and extra beats) and
+// corrected deterministically (extra beats merged, missed beats split, ectopic / long-short intervals
+// replaced by the local mean; total time is conserved). RMSSD differences and SDNN are then taken over
+// the corrected series. rrArtifacts() reports how many beats of each class were found. Runs shorter than
+// kMinIntervals are used as they are.
 
 #include <cstddef>
 #include <cstdint>
 #include <deque>
 #include <optional>
+#include <vector>
 
+#include "core/wellness/rr_artifacts.hpp"
 #include "core/wellness/sample.hpp"
 
 namespace totem::wellness {
@@ -43,6 +53,8 @@ public:
     std::optional<int> respiration() const;  // mean Respiration over the 60 s window
     std::optional<int> rmssd() const;        // sqrt(mean of successive RR diffs squared), ms
     std::optional<int> sdnn() const;         // population stddev of RR, ms
+    // Artefact beats found (and corrected) in the current RR window, summed over consecutive-beat runs.
+    rr::ArtifactCounts rrArtifacts() const;
 
 private:
     struct Point {
@@ -51,6 +63,8 @@ private:
     };
 
     void evict();
+    // Corrected consecutive-beat runs of the RR window (artefacts classified per run).
+    std::vector<std::vector<double>> correctedRuns(rr::ArtifactCounts* counts) const;
 
     std::deque<Point> hr_;
     std::deque<Point> spo2_;
