@@ -26,6 +26,7 @@
 #include "core/security/real_sealer.hpp"
 #include "core/security/sealed_log.hpp"
 #include "core/ui/layout.hpp"
+#include "fixtures/seeded_entropy.hpp"
 
 namespace {
 
@@ -62,8 +63,7 @@ int main(int argc, char** argv) {
     for (int i = 0; i < 32; ++i) ownerSk[i] = static_cast<uint8_t>(0x11 + i);
     Key32 deviceSeed{};  // device's Ed25519 signing seed
     for (int i = 0; i < 32; ++i) deviceSeed[i] = static_cast<uint8_t>(0xA0 + i);
-    Key32 sealerSeed{};  // RealSealer ephemeral-key DRBG seed (fixed for reproducibility)
-    for (int i = 0; i < 32; ++i) sealerSeed[i] = static_cast<uint8_t>(i);
+    totem::fixtures::SeededEntropy entropy(1);  // fixed, so the fixtures are reproducible
 
     const Key32 ownerPub = totem::crypto::x25519PublicKey(ownerSk);
     const Key32 devicePub = totem::crypto::ed25519PublicKey(deviceSeed);
@@ -72,7 +72,7 @@ int main(int argc, char** argv) {
         "totem sealed record 0", "second entry", "the third and final record"};
 
     // --- Sealed log ---
-    totem::security::RealSealer sealer(sealerSeed);
+    totem::security::RealSealer sealer(entropy);
     totem::security::SealedLog log(sealer, std::vector<uint8_t>(ownerPub.begin(), ownerPub.end()));
     for (const auto& p : plaintexts) log.append(bytesOf(p));
     const std::vector<uint8_t> tsl1 = log.exportSignedBlob(deviceSeed);

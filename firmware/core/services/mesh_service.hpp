@@ -87,6 +87,7 @@
 // ---------------------------------------------------------------------------------------
 
 #include <cstdint>
+#include <optional>
 #include <string>
 #include <vector>
 
@@ -94,9 +95,9 @@
 #include "core/hal/hal.hpp"
 #include "core/mesh/contact_store.hpp"
 #include "core/mesh/conversation_store.hpp"
+#include "core/crypto/entropy.hpp"
 #include "core/crypto/primitives.hpp"
 #include "core/mesh/identity.hpp"
-#include <optional>
 #include "core/mesh/mesh_stack.hpp"
 #include "core/mesh/radio_arbiter.hpp"
 #include "core/mesh/wire.hpp"
@@ -149,8 +150,9 @@ public:
     const mesh::Identity& identity() const { return identity_; }
 
     // 32-byte mesh link key. When set, every frame on the air is version 2
-    // (XChaCha20-Poly1305). A release build refuses to start without one.
-    void setLinkKey(crypto::Key32 key);
+    // (XChaCha20-Poly1305) with a random nonce from `entropy`, which must outlive the service.
+    // A release build refuses to start without a key.
+    void setLinkKey(const crypto::Key32& key, crypto::IEntropy& entropy);
     bool hasLinkKey() const { return linkKey_.has_value(); }
 
 private:
@@ -180,7 +182,7 @@ private:
     hal::IClock* clock_ = nullptr;
     hal::IHaptics* haptics_ = nullptr;
     mesh::MsgId nextId_ = 1;
-    uint32_t linkNonce_ = 1;
+    crypto::IEntropy* entropy_ = nullptr;  // set together with linkKey_
     std::optional<crypto::Key32> linkKey_;
     std::vector<Pending> pending_;  // outbound messages awaiting an ack, in send order
 };

@@ -50,7 +50,8 @@ inline constexpr size_t kMaxBody = 180;
 inline constexpr uint8_t kCurrentVersion = 1;
 // Version 2 is the same frame, sealed with XChaCha20-Poly1305 under the mesh
 // link key. The nonce and mac travel in the clear; the v1 encoding is the
-// ciphertext. A release image must send only version 2 (see MeshService).
+// ciphertext. The version byte is authenticated. A release image must send only version 2
+// (see MeshService).
 inline constexpr uint8_t kSecureVersion = 2;
 
 // Serialize. A body longer than kMaxBody yields an EMPTY vector (never truncates);
@@ -62,8 +63,9 @@ std::vector<uint8_t> encode(const Frame& f);
 // remaining bytes. Never throws and never reads out of bounds.
 std::optional<Frame> decode(const std::vector<uint8_t>& bytes);
 
-// Seal a frame. Empty on an oversize body. Nonce must be unique per key for
-// the life of the key; the caller supplies it (24 bytes).
+// Seal a frame. Empty on an oversize body. The caller supplies 24 fresh random bytes as the nonce:
+// 192 bits is large enough that random nonces never repeat in practice, across reboots and across
+// every node that shares the key. A counter would need persisting and per-node separation.
 std::vector<uint8_t> encodeSecure(const Frame& f, const crypto::Key32& key, const crypto::Nonce24& nonce);
 
 // nullopt on a bad version, a bad mac, a truncated buffer, or a v1 frame that

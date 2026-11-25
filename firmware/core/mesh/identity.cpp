@@ -8,29 +8,6 @@
 
 namespace totem::mesh {
 
-namespace {
-
-// splitmix64 step: advances `state` and returns a well-mixed 64-bit value.
-uint64_t splitmix64(uint64_t& state) {
-    uint64_t z = (state += 0x9E3779B97F4A7C15ULL);
-    z = (z ^ (z >> 30)) * 0xBF58476D1CE4E5B9ULL;
-    z = (z ^ (z >> 27)) * 0x94D049BB133111EBULL;
-    return z ^ (z >> 31);
-}
-
-// Fill a 32-byte array with 4 little-endian splitmix64 words.
-template <typename Key>
-void fill(Key& out, uint64_t& state) {
-    for (size_t w = 0; w < out.size() / 8; ++w) {
-        const uint64_t v = splitmix64(state);
-        for (size_t b = 0; b < 8; ++b) {
-            out[w * 8 + b] = static_cast<uint8_t>(v >> (8 * b));
-        }
-    }
-}
-
-}  // namespace
-
 PeerId peerIdOf(const PublicKey& pub) {
     // Short routing/display handle = first 6 bytes of BLAKE2b(pub). The 32-byte public key
     // stays the real identity (see Contact and the contact store); this 48-bit id is NOT a
@@ -60,11 +37,10 @@ std::string safetyNumber(const PublicKey& a, const PublicKey& b) {
     return d.substr(0, 4) + " " + d.substr(4, 4) + " " + d.substr(8, 4);
 }
 
-Identity Identity::deterministic(uint64_t seed) {
+std::optional<Identity> Identity::generate(crypto::IEntropy& entropy) {
     Identity ident;
-    uint64_t state = seed;
-    fill(ident.pub, state);
-    fill(ident.priv, state);
+    if (!entropy.fill(ident.priv.data(), ident.priv.size())) return std::nullopt;
+    ident.pub = crypto::x25519PublicKey(ident.priv);
     ident.id = peerIdOf(ident.pub);
     return ident;
 }

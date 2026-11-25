@@ -15,6 +15,7 @@ struct SealedRecord {
 // DELIBERATELY there is NO open()/decrypt()/unseal(): the device holds no private
 // key and must never be able to read its own history back. Do not add one.
 struct ISealer {
+    // An empty blob means the record could not be sealed and must not be stored.
     virtual SealedRecord seal(const std::vector<uint8_t>& ownerPubKey,
                               const std::vector<uint8_t>& plaintext) = 0;
     virtual ~ISealer() = default;

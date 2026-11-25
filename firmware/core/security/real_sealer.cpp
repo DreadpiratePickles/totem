@@ -1,60 +1,73 @@
 #include "core/security/real_sealer.hpp"
 
+#include <algorithm>
+
+#include "core/crypto/primitives.hpp"
+
 namespace totem::security {
 
 namespace {
 
-crypto::Key32 toKey32(const std::vector<uint8_t>& v) {
-    crypto::Key32 k{};
-    const std::size_t n = v.size() < 32 ? v.size() : 32;
-    for (std::size_t i = 0; i < n; ++i) k[i] = v[i];
-    return k;
+template <std::size_t N>
+std::array<uint8_t, N> hashFirst(const std::vector<uint8_t>& in) {
+    crypto::Hash64 h = crypto::blake2b(in);
+    std::array<uint8_t, N> out{};
+    std::copy_n(h.begin(), N, out.begin());
+    crypto::wipe(h);
+    return out;
 }
 
-template <std::size_t N>
-std::array<uint8_t, N> firstN(const crypto::Hash64& h) {
-    std::array<uint8_t, N> out{};
-    for (std::size_t i = 0; i < N; ++i) out[i] = h[i];
-    return out;
+template <typename C>
+void append(std::vector<uint8_t>& out, const C& bytes) {
+    out.insert(out.end(), bytes.begin(), bytes.end());
 }
 
 }  // namespace
 
 SealedRecord RealSealer::seal(const std::vector<uint8_t>& ownerPubKey,
                               const std::vector<uint8_t>& plaintext) {
-    const crypto::Key32 ownerPub = toKey32(ownerPubKey);
+    crypto::Key32 ownerPub{};
+    if (ownerPubKey.size() != ownerPub.size()) return {};
+    std::copy(ownerPubKey.begin(), ownerPubKey.end(), ownerPub.begin());
 
-    // Ephemeral secret from the DRBG: BLAKE2b(seed || counter_LE). Fresh per record.
-    std::vector<uint8_t> drbgIn(seed_.begin(), seed_.end());
-    for (int i = 0; i < 8; ++i) {
-        drbgIn.push_back(static_cast<uint8_t>((counter_ >> (8 * i)) & 0xFF));
-    }
-    ++counter_;
-    const crypto::Key32 ephSk = firstN<32>(crypto::blake2b(drbgIn));
+    crypto::Key32 ephSk{};
+    crypto::Key32 shared{};
+    if (!entropy_.fill(ephSk.data(), ephSk.size())) return {};
     const crypto::Key32 ephPub = crypto::x25519PublicKey(ephSk);
-    const crypto::Key32 shared = crypto::x25519Shared(ephSk, ownerPub);
+    const bool sharedOk = crypto::x25519SharedChecked(shared, ephSk, ownerPub);
+    crypto::wipe(ephSk);
+    if (!sharedOk) return {};
 
     std::vector<uint8_t> keyIn;
-    keyIn.insert(keyIn.end(), shared.begin(), shared.end());
-    keyIn.insert(keyIn.end(), ephPub.begin(), ephPub.end());
-    keyIn.insert(keyIn.end(), ownerPub.begin(), ownerPub.end());
-    const crypto::Key32 key = firstN<32>(crypto::blake2b(keyIn));
+    keyIn.reserve(96);  // no reallocation, so no stray copy of `shared`
+    append(keyIn, shared);
+    append(keyIn, ephPub);
+    append(keyIn, ownerPub);
+    crypto::Key32 key = hashFirst<32>(keyIn);
+    crypto::wipe(shared);
+    crypto::wipe(keyIn);
 
     std::vector<uint8_t> nonceIn;
-    nonceIn.insert(nonceIn.end(), ephPub.begin(), ephPub.end());
-    nonceIn.insert(nonceIn.end(), ownerPub.begin(), ownerPub.end());
-    const crypto::Nonce24 nonce = firstN<24>(crypto::blake2b(nonceIn));
+    append(nonceIn, ephPub);
+    append(nonceIn, ownerPub);
+    const crypto::Nonce24 nonce = hashFirst<24>(nonceIn);
+
+    std::vector<uint8_t> ad{kAlgX25519};
+    append(ad, ephPub);
+    append(ad, ownerPub);
 
     std::vector<uint8_t> cipher;
     crypto::Mac16 mac{};
-    crypto::aeadLock(cipher, mac, key, nonce, {}, plaintext);
+    crypto::aeadLock(cipher, mac, key, nonce, ad, plaintext);
+    crypto::wipe(key);
 
     SealedRecord rec;
-    rec.blob.reserve(32 + 24 + 16 + cipher.size());
-    rec.blob.insert(rec.blob.end(), ephPub.begin(), ephPub.end());
-    rec.blob.insert(rec.blob.end(), nonce.begin(), nonce.end());
-    rec.blob.insert(rec.blob.end(), mac.begin(), mac.end());
-    rec.blob.insert(rec.blob.end(), cipher.begin(), cipher.end());
+    rec.blob.reserve(kHeaderLen + cipher.size());
+    rec.blob.push_back(kAlgX25519);
+    append(rec.blob, ephPub);
+    append(rec.blob, nonce);
+    append(rec.blob, mac);
+    append(rec.blob, cipher);
     return rec;
 }
 

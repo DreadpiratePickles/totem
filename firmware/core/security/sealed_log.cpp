@@ -31,12 +31,21 @@ void putU32(std::vector<uint8_t>& out, uint32_t v) {
 
 }  // namespace
 
-SealedLog::SealedLog(ISealer& sealer, std::vector<uint8_t> ownerPubKey)
-    : sealer_(sealer), ownerPubKey_(std::move(ownerPubKey)), chainHead_(genesis()) {}
+SealedLog::SealedLog(ISealer& sealer, std::vector<uint8_t> ownerPubKey, size_t maxBytes)
+    : sealer_(sealer),
+      ownerPubKey_(std::move(ownerPubKey)),
+      maxBytes_(maxBytes),
+      chainHead_(genesis()) {}
 
-void SealedLog::append(const std::vector<uint8_t>& plaintext) {
-    records_.push_back(sealer_.seal(ownerPubKey_, plaintext));
-    chainHead_ = chainStep(chainHead_, records_.back().blob);
+SealedLog::Append SealedLog::append(const std::vector<uint8_t>& plaintext) {
+    SealedRecord rec = sealer_.seal(ownerPubKey_, plaintext);
+    if (rec.blob.empty()) return Append::SealFailed;
+    const size_t cost = 4 + rec.blob.size();
+    if (cost > maxBytes_ - bytes_) return Append::Full;  // bytes_ <= maxBytes_ always holds
+    bytes_ += cost;
+    chainHead_ = chainStep(chainHead_, rec.blob);
+    records_.push_back(std::move(rec));
+    return Append::Ok;
 }
 
 std::vector<uint8_t> SealedLog::exportBlob() const {

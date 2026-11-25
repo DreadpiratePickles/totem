@@ -8,9 +8,10 @@
 //             chain:  H0 = BLAKE2b("TOTEM-sealed-log/v1")[0:32];  Hi = BLAKE2b(H{i-1} || blob_i)[0:32]
 //             signed: BLAKE2b-free region = magic(4) || count(4) || chainHead(32)
 //   record    firmware/core/security/real_sealer.cpp:
-//             blob = ephPub[32] || nonce[24] || mac[16] || ciphertext[N]
+//             blob = alg[1] || ephPub[32] || nonce[24] || mac[16] || ciphertext[N],  alg = 0x01
 //             shared = X25519(ownerSk, ephPub);  key = BLAKE2b(shared||ephPub||ownerPub)[0:32]
-//             nonce  = BLAKE2b(ephPub||ownerPub)[0:24];  AEAD = XChaCha20-Poly1305 (detached, no AAD)
+//             nonce  = BLAKE2b(ephPub||ownerPub)[0:24];  AEAD = XChaCha20-Poly1305 (detached)
+//             AAD    = alg || ephPub || ownerPub
 //
 // Crypto via libsodium-wrappers so the exact same code runs in Node tests and the browser UI.
 
@@ -19,6 +20,8 @@ import _sodium from 'libsodium-wrappers';
 import { concatBytes, bytesEqual } from './hex.js';
 
 export const GENESIS_LABEL = new TextEncoder().encode('TOTEM-sealed-log/v1');
+export const ALG_X25519 = 0x01;
+const HEADER_LEN = 1 + 32 + 24 + 16;
 const MAGIC = Uint8Array.from([0x54, 0x53, 0x4c, 0x31]); // "TSL1"
 
 let readyPromise = null;
@@ -66,11 +69,12 @@ export function verifyChain(s, parsed) {
 
 // Decrypt one record blob with the owner secret key. Throws on a MAC failure (tamper/wrong key).
 export function decryptRecord(s, blob, ownerSk, ownerPub) {
-  if (blob.length < 32 + 24 + 16) throw new Error('sealed log: record shorter than header');
-  const ephPub = blob.subarray(0, 32);
-  const nonce = blob.subarray(32, 56);
-  const mac = blob.subarray(56, 72);
-  const cipher = blob.subarray(72);
+  if (blob.length < HEADER_LEN) throw new Error('sealed log: record shorter than header');
+  if (blob[0] !== ALG_X25519) throw new Error('sealed log: unknown algorithm');
+  const ephPub = blob.subarray(1, 33);
+  const nonce = blob.subarray(33, 57);
+  const mac = blob.subarray(57, 73);
+  const cipher = blob.subarray(HEADER_LEN);
 
   let shared;
   try {
@@ -81,8 +85,8 @@ export function decryptRecord(s, blob, ownerSk, ownerPub) {
     throw new Error('sealed log: invalid ephemeral public key');
   }
   const key = blake2b(s, concatBytes(shared, ephPub, ownerPub), 32);
-  // XChaCha20-Poly1305, detached MAC, no additional data.
-  return s.crypto_aead_xchacha20poly1305_ietf_decrypt_detached(null, cipher, mac, null, nonce, key);
+  const aad = concatBytes(blob.subarray(0, 1), ephPub, ownerPub);
+  return s.crypto_aead_xchacha20poly1305_ietf_decrypt_detached(null, cipher, mac, aad, nonce, key);
 }
 
 // Full verify + decrypt. Returns { count, verified, sigOk, chainOk, plaintexts }.

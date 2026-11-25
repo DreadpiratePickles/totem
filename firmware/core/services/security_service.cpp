@@ -6,12 +6,9 @@ namespace totem {
 
 namespace {
 
-// Fixed sim owner public key. NOT a real key; the real owner key is provisioned in the
-// hardware/crypto phase. Only the public half ever exists on-device.
-std::vector<uint8_t> simOwnerPubKey() {
-    std::vector<uint8_t> k(SecurityService::kOwnerPubKeyLen);
-    for (size_t i = 0; i < k.size(); ++i) k[i] = static_cast<uint8_t>(0xA0 + i);
-    return k;
+// Empty when unprovisioned. The sealer refuses a key that is not 32 bytes.
+std::vector<uint8_t> keyBytes(const std::optional<crypto::Key32>& k) {
+    return k ? std::vector<uint8_t>(k->begin(), k->end()) : std::vector<uint8_t>{};
 }
 
 // Defensive decoders: false on a missing key or wrong type.
@@ -24,7 +21,8 @@ bool decodeBool(const ferrum::Value& args, const char* key, bool& out) {
 
 }  // namespace
 
-SecurityService::SecurityService() : log_(sealer_, simOwnerPubKey()) {}
+SecurityService::SecurityService(crypto::IEntropy& entropy, std::optional<crypto::Key32> ownerPub)
+    : provisioned_(ownerPub.has_value()), sealer_(entropy), log_(sealer_, keyBytes(ownerPub)) {}
 
 void SecurityService::start(ServiceContext& ctx) {
     bus_ = &ctx.bus;
@@ -96,13 +94,20 @@ void SecurityService::start(ServiceContext& ctx) {
             return ferrum::CommandResult{0, {}};
         });
 
-    // Append-only; the device keeps only the sealed bytes. T1.
+    // Append-only; the device keeps only the sealed bytes. T1. Local-only: the log is the wearer's
+    // own record, and an External caller must be able neither to forge entries nor to fill it.
     bus_->registerHandler("security.seal_log", ferrum::Tier::T1, [this](const ferrum::Command& cmd) {
+        if (cmd.source != ferrum::Source::Local) return ferrum::CommandResult{kRejected, {}};
         const ferrum::Value* v = cmd.args.get("data");
         if (!v || !v->is<ferrum::Value::Bytes>()) return ferrum::CommandResult{kBadArgs, {}};
         const auto& bytes = v->as<ferrum::Value::Bytes>();
         if (bytes.size() > kMaxLogRecord) return ferrum::CommandResult{kBadArgs, {}};
-        log_.append(bytes);
+        if (!provisioned_) return ferrum::CommandResult{kNotProvisioned, {}};
+        switch (log_.append(bytes)) {
+            case security::SealedLog::Append::Ok: break;
+            case security::SealedLog::Append::Full: return ferrum::CommandResult{kLogFull, {}};
+            case security::SealedLog::Append::SealFailed: return ferrum::CommandResult{kSealFailed, {}};
+        }
         publish_("security.sealed", {{"count", ferrum::Value(static_cast<int64_t>(log_.count()))}});
         return ferrum::CommandResult{0, {}};
     });
@@ -183,7 +188,10 @@ void SecurityService::start(ServiceContext& ctx) {
         return confirmCommitted_(committed);
     });
 
-    bus_->registerHandler("security.cancel", ferrum::Tier::T1, [this](const ferrum::Command&) {
+    // Local-only for the same reason as security.request: an External caller must not be able to
+    // disarm a challenge the wearer is about to confirm.
+    bus_->registerHandler("security.cancel", ferrum::Tier::T1, [this](const ferrum::Command& cmd) {
+        if (cmd.source != ferrum::Source::Local) return ferrum::CommandResult{kRejected, {}};
         broker_.clear();
         return ferrum::CommandResult{0, {}};
     });

@@ -6,6 +6,7 @@
 #include "boards/sim/sim_board.hpp"
 #include "core/bus/bus.hpp"
 #include "core/services/security_service.hpp"
+#include "fixtures/seeded_entropy.hpp"
 
 namespace {
 using namespace totem;
@@ -18,7 +19,8 @@ struct Rig {
     ferrum::Bus bus;
     boards::SimBoard board;
     ServiceContext ctx{bus, board};
-    SecurityService svc;
+    totem::fixtures::SeededEntropy entropy{1};
+    SecurityService svc{entropy, totem::fixtures::ownerPublic()};
     std::vector<ferrum::Event> trust, sealed, config, rejected;
     uint32_t nonce = 1;
 
@@ -51,7 +53,8 @@ Value credArg(uint8_t fill) {
 }  // namespace
 
 TEST(SecurityService, NameIsSecurity) {
-    SecurityService svc;
+    totem::fixtures::SeededEntropy entropy{1};
+    SecurityService svc{entropy, totem::fixtures::ownerPublic()};
     EXPECT_STREQ(svc.name(), "security");
 }
 
@@ -205,4 +208,47 @@ TEST(SecurityService, EnrollWhileUnlockedRelocksAndEmits) {
     EXPECT_EQ(r.svc.trust(), security::Trust::Locked);
     ASSERT_EQ(r.trust.size(), 2u);
     EXPECT_EQ(intField(r.trust[1], "state"), 0);
+}
+
+TEST(SecurityService, SealLogIsLocalOnly) {
+    Rig r;
+    EXPECT_EQ(r.send("security.seal_log", dataArg({1}), Tier::T1, Source::External).code,
+              SecurityService::kRejected);
+    EXPECT_EQ(r.send("security.seal_log", dataArg({1}), Tier::T1, Source::Confirmed).code,
+              SecurityService::kRejected);
+    EXPECT_EQ(r.svc.logCount(), 0u);
+    EXPECT_TRUE(r.sealed.empty());
+}
+
+TEST(SecurityService, SealLogIsBounded) {
+    Rig r;
+    const std::vector<uint8_t> big(SecurityService::kMaxLogRecord, 7);
+    int code = 0;
+    int accepted = 0;
+    for (int i = 0; i < 1000 && code == 0; ++i) {
+        code = r.send("security.seal_log", dataArg(big)).code;
+        if (code == 0) ++accepted;
+    }
+    EXPECT_EQ(code, SecurityService::kLogFull);
+    EXPECT_EQ(r.svc.logCount(), static_cast<size_t>(accepted));
+    EXPECT_EQ(r.sealed.size(), static_cast<size_t>(accepted));
+}
+
+TEST(SecurityService, SealLogNeedsAnOwnerKeyAndEntropy) {
+    const auto codeOf = [](totem::crypto::IEntropy& e, std::optional<totem::crypto::Key32> pub) {
+        ferrum::Bus bus;
+        boards::SimBoard board;
+        ServiceContext ctx{bus, board};
+        SecurityService svc{e, pub};
+        svc.start(ctx);
+        const int code =
+            bus.dispatch(Command{"security.seal_log", dataArg({1}), Tier::T1, 1, Source::Local}).code;
+        EXPECT_EQ(svc.logCount(), 0u);
+        return code;
+    };
+    totem::fixtures::SeededEntropy ok{1};
+    totem::fixtures::FailingEntropy dead;
+    EXPECT_EQ(codeOf(ok, std::nullopt), SecurityService::kNotProvisioned);
+    EXPECT_EQ(codeOf(ok, totem::crypto::Key32{}), SecurityService::kSealFailed);  // low-order key
+    EXPECT_EQ(codeOf(dead, totem::fixtures::ownerPublic()), SecurityService::kSealFailed);
 }

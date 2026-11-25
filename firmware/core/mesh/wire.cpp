@@ -72,7 +72,7 @@ std::vector<uint8_t> encodeSecure(const Frame& f, const crypto::Key32& key, cons
     if (plain.empty()) return {};
     std::vector<uint8_t> cipher;
     crypto::Mac16 mac{};
-    crypto::aeadLock(cipher, mac, key, nonce, {}, plain);
+    crypto::aeadLock(cipher, mac, key, nonce, {kSecureVersion}, plain);
     std::vector<uint8_t> out;
     out.reserve(1 + nonce.size() + mac.size() + cipher.size());
     out.push_back(kSecureVersion);
@@ -92,7 +92,7 @@ std::optional<Frame> decodeSecure(const std::vector<uint8_t>& bytes, const crypt
     for (size_t i = 0; i < mac.size(); ++i) mac[i] = bytes[1 + nonce.size() + i];
     const std::vector<uint8_t> cipher(bytes.begin() + static_cast<std::ptrdiff_t>(kPrefix), bytes.end());
     std::vector<uint8_t> plain;
-    if (!crypto::aeadUnlock(plain, key, nonce, {}, mac, cipher)) return std::nullopt;
+    if (!crypto::aeadUnlock(plain, key, nonce, {kSecureVersion}, mac, cipher)) return std::nullopt;
     return decode(plain);
 }
 

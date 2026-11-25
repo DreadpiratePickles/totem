@@ -1,7 +1,8 @@
 #pragma once
 
 // SecurityService: owns the Security-Vault core (TrustMachine, ConfirmationBroker, ConfigLock,
-// SealedLog + its SimSealer) and exposes it on the bus. Default-constructed; start() wires it.
+// SealedLog + its RealSealer) and exposes it on the bus. Constructed with an entropy source and the
+// owner's public key; start() wires it. Without an owner key nothing can be sealed (409).
 //
 // Surface: trust signal, seal-log append, config seal, and the crown-hold LATCH
 // (security.request / security.confirm / security.cancel + the Source::Confirmed re-dispatch).
@@ -26,8 +27,10 @@
 //   security.authenticate {credential:Bytes(32)}  T1  Local-only -> 0 and emits security.trust{1}
 //                                          on unlock; kRejected (security.rejected 7/8/9) on bad
 //                                          credential / rate-limit / unavailable; kBadArgs on bad arg.
-//   security.seal_log {data:Bytes}   T1  -> 0, or kBadArgs (400) if `data` is missing / not Bytes /
-//                                          longer than kMaxLogRecord
+//   security.seal_log {data:Bytes}   T1  Local-only. -> 0, or kBadArgs (400) if `data` is missing /
+//                                          not Bytes / longer than kMaxLogRecord; kNotProvisioned
+//                                          (409) with no owner key; kSealFailed (500) if entropy is
+//                                          not ready or the owner key is unusable; kLogFull (507).
 //   config.seal      {}              T2  -> 0   (Source::External is refused 403 by the bus gate)
 //   security.request {action:str, args:map?}  T1 -> 0 (armed, emits security.challenge),
 //                                          kBadArgs (missing/empty action, non-map args),
@@ -35,7 +38,7 @@
 //   security.confirm {token:int}     T1  Local-only. -> the re-dispatched action's own result code
 //                                          (0 on success) when Committed; kBadArgs on a bad token
 //                                          arg; kRejected otherwise (emits security.rejected).
-//   security.cancel  {}              T1  -> 0 (clears any armed challenge)
+//   security.cancel  {}              T1  Local-only. -> 0 (clears any armed challenge)
 //   config.clear     {}              T3  -> 0. Runs ONLY via a Confirmed re-dispatch (direct = 202).
 //   security.wrist is Local-only: any other source gets kRejected and changes nothing.
 // Handlers never throw on bad input; a bad arg changes nothing and emits nothing.
@@ -63,12 +66,15 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <optional>
 #include <vector>
 
+#include "core/crypto/entropy.hpp"
+#include "core/crypto/primitives.hpp"
 #include "core/security/config_lock.hpp"
 #include "core/security/confirmation.hpp"
+#include "core/security/real_sealer.hpp"
 #include "core/security/sealed_log.hpp"
-#include "core/security/sim_sealer.hpp"
 #include "core/security/trust_machine.hpp"
 #include "core/services/service.hpp"
 
@@ -88,10 +94,14 @@ public:
     static constexpr int kReasonAuthUnavailable = 9;  // not present / not enrolled
     // Upper bound on one security.seal_log record (bounds memory from a bus caller).
     static constexpr size_t kMaxLogRecord = 4096;
-    // Fixed sim owner PUBLIC key (32 bytes). The device never holds the matching private key.
-    static constexpr size_t kOwnerPubKeyLen = 32;
+    // security.seal_log results.
+    static constexpr int kNotProvisioned = 409;
+    static constexpr int kSealFailed = 500;
+    static constexpr int kLogFull = 507;
 
-    SecurityService();
+    // `ownerPub` is the owner's X25519 PUBLIC key; the device never holds the private half.
+    // `entropy` must outlive the service.
+    SecurityService(crypto::IEntropy& entropy, std::optional<crypto::Key32> ownerPub);
     // Non-copyable/movable: log_ holds a reference to this object's own sealer_.
     SecurityService(const SecurityService&) = delete;
     SecurityService& operator=(const SecurityService&) = delete;
@@ -127,7 +137,8 @@ private:
     security::TrustMachine trust_;
     security::ConfirmationBroker broker_;
     security::ConfigLock cfg_;
-    security::SimSealer sealer_;  // must be declared before log_ (log_ holds a reference)
+    bool provisioned_;
+    security::RealSealer sealer_;  // must be declared before log_ (log_ holds a reference)
     security::SealedLog log_;
 };
 

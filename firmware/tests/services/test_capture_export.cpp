@@ -8,6 +8,7 @@
 #include "core/capture/sim_capture_source.hpp"
 #include "core/services/capture_service.hpp"
 #include "core/services/security_service.hpp"
+#include "fixtures/seeded_entropy.hpp"
 
 // KEYSTONE (Armory II): armory.pcap.export is Tier-3 and runs ONLY through the Security-Vault
 // crown-hold latch (security.request -> Local security.confirm -> Source::Confirmed re-dispatch).
@@ -24,7 +25,8 @@ struct Rig {
     ferrum::Bus bus;
     boards::SimBoard board;
     ServiceContext ctx{bus, board};
-    SecurityService sec;
+    fixtures::SeededEntropy entropy{1};
+    SecurityService sec{entropy, fixtures::ownerPublic()};
     capture::SimCaptureSource src;
     CaptureService cap{src};
     std::vector<ferrum::Event> exported, challenge;

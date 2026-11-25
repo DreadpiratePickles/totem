@@ -20,6 +20,9 @@ using Hash64 = std::array<uint8_t, 64>;
 // X25519 (RFC 7748).
 Key32 x25519PublicKey(const Key32& sk);
 Key32 x25519Shared(const Key32& sk, const Key32& theirPub);
+// As above, but false when the result is all zero (theirPub is a low-order point, RFC 7748 6.1).
+// Use this for any peer-supplied or provisioned key.
+[[nodiscard]] bool x25519SharedChecked(Key32& out, const Key32& sk, const Key32& theirPub);
 
 // XChaCha20-Poly1305 AEAD (24-byte nonce). cipher is sized to plain; mac is returned separately.
 void aeadLock(std::vector<uint8_t>& cipherOut, Mac16& macOut, const Key32& key,
@@ -41,5 +44,11 @@ bool ed25519Check(const Key32& pub, const Sig64& sig, const std::vector<uint8_t>
 
 // Constant-time equality of two 32-byte values (credential / tag compare, no early-out).
 bool equal32(const Key32& a, const Key32& b);
+
+// Zeroes secrets in a way the optimizer may not remove.
+void wipe(void* p, std::size_t n);
+template <std::size_t N>
+void wipe(std::array<uint8_t, N>& a) { wipe(a.data(), N); }
+inline void wipe(std::vector<uint8_t>& v) { wipe(v.data(), v.size()); }
 
 }  // namespace totem::crypto

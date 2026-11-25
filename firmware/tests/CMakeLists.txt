@@ -74,7 +74,19 @@ add_executable(totem_tests
     features/test_audit_features.cpp
     drivers/test_axp2101.cpp
 )
+if(TOTEM_RELEASE)
+    # These exercise the two things a release image does not have: SimSealer and plaintext mesh.
+    set_source_files_properties(
+        security/test_sealed_log.cpp
+        services/test_mesh_service_rx.cpp
+        services/test_mesh_service_trust.cpp
+        services/test_mesh_service_tx.cpp
+        PROPERTIES HEADER_FILE_ONLY ON)
+    target_sources(totem_tests PRIVATE release/test_release_image.cpp)
+endif()
 target_link_libraries(totem_tests PRIVATE totem_core GTest::gtest_main)
 gtest_discover_tests(totem_tests)
+add_test(NAME SecureBootConfig
+         COMMAND sh ${CMAKE_CURRENT_SOURCE_DIR}/check_secure_boot_config.sh)
 add_test(NAME SimSealerExcludedFromRelease
          COMMAND sh ${CMAKE_CURRENT_SOURCE_DIR}/check_sim_sealer_release.sh)

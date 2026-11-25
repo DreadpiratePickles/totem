@@ -19,6 +19,14 @@ Key32 x25519Shared(const Key32& sk, const Key32& theirPub) {
     return shared;
 }
 
+bool x25519SharedChecked(Key32& out, const Key32& sk, const Key32& theirPub) {
+    out = x25519Shared(sk, theirPub);
+    const Key32 zero{};
+    if (!equal32(out, zero)) return true;
+    wipe(out);
+    return false;
+}
+
 void aeadLock(std::vector<uint8_t>& cipherOut, Mac16& macOut, const Key32& key,
               const Nonce24& nonce, const std::vector<uint8_t>& ad,
               const std::vector<uint8_t>& plain) {
@@ -72,6 +80,10 @@ Sig64 ed25519Sign(const Key32& seed, const std::vector<uint8_t>& msg) {
 bool ed25519Check(const Key32& pub, const Sig64& sig, const std::vector<uint8_t>& msg) {
     return crypto_ed25519_check(sig.data(), pub.data(), msg.empty() ? nullptr : msg.data(),
                                 msg.size()) == 0;
+}
+
+void wipe(void* p, std::size_t n) {
+    if (n != 0) crypto_wipe(p, n);
 }
 
 bool equal32(const Key32& a, const Key32& b) { return crypto_verify32(a.data(), b.data()) == 0; }

@@ -16,10 +16,15 @@ namespace totem::security {
 // history requires the owner's private key, which never exists on-device.
 class SealedLog {
 public:
-    SealedLog(ISealer& sealer, std::vector<uint8_t> ownerPubKey);
+    enum class Append : uint8_t { Ok, Full, SealFailed };
+    // Cap on the sealed bytes held in RAM, counting the 4-byte export frame of each record.
+    static constexpr size_t kDefaultMaxBytes = 256 * 1024;
 
-    // Seal and store. Retains no plaintext.
-    void append(const std::vector<uint8_t>& plaintext);
+    SealedLog(ISealer& sealer, std::vector<uint8_t> ownerPubKey, size_t maxBytes = kDefaultMaxBytes);
+
+    // Seal and store. Retains no plaintext. Anything but Ok leaves the log and its chain untouched.
+    // Full refuses instead of evicting: dropping an old record would break the hash chain.
+    Append append(const std::vector<uint8_t>& plaintext);
     size_t count() const { return records_.size(); }
 
     // Concatenated sealed records, each framed as u32-LE length || sealed blob,
@@ -38,6 +43,8 @@ private:
     ISealer& sealer_;
     std::vector<uint8_t> ownerPubKey_;
     std::vector<SealedRecord> records_;
+    size_t maxBytes_;
+    size_t bytes_ = 0;
     std::array<uint8_t, 32> chainHead_{};  // running H_i over the sealed blobs
 };
 

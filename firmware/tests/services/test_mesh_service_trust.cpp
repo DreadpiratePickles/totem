@@ -14,6 +14,7 @@
 #include "core/mesh/wire.hpp"
 #include "core/services/mesh_service.hpp"
 #include "core/services/service.hpp"
+#include "fixtures/seeded_entropy.hpp"
 
 namespace {
 using namespace totem;
@@ -29,7 +30,7 @@ struct Rig {
     MeshService svc;
     std::vector<ferrum::Event> contactEvents;
 
-    Rig() : svc(mesh::Identity::deterministic(1), cs, ms, radio) {
+    Rig() : svc(fixtures::identity(1), cs, ms, radio) {
         radio.setStack(&adapter);
         svc.start(ctx);
         bus.subscribe("mesh.contact", [this](const ferrum::Event& e) { contactEvents.push_back(e); });
@@ -49,7 +50,7 @@ std::vector<uint8_t> bytesOf(const mesh::PeerId& p) { return std::vector<uint8_t
 
 TEST(MeshServiceTrust, NfcCardVerifiesContactAndUpgrades) {
     Rig r;
-    const mesh::Identity peer = mesh::Identity::deterministic(77);
+    const mesh::Identity peer = fixtures::identity(77);
     r.seedViaInbound(peer.id);
     ASSERT_NE(r.cs.get(peer.id), nullptr);
     ASSERT_EQ(r.cs.get(peer.id)->trust, mesh::Trust::Unverified);
@@ -75,7 +76,7 @@ TEST(MeshServiceTrust, NfcCardVerifiesContactAndUpgrades) {
 
 TEST(MeshServiceTrust, NfcCardForUnknownPeerAddsVerifiedContact) {
     Rig r;
-    const mesh::Identity peer = mesh::Identity::deterministic(78);
+    const mesh::Identity peer = fixtures::identity(78);
     r.svc.onNfcCard(mesh::encodeCard(peer.pub, peer.id, "Omar"));
     const mesh::Contact* c = r.cs.get(peer.id);
     ASSERT_NE(c, nullptr);
@@ -88,10 +89,10 @@ TEST(MeshServiceTrust, NfcCardForUnknownPeerAddsVerifiedContact) {
 TEST(MeshServiceTrust, NfcCardBindsCardPubNeverAnotherStoredPub) {
     // A contact stored under this id with a DIFFERENT pub must not end up Verified-with-that-pub.
     Rig r;
-    const mesh::Identity peer = mesh::Identity::deterministic(79);
+    const mesh::Identity peer = fixtures::identity(79);
     mesh::Contact stale;
     stale.id = peer.id;
-    stale.pub = mesh::Identity::deterministic(1234).pub;  // not the card's key
+    stale.pub = fixtures::identity(1234).pub;  // not the card's key
     stale.name = "stale";
     r.cs.add(stale);
 
@@ -106,7 +107,7 @@ TEST(MeshServiceTrust, NfcCardBindsCardPubNeverAnotherStoredPub) {
 
 TEST(MeshServiceTrust, BadCardDoesNotChangeTrust) {
     Rig r;
-    const mesh::Identity peer = mesh::Identity::deterministic(77);
+    const mesh::Identity peer = fixtures::identity(77);
     r.seedViaInbound(peer.id);
 
     r.svc.onNfcCard({0xFF, 0xFF});  // garbage
@@ -119,7 +120,7 @@ TEST(MeshServiceTrust, BadCardDoesNotChangeTrust) {
 
     // A well-formed card whose id does not match its key is rejected the same way.
     r.board.haptics().buzz(0);
-    const mesh::Identity other = mesh::Identity::deterministic(5);
+    const mesh::Identity other = fixtures::identity(5);
     r.svc.onNfcCard(mesh::encodeCard(other.pub, peer.id, "Spoof"));  // id != peerIdOf(pub)
     EXPECT_EQ(r.cs.get(peer.id)->trust, mesh::Trust::Unverified);
     EXPECT_TRUE(r.contactEvents.empty());
@@ -128,7 +129,7 @@ TEST(MeshServiceTrust, BadCardDoesNotChangeTrust) {
 
 TEST(MeshServiceTrust, OverTheAirFrameNeverVerifies) {
     Rig r;
-    const mesh::Identity peer = mesh::Identity::deterministic(77);
+    const mesh::Identity peer = fixtures::identity(77);
     r.seedViaInbound(peer.id);
     // Further traffic from the same peer must not touch trust.
     r.adapter.injectInbound(peer.id, mesh::encode({mesh::kCurrentVersion, mesh::FrameType::Text, 43, peer.id,
@@ -139,7 +140,7 @@ TEST(MeshServiceTrust, OverTheAirFrameNeverVerifies) {
 
 TEST(MeshServiceTrust, ContactVerifyCommandUpgradesBoundContact) {
     Rig r;
-    const mesh::Identity peer = mesh::Identity::deterministic(80);
+    const mesh::Identity peer = fixtures::identity(80);
     mesh::Contact c;
     c.id = peer.id;
     c.pub = peer.pub;
@@ -184,7 +185,7 @@ TEST(MeshServiceTrust, ContactVerifyRejectsBadArgsUnknownAndKeylessContacts) {
 
 TEST(MeshServiceTrust, IdentityResetIsTier3) {
     Rig r;
-    const mesh::Identity before = mesh::Identity::deterministic(1);
+    const mesh::Identity before = fixtures::identity(1);
     const mesh::PeerId from{{2, 2, 2, 2, 2, 2}};
     r.seedViaInbound(from);
 

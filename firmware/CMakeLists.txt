@@ -88,6 +88,7 @@ target_sources(totem_core INTERFACE
     ${CMAKE_CURRENT_SOURCE_DIR}/core/security/sealed_log.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core/services/security_service.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/boards/sim/sim_board.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/boards/sim/host_entropy.cpp
 )
 target_link_libraries(totem_core INTERFACE monocypher)
 
@@ -100,8 +101,11 @@ add_library(totem_ui STATIC core/ui/shell_lvgl.cpp core/ui/mesh_screen_lvgl.cpp
     core/ui/components.cpp)
 target_link_libraries(totem_ui PUBLIC totem_core lvgl::lvgl)
 
-add_executable(totem_sim app/main_sim.cpp)
-target_link_libraries(totem_sim PRIVATE totem_ui SDL2::SDL2)
+# The desktop sim is a demo: fixture identities, plaintext mesh. It is never a release image.
+if(NOT TOTEM_RELEASE)
+    add_executable(totem_sim app/main_sim.cpp)
+    target_link_libraries(totem_sim PRIVATE totem_ui SDL2::SDL2)
+endif()
 
 # Golden-vector exporter for the web companion (R8a). Built on demand; links only totem_core
 # (no LVGL/SDL), so it builds without the display stack. See tools/export_web_fixtures.cpp.

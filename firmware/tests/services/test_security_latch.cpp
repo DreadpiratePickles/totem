@@ -6,6 +6,7 @@
 #include "boards/sim/sim_board.hpp"
 #include "core/bus/bus.hpp"
 #include "core/services/security_service.hpp"
+#include "fixtures/seeded_entropy.hpp"
 
 // KEYSTONE: a T3 action executes ONLY via security.request -> a Local security.confirm within the
 // window -> a Source::Confirmed re-dispatch. Everything else leaves the side effect untouched.
@@ -21,7 +22,8 @@ struct Rig {
     ferrum::Bus bus;
     boards::SimBoard board;
     ServiceContext ctx{bus, board};
-    SecurityService svc;
+    totem::fixtures::SeededEntropy entropy{1};
+    SecurityService svc{entropy, totem::fixtures::ownerPublic()};
     int privilegedRuns = 0;                 // side-effect probe for the T3 test action
     int privilegedConfirmedRuns = 0;        // ...runs that arrived as Source::Confirmed
     int64_t lastArg = -1;                   // arg the handler saw (proves args survive the latch)
@@ -366,4 +368,14 @@ TEST(SecurityLatch, CommittedUnknownActionReportsDispatchFailed) {
     EXPECT_TRUE(r.committed.empty());
     EXPECT_EQ(r.lastRejectReason(), SecurityService::kReasonDispatchFailed);
     EXPECT_FALSE(r.svc.broker().armed());
+}
+
+TEST(SecurityLatch, ExternalCancelCannotDisarmAChallenge) {
+    Rig r;
+    r.send("security.wrist", Value(Value::Map{{"present", Value(true)}}));
+    ASSERT_EQ(r.request("demo.privileged").code, 0);
+    EXPECT_EQ(r.send("security.cancel", Value(Value::Map{}), Source::External).code,
+              SecurityService::kRejected);
+    EXPECT_TRUE(r.svc.broker().armed());
+    EXPECT_EQ(r.confirm(r.lastToken()).code, 0);
 }

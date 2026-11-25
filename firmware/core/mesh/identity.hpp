@@ -2,13 +2,16 @@
 
 // totem::mesh identity - opaque key material and the short PeerId derived from it.
 //
-// Keys are opaque byte arrays and the simulator uses deterministic test keys (real key
-// generation is a hardware-phase concern). peerIdOf() hashes with BLAKE2b, but the 6-byte id
+// The key pair is X25519. The private half comes from an IEntropy (the TRNG on the device); seeded
+// test identities live in firmware/fixtures. peerIdOf() hashes with BLAKE2b, but the 6-byte id
 // is a short routing/display handle, NOT the identity -- the full 32-byte PublicKey is.
 
 #include <array>
 #include <cstdint>
+#include <optional>
 #include <string>
+
+#include "core/crypto/entropy.hpp"
 
 namespace totem::mesh {
 
@@ -31,9 +34,9 @@ struct Identity {
     PrivateKey priv{};
     PeerId id{};
 
-    // Reproducible test identity: pub and priv are expanded from `seed` (splitmix64),
-    // then id = peerIdOf(pub). Same seed -> same keys; different seed -> different pub.
-    static Identity deterministic(uint64_t seed);
+    // Fresh key pair: pub = X25519(priv, base point), id = peerIdOf(pub). nullopt when the entropy
+    // source is not ready; there is no fallback.
+    static std::optional<Identity> generate(crypto::IEntropy& entropy);
 };
 
 }  // namespace totem::mesh
