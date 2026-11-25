@@ -144,3 +144,24 @@ TEST(TrustMachine, UnenrolledAuthenticateIsNotEnrolled) {
     t.onWrist(true, 100);
     EXPECT_EQ(t.authenticate(digestOf(0x42), 101), AuthResult::NotEnrolled);
 }
+
+TEST(TrustMachine, AnEnrolledCredentialIsReplacedOnlyWhileUnlocked) {
+    TrustMachine t;
+    EXPECT_TRUE(t.enrollCredential(digestOf(0x42)));
+    t.onWrist(true, 100);
+    EXPECT_FALSE(t.enrollCredential(digestOf(0x43)));  // locked: no takeover
+    EXPECT_EQ(t.authenticate(digestOf(0x43), 110), AuthResult::BadCredential);
+    EXPECT_EQ(t.authenticate(digestOf(0x42), 120), AuthResult::Ok);
+    EXPECT_TRUE(t.enrollCredential(digestOf(0x43)));
+    EXPECT_EQ(t.state(), Trust::Locked);
+    EXPECT_EQ(t.authenticate(digestOf(0x43), 130), AuthResult::Ok);
+}
+
+TEST(TrustMachine, EnrollDoesNotClearALockout) {
+    TrustMachine t;
+    t.enrollCredential(digestOf(0x42));
+    t.onWrist(true, 100);
+    for (int i = 0; i < TrustMachine::kMaxAttempts; ++i) t.authenticate(digestOf(0x01), 200);
+    EXPECT_FALSE(t.enrollCredential(digestOf(0x43)));
+    EXPECT_EQ(t.authenticate(digestOf(0x42), 300), AuthResult::RateLimited);
+}

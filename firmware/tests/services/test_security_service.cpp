@@ -252,3 +252,13 @@ TEST(SecurityService, SealLogNeedsAnOwnerKeyAndEntropy) {
     EXPECT_EQ(codeOf(ok, totem::crypto::Key32{}), SecurityService::kSealFailed);  // low-order key
     EXPECT_EQ(codeOf(dead, totem::fixtures::ownerPublic()), SecurityService::kSealFailed);
 }
+
+TEST(SecurityService, ReEnrollWhileLockedIsRefused) {
+    Rig r;
+    EXPECT_EQ(r.send("security.enroll", credArg(0x42), Tier::T2).code, 0);
+    EXPECT_EQ(r.send("security.wrist", wristArg(true)).code, 0);
+    EXPECT_EQ(r.send("security.enroll", credArg(0x43), Tier::T2).code, SecurityService::kRejected);
+    EXPECT_EQ(r.send("security.authenticate", credArg(0x43)).code, SecurityService::kRejected);
+    EXPECT_EQ(r.send("security.authenticate", credArg(0x42)).code, 0);
+    EXPECT_EQ(r.send("security.enroll", credArg(0x43), Tier::T2).code, 0);
+}

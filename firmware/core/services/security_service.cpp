@@ -47,8 +47,8 @@ void SecurityService::start(ServiceContext& ctx) {
         return ferrum::CommandResult{0, {}};
     });
 
-    // Enroll the re-auth credential (a PIN/chord digest). Local-only physical setup; T2. Enrolling
-    // relocks, so the credential is required before the next unlock.
+    // Enroll the re-auth credential (a PIN/chord digest). Local-only physical setup; T2. Replacing an
+    // enrolled credential needs an Unlocked watch. Enrolling relocks, so the credential is required before the next unlock.
     bus_->registerHandler("security.enroll", ferrum::Tier::T2, [this](const ferrum::Command& cmd) {
         if (cmd.source != ferrum::Source::Local) return ferrum::CommandResult{kRejected, {}};
         const ferrum::Value* v = cmd.args.get("credential");
@@ -58,7 +58,7 @@ void SecurityService::start(ServiceContext& ctx) {
         std::array<uint8_t, 32> digest{};
         for (size_t i = 0; i < 32; ++i) digest[i] = b[i];
         const security::Trust before = trust_.state();
-        trust_.enrollCredential(digest);
+        if (!trust_.enrollCredential(digest)) return ferrum::CommandResult{kRejected, {}};
         if (before == security::Trust::Unlocked && trust_.state() == security::Trust::Locked) {
             broker_.clear();
             publish_("security.trust", {{"state", ferrum::Value(int64_t{0})}});
