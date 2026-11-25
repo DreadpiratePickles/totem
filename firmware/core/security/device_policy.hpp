@@ -2,8 +2,7 @@
 
 // Host-checkable policy for the ESP32-S3 release image. The device itself applies
 // these with ESP-IDF (see firmware/security/sdkconfig.release). This header is what
-// the tests pin, so a release config that leaves JTAG on or flash encryption in
-// development mode fails here before anyone flashes it.
+// the tests pin as rules. tests/check_secure_boot_config.sh is what checks the config file itself.
 //
 // Key provisioning (do this once, on a trusted machine, over the pogo dock):
 //   1. Generate the secure-boot v2 signing key (RSA-3072) offline. The S3 ROM accepts no other scheme. The private

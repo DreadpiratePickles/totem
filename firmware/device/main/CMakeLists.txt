@@ -3,3 +3,8 @@ idf_component_register(
     INCLUDE_DIRS "." "../.."
     REQUIRES esp_driver_i2c
 )
+
+# Release flash encryption is what marks a release image (firmware/security/sdkconfig.release).
+if(CONFIG_SECURE_FLASH_ENCRYPTION_MODE_RELEASE)
+    target_compile_definitions(${COMPONENT_LIB} PRIVATE TOTEM_RELEASE)
+endif()
