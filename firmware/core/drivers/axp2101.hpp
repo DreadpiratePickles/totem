@@ -48,7 +48,8 @@ public:
     bool setDcdcOn(uint8_t mask, bool on);
     bool setLdoOn(uint8_t mask, bool on);
     bool setDcdc4Millivolts(int millivolts);
-    // Sets the voltages, turns on DCDC1 and DCDC4, and leaves every switched rail off.
+    // Turns every switched rail (the LDOs above and DCDC5) off, sets the voltages, then turns on DCDC1
+    // and DCDC4. A failure leaves the rails that could be reached off. False if any step failed.
     bool bringUpRails();
     bool batteryPercent(uint8_t& percent);
     bool readIrq(uint8_t status[3]);

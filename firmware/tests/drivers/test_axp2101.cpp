@@ -106,3 +106,58 @@ TEST(Axp2101, FuelGaugeAndIrqClearRoundTrip) {
     ASSERT_TRUE(pmic.clearIrq(status));
     EXPECT_EQ(bus.at(Axp2101::kRegIrqStatus), 0x01);
 }
+
+namespace {
+
+// Records the order of writes, and fails writes to one register.
+class OrderedBus : public MockBus {
+public:
+    int failReg = -1;
+    std::vector<std::pair<uint8_t, uint8_t>> writes;
+    bool write(uint8_t addr, uint8_t reg, const uint8_t* data, size_t len) override {
+        if (reg == failReg) return false;
+        writes.emplace_back(reg, data[0]);
+        return MockBus::write(addr, reg, data, len);
+    }
+};
+
+void everythingOn(OrderedBus& bus) {
+    bus.write8(Axp2101::kAddr, Axp2101::kRegDcdcOn, 0x1F);
+    bus.write8(Axp2101::kAddr, Axp2101::kRegLdoOn, Axp2101::kSwitchedLdos);
+    bus.writes.clear();
+}
+
+}  // namespace
+
+TEST(Axp2101, BringUpTurnsTheDisplayRailOffBeforeSettingItsVoltage) {
+    OrderedBus bus;
+    everythingOn(bus);
+    ASSERT_TRUE(Axp2101(bus).bringUpRails());
+    EXPECT_EQ(bus.at(Axp2101::kRegDcdcOn) & Axp2101::kDcdc5, 0);
+    size_t off = bus.writes.size(), volts = bus.writes.size();
+    for (size_t i = 0; i < bus.writes.size(); ++i) {
+        if (bus.writes[i].first == Axp2101::kRegDcdcOn && !(bus.writes[i].second & Axp2101::kDcdc5) && off > i) off = i;
+        if (bus.writes[i].first == Axp2101::kRegDcdc5V) volts = i;
+    }
+    ASSERT_LT(volts, bus.writes.size());
+    EXPECT_LT(off, volts);
+}
+
+TEST(Axp2101, AVoltageWriteFailureStillLeavesEverySwitchedRailOff) {
+    for (int reg : {int{Axp2101::kRegDcdc1V}, int{Axp2101::kRegDcdc4V}, int{Axp2101::kRegDcdc5V}}) {
+        OrderedBus bus;
+        everythingOn(bus);
+        bus.failReg = reg;
+        EXPECT_FALSE(Axp2101(bus).bringUpRails());
+        EXPECT_EQ(bus.at(Axp2101::kRegLdoOn) & Axp2101::kSwitchedLdos, 0) << reg;
+        EXPECT_EQ(bus.at(Axp2101::kRegDcdcOn) & Axp2101::kDcdc5, 0) << reg;
+    }
+}
+
+TEST(Axp2101, AnLdoFailureDoesNotKeepTheDisplayRailOn) {
+    OrderedBus bus;
+    everythingOn(bus);
+    bus.failReg = Axp2101::kRegLdoOn;
+    EXPECT_FALSE(Axp2101(bus).bringUpRails());
+    EXPECT_EQ(bus.at(Axp2101::kRegDcdcOn) & Axp2101::kDcdc5, 0);
+}

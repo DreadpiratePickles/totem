@@ -47,21 +47,21 @@ bool Axp2101::setDcdc4Millivolts(int millivolts) {
 }
 
 bool Axp2101::bringUpRails() {
-    // DCDC3 stays off. DCDC1 is 3.3 V. DCDC4 is 1.80 V. DCDC5 is the display at 3.3 V.
+    // Off first, and each attempted whatever the other did: a warm reset or a later failure must not
+    // leave a switched rail on. They stay off because each costs standby current, so the driver that
+    // owns the part turns its rail on. DCDC3 is unused.
+    const bool ldosOff = setLdoOn(kSwitchedLdos, false);
+    const bool dcdcsOff = setDcdcOn(static_cast<uint8_t>(kDcdc3 | kDcdc5), false);
+    if (!ldosOff || !dcdcsOff) return false;
+
+    // DCDC1 is 3.3 V. DCDC4 is 1.80 V. DCDC5 is the display at 3.3 V.
     if (!bus_.write8(kAddr, kRegDcdc1V, static_cast<uint8_t>((3300 - 1500) / 100))) return false;
     if (!setDcdc4Millivolts(1800)) return false;
     if (!bus_.write8(kAddr, kRegDcdc5V, dcdc5Code(3300))) return false;
-    if (!setDcdcOn(static_cast<uint8_t>(kDcdc1 | kDcdc4), true)) return false;
-    if (!setDcdcOn(kDcdc3, false)) return false;
-    // Switched rails are off before their voltages change, and stay off: each one costs standby
-    // current, so the driver that owns the part turns its rail on.
-    if (!setLdoOn(kSwitchedLdos, false)) return false;
     const uint8_t v33 = aldoCode(3300);
-    if (!bus_.write8(kAddr, kRegAldo1V, v33)) return false;
-    if (!bus_.write8(kAddr, static_cast<uint8_t>(kRegAldo1V + 1), v33)) return false;
-    if (!bus_.write8(kAddr, static_cast<uint8_t>(kRegAldo1V + 2), v33)) return false;
-    if (!bus_.write8(kAddr, static_cast<uint8_t>(kRegAldo1V + 3), v33)) return false;
-    return bus_.write8(kAddr, static_cast<uint8_t>(kRegAldo1V + 4), v33);
+    for (uint8_t i = 0; i < 5; ++i)  // ALDO1..4, BLDO1
+        if (!bus_.write8(kAddr, static_cast<uint8_t>(kRegAldo1V + i), v33)) return false;
+    return setDcdcOn(static_cast<uint8_t>(kDcdc1 | kDcdc4), true);
 }
 
 bool Axp2101::batteryPercent(uint8_t& percent) {
