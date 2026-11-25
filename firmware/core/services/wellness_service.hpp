@@ -170,7 +170,6 @@ private:
     bool resting_() const;
     bool tooFarAhead_(uint64_t t_ms, uint64_t now_ms);  // the lead gate
     void trackClock_(uint64_t t_ms);                    // newestT_ and its resync
-    void eraseAccel_(uint64_t from, uint64_t to);       // keeps accel samples with from <= t <= to
 
     wellness::ISensorSource& sensor_;
     ferrum::Bus* bus_ = nullptr;

@@ -274,6 +274,17 @@ TEST(VitalsWindow, OneFutureTimestampDoesNotDisableTheWindow) {
     }
 }
 
+TEST(VitalsWindow, ResyncTakesTheNewestTimeOfTheRunNotItsLast) {
+    VitalsWindow w;
+    w.onSample(s(SensorChannel::Spo2, 98, 1000000000));
+    for (int i = 0; i < static_cast<int>(VitalsWindow::kResyncSamples); ++i)
+        w.onSample(s(SensorChannel::HeartRate, 72, i == 3 ? 100000 : 1000 + static_cast<uint64_t>(i) * 1000));
+    EXPECT_FALSE(w.hr().has_value());  // the last sample (8000) is over 60 s behind 100000
+    w.onSample(s(SensorChannel::HeartRate, 75, 50000));  // 50 s behind: kept
+    ASSERT_TRUE(w.hr().has_value());
+    EXPECT_EQ(*w.hr(), 75);
+}
+
 TEST(VitalsWindow, FewerStaleSamplesThanTheResyncRunAreIgnored) {
     VitalsWindow w;
     const uint64_t now = 10000000;

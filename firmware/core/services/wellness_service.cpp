@@ -136,17 +136,8 @@ void WellnessService::trackClock_(uint64_t t_ms) {
         return;
     }
     newestT_ = stale_.newest();
-    eraseAccel_(0, newestT_);
     if (skinT_ > newestT_) skinTempC_.reset();
     nights_.rewind(static_cast<uint32_t>(newestT_ / kNightMs));
-}
-
-void WellnessService::eraseAccel_(uint64_t from, uint64_t to) {
-    std::erase_if(accel_, [&](const auto& p) {
-        if (p.first >= from && p.first <= to) return false;
-        accelSum_ -= p.second;
-        return true;
-    });
 }
 
 void WellnessService::tick(uint64_t now_ms) {
@@ -181,8 +172,14 @@ void WellnessService::tick(uint64_t now_ms) {
         }
     }
 
-    // Age the accel window (relative to the newest sample time).
-    eraseAccel_(newestT_ > kRestingWindowMs ? newestT_ - kRestingWindowMs : 0, newestT_);
+    // Age the accel window (relative to the newest sample time). A point later than the newest time was
+    // stamped by a clock that has since been corrected (trackClock_).
+    const uint64_t cutoff = newestT_ > kRestingWindowMs ? newestT_ - kRestingWindowMs : 0;
+    std::erase_if(accel_, [&](const auto& p) {
+        if (p.first >= cutoff && p.first <= newestT_) return false;
+        accelSum_ -= p.second;
+        return true;
+    });
 
     // Current vitals.
     const std::optional<int> hr = vitals_.hr();

@@ -371,6 +371,18 @@ TEST(WellnessServiceTime, SampleAtTheLeadLimitIsAccepted) {
     EXPECT_EQ(over.svc.snapshot().hr, 0);
 }
 
+// Scattered bad timestamps never add up to a run, however many there are.
+TEST(WellnessServiceTime, ScatteredFutureTimestampsAreNeverBelieved) {
+    Rig r;
+    for (int i = 1; i <= 40; ++i) {
+        const uint64_t t = static_cast<uint64_t>(i) * 1000;
+        r.src.inject(SensorChannel::HeartRate, 200, t + 10 * WellnessService::kMaxSampleLeadMs);
+        r.nominalAt(t);
+        r.svc.tick(t);
+        EXPECT_EQ(r.svc.snapshot().hr, 60) << i;
+    }
+}
+
 // Not a wedge the other way: a sensor clock that really runs ahead is believed after a bounded run.
 TEST(WellnessServiceTime, PersistentlyOffsetSensorClockIsAcceptedAfterTheRun) {
     Rig r;

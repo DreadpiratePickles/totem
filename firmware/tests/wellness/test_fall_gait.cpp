@@ -443,6 +443,28 @@ TEST(FallGait, SettleIsBoundedInSamplesUnderAFrozenClock) {
     }
 }
 
+// A second impact (the body bounces) gets a settle and an evidence count of its own.
+TEST(FallGait, SecondImpactRestartsTheSettleAndItsSampleBound) {
+    FallGait g;
+    g.onSample(accel(4500, 1000));
+    for (uint64_t i = 1; i <= 150; ++i) g.onSample(accel(i % 2 ? 1600 : 1000, 1000 + 3 * i));  // 450 ms
+    g.onSample(accel(4600, 1460));
+    for (uint64_t i = 1; i <= 150; ++i) g.onSample(accel(i % 2 ? 1600 : 1000, 1460 + 3 * i));
+    fillRest(g, 2000, 1460 + FallGait::kConfirmMs - 1);
+    EXPECT_FALSE(g.fallDetected());  // timed from the second impact
+    fillRest(g, 1460 + FallGait::kConfirmMs, 1460 + FallGait::kConfirmMs + 100);
+    EXPECT_TRUE(g.fallDetected());
+}
+
+TEST(FallGait, StillnessBeforeASecondImpactIsNotEvidenceAfterIt) {
+    FallGait g;
+    g.onSample(accel(4500, 1000));
+    fillRest(g, 1100, 4000);
+    g.onSample(accel(4500, 4100));
+    for (uint64_t t : {5500u, 6900u, 8300u, 9700u}) g.onSample(accel(1000, t));
+    EXPECT_FALSE(g.fallDetected());
+}
+
 TEST(FallGait, FirstEverSampleAboveThresholdIsNotAStep) {
     FallGait g;
     g.onSample(accel(1600, 0));
@@ -570,6 +592,14 @@ TEST(FallGaitTime, ResyncDropsADipSeenOnTheAbandonedClock) {
     g.onSample(accel(3000, 3000));  // an ordinary knock: no dip on this clock
     fillRest(g, 3100, 20000);
     EXPECT_FALSE(g.fallDetected());
+}
+
+TEST(FallGaitTime, StepsOfTheAbandonedClockNeverReappearInTheCadence) {
+    FallGait g;
+    walk(g, 100000, 4);
+    fillRest(g, 90000, 102000);  // resyncs back, then stands still through the abandoned step times
+    EXPECT_EQ(g.cadence(), 0);
+    EXPECT_EQ(g.steps(), 4u);
 }
 
 // A real pause (watch off the wrist) longer than kMaxForwardStepMs: the new time is adopted.
