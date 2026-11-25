@@ -6,6 +6,9 @@
 
 namespace totem::capture {
 
+// Numbers from www.tcpdump.org/linktypes.html. The BLE source gives link-layer PDUs, so 256 is the one
+// that fits. The HCI types do not: 187 is BLUETOOTH_HCI_H4 (bare HCI UART packets) and 201 is
+// BLUETOOTH_HCI_H4_WITH_PHDR (the same behind a 4-byte direction field).
 inline constexpr uint32_t kLinktypeRadiotap = 127;   // LINKTYPE_IEEE802_11_RADIOTAP
 inline constexpr uint32_t kLinktypeBleLlPhdr = 256;  // LINKTYPE_BLUETOOTH_LE_LL_WITH_PHDR
 
