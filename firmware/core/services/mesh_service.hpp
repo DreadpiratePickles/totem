@@ -40,7 +40,8 @@
 //   * Frames whose claimed sender differs from the transport-level sender, or that are not
 //     addressed to this node, are dropped.
 //   * Message ids are the sender's: a text is a duplicate only of one from the same sender, and a text from
-//     a session only of another from that peer's sessions. Nothing received touches an outbound message
+//     a session only of another from that peer's sessions. An UNBOUND sender is only a claim: any link-key
+//     holder can speak as one and use up its ids, so that its own text is acked and not shown. Nothing received touches an outbound message
 //     except an ack from its recipient.
 //
 // Per-peer sessions (C-2). Only with a link key set.
@@ -95,15 +96,16 @@
 //   overwritten (store.bind) with the card's exact pub/id/name and Verified - a Verified flag is
 //   never attached to a pub other than the one on the tapped card. Emits mesh.contact and buzzes
 //   kHapticConfirm. A card that fails to decode changes nothing, emits nothing, and buzzes
-//   kHapticBadCard. So does a card whose id is already Verified with another key (ids are 48 bits, so a
-//   second key for one can be searched for): a tap never moves a Verified contact, or the messages queued
-//   for it, to a new key. An id follows from its key, so a legitimate new key is a new contact.
+//   kHapticBadCard. So does a card whose key is a low-order point, and one whose id is already Verified
+//   with another key (ids are 48 bits, so a second key for one can be searched for): a tap never moves a
+//   Verified contact, or the messages queued for it, to a new key. An id follows from its key, so a
+//   legitimate new key is a new contact. Whoever is tapped first keeps the id: there is no removal yet.
 //
 //   Command "contact.verify" (Tier::T2), args { "peer": Bytes[6] } - explicit user confirmation
 //   of an existing contact that already has a bound key. Result codes:
 //       kVerifyOk = 0, kVerifyBadArgs = 400, kVerifyUnknown = 404,
-//       kVerifyNoKey = 409 (contact still has the all-zero TOFU placeholder pub: there is no key
-//       to verify; tap its card instead). Emits mesh.contact on success.
+//       kVerifyNoKey = 409 (contact still has the all-zero TOFU placeholder pub, or another low-order
+//       point: there is no key to verify; tap its card instead). Emits mesh.contact on success.
 //
 //   Command "mesh.identity.reset" (Tier::T3): dispatch never runs a T3 handler in Phase 0 (it
 //   answers 202). The handler is registered so the action exists/is tiered, and is itself inert.
@@ -179,7 +181,8 @@ public:
     // 32-byte mesh link key. When set, every frame on the air is version 2 (XChaCha20-Poly1305 with a
     // random nonce) or, with bound contacts, version 3 (a session with this key as its PSK). `entropy`
     // must outlive the service. Message ids then start at a random value, so a reboot or a second sender
-    // cannot reuse one a peer has already stored.
+    // cannot reuse one a peer has already stored. Without entropy a text is accepted, never transmitted,
+    // and ends as Failed.
     // False for an all-zero key: nothing changes, and a service left without a key then sends nothing.
     // A release build refuses to start without a key and neither sends nor reads plaintext.
     bool setLinkKey(const crypto::Key32& key, crypto::IEntropy& entropy);
@@ -201,6 +204,7 @@ private:
         bool sent;    // the radio has accepted it at least once
     };
     mesh::MsgId allocId_();
+    void drawIds_();
     void setDelivery_(mesh::MsgId id, mesh::Delivery d);
 
     void onReceive_(const mesh::MeshPacket& pkt);
@@ -233,6 +237,7 @@ private:
     hal::IClock* clock_ = nullptr;
     hal::IHaptics* haptics_ = nullptr;
     mesh::MsgId nextId_ = 1;
+    std::optional<mesh::MsgId> drawnFrom_;  // ids below it were numbered without entropy, or without a key
     crypto::IEntropy* entropy_ = nullptr;  // set together with linkKey_
     std::optional<crypto::noise::Secret> linkKey_;
     bool keyRefused_ = false;  // someone meant to encrypt: no plaintext, even in a dev build

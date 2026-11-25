@@ -25,6 +25,9 @@ using PeerId = std::array<uint8_t, 6>;
 // store treats a different pub for a known id as a key conflict (it never silently rebinds).
 PeerId peerIdOf(const PublicKey& pub);
 
+// False for a low-order point: X25519 with it is zero whatever the private key, so no key can be agreed.
+bool usableKey(const PublicKey& pub);
+
 // A short, human-comparable safety number for out-of-band verification of a key binding (like
 // Signal's safety numbers). Order-independent: both parties compute the same value from their two
 // public keys. Rendered as 12 decimal digits in three space-separated groups of four.

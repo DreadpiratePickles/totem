@@ -18,7 +18,9 @@
 // can reject anything, and the PSK is not mixed in until message 2. So anyone able to transmit could make
 // this node do X25519, and any holder of the link key could get in the way of any pair.
 // - The pair MAC stops new frames from anybody but the peer itself, other link-key holders included. Its
-//   key costs one X25519 per bound contact and power cycle and is then cached (pairs_, RAM only).
+//   key costs one X25519 per bound contact and power cycle and is then cached (pairs_, RAM only), and so
+//   is the failure when a contact's key is a low-order point. Past kMaxPairs contacts the least recently
+//   heard is derived again, one per 2 s over all contacts.
 // - The token stops recorded Handshake1: a keyed hash, under a secret drawn at boot, of the peer and a 20 s
 //   time slot. A recording is dead after 40 s and is in Pair::seen until then.
 // So no forged or recorded frame reaches a Diffie-Hellman except that one per contact. What a bound contact
@@ -34,12 +36,15 @@
 //   transmitted does not change its chance. Every genuine retry is a new Hello.
 // - A Challenge is never longer than 34 bytes plus 8 for each further 26-byte Hello heard.
 // Residual: with D different unanswered recordings of that contact arriving between two answers, a genuine
-// Hello is in the next one with probability min(1, 8/(D+1)); D is bounded by air time (about 71 per 4 s at
-// SF7/125 kHz with the channel full, 11 %). Whoever can fill the channel can jam it outright for the same
-// air time, which no protocol here prevents. With recordings of N contacts a turn takes up to N seconds.
+// Hello is in the next one with probability min(1, 8/(D+1)); D is bounded by air time (about 65 per 4 s at
+// SF7/125 kHz with the channel full, 12 %). Whoever can fill the channel can jam it outright for the same
+// air time, which no protocol here prevents. Recordings of many contacts are cheaper than that: the 1 per
+// second is shared, so a turn takes up to N seconds with N contacts recorded, and one Hello a second (about
+// 6 % of the air) made 3 of 12 texts fail with N = 40 and 7 of 12 with N = 80. A text waits 20 s, then Failed.
 // A forged Transport frame costs at most 8 REKEYs and one tag check.
 //
-// Time: everything runs on time_(), which advances with the caller's clock and never goes back. A clock
+// Time: everything runs on time_(), which advances with the caller's clock and never goes back. All calls
+// must use one clock: two that differ by more than 10 s make it run fast, and sessions expire early. A clock
 // step backwards neither stops anything nor revives a token, and lifetimes still only count elapsed time.
 //
 // Simultaneous open: the node with the lower public key wins. It ignores the peer's Hello and
@@ -159,7 +164,7 @@ public:
     // Handshake messages that have cost an X25519 operation as receiver. For tests and diagnostics.
     uint32_t dhMessages() const { return dhMessages_; }
     // Contacts whose pair MAC key is held, and how often one was derived (one X25519 each).
-    size_t pairCount() const { return pairs_.size(); }
+    size_t pairCount() const;
     uint32_t pairDerivations() const { return pairDerivations_; }
 
 private:
@@ -223,6 +228,7 @@ private:
     struct Pair {
         PublicKey pub{};
         PeerId id{};
+        bool usable = false;  // false: a low-order key; kept so that it is not derived again
         crypto::noise::Secret mac;
         uint64_t usedMs = 0;
         Bucket dh{kDhBurst, 0};

@@ -455,13 +455,14 @@ TEST(MeshServiceSession, AnotherLinkKeyHolderCannotSpeakAsABoundContact) {
     m.reboot();
     ASSERT_EQ(m.svc->send(air.a.id.id, "this is B"), MeshService::kSendOk);
     air.a.topics.clear();
-    size_t exchanged = 0;
+    size_t tried = 0, answered = 0;
     for (int i = 0; i < 12; ++i) {
         for (auto& [to, f] : asB.takeOutbound()) {
             air.a.hear(air.b.id.id, f);
-            ++exchanged;
+            ++tried;
         }
         for (auto& [to, f] : air.a.adapter.takeOutbound()) {
+            ++answered;
             asB.injectInbound(air.a.id.id, f);
             asB.poll();
         }
@@ -469,7 +470,8 @@ TEST(MeshServiceSession, AnotherLinkKeyHolderCannotSpeakAsABoundContact) {
         m.svc->tick(air.now);
         air.a.svc->tick(air.now);
     }
-    EXPECT_GT(exchanged, 1u);  // it really got as far as Handshake1
+    EXPECT_GT(tried, 1u);
+    EXPECT_EQ(answered, 0u);  // not even a Challenge: Mallory cannot compute the pair MAC
     air.a.hear(air.b.id.id, v2(air.a, mesh::FrameType::Text, 901, "this is B", air.b.id.id));
     EXPECT_TRUE(air.a.ms.all().empty());
     EXPECT_TRUE(air.a.topics.empty());
@@ -624,6 +626,146 @@ TEST(MeshServiceSession, WithoutEntropyABoundPeerIsSentNothing) {
     for (int i = 0; i < 10; ++i) a.svc->tick(now += MeshService::kAckTimeoutMs);
     EXPECT_TRUE(a.adapter.takeOutbound().empty());
     EXPECT_EQ(a.lastOut(), mesh::Delivery::Failed);
+}
+
+namespace {
+// Not ready for the first `failures` calls.
+struct LateEntropy final : crypto::IEntropy {
+    int failures;
+    fixtures::SeededEntropy inner;
+    LateEntropy(int n, uint64_t seed) : failures(n), inner(seed) {}
+    bool fill(uint8_t* out, std::size_t n) override {
+        if (failures > 0) {
+            --failures;
+            return false;
+        }
+        return inner.fill(out, n);
+    }
+};
+// Encodings of points of order 1, 2 and 4, and of 0 and 1 above the field prime 2^255 - 19, each with and
+// without the unused top bit (RFC 7748, section 5: the receiver masks it and reduces).
+std::vector<mesh::PublicKey> lowOrderKeys() {
+    mesh::PublicKey zero{}, one{}, pMinus1{};
+    one[0] = 1;
+    pMinus1.fill(0xFF);
+    pMinus1[0] = 0xEC;
+    pMinus1[31] = 0x7F;
+    mesh::PublicKey p = pMinus1, pPlus1 = pMinus1;
+    p[0] = 0xED;
+    pPlus1[0] = 0xEE;
+    std::vector<mesh::PublicKey> all{zero, one, pMinus1, p, pPlus1};
+    for (size_t i = 0; i < 5; ++i) {
+        mesh::PublicKey k = all[i];
+        k[31] |= 0x80;
+        all.push_back(k);
+    }
+    return all;
+}
+}  // namespace
+
+TEST(MeshServiceSession, ALowOrderKeyIsNeverBound) {
+    for (const mesh::PublicKey& key : lowOrderKeys()) {
+        uint64_t now = kT0;
+        Peer b{22, &now};
+        const mesh::PeerId id = mesh::peerIdOf(key);
+        b.svc->onNfcCard(mesh::encodeCard(key, id, "Mallory"));
+        EXPECT_EQ(b.cs.get(id), nullptr);
+        EXPECT_TRUE(b.topics.empty());
+        // Nor confirmed when one is stored already.
+        mesh::Contact c;
+        c.id = id;
+        c.pub = key;
+        b.cs.add(c);
+        const auto r = b.bus.dispatch({"contact.verify",
+                                       ferrum::Value(ferrum::Value::Map{
+                                           {"peer", ferrum::Value(ferrum::Value::Bytes(id.begin(), id.end()))}}),
+                                       ferrum::Tier::T2, 1, ferrum::Source::Local});
+        EXPECT_EQ(r.code, MeshService::kVerifyNoKey);
+        EXPECT_EQ(b.cs.get(id)->trust, mesh::Trust::Unverified);
+    }
+}
+
+TEST(MeshServiceSession, JunkUnderAStoredLowOrderContactBlocksNobody) {
+    // Bound by an older firmware. An outsider without any key transmits under its id all the time.
+    for (const bool victimSends : {false, true}) {
+        Air air;
+        mesh::Contact evil;
+        evil.pub[0] = 1;
+        evil.id = mesh::peerIdOf(evil.pub);
+        evil.trust = mesh::Trust::Verified;
+        air.b.cs.bind(evil);
+        Bytes junk(mesh::kHelloSize, 0);
+        junk[0] = mesh::kSessionVersion;
+        for (int i = 0; i < 400; ++i) {  // more than any burst
+            air.b.hear(evil.id, junk);
+            air.step(62);
+        }
+        if (victimSends) air.say(air.b, air.a, "x");
+        else air.say(air.a, air.b, "x");
+        for (int i = 0; i < 100; ++i) {
+            air.b.hear(evil.id, junk);
+            air.step(62);
+        }
+        EXPECT_EQ((victimSends ? air.b : air.a).lastOut(), mesh::Delivery::Acked);
+    }
+}
+
+TEST(MeshServiceSession, LateEntropyDoesNotMakeIdsRepeatAcrossReboots) {
+    // Fails only while the link key is being set, in two power cycles; nothing is kept of the first.
+    Air air;
+    for (uint64_t boot = 0; boot < 2; ++boot) {
+        LateEntropy late(1, 500 + boot);
+        Peer a{11, &air.now, &late};
+        a.tap(air.b);
+        ASSERT_EQ(a.svc->send(air.b.id.id, "text " + std::to_string(boot)), MeshService::kSendOk);
+        for (int i = 0; i < 20; ++i) {
+            for (auto& [to, f] : a.adapter.takeOutbound()) air.b.hear(a.id.id, f);
+            for (auto& [to, f] : air.b.adapter.takeOutbound()) a.hear(air.b.id.id, f);
+            air.now += 1000;
+            a.svc->tick(air.now);
+            air.b.svc->tick(air.now);
+        }
+        EXPECT_EQ(a.lastOut(), mesh::Delivery::Acked);
+    }
+    EXPECT_EQ(air.b.inbox(), (std::vector<std::string>{"text 0", "text 1"}));
+}
+
+TEST(MeshServiceSession, ATextNumberedWithoutEntropyIsNeverTransmitted) {
+    for (const bool bound : {false, true}) {
+        uint64_t now = kT0;
+        LateEntropy late(2, 900);  // setLinkKey and the first send
+        Peer a{11, &now, &late}, b{22, &now};
+        if (bound) a.tap(b);
+        mesh::MsgId first = 0, second = 0;
+        ASSERT_EQ(a.svc->send(b.id.id, "first", &first), MeshService::kSendOk);
+        for (int i = 0; i < 10; ++i) a.svc->tick(now += MeshService::kAckTimeoutMs);
+        EXPECT_TRUE(a.adapter.takeOutbound().empty());
+        EXPECT_EQ(a.lastOut(), mesh::Delivery::Failed);
+        ASSERT_EQ(a.svc->send(b.id.id, "second", &second), MeshService::kSendOk);
+        EXPECT_FALSE(a.adapter.takeOutbound().empty());
+        EXPECT_GT(second, uint64_t{1} << 40);  // drawn, not counted
+    }
+}
+
+TEST(MeshServiceSession, ATextNumberedWithoutEntropyStaysUnsentWhenEntropyReturns) {
+    uint64_t now = kT0;
+    LateEntropy late(2, 901);
+    Peer a{11, &now, &late}, b{22, &now};
+    mesh::MsgId first = 0, second = 0;
+    ASSERT_EQ(a.svc->send(b.id.id, "first", &first), MeshService::kSendOk);
+    ASSERT_EQ(a.svc->send(b.id.id, "second", &second), MeshService::kSendOk);
+    size_t seconds = 0;
+    for (int i = 0; i < 10; ++i) {
+        for (auto& [to, f] : a.adapter.takeOutbound()) {
+            const auto frame = mesh::decodeSecure(f, linkKey());
+            ASSERT_TRUE(frame);
+            EXPECT_EQ(frame->id, second);
+            ++seconds;
+        }
+        a.svc->tick(now += MeshService::kAckTimeoutMs);
+    }
+    EXPECT_EQ(seconds, size_t{1} + MeshService::kMaxRetries);
+    EXPECT_EQ(a.ms.all()[0].delivery, mesh::Delivery::Failed);
 }
 
 TEST(MeshServiceSession, AWrongLinkKeyIsSilence) {

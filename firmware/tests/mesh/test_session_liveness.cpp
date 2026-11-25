@@ -181,8 +181,8 @@ TEST(SessionLiveness, AContactServedRecentlyWaitsForOneThatWasNot) {
 }
 
 TEST(SessionLiveness, ManyRecordingsAtAnyRateOnlyDelayTheHonestPeer) {
-    // 71 different 22-byte Hellos per 4 s is a full LoRa channel at SF7, 125 kHz (about 56 ms each). Beyond
-    // that the attacker is simply jamming. The repeat count must not matter, only how many are distinct.
+    // A full LoRa channel at SF7, 125 kHz carries about 65 different 26-byte Hellos per 4 s (about 62 ms
+    // each); 71 is past that. Beyond it the attacker is simply jamming. The repeat count must not matter, only how many are distinct.
     for (const size_t repeat : {1u, 5u}) {
         for (uint64_t seed = 0; seed < 6; ++seed) {
             World w(900 + seed);
@@ -330,6 +330,49 @@ TEST(SessionLiveness, ALowOrderKeyHasNoPairKey) {
     EXPECT_TRUE(hub.s->initiate(low, kT0).empty());
     EXPECT_EQ(hub.s->pairCount(), 0u);
     EXPECT_EQ(hub.s->peerCount(), 0u);
+}
+
+TEST(SessionLiveness, JunkUnderALowOrderKeyCostsOneDerivationAndBlocksNobody) {
+    Node hub(1, 1), honest(77, 78);
+    mesh::PublicKey low{};
+    low[0] = 1;
+    for (size_t size : {mesh::kHelloSize, mesh::kChallengeSize, mesh::kHandshake1Size, mesh::kHandshake2Size}) {
+        Bytes junk(size, 0);
+        junk[0] = mesh::kSessionVersion;
+        junk[1] = size == mesh::kHelloSize ? 0 : size == mesh::kChallengeSize ? 1 : size == mesh::kHandshake1Size ? 2 : 3;
+        // A MAC under an all-zero key, in case a failure is kept as one.
+        Bytes covered(hub.id.pub.begin(), hub.id.pub.end());
+        covered.insert(covered.end(), junk.begin(), junk.end() - 16);
+        const crypto::Mac16 m = crypto::blake2bMac(crypto::Key32{}, covered);
+        std::copy(m.begin(), m.end(), junk.end() - 16);
+        for (size_t i = 0; i < PeerSessions::kMaxPairs; ++i)
+            EXPECT_TRUE(hub.s->receive(low, junk, kT0).reply.empty());
+    }
+    EXPECT_EQ(hub.s->pairDerivations(), 1u);
+    EXPECT_EQ(hub.s->pairCount(), 0u);
+    EXPECT_FALSE(hub.s->receive(honest.id.pub, honest.s->initiate(hub.id.pub, kT0), kT0).reply.empty());
+    EXPECT_FALSE(hub.s->initiate(fixtures::identity(88).pub, kT0).empty());
+    hub.s->forget(mesh::peerIdOf(low));
+    hub.s->receive(low, Bytes{mesh::kSessionVersion, 0}, kT0);
+    EXPECT_EQ(hub.s->pairCount(), 2u);
+}
+
+TEST(SessionLiveness, TheLeastRecentlyHeardPairMakesRoom) {
+    Node hub(1, 1);
+    Bytes junk(mesh::kHelloSize, 0);
+    junk[0] = mesh::kSessionVersion;
+    auto forge = [&](uint64_t i, uint64_t now) { hub.s->receive(fixtures::identity(5000 + i).pub, junk, now); };
+    for (uint64_t i = 0; i < PeerSessions::kMaxPairs; ++i) forge(i, kT0);
+    const uint64_t t = kT0 + 10 * PeerSessions::kDhRefillMs;
+    for (uint64_t i = 0; i < PeerSessions::kMaxPairs; ++i)
+        if (i != 7) forge(i, t);
+    forge(PeerSessions::kMaxPairs, t);  // pushes out 7
+    EXPECT_EQ(hub.s->pairDerivations(), PeerSessions::kMaxPairs + 1);
+    for (uint64_t i = 0; i < PeerSessions::kMaxPairs; ++i)
+        if (i != 7) forge(i, t);
+    EXPECT_EQ(hub.s->pairDerivations(), PeerSessions::kMaxPairs + 1);
+    forge(7, t);
+    EXPECT_EQ(hub.s->pairDerivations(), PeerSessions::kMaxPairs + 2);
 }
 
 TEST(SessionLiveness, RecordingsOfManyContactsDoNotLockOutOne) {

@@ -45,4 +45,13 @@ std::optional<Identity> Identity::generate(crypto::IEntropy& entropy) {
     return ident;
 }
 
+bool usableKey(const PublicKey& pub) {
+    PrivateKey any{};  // clamped by X25519; a multiple of 8, so it takes every low-order point to zero
+    any[0] = 8;
+    PublicKey out{};
+    const bool ok = crypto::x25519SharedChecked(out, any, pub);
+    crypto::wipe(out);
+    return ok;
+}
+
 }  // namespace totem::mesh

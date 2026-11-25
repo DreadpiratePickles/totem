@@ -354,7 +354,7 @@ TEST(Session, AHandshakeWhoseStaticIsNotTheClaimedPeersIsRefused) {
     EXPECT_FALSE(d.toHigh(message1(d.low.id)).reply.empty());  // only the static key was wrong
 }
 
-TEST(Session, ALinkKeyHolderCannotSpoilAnAttemptWithABadHandshake2) {
+TEST(Session, ABadHandshake2DoesNotSpoilAnAttempt) {
     Duo d;
     const auto t = d.trace();
     for (int i = 0; i < PeerSessions::kMaxHandshake2Tries - 1; ++i) {
@@ -393,6 +393,23 @@ TEST(Session, TokensAreBoundToThePeer) {
     ASSERT_EQ(cp.size(), mesh::kChallengeSize);
     ASSERT_EQ(cq.size(), mesh::kChallengeSize);
     EXPECT_NE(Bytes(cp.begin() + 10, cp.begin() + 18), Bytes(cq.begin() + 10, cq.begin() + 18));
+}
+
+TEST(Session, AReflectedControlFrameIsRefused) {
+    // Behavioural: nothing here knows how the MAC is laid out.
+    Duo d;
+    const Bytes hello = d.high.s->initiate(d.low.id.pub, d.now);  // high does not win, so it would answer a Hello
+    EXPECT_TRUE(silent(d.high.s->receive(d.low.id.pub, hello, d.now)));
+    const Bytes challenge = d.toLow(hello).reply;
+    ASSERT_FALSE(challenge.empty());
+    EXPECT_TRUE(silent(d.low.s->receive(d.high.id.pub, challenge, d.now)));
+    const Bytes hs1 = d.toHigh(challenge).reply;
+    ASSERT_FALSE(hs1.empty());
+    EXPECT_TRUE(silent(d.high.s->receive(d.low.id.pub, hs1, d.now)));
+    const Bytes hs2 = d.toLow(hs1).reply;
+    ASSERT_FALSE(hs2.empty());
+    EXPECT_TRUE(silent(d.low.s->receive(d.high.id.pub, hs2, d.now)));
+    EXPECT_TRUE(d.toHigh(hs2).established);
 }
 
 TEST(Session, AChallengeOfAnotherSizeIsRefused) {
@@ -515,7 +532,7 @@ TEST(Session, FloodOfForgedFramesDoesNothing) {
     EXPECT_EQ(d.high.s->peerCount(), 0u);
 }
 
-TEST(Session, ALinkKeyHolderCanOnlySpendTheDiffieHellmanBudget) {
+TEST(Session, OnlyTheContactItselfCanSpendItsDiffieHellmanBudget) {
     Duo d;
     // Somebody else's static key under low's name buys nothing at all.
     for (int i = 0; i < 60; ++i) {

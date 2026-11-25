@@ -89,16 +89,18 @@ reasons for each bound are in `core/mesh/session.hpp`; the policy is in `core/se
   text is 253 and 238 bytes on the air, under the 255 of LoRa. A handshake is 26 + 34 + 126 + 74 = 260 bytes.
 - IKpsk2 message 1 does not authenticate the PSK, and the responder has done a Diffie-Hellman before it can
   reject anything. So every control frame carries a MAC under a key of that pair (link key and X25519 of the
-  two static keys, cached: one X25519 per bound contact per power cycle), and Handshake1 a token the responder
-  issued less than 40 s ago (Hello / Challenge). Nothing forged or recorded reaches X25519 beyond that one, and
-  another holder of the link key is an outsider here.
+  two static keys, cached: one X25519 per bound contact per power cycle, a low-order key included), and
+  Handshake1 a token the responder issued less than 40 s ago (Hello / Challenge). Nothing forged or recorded
+  reaches X25519 beyond that one, and another holder of the link key is an outsider here. Past 256 contacts
+  the least recently heard is derived again, one per 2 s. A card with a low-order key is refused.
 - Hellos are answered without a slot to occupy: answered nonces are remembered (32 per contact), one Challenge
   per contact per 4 s answers up to 8 waiting Hellos drawn uniformly, and 1 per second over all contacts (burst
   8) goes to the contact answered longest ago. Retries are new Hellos. Pinned by `SessionLiveness.*`.
 - A bound contact that misbehaves spends its own Diffie-Hellman budget (burst 8, one per 2 s) and holds one
   unconfirmed slot, which the oldest gives up when all 8 are taken.
 - Time inside is elapsed time: a clock step back stalls nothing for more than 10 s and revives nothing.
-- Message ids belong to their sender, and a version 2 text never counts as a duplicate of a session text. A
+- Message ids belong to their bound sender, and start at a random value each power cycle; a text numbered
+  without entropy is never transmitted. A version 2 text never counts as a duplicate of a session text. A
   card for an id already Verified with another key is refused.
 - The symmetric ratchet steps every 16 messages by the explicit counter. No skipped-message keys are kept.
   There is no DH ratchet: it needs an answer per step, which LoRa does not give. Sessions are replaced by a
@@ -113,14 +115,20 @@ Open:
   fits 126 bytes of text in that, version 2 fits 111. The adapter must lower `kMaxBody` or fragment.
 - The device clock behind `IClock` must keep counting through sleep, or lifetimes stretch.
 - Availability residuals. An outsider replaying D different Hellos of one contact between two answers leaves a
-  genuine one a chance of min(1, 8/(D+1)) per 4 s: none lost up to 7; 11 % with the channel full (about 71 at
+  genuine one a chance of min(1, 8/(D+1)) per 4 s: none lost up to 7; 12 % with the channel full (about 65 at
   SF7, 125 kHz), where plain jamming does more. Measured over 60 seeds with all D played every 50 ms: D <= 8
   connects at the first Hello after the gap (3 s), D = 32 within 15 s, D = 71 median 19 s, p90 75 s, worst
-  183 s. A text only waits 20 s before it is reported Failed, so under such a flood it may have to be resent. With recordings of N contacts a turn takes up to N s. Each
-  recording costs one echo per power cycle until 32 newer ones push it out of memory.
+  183 s. A text only waits 20 s before it is reported Failed, so under such a flood it may have to be resent:
+  24 of 40 texts arrived at D = 71, 15 of 40 at D = 200. With recordings of N contacts a turn takes up to N s,
+  and this is cheaper than jamming: one Hello a second (about 6 % of the air) let 9 of 12 texts through at
+  N = 40 and 5 of 12 at N = 80. Each recording costs one echo per power cycle until 32 newer ones push it out
+  of memory.
 - Sixteen colluding bound contacts can evict another's session (16 sessions, least recently used first) and
   eight can crowd the unconfirmed slots. They were all tapped by the owner.
-- The shared link key still lets any holder speak as a peer that is NOT bound, and fill the 256-message log.
+- The shared link key still lets any holder speak as a peer that is NOT bound, use up that peer's message ids
+  (its own text is then acked and not shown), and fill the 256-message log.
+- Whoever is tapped first keeps a 48-bit id; a colliding card tapped later is refused, and no contact can be
+  removed.
 
 ## 5. Re-auth after wrist-loss (design; sim models the policy)
 "On-wrist = owner" lets a thief who dons the watch pass the latch. Design: on `TrustMachine` transition

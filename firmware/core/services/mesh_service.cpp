@@ -45,14 +45,18 @@ bool MeshService::setLinkKey(const crypto::Key32& key, crypto::IEntropy& entropy
     linkKey_ = crypto::noise::Secret(key);
     entropy_ = &entropy;
     sessions_ = std::make_unique<mesh::PeerSessions>(identity_, key, entropy);
-    uint8_t b[8];
-    // On failure ids stay at 1; nothing can be transmitted without entropy anyway.
-    if (entropy.fill(b, sizeof b)) {
-        uint64_t v = 0;
-        for (uint8_t x : b) v = (v << 8) | x;
-        nextId_ = (v >> 2) | 1;  // positive as int64, with room to count up
-    }
+    drawIds_();
     return true;
+}
+
+// On failure allocId_ tries again; until then texts are numbered but not transmitted.
+void MeshService::drawIds_() {
+    uint8_t b[8];
+    if (!entropy_->fill(b, sizeof b)) return;
+    uint64_t v = 0;
+    for (uint8_t x : b) v = (v << 8) | x;
+    nextId_ = (v >> 2) | (uint64_t{1} << 61);  // positive as int64, above any counted id
+    drawnFrom_ = nextId_;
 }
 
 bool MeshService::plaintextAllowed_() const {
@@ -102,8 +106,9 @@ void MeshService::start(ServiceContext& ctx) {
         std::copy(pb.begin(), pb.end(), peer.begin());
         const mesh::Contact* c = contacts_.get(peer);
         if (!c) return ferrum::CommandResult{kVerifyUnknown, {}};
-        // A TOFU contact carries an all-zero placeholder pub: there is no key to vouch for.
-        if (c->pub == mesh::PublicKey{}) return ferrum::CommandResult{kVerifyNoKey, {}};
+        // A TOFU contact carries an all-zero placeholder pub: there is no key to vouch for. It is also a
+        // low-order point, like the few other keys refused here.
+        if (!mesh::usableKey(c->pub)) return ferrum::CommandResult{kVerifyNoKey, {}};
         contacts_.setTrust(peer, mesh::Trust::Verified);
         publishContact_(*contacts_.get(peer));
         return ferrum::CommandResult{kVerifyOk, {}};
@@ -127,7 +132,7 @@ void MeshService::onNfcCard(const std::vector<uint8_t>& cardBytes) {
     // decodeCard rejects anything malformed AND any card whose embedded id != peerIdOf(pub),
     // so on success the (pub, id) pair is self-consistent and physically presented by the user.
     auto card = mesh::decodeCard(cardBytes);
-    if (!card) {
+    if (!card || !mesh::usableKey(card->pub)) {
         if (haptics_) haptics_->buzz(kHapticBadCard);
         return;  // no contact change, no event
     }
@@ -150,6 +155,7 @@ void MeshService::onNfcCard(const std::vector<uint8_t>& cardBytes) {
 mesh::MsgId MeshService::allocId_() {
     // Monotonic, and never an id already present in the conversation log (a peer-chosen
     // inbound id, or one persisted from before a restart) - Rx drops id collisions.
+    if (linkKey_ && !drawnFrom_) drawIds_();
     auto all = conversations_.all();
     for (;;) {
         mesh::MsgId id = nextId_++;
@@ -265,6 +271,9 @@ void MeshService::publish_(const char* topic, ferrum::Value::Map data) {
 
 bool MeshService::sendFrame_(mesh::FrameType type, mesh::MsgId id, const mesh::PeerId& to,
                              const std::string& body) {
+    // An id not drawn at random may be one the peer has stored from an earlier power cycle: it would ack
+    // the text and not show it.
+    if (type == mesh::FrameType::Text && linkKey_ && (!drawnFrom_ || id < *drawnFrom_)) return false;
     mesh::IMeshStack& stack = radio_.current();
     mesh::Frame f{mesh::kCurrentVersion, type, id, stack.self(), to, clock_ ? clock_->now_ms() : 0, body};
     if (const mesh::Contact* c = boundPeer_(to)) return sendSession_(f, c->pub);

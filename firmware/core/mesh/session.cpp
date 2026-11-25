@@ -111,6 +111,9 @@ size_t PeerSessions::respondingCount() const {
     return static_cast<size_t>(
         std::count_if(slots_.begin(), slots_.end(), [](const Slot& s) { return s.next.has_value(); }));
 }
+size_t PeerSessions::pairCount() const {
+    return static_cast<size_t>(std::count_if(pairs_.begin(), pairs_.end(), [](const Pair& p) { return p.usable; }));
+}
 bool PeerSessions::hasSession(const PublicKey& peer) const {
     const Slot* s = find_(peer);
     return s && s->current;
@@ -136,16 +139,23 @@ PeerSessions::Pair* PeerSessions::pair_(const PublicKey& peer, uint64_t now) {
     for (Pair& p : pairs_)
         if (p.pub == peer) {
             p.usedMs = now;
-            return &p;
+            return p.usable ? &p : nullptr;
         }
     // Past kMaxPairs contacts the least recently heard one makes room, at a bounded rate.
     if (!derivations_.take(static_cast<uint32_t>(kMaxPairs), kDhRefillMs, now)) return nullptr;
     ++pairDerivations_;
     noise::Secret shared;
-    if (!crypto::x25519SharedChecked(shared.b, self_.priv.b, peer)) return nullptr;
+    const bool usable = crypto::x25519SharedChecked(shared.b, self_.priv.b, peer);
     if (pairs_.size() >= kMaxPairs)
         pairs_.erase(std::min_element(pairs_.begin(), pairs_.end(),
                                       [](const Pair& a, const Pair& b) { return a.usedMs < b.usedMs; }));
+    if (!usable) {  // remembered without a MAC key, and refused above from now on
+        Pair& p = pairs_.emplace_back();
+        p.pub = peer;
+        p.id = peerIdOf(peer);
+        p.usedMs = now;
+        return nullptr;
+    }
     static constexpr std::string_view kLabel = "TOTEM mesh v3 pair mac";
     Bytes in;
     in.reserve(kLabel.size() + 4 * 32);  // never reallocated: it holds two keys
@@ -157,6 +167,7 @@ PeerSessions::Pair* PeerSessions::pair_(const PublicKey& peer, uint64_t now) {
     crypto::Hash64 h = crypto::blake2b(in);
     crypto::wipe(in);
     Pair& p = pairs_.emplace_back();
+    p.usable = true;
     std::copy_n(h.begin(), p.mac.b.size(), p.mac.b.begin());
     crypto::wipe(h);
     p.pub = peer;
