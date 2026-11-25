@@ -19,7 +19,8 @@
 //   4. every enabled submode gets tick(now_ms, *this) (expiry housekeeping)
 //
 // Bus events (ferrum::Value::Map; ints are int64; a Mac is a 6-byte Value::Bytes):
-//   armory.detection {band:int, addr:Bytes[6], rssi:int, label:str, submode:int, hits:int, category:int}
+//   armory.detection {band:int, addr:Bytes[6], rssi:int, label:str, submode:int, hits:int, category:int,
+//                     cotravel:bool (TrackerWatch only: the tracker has been travelling with the wearer)}
 //   armory.proximity {addr:Bytes[6], rssi:int, closeness:int, submode:int}
 //   armory.submode   {submode:int, enabled:bool}
 // band = armory::Band value (Ble=1, Wifi24=2); submode = armory::Submode value;
@@ -41,6 +42,8 @@
 //   kHapticDetect = 0x10   one confirm buzz, only the FIRST time a given addr is detected
 //                          (a flood from one device buzzes once; the set is cleared once it
 //                          reaches kMaxBuzzedAddrs so memory stays bounded).
+//   kHapticCoTravel = 0x11 one buzz when a tracker becomes co-travelling (again only after the
+//                          escalation has ended).
 //   Foxhunter proximity   = kHapticFoxBase    + (closeness >> 3)  -> 0x40..0x5F
 //   Sentinel  proximity   = kHapticSentryBase + (closeness >> 3)  -> 0x80..0x9F
 // Higher effect value within a range = nearer target = faster Geiger tick. Every proximity
@@ -59,7 +62,9 @@
 #include "core/armory/signature_db.hpp"
 #include "core/armory/submode.hpp"
 #include "core/armory/submodes/foxhunter_submode.hpp"
+#include "core/armory/submodes/trackerwatch_submode.hpp"
 #include "core/armory/watchlist.hpp"
+#include "core/hal/motion_hub.hpp"
 #include "core/services/service.hpp"
 
 namespace totem {
@@ -67,6 +72,7 @@ namespace totem {
 class ArmoryService final : public Service, public armory::DetectSink {
 public:
     static constexpr uint8_t kHapticDetect = 0x10;
+    static constexpr uint8_t kHapticCoTravel = 0x11;
     static constexpr uint8_t kHapticFoxBase = 0x40;
     static constexpr uint8_t kHapticSentryBase = 0x80;
     static constexpr size_t kMaxBuzzedAddrs = 512;
@@ -94,6 +100,11 @@ public:
     // Drive scheduling, polling, routing and expiry from the injected clock.
     void tick(uint64_t now_ms);
 
+    // One motion-hub event, for TrackerWatch's co-travel check. A push, not a poll: IMotionHub::poll()
+    // drains the hub, so its single owner polls it and passes each event to every consumer. No-op before
+    // start().
+    void onMotion(const hal::MotionEvent& e);
+
     // armory::DetectSink
     void onDetection(const armory::Detection& d) override;
     void onProximity(const armory::Proximity& p) override;
@@ -111,9 +122,11 @@ private:
     ferrum::Bus* bus_ = nullptr;
     hal::IHaptics* haptics_ = nullptr;
     std::vector<std::unique_ptr<armory::IDetectorSubmode>> engines_;
-    armory::FoxhunterSubmode* fox_ = nullptr;  // non-owning view into engines_
+    armory::FoxhunterSubmode* fox_ = nullptr;         // non-owning view into engines_
+    armory::TrackerWatchSubmode* tracker_ = nullptr;  // non-owning view into engines_
     uint32_t enabledMask_ = 0;
     std::set<armory::Mac> buzzed_;
+    std::set<armory::Mac> coTravelBuzzed_;  // trackers whose current escalation already buzzed
     std::vector<armory::Observation> buf_;
 };
 

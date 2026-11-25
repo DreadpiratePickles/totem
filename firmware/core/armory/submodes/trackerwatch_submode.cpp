@@ -12,8 +12,10 @@ void TrackerWatchSubmode::onObservation(const Observation& obs, DetectSink& sink
     if (!adv) return;
     const auto m = matchTracker(*adv);
     if (!m || !m->separated) return;  // only a SEPARATED tracker is alert-worthy
-    sink.onDetection(table_.upsert(Band::Ble, adv->addr, adv->rssi, obs.t_ms, trackerLabel(m->type),
-                                   Category::Tracker));
+    Detection d = table_.upsert(Band::Ble, adv->addr, adv->rssi, obs.t_ms, trackerLabel(m->type),
+                                Category::Tracker);
+    d.coTravel = coTravel_.onSighting(adv->addr, obs.t_ms);
+    sink.onDetection(d);
 }
 
 }  // namespace totem::armory
