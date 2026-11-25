@@ -26,4 +26,5 @@ Then `docs/open-tasks.md` and the newest file in `docs/sessions/`. Append to a s
     cd ../web && npm ci && npm test
 Smoke: `ctest --test-dir build -R 'ReleaseImage|RealSealer|Axp2101|MeshServiceTx'`. Both modes must pass before a change is done.
 Device image: ESP-IDF v6.1.1, `idf.py set-target esp32s3 build` in `firmware/device`.
+Release device image: add `-D SDKCONFIG=<out>/sdkconfig -D "SDKCONFIG_DEFAULTS=sdkconfig.defaults;../security/sdkconfig.release;<file setting CONFIG_SECURE_BOOT_SIGNING_KEY>"`. The key never enters the repo.
 Needs cmake, ninja and SDL2. GitHub Actions was blocked by the account billing limit as of 2026-11-14.
