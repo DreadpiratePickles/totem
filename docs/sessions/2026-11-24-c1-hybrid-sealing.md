@@ -11,7 +11,7 @@ Branch: worktree branch off `fix/p0-and-sota` (7642286). Status: `verified on ho
   chain, the signed count and the 0x01 bytes do not change. No magic bump needed.
 - Record index is implicit (position after the header), so a reader cannot be told an index.
 - Capacity is checked before sealing, so a refused record spends no entropy and no counter value.
-- The segment also closes when trust locks, so a watch taken off the wrist holds no segment key.
+- The segment also closes when trust locks, which wipes the key of everything logged while worn. (Corrected 2026-11-24: a record sealed after the lock opens a new segment, whose key lives until it fills or the next unlock-then-lock.)
 - Companion: the caller names the profile (Uint8Array = X25519, `{ xwingSeed }` = X-Wing). Both secrets
   are 32 bytes, so the log must not choose.
 

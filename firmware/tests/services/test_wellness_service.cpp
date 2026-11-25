@@ -113,6 +113,9 @@ TEST(WellnessService, FallBuzzesDistinct) {
 
     // Lying still through the confirmation window confirms the fall.
     const uint64_t confirmT = 1500 + totem::wellness::FallGait::kConfirmMs;
+    for (uint64_t t = 2500; t < confirmT; t += 1000) r.src.inject(SensorChannel::AccelMagMilliG, 1000, t);
+    r.svc.tick(confirmT - 100);
+    EXPECT_EQ(r.fall.size(), 0u);  // still inside the confirmation window
     r.src.inject(SensorChannel::AccelMagMilliG, 1000, confirmT);
     r.svc.tick(confirmT + 100);
     ASSERT_EQ(r.fall.size(), 1u);
@@ -294,4 +297,161 @@ TEST(WellnessService, NightlyTrendLearnsOneSummaryPerNight) {
 
     r.svc.resetBaseline();
     EXPECT_EQ(r.svc.nightlyTrend().baseline().nights(), 0);
+}
+
+// ---- Adversarial review (H1, H2, L5) ----
+
+namespace {
+// One night of resting ticks at 1 Hz. rrJitter alternates around 60000 / hr so RMSSD = 2 * rrJitter.
+void restingNight(Rig& r, uint64_t day, int hr, int rrJitter, int temp, int resp, int ticks = 40) {
+    for (int i = 1; i <= ticks; ++i) {
+        const uint64_t t = day * WellnessService::kNightMs + static_cast<uint64_t>(i) * 1000;
+        r.src.inject(SensorChannel::HeartRate, hr, t);
+        r.src.inject(SensorChannel::RrInterval, 60000 / hr + (i % 2 ? rrJitter : -rrJitter), t);
+        r.src.inject(SensorChannel::SkinTempC, temp, t);
+        r.src.inject(SensorChannel::Respiration, resp, t);
+        r.src.inject(SensorChannel::AccelMagMilliG, 1000, t);
+        r.svc.tick(t);
+    }
+}
+void normalNight(Rig& r, uint64_t day) { restingNight(r, day, 60, 20, 3450, 14); }
+void illNight(Rig& r, uint64_t day) { restingNight(r, day, 75, 5, 3550, 19); }
+}  // namespace
+
+// H1: the freeze must engage in the running service, not only when a test hands it a state.
+TEST(WellnessServiceNights, IllNightsAreNotLearnedByTheNightlyBaseline) {
+    Rig r;
+    for (uint64_t d = 0; d < 7; ++d) normalNight(r, d);
+    illNight(r, 7);  // its first tick closes normal night 6
+    EXPECT_EQ(r.svc.nightlyTrend().baseline().nights(), 7);
+    EXPECT_FALSE(r.svc.nightlyTrend().frozen());
+    for (uint64_t d = 8; d < 14; ++d) {
+        illNight(r, d);  // closes ill night d - 1
+        EXPECT_TRUE(r.svc.nightlyTrend().frozen()) << "ill night " << d - 1;
+    }
+    normalNight(r, 14);  // closes ill night 13
+    EXPECT_TRUE(r.svc.nightlyTrend().frozen());
+    EXPECT_EQ(r.svc.nightlyTrend().freezeNights(), 7);
+    EXPECT_EQ(r.svc.nightlyTrend().baseline().nights(), 7);
+    EXPECT_NEAR(r.svc.nightlyTrend().baseline().mean(wellness::NightChannel::Hr), 60.0, 0.01);
+    EXPECT_TRUE(r.svc.nightlyTrend().alarm());
+
+    normalNight(r, 15);  // closes the recovered night 14: learning resumes
+    EXPECT_FALSE(r.svc.nightlyTrend().frozen());
+    EXPECT_EQ(r.svc.nightlyTrend().baseline().nights(), 8);
+}
+
+// H2: one far-future timestamp on any channel leaves the service fully working.
+TEST(WellnessServiceTime, OneFutureTimestampOnAnyChannelChangesNothing) {
+    for (SensorChannel c : {SensorChannel::HeartRate, SensorChannel::SkinTempC, SensorChannel::AccelMagMilliG,
+                            SensorChannel::RrInterval, SensorChannel::AmbientTempC}) {
+        for (uint64_t bad : {UINT64_MAX, WellnessService::kNightMs + 1000 + WellnessService::kMaxSampleLeadMs + 1}) {
+            Rig r;
+            normalNight(r, 0);
+            r.src.inject(c, 3000, bad);
+            normalNight(r, 1);
+            normalNight(r, 2);
+            EXPECT_EQ(r.svc.snapshot().hr, 60);
+            EXPECT_EQ(r.svc.snapshot().skinTempC, 3450);
+            EXPECT_EQ(r.svc.nightlyTrend().baseline().nights(), 2);
+            EXPECT_NEAR(r.svc.nightlyTrend().baseline().mean(wellness::NightChannel::SkinTemp), 3450.0, 0.01);
+            EXPECT_TRUE(r.svc.baseline().ready());
+        }
+    }
+}
+
+TEST(WellnessServiceTime, SampleAtTheLeadLimitIsAccepted) {
+    Rig r;
+    r.src.inject(SensorChannel::HeartRate, 60, 1000 + WellnessService::kMaxSampleLeadMs);
+    r.svc.tick(1000);
+    EXPECT_EQ(r.svc.snapshot().hr, 60);
+    Rig over;
+    over.src.inject(SensorChannel::HeartRate, 60, 1001 + WellnessService::kMaxSampleLeadMs);
+    over.svc.tick(1000);
+    EXPECT_EQ(over.svc.snapshot().hr, 0);
+}
+
+// Scattered bad timestamps never add up to a run, however many there are.
+TEST(WellnessServiceTime, ScatteredFutureTimestampsAreNeverBelieved) {
+    Rig r;
+    for (int i = 1; i <= 40; ++i) {
+        const uint64_t t = static_cast<uint64_t>(i) * 1000;
+        r.src.inject(SensorChannel::HeartRate, 200, t + 10 * WellnessService::kMaxSampleLeadMs);
+        r.nominalAt(t);
+        r.svc.tick(t);
+        EXPECT_EQ(r.svc.snapshot().hr, 60) << i;
+    }
+}
+
+// Not a wedge the other way: a sensor clock that really runs ahead is believed after a bounded run.
+TEST(WellnessServiceTime, PersistentlyOffsetSensorClockIsAcceptedAfterTheRun) {
+    Rig r;
+    const uint64_t offset = 10 * WellnessService::kMaxSampleLeadMs;
+    for (int i = 1; i <= 40; ++i) {
+        const uint64_t t = static_cast<uint64_t>(i) * 1000;
+        r.nominalAt(t + offset);
+        r.svc.tick(t);
+    }
+    EXPECT_EQ(r.svc.snapshot().hr, 60);
+    EXPECT_TRUE(r.svc.baseline().ready());
+}
+
+// Even a whole run of future timestamps (so that they are believed) is recovered from.
+TEST(WellnessServiceTime, RunOfFutureTimestampsIsRecoveredFrom) {
+    Rig r;
+    normalNight(r, 0);
+    const uint64_t bad = 400 * WellnessService::kNightMs;
+    for (int i = 0; i < 2 * static_cast<int>(wellness::VitalsWindow::kResyncSamples); ++i) {
+        r.src.inject(SensorChannel::HeartRate, 200, bad);
+        r.src.inject(SensorChannel::SkinTempC, 9000, bad);
+        r.src.inject(SensorChannel::AccelMagMilliG, 3000, bad);
+    }
+    const uint64_t t0 = WellnessService::kNightMs + 500;
+    r.svc.tick(t0);
+    for (uint64_t d = 1; d < 4; ++d) normalNight(r, d);
+    EXPECT_EQ(r.svc.snapshot().hr, 60);
+    EXPECT_EQ(r.svc.snapshot().skinTempC, 3450);
+    // Nights 0 (closed by the bad run), 1 and 2 are all learned; the bad night is not.
+    EXPECT_EQ(r.svc.nightlyTrend().baseline().nights(), 3);
+    EXPECT_NEAR(r.svc.nightlyTrend().baseline().mean(wellness::NightChannel::Hr), 60.0, 0.5);
+
+    // Resting detection runs on the recovered clock as well: warm a fresh baseline.
+    r.svc.resetBaseline();
+    normalNight(r, 4);
+    EXPECT_TRUE(r.svc.baseline().ready());
+    // And so does fall detection.
+    const uint64_t f = 5 * WellnessService::kNightMs;
+    for (int i = 0; i < 20; ++i) r.src.inject(SensorChannel::AccelMagMilliG, 1000, f + static_cast<uint64_t>(i) * 100);
+    r.src.inject(SensorChannel::AccelMagMilliG, 300, f + 2000);
+    r.src.inject(SensorChannel::AccelMagMilliG, 3000, f + 2300);
+    for (int i = 0; i < 60; ++i) r.src.inject(SensorChannel::AccelMagMilliG, 1000, f + 2400 + static_cast<uint64_t>(i) * 100);
+    r.svc.tick(f + 9000);
+    EXPECT_EQ(r.fall.size(), 1u);
+}
+
+TEST(WellnessServiceTime, LateSkinSampleDoesNotReplaceANewerOne) {
+    Rig r;
+    r.src.inject(SensorChannel::HeartRate, 60, 100000);
+    r.src.inject(SensorChannel::SkinTempC, 3650, 100000);
+    r.src.inject(SensorChannel::SkinTempC, 3000, 90000);
+    r.svc.tick(100000);
+    EXPECT_EQ(r.svc.snapshot().skinTempC, 3650);
+}
+
+// L5: the resting window evicts by time; a frozen clock must not grow it or pin old motion in it.
+TEST(WellnessServiceTime, FrozenAccelClockIsCappedByCount) {
+    Rig r;
+    const uint64_t t = 50000;
+    for (std::size_t i = 0; i < WellnessService::kMaxAccelPoints; ++i) r.src.inject(SensorChannel::AccelMagMilliG, 3000, t);
+    for (int i = 0; i < 25; ++i) {
+        r.src.inject(SensorChannel::HeartRate, 60, t);
+        r.svc.tick(t + static_cast<uint64_t>(i) * 1000);
+    }
+    EXPECT_FALSE(r.svc.baseline().ready());  // moving
+    for (std::size_t i = 0; i < WellnessService::kMaxAccelPoints; ++i) r.src.inject(SensorChannel::AccelMagMilliG, 1000, t);
+    for (int i = 0; i < 25; ++i) {
+        r.src.inject(SensorChannel::HeartRate, 60, t);
+        r.svc.tick(t + 30000 + static_cast<uint64_t>(i) * 1000);
+    }
+    EXPECT_TRUE(r.svc.baseline().ready());  // the old motion was dropped
 }

@@ -65,6 +65,7 @@ export function parseSignedLog(bytes) {
     off += len;
   }
   if (off + 32 + 64 > bytes.length) throw new Error('sealed log: missing chainHead/signature');
+  if (off + 32 + 64 !== bytes.length) throw new Error('sealed log: trailing bytes');
   const chainHead = bytes.subarray(off, off + 32);
   const signature = bytes.subarray(off + 32, off + 32 + 64);
   const signedRegion = concatBytes(bytes.subarray(0, 8), chainHead); // magic(4)||count(4)||chainHead(32)

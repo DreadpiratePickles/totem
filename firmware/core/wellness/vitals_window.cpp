@@ -32,10 +32,24 @@ void VitalsWindow::onSample(const SensorSample& s) {
         case SensorChannel::RrInterval: target = &rr_; break;
         default: break;  // other channels are not tracked here
     }
-    // "Now" only moves forward, so an out-of-order sample cannot underflow the cutoff.
-    now_ms_ = std::max(now_ms_, s.t_ms);
-    if (target) target->push_back(Point{s.t_ms, s.value});
+    trackClock(s.t_ms);
+    if (target) {
+        target->push_back(Point{s.t_ms, s.value});
+        if (target->size() > kMaxPoints) target->pop_front();
+    }
     evict();
+}
+
+// "Now" is the newest timestamp, so an out-of-order sample cannot underflow the cutoff; a run of stale
+// samples moves it back (see the header).
+void VitalsWindow::trackClock(uint64_t t_ms) {
+    if (!stale_.observe(t_ms, now_ms_)) {
+        now_ms_ = std::max(now_ms_, t_ms);
+        return;
+    }
+    now_ms_ = stale_.newest();
+    for (std::deque<Point>* d : {&hr_, &spo2_, &resp_, &rr_})
+        std::erase_if(*d, [this](const Point& p) { return p.t_ms > now_ms_; });
 }
 
 void VitalsWindow::evict() {

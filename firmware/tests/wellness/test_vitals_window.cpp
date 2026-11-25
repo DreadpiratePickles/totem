@@ -232,3 +232,90 @@ TEST(VitalsWindow, RrGapStillSplitsRunsBeforeClassification) {
     // Differencing across the gap (800 -> 400) would give ~50 ms; within-run diffs are ~13/7.
     EXPECT_LT(*w.rmssd(), 15);
 }
+
+// ---- Adversarial review (L5, H2): a frozen clock cannot grow the window; a bad timestamp cannot wedge it ----
+
+TEST(VitalsWindow, FrozenTimestampIsCappedByCountKeepingTheNewest) {
+    const std::size_t n = VitalsWindow::kMaxPoints;
+    for (SensorChannel c : {SensorChannel::HeartRate, SensorChannel::Spo2, SensorChannel::Respiration}) {
+        VitalsWindow w;
+        auto read = [&] { return c == SensorChannel::HeartRate ? w.hr() : c == SensorChannel::Spo2 ? w.spo2() : w.respiration(); };
+        for (std::size_t i = 0; i < n; ++i) w.onSample(s(c, 100, 5));
+        EXPECT_EQ(*read(), 100);
+        for (std::size_t i = 0; i < n; ++i) w.onSample(s(c, 60, 5));
+        EXPECT_EQ(*read(), 60) << "the oldest points must have been dropped";
+    }
+}
+
+TEST(VitalsWindow, FrozenTimestampIsCappedForRrToo) {
+    VitalsWindow w;
+    for (std::size_t i = 0; i < VitalsWindow::kMaxPoints; ++i)
+        w.onSample(s(SensorChannel::RrInterval, i % 2 ? 900 : 700, 5));
+    EXPECT_GT(*w.sdnn(), 0);
+    for (std::size_t i = 0; i < VitalsWindow::kMaxPoints; ++i) w.onSample(s(SensorChannel::RrInterval, 800, 5));
+    EXPECT_EQ(*w.rmssd(), 0);
+    EXPECT_EQ(*w.sdnn(), 0);
+}
+
+TEST(VitalsWindow, CapHoldsAFullFiveMinutesOfFastBeats) {
+    // 300 bpm for the whole RR span: the cap must not trim genuine data.
+    EXPECT_GE(VitalsWindow::kMaxPoints, VitalsWindow::kRrSpanMs / 200);
+}
+
+TEST(VitalsWindow, OneFutureTimestampDoesNotDisableTheWindow) {
+    for (uint64_t bad : {UINT64_MAX, uint64_t{24} * 3600 * 1000}) {
+        VitalsWindow w;
+        w.onSample(s(SensorChannel::HeartRate, 70, 1000));
+        w.onSample(s(SensorChannel::HeartRate, 200, bad));
+        const int n = static_cast<int>(VitalsWindow::kResyncSamples);
+        for (int i = 0; i < n + 2; ++i) w.onSample(s(SensorChannel::HeartRate, 72, 2000 + static_cast<uint64_t>(i) * 1000));
+        ASSERT_TRUE(w.hr().has_value());
+        EXPECT_EQ(*w.hr(), 72);  // and the future reading was purged with its clock
+    }
+}
+
+TEST(VitalsWindow, ResyncTakesTheNewestTimeOfTheRunNotItsLast) {
+    VitalsWindow w;
+    w.onSample(s(SensorChannel::Spo2, 98, 1000000000));
+    for (int i = 0; i < static_cast<int>(VitalsWindow::kResyncSamples); ++i)
+        w.onSample(s(SensorChannel::HeartRate, 72, i == 3 ? 100000 : 1000 + static_cast<uint64_t>(i) * 1000));
+    EXPECT_FALSE(w.hr().has_value());  // the last sample (8000) is over 60 s behind 100000
+    w.onSample(s(SensorChannel::HeartRate, 75, 50000));  // 50 s behind: kept
+    ASSERT_TRUE(w.hr().has_value());
+    EXPECT_EQ(*w.hr(), 75);
+}
+
+TEST(VitalsWindow, FewerStaleSamplesThanTheResyncRunAreIgnored) {
+    VitalsWindow w;
+    const uint64_t now = 10000000;
+    w.onSample(s(SensorChannel::HeartRate, 80, now));
+    for (int round = 0; round < 5; ++round) {
+        for (int i = 0; i < static_cast<int>(VitalsWindow::kResyncSamples) - 1; ++i)
+            w.onSample(s(SensorChannel::HeartRate, 50, 1000 + static_cast<uint64_t>(i) * 1000));
+        ASSERT_TRUE(w.hr().has_value());
+        EXPECT_EQ(*w.hr(), 80);
+        w.onSample(s(SensorChannel::HeartRate, 80, now + static_cast<uint64_t>(round) * 100));  // a live sample ends the run
+    }
+}
+
+TEST(VitalsWindow, StaleSamplesThatDisagreeWithEachOtherNeverResync) {
+    VitalsWindow w;
+    const uint64_t now = 1000000000;
+    w.onSample(s(SensorChannel::HeartRate, 80, now));
+    for (int i = 0; i < 200; ++i)
+        w.onSample(s(SensorChannel::HeartRate, 50, i % 2 ? 1000 : 500000000));
+    ASSERT_TRUE(w.hr().has_value());
+    EXPECT_EQ(*w.hr(), 80);
+}
+
+// A backlog that is merely late (inside the RR span) is ordinary out-of-order data, however long.
+TEST(VitalsWindow, LateBacklogInsideTheRrSpanNeverMovesTheClock) {
+    VitalsWindow w;
+    const uint64_t now = 1000000;
+    w.onSample(s(SensorChannel::HeartRate, 80, now));
+    for (int i = 0; i < 100; ++i)
+        w.onSample(s(SensorChannel::RrInterval, 800, now - VitalsWindow::kRrSpanMs + static_cast<uint64_t>(i) * 800));
+    ASSERT_TRUE(w.hr().has_value());
+    EXPECT_EQ(*w.hr(), 80);
+    EXPECT_EQ(*w.rmssd(), 0);
+}

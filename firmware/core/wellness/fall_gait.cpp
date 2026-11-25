@@ -1,61 +1,96 @@
 #include "core/wellness/fall_gait.hpp"
 
+#include <algorithm>
+
 namespace totem::wellness {
 
 void FallGait::onSample(const SensorSample& s) {
     if (s.channel != SensorChannel::AccelMagMilliG) return;
-    // Monotonic-safe: a sample older than the newest one seen is dropped, so lastT_ never moves
-    // backwards and no `newer - older` unsigned subtraction below can wrap.
-    if (haveT_ && s.t_ms < lastT_) return;
+    if (!haveT_) {
+        process_(s);
+        return;
+    }
+    if (s.t_ms >= lastT_ && s.t_ms - lastT_ <= kMaxForwardStepMs) {
+        // Only a sample that ADVANCES the clock proves it is alive; a repeat of a bad time must not.
+        if (s.t_ms > lastT_) heldCount_ = 0;
+        process_(s);
+        return;
+    }
+    // Older than the clock, or implausibly far ahead of it: hold it, and start over if it does not
+    // continue the run held so far.
+    if (heldCount_ > 0) {
+        const uint64_t prev = held_[heldCount_ - 1].t_ms;
+        if (s.t_ms < prev || s.t_ms - prev > kMaxForwardStepMs) heldCount_ = 0;
+    }
+    held_[heldCount_++] = s;
+    if (heldCount_ == kResyncSamples) resync_();
+}
+
+void FallGait::resync_() {
+    haveT_ = false;
+    haveDip_ = false;
+    candidate_ = false;
+    haveStep_ = false;
+    head_ = 0;
+    count_ = 0;
+    heldCount_ = 0;
+    for (const SensorSample& s : held_) process_(s);  // non-decreasing by construction
+}
+
+void FallGait::process_(const SensorSample& s) {
+    const bool first = !haveT_;
+    const uint64_t prevT = first ? s.t_ms : lastT_;
     haveT_ = true;
     lastT_ = s.t_ms;
 
-    // Fall v2: post-impact confirmation. A pending candidate confirms after sustained inactivity,
-    // or is cancelled by any post-impact motion. Only samples strictly after the impact count.
-    if (candidate_ && s.t_ms > impactT_) {
-        const int32_t dev = s.value - kRestMilliG;
+    // Post-impact confirmation of a pending candidate (see the fall rule in the header).
+    if (candidate_) {
+        const int64_t dev = static_cast<int64_t>(s.value) - kRestMilliG;
         const bool inactive = dev >= -kActivityDeltaMilliG && dev <= kActivityDeltaMilliG;
-        if (!inactive) {
+        if (s.t_ms - prevT > kMaxInactivityGapMs) {
+            candidate_ = false;  // unobserved time: no conclusion
+        } else if (s.t_ms - impactT_ < kSettleMs && settleSamples_ < kMaxSettleSamples) {
+            ++settleSamples_;
+            impactMag_ = std::max(impactMag_, s.value);
+        } else if (!inactive) {
             candidate_ = false;  // motion after impact -> not an incapacitating fall
-        } else if (s.t_ms - impactT_ >= kConfirmMs) {
-            fall_ = true;
-            candidate_ = false;  // confirmed
+        } else {
+            if (s.t_ms > prevT) ++inactiveSamples_;
+            if (s.t_ms - impactT_ >= kConfirmMs && inactiveSamples_ >= kMinInactivitySamples) {
+                fall_ = true;
+                candidate_ = false;  // confirmed
+            }
         }
     }
 
     // Dip then impact opens a CANDIDATE (it does NOT latch a fall immediately).
+    if (haveDip_ && s.t_ms - dipT_ > kImpactWindowMs) haveDip_ = false;
     if (s.value < kFreeFallMilliG) {
         haveDip_ = true;
         dipT_ = s.t_ms;
-    } else if (s.value > kImpactMilliG && haveDip_) {
-        if (s.t_ms >= dipT_ && s.t_ms - dipT_ <= kImpactWindowMs) {
-            candidate_ = true;
-            impactT_ = s.t_ms;
-            impactMag_ = s.value;
-        }
-        haveDip_ = false;  // consumed (or expired); a new dip is needed for another candidate
-    } else if (s.value > kStrongImpactMilliG) {
-        // No free-fall dip seen (sparse/low-rate sampling can miss it): a very large impact alone
-        // opens a candidate, which still needs the same post-impact inactivity to confirm.
+    } else if ((s.value > kImpactMilliG && haveDip_) || s.value > kStrongImpactMilliG) {
+        // No free-fall dip seen (sparse/low-rate sampling can miss it): a very large impact alone opens a
+        // candidate too. An impact inside the settle of an earlier one is the same event: keep its peak.
+        impactMag_ = candidate_ ? std::max(impactMag_, s.value) : s.value;
         candidate_ = true;
         impactT_ = s.t_ms;
-        impactMag_ = s.value;
+        settleSamples_ = 0;
+        inactiveSamples_ = 0;
+        haveDip_ = false;  // consumed; a new dip is needed for another dip candidate
     }
-    if (haveDip_ && s.t_ms > dipT_ && s.t_ms - dipT_ > kImpactWindowMs) haveDip_ = false;
 
     // Gait: a step is a crossing above kStepThresholdMilliG with hysteresis (the signal must first
     // drop below kStepReleaseMilliG to re-arm) and a refractory kMinStepIntervalMs between steps.
     if (s.value > kStepThresholdMilliG) {
-        if (!above_) {
-            above_ = true;
-            if (!haveStep_ || s.t_ms - lastStepT_ >= kMinStepIntervalMs) {
-                ++steps_;
-                haveStep_ = true;
-                lastStepT_ = s.t_ms;
-                stepT_[head_] = s.t_ms;
-                head_ = (head_ + 1) % kRing;
-                if (count_ < kRing) ++count_;
-            }
+        const bool crossing = !above_ && !first;  // the first sample on a clock has no predecessor
+        above_ = true;
+        if (crossing && (!haveStep_ || s.t_ms - lastStepT_ >= kMinStepIntervalMs)) {
+            ++steps_;
+            haveStep_ = true;
+            lastStepT_ = s.t_ms;
+            stepT_[head_] = s.t_ms;
+            head_ = (head_ + 1) % kRing;
+            if (count_ < kRing) ++count_;
         }
     } else if (s.value < kStepReleaseMilliG) {
         above_ = false;
