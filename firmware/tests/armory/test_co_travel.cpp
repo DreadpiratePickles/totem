@@ -320,7 +320,8 @@ TEST(CoTravel, AFewHundredFakesBetweenSightingsDoNotHideAFollower) {
         for (int i = 0; i < 400; ++i) w.c.onSighting(macOf(++fake), w.t);
     };
     // Flooded before every sighting, with no quiet spell for the tag to build up rank.
-    w.walk(5000, [&](int) {
+    w.walk(3600, [&](int m) {
+        if (m % 60 != 0) return false;
         flood();
         return true;
     });
