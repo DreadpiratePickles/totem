@@ -40,7 +40,7 @@ jobs:
           node-version: "22"
       - name: Web tests
         working-directory: web
-        run: npm test
+        run: npm ci && npm test
 
   board:
     runs-on: ubuntu-latest
