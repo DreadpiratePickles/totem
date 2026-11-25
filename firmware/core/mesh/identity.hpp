@@ -12,6 +12,7 @@
 #include <string>
 
 #include "core/crypto/entropy.hpp"
+#include "core/crypto/primitives.hpp"
 
 namespace totem::mesh {
 
@@ -33,6 +34,8 @@ struct Identity {
     PublicKey pub{};
     PrivateKey priv{};
     PeerId id{};
+
+    ~Identity() { crypto::wipe(priv); }  // every copy wipes its own
 
     // Fresh key pair: pub = X25519(priv, base point), id = peerIdOf(pub). nullopt when the entropy
     // source is not ready; there is no fallback.
