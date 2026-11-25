@@ -32,6 +32,7 @@ struct Node {
     std::unique_ptr<PeerSessions> s;
     Node(uint64_t identity, uint64_t seed) : Node(fixtures::identity(identity), seed) {}
     Node(const mesh::Identity& i, uint64_t seed) : id(i), rng(seed) { boot(); }
+    Node(const Node&) = delete;  // `s` refers to `rng`
     void boot() { s = std::make_unique<PeerSessions>(id, psk(), rng); }
 };
 
@@ -45,7 +46,8 @@ std::vector<Bytes> recordings(const mesh::Identity& from, const mesh::PublicKey&
 // An honest initiator trying to reach an honest responder over a lossless channel an attacker also hears
 // and transmits on.
 struct World {
-    Node a{11, 1}, b{22, 2};
+    Node a{11, 1}, b;
+    explicit World(uint64_t seedOfB = 2) : b(22, seedOfB) {}
     uint64_t now = kT0;
     size_t bTransmits = 0;
     bool tickB = true;
@@ -183,8 +185,7 @@ TEST(SessionLiveness, ManyRecordingsAtAnyRateOnlyDelayTheHonestPeer) {
     // that the attacker is simply jamming. The repeat count must not matter, only how many are distinct.
     for (const size_t repeat : {1u, 5u}) {
         for (uint64_t seed = 0; seed < 6; ++seed) {
-            World w;
-            w.b = Node(22, 900 + seed);
+            World w(900 + seed);
             const auto recs = recordings(w.a.id, w.b.id.pub, 71, 1000 + 100 * seed);
             size_t next = 0;
             w.attack = [&](World& x) {
@@ -198,6 +199,137 @@ TEST(SessionLiveness, ManyRecordingsAtAnyRateOnlyDelayTheHonestPeer) {
             EXPECT_LE(w.bTransmits, (w.now - begin) / PeerSessions::kReplyGapMs + 4);
         }
     }
+}
+
+namespace {
+using Nonce = std::array<uint8_t, 8>;
+Nonce nonceAt(const Bytes& f, size_t at) {
+    Nonce n{};
+    std::copy_n(f.begin() + static_cast<std::ptrdiff_t>(at), n.size(), n.begin());
+    return n;
+}
+Nonce nonceOf(const Bytes& hello) { return nonceAt(hello, 2); }
+std::vector<Nonce> echoes(const Bytes& challenge) {
+    std::vector<Nonce> out;
+    if (challenge.size() < mesh::kChallengeSize) return out;
+    out.push_back(nonceAt(challenge, 2));
+    for (size_t i = 18; i + 16 < challenge.size(); i += 8) out.push_back(nonceAt(challenge, i));
+    return out;
+}
+bool holds(const std::vector<Nonce>& v, const Nonce& n) { return std::find(v.begin(), v.end(), n) != v.end(); }
+
+// A responder and one contact's Hellos, delivered by hand.
+struct Answers {
+    Node hub;
+    mesh::Identity from = fixtures::identity(11);
+    uint64_t now = kT0;
+    explicit Answers(uint64_t seed = 2) : hub(22, seed) {}
+    Bytes hear(const Bytes& hello) { return hub.s->receive(from.pub, hello, now).reply; }
+    // What is sent one gap after the Hellos waiting now were heard.
+    Bytes next() {
+        now += PeerSessions::kReplyGapMs;
+        const auto out = hub.s->tick(now);
+        EXPECT_LE(out.size(), 1u);
+        return out.empty() ? Bytes{} : out[0].bytes;
+    }
+};
+}  // namespace
+
+TEST(SessionLiveness, TheLastAnsweredHellosAreRememberedAndNoMore) {
+    Answers x;
+    const auto recs = recordings(x.from, x.hub.id.pub, PeerSessions::kAnsweredMax + 1, 20'000);
+    for (const Bytes& r : recs) {
+        EXPECT_FALSE(x.hear(r).empty());
+        x.now += PeerSessions::kReplyGapMs;
+    }
+    for (size_t i = 1; i < recs.size(); ++i) EXPECT_TRUE(x.hear(recs[i]).empty()) << i;
+    EXPECT_TRUE(x.next().empty());  // nor did any of them wait
+    EXPECT_FALSE(x.hear(recs[0]).empty());
+}
+
+TEST(SessionLiveness, AWaitingHelloCountsOnceHoweverOftenItIsHeard) {
+    Answers x;
+    const auto recs = recordings(x.from, x.hub.id.pub, 4, 21'000);
+    ASSERT_EQ(x.hear(recs[0]).size(), mesh::kChallengeSize);
+    for (int i = 0; i < 20; ++i)
+        for (const Bytes& r : recs) EXPECT_TRUE(x.hear(r).empty());
+    const Bytes c = x.next();
+    ASSERT_EQ(c.size(), mesh::kChallengeSize + 2 * 8);
+    for (size_t i = 1; i < recs.size(); ++i) EXPECT_TRUE(holds(echoes(c), nonceOf(recs[i])));
+    EXPECT_TRUE(x.next().empty());
+}
+
+TEST(SessionLiveness, NeitherOrderNorChoiceOfRecordingsDecidesWhoIsAnswered) {
+    // Eight recordings heard first and picked for their small nonces, then one genuine Hello: 8 in 9.
+    int answered = 0;
+    constexpr int kTrials = 60;
+    for (uint64_t seed = 0; seed < kTrials; ++seed) {
+        Answers x(30'000 + seed);
+        auto recs = recordings(x.from, x.hub.id.pub, 40, 40'000 + 100 * seed);
+        std::sort(recs.begin(), recs.end(), [](const Bytes& a, const Bytes& b) { return nonceOf(a) < nonceOf(b); });
+        ASSERT_FALSE(x.hear(recs[0]).empty());
+        for (size_t i = 1; i <= mesh::kMaxEchoes; ++i) x.hear(recs[i]);
+        x.hear(recs.back());
+        const auto got = echoes(x.next());
+        EXPECT_EQ(got.size(), mesh::kMaxEchoes);
+        answered += holds(got, nonceOf(recs.back())) ? 1 : 0;
+    }
+    EXPECT_GE(answered, 40);
+    EXPECT_LT(answered, kTrials);  // the ninth is really left out sometimes
+
+    // Who is left out is drawn again each time, so watching the answers teaches nothing.
+    Answers x;
+    const auto nine = recordings(x.from, x.hub.id.pub, mesh::kMaxEchoes + 1, 50'000);
+    std::vector<size_t> leftOut;
+    for (uint64_t round = 0; round < 16; ++round) {
+        // Push the nine out of memory, and take the turn.
+        for (const Bytes& f : recordings(x.from, x.hub.id.pub, PeerSessions::kAnsweredMax, 60'000 + 100 * round)) {
+            x.now += PeerSessions::kReplyGapMs;
+            EXPECT_FALSE(x.hear(f).empty());
+        }
+        for (const Bytes& r : nine) EXPECT_TRUE(x.hear(r).empty());
+        const auto got = echoes(x.next());
+        ASSERT_EQ(got.size(), mesh::kMaxEchoes);
+        for (size_t i = 0; i < nine.size(); ++i)
+            if (!holds(got, nonceOf(nine[i]))) leftOut.push_back(i);
+    }
+    std::sort(leftOut.begin(), leftOut.end());
+    leftOut.erase(std::unique(leftOut.begin(), leftOut.end()), leftOut.end());
+    EXPECT_GE(leftOut.size(), 4u);
+}
+
+TEST(SessionLiveness, PairKeysCostOneDiffieHellmanPerContactAndABoundedRateBeyondTheCap) {
+    Node hub(1, 1);
+    Bytes junk(mesh::kHelloSize, 0);
+    junk[0] = mesh::kSessionVersion;
+    auto forge = [&](uint64_t i, uint64_t now) { hub.s->receive(fixtures::identity(5000 + i).pub, junk, now); };
+    for (int pass = 0; pass < 3; ++pass)
+        for (uint64_t i = 0; i < PeerSessions::kMaxPairs; ++i) forge(i, kT0);
+    EXPECT_EQ(hub.s->pairDerivations(), PeerSessions::kMaxPairs);
+    EXPECT_EQ(hub.s->pairCount(), PeerSessions::kMaxPairs);
+    for (uint64_t i = 0; i < 100; ++i) forge(PeerSessions::kMaxPairs + i, kT0);
+    EXPECT_EQ(hub.s->pairDerivations(), PeerSessions::kMaxPairs);
+    EXPECT_EQ(hub.s->pairCount(), PeerSessions::kMaxPairs);
+    // One more contact than fits still gets through, a moment later.
+    Node late(99, 100);
+    const uint64_t t = kT0 + PeerSessions::kDhRefillMs;
+    EXPECT_FALSE(hub.s->receive(late.id.pub, late.s->initiate(hub.id.pub, t), t).reply.empty());
+    EXPECT_EQ(hub.s->pairCount(), PeerSessions::kMaxPairs);
+    EXPECT_EQ(hub.s->pairDerivations(), PeerSessions::kMaxPairs + 1);
+
+    hub.s->forget(late.id.id);
+    EXPECT_EQ(hub.s->pairCount(), PeerSessions::kMaxPairs - 1);
+    hub.s->retain([](const mesh::PublicKey&) { return false; });
+    EXPECT_EQ(hub.s->pairCount(), 0u);
+}
+
+TEST(SessionLiveness, ALowOrderKeyHasNoPairKey) {
+    Node hub(1, 1);
+    mesh::PublicKey low{};
+    low[0] = 1;  // order 4
+    EXPECT_TRUE(hub.s->initiate(low, kT0).empty());
+    EXPECT_EQ(hub.s->pairCount(), 0u);
+    EXPECT_EQ(hub.s->peerCount(), 0u);
 }
 
 TEST(SessionLiveness, RecordingsOfManyContactsDoNotLockOutOne) {
@@ -350,19 +482,36 @@ TEST(SessionLiveness, OneTokenAndManyEphemeralsFromABoundContactIsHeldByItsOwnBu
 TEST(SessionLiveness, EveryUnconfirmedSlotTakenByOthersIsNotALockout) {
     World w;
     std::vector<std::unique_ptr<Node>> others;
+    Bytes lastAnswer;
     for (uint64_t i = 0; i < PeerSessions::kMaxResponding; ++i) {
         others.push_back(std::make_unique<Node>(700 + i, 800 + i));
         Node& o = *others.back();
         w.now += 1000;
         const Bytes c = w.b.s->receive(o.id.pub, o.s->initiate(w.b.id.pub, w.now), w.now).reply;
         const Bytes h1 = o.s->receive(w.b.id.pub, c, w.now).reply;
-        ASSERT_FALSE(w.b.s->receive(o.id.pub, h1, w.now).reply.empty());
+        lastAnswer = w.b.s->receive(o.id.pub, h1, w.now).reply;
+        ASSERT_FALSE(lastAnswer.empty());
     }
     ASSERT_EQ(w.b.s->respondingCount(), PeerSessions::kMaxResponding);
     const int64_t t = w.connect(60'000);
     EXPECT_GE(t, 0);
     EXPECT_LE(t, 2000);
     EXPECT_LE(w.b.s->respondingCount(), PeerSessions::kMaxResponding);
+    // The oldest gave way, not the newest.
+    Node& newest = *others.back();
+    ASSERT_TRUE(newest.s->receive(w.b.id.pub, lastAnswer, w.now).established);
+    EXPECT_TRUE(w.b.s->receive(newest.id.pub, *newest.s->seal(w.b.id.pub, {1}, false, w.now), w.now).established);
+}
+
+TEST(SessionLiveness, AHelloThatWaitedIsNotAnsweredByTheLowerKeyWhileItOpens) {
+    mesh::Identity lower = fixtures::identity(11), higher = fixtures::identity(22);
+    if (higher.pub < lower.pub) std::swap(lower, higher);
+    Node low(lower, 1);
+    const auto recs = recordings(higher, lower.pub, 2, 23'000);
+    ASSERT_FALSE(low.s->receive(higher.pub, recs[0], kT0).reply.empty());
+    ASSERT_TRUE(low.s->receive(higher.pub, recs[1], kT0).reply.empty());  // waits
+    ASSERT_FALSE(low.s->initiate(higher.pub, kT0).empty());
+    EXPECT_TRUE(low.s->tick(kT0 + PeerSessions::kReplyGapMs).empty());
 }
 
 // --- F9: clock steps -----------------------------------------------------------------------------
@@ -384,6 +533,17 @@ TEST(SessionLiveness, AClockThatStepsBackAnHourDoesNotStopTheNode) {
     const int64_t s = v.connect(120'000);
     EXPECT_GE(s, 0);
     EXPECT_LE(s, 30'000);
+}
+
+TEST(SessionLiveness, TwoCallersWhoseClocksDisagreeALittleDoNotSpeedTimeUp) {
+    World w;
+    ASSERT_GE(w.connect(20'000), 0);
+    for (uint64_t i = 0; i < 2 * PeerSessions::kRekeyAfterMs; i += 500) {
+        w.b.s->tick(w.now);
+        w.b.s->tick(w.now - 500);
+    }
+    EXPECT_FALSE(w.b.s->needsHandshake(w.a.id.pub, w.now));
+    EXPECT_TRUE(w.b.s->hasSession(w.a.id.pub));
 }
 
 TEST(SessionLiveness, AStepBackDoesNotReviveWhatHadExpired) {

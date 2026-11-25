@@ -20,6 +20,7 @@ Updated 2026-11-24. Remove an item when it is done; the session logs keep the hi
 ## Known gaps
 - MeshCore's `MAX_PACKET_PAYLOAD` is 184: a version 3 frame leaves 126 bytes of text. Its adapter must lower `kMaxBody` or fragment.
 - A bound contact is only spoken to over version 3, so both people must tap before messages flow.
+- Any link-key holder can fill the 256-message log with version 2 texts and push stored messages out of it.
 - Version 2 frames from unbound peers carry no freshness, so a recording replays after a reboot.
 - `@noble/post-quantum` 0.7.1 (companion only) has no independent audit; it passes the draft-11 vectors.
 - ML-KEM and Noise cost on the ESP32-S3 (time, stack) is unmeasured.

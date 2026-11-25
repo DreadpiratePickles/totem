@@ -184,6 +184,12 @@ public:
     // A release build refuses to start without a key and neither sends nor reads plaintext.
     bool setLinkKey(const crypto::Key32& key, crypto::IEntropy& entropy);
     bool hasLinkKey() const { return linkKey_.has_value(); }
+    // Ids of session texts remembered for the peer. For tests and diagnostics.
+    static constexpr size_t kSessionIdsMax = 64;  // per bound contact
+    size_t rememberedTexts(const mesh::PeerId& peer) const {
+        const auto it = sessionIds_.find(peer);
+        return it == sessionIds_.end() ? 0 : it->second.size();
+    }
 
 private:
     struct Pending {
@@ -231,7 +237,6 @@ private:
     std::optional<crypto::noise::Secret> linkKey_;
     bool keyRefused_ = false;  // someone meant to encrypt: no plaintext, even in a dev build
     std::unique_ptr<mesh::PeerSessions> sessions_;  // set together with linkKey_
-    static constexpr size_t kSessionIdsMax = 64;  // per bound contact
     std::map<mesh::PeerId, std::vector<mesh::MsgId>> sessionIds_;  // received, oldest first
     std::vector<Pending> pending_;  // outbound messages awaiting an ack, in send order
 };

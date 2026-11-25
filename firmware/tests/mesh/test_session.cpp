@@ -395,6 +395,18 @@ TEST(Session, TokensAreBoundToThePeer) {
     EXPECT_NE(Bytes(cp.begin() + 10, cp.begin() + 18), Bytes(cq.begin() + 10, cq.begin() + 18));
 }
 
+TEST(Session, AChallengeOfAnotherSizeIsRefused) {
+    for (size_t extra : {0u, 1u, 7u, 8u, 9u, 56u, 57u, 64u}) {
+        Duo d;
+        const Bytes hello = d.low.s->initiate(d.high.id.pub, d.now);
+        Bytes c{mesh::kSessionVersion, 1};
+        c.insert(c.end(), hello.begin() + 2, hello.begin() + 10);
+        c.insert(c.end(), 8 + extra, 0x5A);
+        const Bytes answer = d.toLow(withMac(c, d.low.id, d.high.id.pub)).reply;
+        EXPECT_EQ(!answer.empty(), extra % 8 == 0 && extra <= 56) << extra;
+    }
+}
+
 TEST(Session, TheLowerKeyDoesNotAnswerWhileItIsOpening) {
     Duo d;
     const Bytes lowHello = d.low.s->initiate(d.high.id.pub, d.now);

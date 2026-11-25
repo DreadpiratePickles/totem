@@ -779,6 +779,39 @@ TEST(MeshServiceSession, ALinkKeyHolderCannotSpendASendersIds) {
     EXPECT_EQ(std::count(in.begin(), in.end(), "."), 8);
 }
 
+TEST(MeshServiceSession, RememberedTextIdsAreBoundedAndGoWithTheContact) {
+    Air air;
+    for (size_t i = 0; i < MeshService::kSessionIdsMax + 10; ++i) {
+        air.say(air.a, air.b, "m");
+        air.settle();
+    }
+    EXPECT_EQ(air.b.inbox().size(), MeshService::kSessionIdsMax + 10);
+    EXPECT_EQ(air.b.svc->rememberedTexts(air.a.id.id), MeshService::kSessionIdsMax);
+    air.b.cs.setTrust(air.a.id.id, mesh::Trust::Unverified);
+    air.b.svc->tick(air.now);
+    EXPECT_EQ(air.b.svc->rememberedTexts(air.a.id.id), 0u);
+    // A version 2 text is not remembered there, so it cannot push anything out.
+    const mesh::PeerId x = fixtures::identity(98).id;
+    air.b.hear(x, v2(air.b, mesh::FrameType::Text, 7, "x", x));
+    EXPECT_EQ(air.b.svc->rememberedTexts(x), 0u);
+}
+
+TEST(MeshServiceSession, TwoSendersMayUseTheSameId) {
+    uint64_t now = kT0;
+    Peer b{22, &now};
+    const mesh::PeerId x = fixtures::identity(98).id, y = fixtures::identity(99).id;
+    b.hear(x, v2(b, mesh::FrameType::Text, 7, "from x", x));
+    b.hear(y, v2(b, mesh::FrameType::Text, 7, "from y", y));
+    b.hear(y, v2(b, mesh::FrameType::Text, 7, "from y", y));  // a retransmit
+    EXPECT_EQ(b.inbox(), (std::vector<std::string>{"from x", "from y"}));
+    EXPECT_EQ(b.adapter.takeOutbound().size(), 3u);
+    // Nor is a text a duplicate of one we sent to that peer.
+    mesh::MsgId mine = 0;
+    ASSERT_EQ(b.svc->send(x, "out", &mine), MeshService::kSendOk);
+    b.hear(x, v2(b, mesh::FrameType::Text, mine, "in", x));
+    EXPECT_EQ(b.inbox().back(), "in");
+}
+
 TEST(MeshServiceSession, AVersion2RowDoesNotShadowASessionTextFromTheSamePeer) {
     // Spoofed under the shared key as `a`, before b bound a.
     Air air(false);
