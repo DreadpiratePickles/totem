@@ -339,6 +339,16 @@ TEST(SecurityService, HybridLogIsBounded) {
     EXPECT_EQ(r.svc.logCount(), accepted);
 }
 
+TEST(SecurityService, WristHeartbeatsOnALockedWatchDoNotCloseTheSegment) {
+    ProfileRig r{hybridOwnerKey()};
+    EXPECT_EQ(r.send("security.enroll", credArg(0x42), Tier::T2), 0);
+    for (int i = 0; i < 10; ++i) {
+        EXPECT_EQ(r.send("security.wrist", wristArg(true)), 0);  // enrolled, so it stays Locked
+        EXPECT_EQ(r.seal(), 0);
+    }
+    EXPECT_EQ(r.entropy.asked.size(), 1u);
+}
+
 TEST(SecurityService, LockingClosesTheSegment) {
     ProfileRig r{hybridOwnerKey()};
     EXPECT_EQ(r.send("security.wrist", wristArg(true)), 0);

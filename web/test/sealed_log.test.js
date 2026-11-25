@@ -66,3 +66,9 @@ test('a record with an unknown algorithm byte is refused', async () => {
   record[0] = 0x7f;
   assert.throws(() => decryptRecord(s, record, ownerSk, ownerPub), /unknown algorithm/);
 });
+
+test('bytes after the signature are rejected', () => {
+  const longer = new Uint8Array(blob.length + 1);
+  longer.set(blob);
+  assert.throws(() => parseSignedLog(longer), /trailing/);
+});

@@ -49,7 +49,9 @@ void SecurityService::start(ServiceContext& ctx) {
         // A challenge armed while Unlocked must not survive a re-lock.
         if (after == security::Trust::Locked) {
             broker_.clear();
-            log_.closeSegment();
+            // On the transition only: a heartbeat or a loose band on a locked watch must not spend a
+            // segment header per record.
+            if (before == security::Trust::Unlocked) log_.closeSegment();
         }
         if (after != before)
             publish_("security.trust",
