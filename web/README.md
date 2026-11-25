@@ -11,11 +11,16 @@ reused unchanged in the browser UI later:
 **R8a — byte-format codecs**
 - `codec/sealed_log.js` — parse the firmware's signed sealed-log export (`TSL1`), verify the device
   **Ed25519** signature and the **BLAKE2b** hash chain, and decrypt each record with the owner's
-  **X25519** secret key via **XChaCha20-Poly1305**. The owner key never touches the watch.
+  secret key via **XChaCha20-Poly1305**. The owner key never touches the watch. Two profiles: X25519
+  (`0x01`, pass the secret as a `Uint8Array`) and hybrid X-Wing (`0x02`, pass `{ xwingSeed }`). The key
+  you pass decides the profile; records of any other profile are refused.
 - `codec/pcap.js` — parse/validate a classic libpcap capture (both linktypes the firmware emits).
 - `codec/hex.js` — byte helpers.
 
-Crypto is **libsodium-wrappers** (exact-pinned), which runs identically in Node and the browser.
+Crypto is **libsodium-wrappers** plus **@noble/post-quantum** for X-Wing (both exact-pinned), which run
+identically in Node and the browser. @noble/post-quantum is self-audited only (0.6.1, April 2026); no
+independent audit has been published. Its X-Wing is checked against the draft's own vectors in
+`test/sealed_log_hybrid.test.js`.
 
 **R8b — face layout + settings**
 - `codec/face_config.js` — `gridCells` / `barFillPx` ported byte-for-byte from `core/ui/layout.cpp`
@@ -35,7 +40,8 @@ regenerate and the companion tests that read the fixtures break — so parity ca
 
 The headline test (`test/sealed_log.test.js`) decrypts a Monocypher-sealed blob with libsodium and
 asserts the known plaintexts, proving X25519 + BLAKE2b + XChaCha20-Poly1305 + Ed25519 are byte-compatible
-across the two crypto stacks.
+across the two crypto stacks. `test/sealed_log_hybrid.test.js` does the same for the hybrid profile:
+sealed by mlkem-native + Monocypher, opened by noble + libsodium.
 
 ## Run
 

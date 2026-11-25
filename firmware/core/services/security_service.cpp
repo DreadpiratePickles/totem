@@ -2,11 +2,13 @@
 
 #include <utility>
 
+#include "core/security/xwing_sealer.hpp"
+
 namespace totem {
 
 namespace {
 
-// Empty when unprovisioned. The sealer refuses a key that is not 32 bytes.
+// Empty when unprovisioned.
 std::vector<uint8_t> keyBytes(const std::optional<crypto::Key32>& k) {
     return k ? std::vector<uint8_t>(k->begin(), k->end()) : std::vector<uint8_t>{};
 }
@@ -22,7 +24,12 @@ bool decodeBool(const ferrum::Value& args, const char* key, bool& out) {
 }  // namespace
 
 SecurityService::SecurityService(crypto::IEntropy& entropy, std::optional<crypto::Key32> ownerPub)
-    : provisioned_(ownerPub.has_value()), sealer_(entropy), log_(sealer_, keyBytes(ownerPub)) {}
+    : SecurityService(entropy, keyBytes(ownerPub)) {}
+
+SecurityService::SecurityService(crypto::IEntropy& entropy, std::vector<uint8_t> ownerKey)
+    : provisioned_(!ownerKey.empty()),
+      sealer_(security::sealerForOwnerKey(ownerKey, entropy)),
+      log_(*sealer_, std::move(ownerKey)) {}
 
 void SecurityService::start(ServiceContext& ctx) {
     bus_ = &ctx.bus;
@@ -40,7 +47,10 @@ void SecurityService::start(ServiceContext& ctx) {
         trust_.onWrist(present, clock_ ? clock_->now_ms() : 0);
         const security::Trust after = trust_.state();
         // A challenge armed while Unlocked must not survive a re-lock.
-        if (after == security::Trust::Locked) broker_.clear();
+        if (after == security::Trust::Locked) {
+            broker_.clear();
+            log_.closeSegment();
+        }
         if (after != before)
             publish_("security.trust",
                      {{"state", ferrum::Value(static_cast<int64_t>(after == security::Trust::Unlocked ? 1 : 0))}});
@@ -61,6 +71,7 @@ void SecurityService::start(ServiceContext& ctx) {
         if (!trust_.enrollCredential(digest)) return ferrum::CommandResult{kRejected, {}};
         if (before == security::Trust::Unlocked && trust_.state() == security::Trust::Locked) {
             broker_.clear();
+            log_.closeSegment();
             publish_("security.trust", {{"state", ferrum::Value(int64_t{0})}});
         }
         return ferrum::CommandResult{0, {}};

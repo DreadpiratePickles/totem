@@ -3,6 +3,7 @@ include(GoogleTest)
 add_executable(totem_tests
     test_smoke.cpp
     crypto/test_primitives.cpp
+    crypto/test_xwing.cpp
     bus/test_value.cpp
     bus/test_bus_events.cpp
     bus/test_wire_codec.cpp
@@ -73,6 +74,7 @@ add_executable(totem_tests
     security/test_config_lock.cpp
     security/test_sealed_log.cpp
     security/test_real_sealer.cpp
+    security/test_xwing_sealer.cpp
     security/test_device_policy.cpp
     features/test_audit_features.cpp
     drivers/test_axp2101.cpp
@@ -87,9 +89,15 @@ if(TOTEM_RELEASE)
         PROPERTIES HEADER_FILE_ONLY ON)
     target_sources(totem_tests PRIVATE release/test_release_image.cpp)
 endif()
-target_link_libraries(totem_tests PRIVATE totem_core GTest::gtest_main)
+target_link_libraries(totem_tests PRIVATE totem_core mlkem768_owner GTest::gtest_main)
+set_source_files_properties(crypto/test_xwing.cpp PROPERTIES
+    COMPILE_DEFINITIONS "TOTEM_TEST_VECTORS=\"${CMAKE_CURRENT_SOURCE_DIR}/vectors\"")
 gtest_discover_tests(totem_tests)
 add_test(NAME SecureBootConfig
          COMMAND sh ${CMAKE_CURRENT_SOURCE_DIR}/check_secure_boot_config.sh)
 add_test(NAME SimSealerExcludedFromRelease
          COMMAND sh ${CMAKE_CURRENT_SOURCE_DIR}/check_sim_sealer_release.sh)
+# The firmware's ML-KEM build must not contain the owner's half or a generator of its own.
+add_test(NAME MlKemDeviceBuildCannotDecapsulate
+         COMMAND sh ${CMAKE_CURRENT_SOURCE_DIR}/check_mlkem_device_symbols.sh
+                 ${CMAKE_NM} $<TARGET_FILE:mlkem768> $<TARGET_FILE:mlkem768_owner>)

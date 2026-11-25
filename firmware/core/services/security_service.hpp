@@ -1,7 +1,7 @@
 #pragma once
 
 // SecurityService: owns the Security-Vault core (TrustMachine, ConfirmationBroker, ConfigLock,
-// SealedLog + its RealSealer) and exposes it on the bus. Constructed with an entropy source and the
+// SealedLog + its sealer) and exposes it on the bus. Constructed with an entropy source and the
 // owner's public key; start() wires it. Without an owner key nothing can be sealed (409).
 //
 // Surface: trust signal, seal-log append, config seal, and the crown-hold LATCH
@@ -46,7 +46,8 @@
 // Bus events (ferrum::Value::Map; ints are int64):
 //   security.trust  {state:int}     0 = Locked, 1 = Unlocked. Emitted ONLY on a transition
 //                                   (an idempotent repeat of the same wrist state emits nothing).
-//                                   A lock transition has already zeroized the session key.
+//                                   A lock transition has already zeroized the session key and
+//                                   closed the sealed log's open segment (its key is wiped).
 //   security.sealed {count:int}     total sealed records after the append (1, 2, ...)
 //   security.config {locked:bool}   emitted after config.seal; locked is always true
 //                                   (there is no software unseal). Also emitted after a
@@ -66,6 +67,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <memory>
 #include <optional>
 #include <vector>
 
@@ -73,8 +75,8 @@
 #include "core/crypto/primitives.hpp"
 #include "core/security/config_lock.hpp"
 #include "core/security/confirmation.hpp"
-#include "core/security/real_sealer.hpp"
 #include "core/security/sealed_log.hpp"
+#include "core/security/sealer.hpp"
 #include "core/security/trust_machine.hpp"
 #include "core/services/service.hpp"
 
@@ -102,7 +104,11 @@ public:
     // `ownerPub` is the owner's X25519 PUBLIC key; the device never holds the private half.
     // `entropy` must outlive the service.
     SecurityService(crypto::IEntropy& entropy, std::optional<crypto::Key32> ownerPub);
-    // Non-copyable/movable: log_ holds a reference to this object's own sealer_.
+    // The owner's public key as provisioned; its length chooses the sealing profile: 32 bytes X25519
+    // (0x01), 1216 bytes X-Wing (0x02). Empty means unprovisioned (409). Any other length is refused
+    // when sealing (500) and stores nothing.
+    SecurityService(crypto::IEntropy& entropy, std::vector<uint8_t> ownerKey);
+    // Non-copyable/movable: log_ holds a reference to this object's own sealer.
     SecurityService(const SecurityService&) = delete;
     SecurityService& operator=(const SecurityService&) = delete;
 
@@ -138,7 +144,7 @@ private:
     security::ConfirmationBroker broker_;
     security::ConfigLock cfg_;
     bool provisioned_;
-    security::RealSealer sealer_;  // must be declared before log_ (log_ holds a reference)
+    std::unique_ptr<security::ISealer> sealer_;  // must be declared before log_ (log_ holds a reference)
     security::SealedLog log_;
 };
 
