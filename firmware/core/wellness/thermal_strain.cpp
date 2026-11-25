@@ -10,7 +10,7 @@ constexpr double kA = -4.5714;
 constexpr double kB = 384.4286;
 constexpr double kC = -7887.1;
 constexpr double kGamma = 0.000484;
-constexpr double kSigma2 = 18.88;
+constexpr double kSigma2 = 18.88 * 18.88;  // 18.88 bpm is the standard deviation, not the variance
 constexpr double kPsiCtMax = 39.5;
 constexpr double kPsiHrMax = 180.0;
 }  // namespace
