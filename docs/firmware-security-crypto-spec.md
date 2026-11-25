@@ -40,6 +40,17 @@ closeSegment() -> SealedSegment              // flush, zeroize the file key
 - `ISealer`/`SealedRecord` stay; add `ISealer`-level `beginSegment/closeSegment` (default-adapted so the
   per-record `seal()` still compiles for the stub). `SealedLog` moves to segment framing.
 
+**As built (C-1).** The hybrid profile is X-Wing (draft-connolly-cfrg-xwing-kem-11: ML-KEM-768 + X25519),
+algorithm byte `0x02`, in `core/security/xwing_sealer.hpp`, which holds the wire layout. It is not age
+format; like `0x01` it is opened by `web/codec/sealed_log.js`. The owner key's length chooses the profile
+(32 bytes `0x01`, 1216 bytes `0x02`, anything else refused). One encapsulation opens a segment of at most
+64 records; the segment key is in RAM only and is wiped when the segment closes, including when trust
+locks. Cost with the 4-byte export frames: 1130 bytes per segment plus 22 bytes + N per record, against
+77 bytes + N per record for `0x01`. The `TSL1` envelope is unchanged: a segment header is one more chained
+entry, so the signed count counts entries. mlkem-native v2.0.0 (portable C) is built without key
+generation, decapsulation or randombytes for the firmware. Forward secrecy is per segment, not per
+record: RAM taken while a segment is open exposes that segment.
+
 ## 2. Sealed-log authentication + integrity chain (sim-implementable)
 Today anyone with the public key can forge a "sealed" record, and a plain concatenation can be
 tail-truncated undetectably.
