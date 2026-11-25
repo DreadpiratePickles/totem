@@ -28,7 +28,7 @@
 //   capture.stop  {}                       T1 -> 0; capturing=false, buffers kept
 //   capture.hop   {on:bool}                T1 -> 0, or 400; records hop-vs-locked-channel flag
 //                                             (sim: flag only; hardware phase acts on it)
-//   capture.clear {}                       T1 -> 0; clears BOTH buffers
+//   capture.clear {}                       T1, Local only (else 403) -> 0; clears BOTH buffers
 //   armory.pcap.export {format?:str}       T3 -> 0. KEYSTONE: executes ONLY when the Security-Vault
 //                                             re-dispatches it as Source::Confirmed after
 //                                             security.request + a Local security.confirm; a direct
@@ -65,6 +65,7 @@ class CaptureService final : public Service {
 public:
     // Command result for malformed/missing/out-of-range args (nothing is changed).
     static constexpr int kBadArgs = 400;
+    static constexpr int kRejected = 403;
 
     explicit CaptureService(capture::ICaptureSource& source);
 

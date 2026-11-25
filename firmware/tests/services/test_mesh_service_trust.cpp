@@ -200,3 +200,12 @@ TEST(MeshServiceTrust, IdentityResetIsTier3) {
     EXPECT_EQ(r.svc.identity().id, before.id);
     EXPECT_EQ(r.cs.list().size(), 1u);  // nothing wiped
 }
+
+TEST(MeshServiceTrust, AnExternalCallerCannotSendAsTheOwner) {
+    Rig r;
+    const mesh::PeerId to{{2, 2, 2, 2, 2, 2}};
+    const ferrum::Value args(ferrum::Value::Map{{"peer", ferrum::Value(bytesOf(to))}, {"body", ferrum::Value("hi")}});
+    EXPECT_EQ(r.bus.dispatch({"mesh.send", args, ferrum::Tier::T1, 1, ferrum::Source::External}).code, 403);
+    EXPECT_TRUE(r.ms.all().empty());
+    EXPECT_EQ(r.bus.dispatch({"mesh.send", args, ferrum::Tier::T1, 2, ferrum::Source::Local}).code, 0);
+}

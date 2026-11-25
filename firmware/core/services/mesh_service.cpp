@@ -49,7 +49,9 @@ void MeshService::start(ServiceContext& ctx) {
     haptics_ = &ctx.board.haptics();
     radio_.current().setOnReceive([this](const mesh::MeshPacket& p) { onReceive_(p); });
 
+    // Local-only: sending transmits under the owner's identity.
     bus_->registerHandler("mesh.send", ferrum::Tier::T1, [this](const ferrum::Command& cmd) {
+        if (cmd.source != ferrum::Source::Local) return ferrum::CommandResult{kSendRejected, {}};
         const ferrum::Value* peerV = cmd.args.get("peer");
         const ferrum::Value* bodyV = cmd.args.get("body");
         if (!peerV || !bodyV || !peerV->is<ferrum::Value::Bytes>() || !bodyV->is<std::string>())

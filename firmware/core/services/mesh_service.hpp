@@ -56,6 +56,7 @@
 //   Result codes (CommandResult.code):
 //       kSendOk          =   0  accepted; result data = Map{"id": int64 MsgId}
 //       kSendBadArgs     = 400  args not a Map / peer not Bytes[6] / body not a string; nothing stored/sent
+//       kSendRejected    = 403  not a Local caller; nothing stored/sent
 //       kSendBodyTooLong = 413  body > mesh::kMaxBody; nothing stored/sent
 //   Note: kSendOk means ACCEPTED. If the radio refuses the frame the message stays Queued and
 //   is retried by tick() like any unacked message (a refused attempt consumes a retry).
@@ -120,6 +121,7 @@ public:
     // mesh.send result codes (see the block comment above).
     static constexpr int kSendOk = 0;
     static constexpr int kSendBadArgs = 400;
+    static constexpr int kSendRejected = 403;
     static constexpr int kSendBodyTooLong = 413;
     // An outbound message with no ack after this long is re-sent (and finally failed).
     static constexpr uint64_t kAckTimeoutMs = 5000;

@@ -77,7 +77,9 @@ void CaptureService::start(ServiceContext& ctx) {
         publishState_(true);
         return ferrum::CommandResult{0, {}};
     });
-    bus_->registerHandler("capture.clear", ferrum::Tier::T1, [this](const ferrum::Command&) {
+    // Local-only: an External caller must not be able to destroy a capture.
+    bus_->registerHandler("capture.clear", ferrum::Tier::T1, [this](const ferrum::Command& cmd) {
+        if (cmd.source != ferrum::Source::Local) return ferrum::CommandResult{kRejected, {}};
         wifi_.clear();
         ble_.clear();
         labels_.clear();
