@@ -12,6 +12,18 @@ TEST(ConversationStore, AppendSetDeliveryAndForPeer) {
     EXPECT_EQ(s.forPeer(p)[0].delivery, totem::mesh::Delivery::Sent);
 }
 
+TEST(ConversationStore, SetDeliveryTouchesOnlyTheOutboundMessageWithTheId) {
+    using namespace totem::mesh;
+    MemConversationStore s;
+    const PeerId a{{1, 1, 1, 1, 1, 1}}, b{{2, 2, 2, 2, 2, 2}};
+    s.append({7, a, Dir::In, "theirs", 1, Delivery::Acked});
+    EXPECT_FALSE(s.setDelivery(7, Delivery::Failed));
+    s.append({7, b, Dir::Out, "mine", 2, Delivery::Queued});
+    EXPECT_TRUE(s.setDelivery(7, Delivery::Sent));
+    EXPECT_EQ(s.all()[0].delivery, Delivery::Acked);
+    EXPECT_EQ(s.all()[1].delivery, Delivery::Sent);
+}
+
 TEST(ConversationStore, ForPeerFiltersAndAllPreserveInsertionOrder) {
     using namespace totem::mesh;
     MemConversationStore s;

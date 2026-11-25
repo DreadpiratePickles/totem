@@ -691,3 +691,234 @@ TEST(MeshServiceSession, AnAgedSessionIsReplacedWithoutLosingAMessage) {
     EXPECT_EQ(air.b.lastOut(), mesh::Delivery::Acked);
     EXPECT_EQ(air.log.size(), mid + 2);  // on the replacement session: text and ack only
 }
+
+// --- availability -------------------------------------------------------------------------------
+
+TEST(MeshServiceSession, AReplayedHelloDoesNotKeepAMessageFromArriving) {
+    for (uint64_t every : {1000u, 4000u}) {
+        Air air;
+        Peer old{11, &air.now};  // a in an earlier power cycle
+        old.rng = fixtures::SeededEntropy(4321);
+        old.reboot();
+        old.tap(air.b);
+        ASSERT_EQ(old.svc->send(air.b.id.id, "x"), MeshService::kSendOk);
+        const Bytes recorded = old.adapter.takeOutbound().at(0).second;
+        auto replay = [&](uint64_t ms) {
+            for (uint64_t t = 0; t < ms; t += every) {
+                air.b.hear(air.a.id.id, recorded);
+                air.step(every);
+            }
+        };
+        replay(20000);
+        air.b.hear(air.a.id.id, recorded);
+        air.say(air.a, air.b, "through");
+        replay(20000);
+        EXPECT_EQ(air.a.lastOut(), mesh::Delivery::Acked) << every;
+        EXPECT_EQ(air.b.inbox(), std::vector<std::string>{"through"}) << every;
+    }
+}
+
+TEST(MeshServiceSession, AWaitingHelloIsAnsweredByTick) {
+    Air air;
+    Peer old{11, &air.now};
+    old.rng = fixtures::SeededEntropy(4321);
+    old.reboot();
+    old.tap(air.b);
+    ASSERT_EQ(old.svc->send(air.b.id.id, "x"), MeshService::kSendOk);
+    air.b.hear(air.a.id.id, old.adapter.takeOutbound().at(0).second);
+    EXPECT_EQ(air.b.adapter.takeOutbound().size(), 1u);  // the recording took the turn
+    air.say(air.a, air.b, "through");
+    air.settle();
+    EXPECT_TRUE(air.b.inbox().empty());
+    air.step(mesh::PeerSessions::kReplyGapMs);  // before a's first retry
+    EXPECT_EQ(air.b.inbox(), std::vector<std::string>{"through"});
+    EXPECT_EQ(air.a.lastOut(), mesh::Delivery::Acked);
+}
+
+TEST(MeshServiceSession, AClockStepBackDoesNotStrandAMessage) {
+    Air air;
+    air.lose = [](size_t) { return true; };
+    air.say(air.a, air.b, "late");
+    air.settle();
+    air.lose = [](size_t) { return false; };
+    air.now -= 500'000;
+    for (int i = 0; i < 6; ++i) air.step(5000);
+    EXPECT_EQ(air.a.lastOut(), mesh::Delivery::Acked);
+    EXPECT_EQ(air.b.inbox(), std::vector<std::string>{"late"});
+    // And on an established session.
+    air.lose = [](size_t) { return true; };
+    air.say(air.a, air.b, "later");
+    air.settle();
+    air.lose = [](size_t) { return false; };
+    air.now -= 400'000;
+    for (int i = 0; i < 6; ++i) air.step(5000);
+    EXPECT_EQ(air.b.inbox(), (std::vector<std::string>{"late", "later"}));
+}
+
+// --- message ids --------------------------------------------------------------------------------
+
+TEST(MeshServiceSession, ALinkKeyHolderCannotSpendASendersIds) {
+    // Mallory is an unbound link-key holder a once texted: ids are sequential, so she knows a's next ones.
+    Air air;
+    air.say(air.a, air.b, "earlier");
+    air.settle();
+    const mesh::PeerId mallory = fixtures::identity(99).id;
+    mesh::MsgId seen = 0;
+    ASSERT_EQ(air.a.svc->send(mallory, "hello"), MeshService::kSendOk);
+    for (auto& [to, f] : air.a.adapter.takeOutbound())
+        if (to == mallory) seen = mesh::decodeSecure(f, linkKey()).value().id;
+    ASSERT_NE(seen, 0u);
+    for (mesh::MsgId k = 1; k <= 8; ++k)
+        air.b.hear(mallory, v2(air.b, mesh::FrameType::Text, seen + k, ".", mallory));
+    air.b.adapter.takeOutbound();
+    air.say(air.a, air.b, "evacuate");
+    air.settle();
+    EXPECT_EQ(air.a.lastOut(), mesh::Delivery::Acked);
+    const auto in = air.b.inbox();
+    EXPECT_EQ(std::count(in.begin(), in.end(), "evacuate"), 1);
+    EXPECT_EQ(std::count(in.begin(), in.end(), "."), 8);
+}
+
+TEST(MeshServiceSession, AVersion2RowDoesNotShadowASessionTextFromTheSamePeer) {
+    // Spoofed under the shared key as `a`, before b bound a.
+    Air air(false);
+    const mesh::MsgId next = 5'000'000;
+    air.b.hear(air.a.id.id, v2(air.b, mesh::FrameType::Text, next, "spoof", air.a.id.id));
+    air.b.adapter.takeOutbound();
+    air.a.tap(air.b);
+    air.b.tap(air.a);
+    air.say(air.a, air.b, "real");
+    air.settle();
+    const mesh::MsgId used = air.b.ms.all().back().id;
+    ASSERT_EQ(air.b.ms.all().back().body, "real");
+    // The same again with the ids really colliding.
+    Air two(false);
+    two.b.hear(two.a.id.id, v2(two.b, mesh::FrameType::Text, used, "spoof", two.a.id.id));
+    two.b.adapter.takeOutbound();
+    two.a.tap(two.b);
+    two.b.tap(two.a);
+    two.say(two.a, two.b, "real");
+    two.settle();
+    EXPECT_EQ(two.b.inbox(), (std::vector<std::string>{"spoof", "real"}));
+    EXPECT_EQ(two.b.ms.all().back().id, used);
+    EXPECT_EQ(two.a.lastOut(), mesh::Delivery::Acked);
+}
+
+TEST(MeshServiceSession, AVersion2FloodDoesNotMakeASessionRetransmitLookNew) {
+    Air air;
+    air.say(air.a, air.b, "warm up");
+    air.settle();
+    air.lose = [&, n = air.log.size()](size_t i) { return i == n + 1; };  // the ack
+    air.say(air.a, air.b, "once");
+    air.settle();
+    EXPECT_EQ(air.a.lastOut(), mesh::Delivery::Sent);
+    air.lose = [](size_t) { return false; };
+    for (uint64_t i = 0; i < 2 * mesh::MemConversationStore::kMaxMessages; ++i) {
+        const mesh::PeerId from = fixtures::identity(7000 + i % 8).id;
+        air.b.hear(from, v2(air.b, mesh::FrameType::Text, 100 + i, "flood", from));
+    }
+    air.b.adapter.takeOutbound();
+    air.b.topics.clear();
+    air.step(MeshService::kAckTimeoutMs);
+    EXPECT_EQ(air.a.lastOut(), mesh::Delivery::Acked);
+    const auto in = air.b.inbox();
+    EXPECT_EQ(std::count(in.begin(), in.end(), "once"), 0);  // the log is bounded; it was not stored again
+    EXPECT_TRUE(air.b.topics.empty());
+}
+
+TEST(MeshServiceSession, AVersion2FloodDoesNotLoseTheAckOfASessionText) {
+    Air air;
+    air.say(air.a, air.b, "warm up");
+    air.settle();
+    air.say(air.a, air.b, "mine");
+    auto text = air.a.adapter.takeOutbound();
+    ASSERT_EQ(text.size(), 1u);
+    for (uint64_t i = 0; i < 2 * mesh::MemConversationStore::kMaxMessages; ++i) {
+        const mesh::PeerId from = fixtures::identity(7000 + i % 8).id;
+        air.a.hear(from, v2(air.a, mesh::FrameType::Text, 100 + i, "flood", from));
+    }
+    air.a.adapter.takeOutbound();
+    air.b.hear(air.a.id.id, text[0].second);
+    air.settle();  // the ack
+    const size_t quiet = air.log.size();
+    for (int i = 0; i < 6; ++i) air.step(MeshService::kAckTimeoutMs);
+    EXPECT_EQ(air.log.size(), quiet);  // it is not pending any more
+}
+
+TEST(MeshServiceSession, AnInboundIdEqualToAnOutboundOneAliasesNothing) {
+    Air air;
+    const mesh::PeerId mallory = fixtures::identity(99).id;
+    air.lose = [](size_t) { return true; };
+    mesh::MsgId id = 0;
+    ASSERT_EQ(air.a.svc->send(air.b.id.id, "mine", &id), MeshService::kSendOk);
+    air.settle();
+    air.a.hear(mallory, v2(air.a, mesh::FrameType::Text, id, "theirs", mallory));
+    air.a.hear(mallory, v2(air.a, mesh::FrameType::Ack, id, "", mallory));
+    EXPECT_EQ(air.a.inbox(), std::vector<std::string>{"theirs"});
+    EXPECT_EQ(air.a.lastOut(), mesh::Delivery::Queued);
+    air.lose = [](size_t) { return false; };
+    air.a.adapter.takeOutbound();
+    for (int i = 0; i < 3; ++i) air.step(5000);
+    EXPECT_EQ(air.a.lastOut(), mesh::Delivery::Acked);
+    // The other order: the inbound row comes first in the log.
+    Air two;
+    mesh::MsgId first = 0;
+    ASSERT_EQ(two.a.svc->send(mallory, "probe", &first), MeshService::kSendOk);
+    two.a.adapter.takeOutbound();
+    two.a.hear(mallory, v2(two.a, mesh::FrameType::Text, first + 1, "theirs", mallory));
+    two.a.adapter.takeOutbound();
+    two.say(two.a, two.b, "mine");
+    two.settle();
+    EXPECT_EQ(two.a.lastOut(), mesh::Delivery::Acked);
+}
+
+// --- a second key for the same id ---------------------------------------------------------------
+
+TEST(MeshServiceSession, ATappedCardDoesNotReplaceAnotherKeyAlreadyVerified) {
+    // 6-byte ids can collide. The stored key is a stand-in for the colliding one.
+    uint64_t now = kT0;
+    Peer a{11, &now};
+    const mesh::Identity card = fixtures::identity(22);
+    mesh::Contact known;
+    known.id = card.id;
+    known.pub = fixtures::identity(1234).pub;
+    known.name = "Bob";
+    known.trust = mesh::Trust::Verified;
+    a.cs.bind(known);
+    ASSERT_EQ(a.svc->send(card.id, "for Bob only"), MeshService::kSendOk);
+    a.adapter.takeOutbound();
+    a.topics.clear();
+    a.svc->onNfcCard(mesh::encodeCard(card.pub, card.id, "Mallory"));
+    ASSERT_NE(a.cs.get(card.id), nullptr);
+    EXPECT_EQ(a.cs.get(card.id)->pub, known.pub);
+    EXPECT_EQ(a.cs.get(card.id)->name, "Bob");
+    EXPECT_EQ(a.cs.get(card.id)->trust, mesh::Trust::Verified);
+    EXPECT_TRUE(a.topics.empty());
+    EXPECT_EQ(a.board.sim.lastHapticEffect(), MeshService::kHapticBadCard);
+    // Nothing queued for Bob goes out under the new key.
+    Peer m{22, &now};
+    m.tap(a);
+    for (int i = 0; i < 6; ++i) {
+        now += 5000;
+        a.svc->tick(now);
+        m.svc->tick(now);
+        for (auto& [to, f] : a.adapter.takeOutbound()) {
+            EXPECT_NE(f[0], mesh::kSessionVersion);
+            m.hear(a.id.id, f);
+        }
+        for (auto& [to, f] : m.adapter.takeOutbound()) a.hear(m.id.id, f);
+    }
+    EXPECT_TRUE(m.inbox().empty());
+    // The same key again is an ordinary tap, and a first real key onto a placeholder still binds.
+    Peer b{33, &now};
+    a.tap(b);
+    a.svc->onNfcCard(mesh::encodeCard(b.id.pub, b.id.id, "renamed"));
+    EXPECT_EQ(a.cs.get(b.id.id)->name, "renamed");
+    EXPECT_EQ(a.board.sim.lastHapticEffect(), MeshService::kHapticConfirm);
+    mesh::Contact placeholder;
+    placeholder.id = fixtures::identity(44).id;
+    placeholder.trust = mesh::Trust::Verified;
+    a.cs.bind(placeholder);
+    a.svc->onNfcCard(mesh::encodeCard(fixtures::identity(44).pub, placeholder.id, "first key"));
+    EXPECT_EQ(a.cs.get(placeholder.id)->pub, fixtures::identity(44).pub);
+}

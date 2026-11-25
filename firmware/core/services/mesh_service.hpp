@@ -39,6 +39,9 @@
 //   * Acks are never acked (no ack loop). Ack frames never create contacts.
 //   * Frames whose claimed sender differs from the transport-level sender, or that are not
 //     addressed to this node, are dropped.
+//   * Message ids are the sender's: a text is a duplicate only of one from the same sender, and a text from
+//     a session only of another from that peer's sessions. Nothing received touches an outbound message
+//     except an ack from its recipient.
 //
 // Per-peer sessions (C-2). Only with a link key set.
 //   A contact is BOUND when it is Verified, has a real public key, and its id is peerIdOf(that key);
@@ -92,7 +95,9 @@
 //   overwritten (store.bind) with the card's exact pub/id/name and Verified - a Verified flag is
 //   never attached to a pub other than the one on the tapped card. Emits mesh.contact and buzzes
 //   kHapticConfirm. A card that fails to decode changes nothing, emits nothing, and buzzes
-//   kHapticBadCard.
+//   kHapticBadCard. So does a card whose id is already Verified with another key (ids are 48 bits, so a
+//   second key for one can be searched for): a tap never moves a Verified contact, or the messages queued
+//   for it, to a new key. An id follows from its key, so a legitimate new key is a new contact.
 //
 //   Command "contact.verify" (Tier::T2), args { "peer": Bytes[6] } - explicit user confirmation
 //   of an existing contact that already has a bound key. Result codes:
@@ -105,6 +110,7 @@
 // ---------------------------------------------------------------------------------------
 
 #include <cstdint>
+#include <map>
 #include <memory>
 #include <optional>
 #include <string>
@@ -192,7 +198,7 @@ private:
     void setDelivery_(mesh::MsgId id, mesh::Delivery d);
 
     void onReceive_(const mesh::MeshPacket& pkt);
-    void onText_(const mesh::Frame& f);
+    void onText_(const mesh::Frame& f, bool session);
     void onAck_(const mesh::Frame& f);
     // Encode + transmit a frame on the current stack (always stamps kCurrentVersion).
     bool sendFrame_(mesh::FrameType type, mesh::MsgId id, const mesh::PeerId& to, const std::string& body);
@@ -202,7 +208,10 @@ private:
     bool plaintextAllowed_() const;
     bool sendSession_(const mesh::Frame& f, const mesh::PublicKey& peer);
     void onSessionFrame_(const mesh::MeshPacket& pkt);
-    void onFrame_(const mesh::Frame& f, const mesh::PeerId& from);
+    void onFrame_(const mesh::Frame& f, const mesh::PeerId& from, bool session);
+    // True when this text was stored before. Session texts are remembered apart from the log, which any
+    // link-key holder can push rows out of.
+    bool seenText_(const mesh::Frame& f, bool session) const;
     // Transmits what was waiting for a session with the peer. False when nothing was.
     bool flush_(const mesh::PeerId& peer);
     void markSent_(mesh::MsgId id);
@@ -222,6 +231,8 @@ private:
     std::optional<crypto::noise::Secret> linkKey_;
     bool keyRefused_ = false;  // someone meant to encrypt: no plaintext, even in a dev build
     std::unique_ptr<mesh::PeerSessions> sessions_;  // set together with linkKey_
+    static constexpr size_t kSessionIdsMax = 64;  // per bound contact
+    std::map<mesh::PeerId, std::vector<mesh::MsgId>> sessionIds_;  // received, oldest first
     std::vector<Pending> pending_;  // outbound messages awaiting an ack, in send order
 };
 

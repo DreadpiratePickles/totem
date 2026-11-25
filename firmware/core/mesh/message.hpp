@@ -24,6 +24,7 @@ struct Message {
     std::string body;
     uint64_t ts_ms = 0;
     Delivery delivery = Delivery::Queued;
+    bool session = false;  // In: authenticated as from `peer` itself, not just by a link-key holder
 };
 
 }  // namespace totem::mesh

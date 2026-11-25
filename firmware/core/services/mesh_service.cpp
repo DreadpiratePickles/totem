@@ -131,7 +131,14 @@ void MeshService::onNfcCard(const std::vector<uint8_t>& cardBytes) {
         if (haptics_) haptics_->buzz(kHapticBadCard);
         return;  // no contact change, no event
     }
-    // Authoritative bind: overwrite whatever is stored under this id with the card's exact
+    // Another key already Verified under this id: refuse (see the header).
+    if (const mesh::Contact* known = contacts_.get(card->id);
+        known && known->trust == mesh::Trust::Verified && known->pub != mesh::PublicKey{} &&
+        known->pub != card->pub) {
+        if (haptics_) haptics_->buzz(kHapticBadCard);
+        return;
+    }
+    // Authoritative bind: overwrite whatever else is stored under this id with the card's exact
     // pub/id/name, Verified. A stored contact is never marked Verified while keeping a pub
     // that differs from the card's.
     card->trust = mesh::Trust::Verified;
@@ -193,7 +200,7 @@ void MeshService::markSent_(mesh::MsgId id) {
         if (p.id == id) p.sent = true;
     // A no-op for a message already past Queued (setDelivery_ would re-publish, so check first).
     for (const mesh::Message& m : conversations_.all()) {
-        if (m.id != id) continue;
+        if (m.id != id || m.dir != mesh::Dir::Out) continue;
         if (m.delivery == mesh::Delivery::Queued) setDelivery_(id, mesh::Delivery::Sent);
         break;
     }
@@ -222,6 +229,7 @@ void MeshService::tick(uint64_t now_ms) {
             const mesh::Contact* c = boundPeer_(mesh::peerIdOf(pub));
             return c && c->pub == pub;
         });
+        std::erase_if(sessionIds_, [this](const auto& e) { return !boundPeer_(e.first); });
         for (const auto& out : sessions_->tick(now_ms)) radio_.current().send(out.bytes, out.to);
     }
     // Iterate by index and re-read pending_.size() each pass (no cached size/iterators):
@@ -229,7 +237,8 @@ void MeshService::tick(uint64_t now_ms) {
     // (in principle) call send() and grow pending_ re-entrantly.
     for (size_t i = 0; i < pending_.size();) {
         Pending& p = pending_[i];
-        if (now_ms < p.last_send_ms || now_ms - p.last_send_ms < kAckTimeoutMs) {
+        if (now_ms < p.last_send_ms) p.last_send_ms = now_ms;  // the clock was set back
+        if (now_ms - p.last_send_ms < kAckTimeoutMs) {
             ++i;
             continue;
         }
@@ -307,7 +316,7 @@ void MeshService::onSessionFrame_(const mesh::MeshPacket& pkt) {
     if (!rx.reply.empty()) radio_.current().send(rx.reply, pkt.from);
     if (rx.payload && !rx.payload->empty()) {
         // pkt.from is the id of the key that authenticated this payload.
-        if (const auto f = mesh::decode(*rx.payload)) onFrame_(*f, pkt.from);
+        if (const auto f = mesh::decode(*rx.payload)) onFrame_(*f, pkt.from, true);
     }
     if (rx.established && !flush_(pkt.from) && !rx.payload) {
         // We opened it and have nothing left to say: confirm it, or the peer cannot use it.
@@ -329,31 +338,44 @@ void MeshService::onReceive_(const mesh::MeshPacket& pkt) {
     } else if (plaintextAllowed_()) {
         f = mesh::decode(pkt.bytes);
     }
-    if (f) onFrame_(*f, pkt.from);
+    if (f) onFrame_(*f, pkt.from, false);
 }
 
-void MeshService::onFrame_(const mesh::Frame& f, const mesh::PeerId& from) {
+void MeshService::onFrame_(const mesh::Frame& f, const mesh::PeerId& from, bool session) {
     // Anti-spoof: the frame's claimed sender must be the transport-level sender, and the
     // frame must be addressed to us. Otherwise it cannot create or alter any state.
     if (f.from != from) return;
     if (f.to != radio_.current().self()) return;
 
     switch (f.type) {
-        case mesh::FrameType::Text: onText_(f); break;
+        case mesh::FrameType::Text: onText_(f, session); break;
         case mesh::FrameType::Ack: onAck_(f); break;
     }
 }
 
-void MeshService::onText_(const mesh::Frame& f) {
-    // Duplicate / id-collision handling. A retransmit from the same peer (our earlier ack was
-    // lost) is re-acked but stored and announced only once. A frame reusing an id that belongs
-    // to any OTHER message is dropped, so a peer can never alias our outbound ids.
-    for (const mesh::Message& m : conversations_.all()) {
-        if (m.id != f.id) continue;
-        if (m.dir == mesh::Dir::In && m.peer == f.from) {
-            sendFrame_(mesh::FrameType::Ack, f.id, f.from, "");
-        }
+bool MeshService::seenText_(const mesh::Frame& f, bool session) const {
+    if (session) {
+        const auto it = sessionIds_.find(f.from);
+        if (it != sessionIds_.end() && std::find(it->second.begin(), it->second.end(), f.id) != it->second.end())
+            return true;
+    }
+    const auto all = conversations_.all();
+    return std::any_of(all.begin(), all.end(), [&](const mesh::Message& m) {
+        return m.dir == mesh::Dir::In && m.id == f.id && m.peer == f.from && m.session == session;
+    });
+}
+
+void MeshService::onText_(const mesh::Frame& f, bool session) {
+    // A retransmit from the same peer (our earlier ack was lost) is re-acked but stored and announced
+    // only once. Other people's ids do not matter: every lookup of an outbound message is by direction.
+    if (seenText_(f, session)) {
+        sendFrame_(mesh::FrameType::Ack, f.id, f.from, "");
         return;
+    }
+    if (session) {
+        auto& ids = sessionIds_[f.from];
+        if (ids.size() >= kSessionIdsMax) ids.erase(ids.begin());
+        ids.push_back(f.id);
     }
 
     // TOFU: unseen sender -> Unverified contact with a placeholder (all-zero) pub; see header.
@@ -377,6 +399,7 @@ void MeshService::onText_(const mesh::Frame& f) {
     m.body = f.body;
     m.ts_ms = clock_ ? clock_->now_ms() : 0;
     m.delivery = mesh::Delivery::Acked;  // an inbound message is "received" by definition
+    m.session = session;
     conversations_.append(m);
     publish_("mesh.message", {{"peer", peerValue(m.peer)},
                               {"body", ferrum::Value(m.body)},
@@ -389,18 +412,11 @@ void MeshService::onText_(const mesh::Frame& f) {
 void MeshService::onAck_(const mesh::Frame& f) {
     // Acks are terminal: never answered, never create contacts. Only an ack from the very
     // peer we sent an outbound message to, for a not-yet-acked message, changes state.
+    // No longer pending, so tick() stops retransmitting it, even when the log has dropped the row.
+    std::erase_if(pending_, [&](const Pending& p) { return p.id == f.id && p.peer == f.from; });
     for (const mesh::Message& m : conversations_.all()) {
-        if (m.id != f.id) continue;
-        if (m.dir != mesh::Dir::Out || m.peer != f.from) return;
-        if (m.delivery == mesh::Delivery::Acked) return;
-        // Acked: no longer pending, so tick() stops retransmitting it.
-        for (size_t i = 0; i < pending_.size(); ++i) {
-            if (pending_[i].id == f.id) {
-                pending_.erase(pending_.begin() + static_cast<std::ptrdiff_t>(i));
-                break;
-            }
-        }
-        setDelivery_(f.id, mesh::Delivery::Acked);
+        if (m.id != f.id || m.dir != mesh::Dir::Out || m.peer != f.from) continue;
+        if (m.delivery != mesh::Delivery::Acked) setDelivery_(f.id, mesh::Delivery::Acked);
         return;
     }
 }
