@@ -1,5 +1,6 @@
 #include "core/wellness/baseline.hpp"
 
+#include <algorithm>
 #include <cmath>
 
 namespace totem::wellness {
@@ -60,6 +61,119 @@ void PersonalBaseline::reset() {
     hrv_ = {};
     temp_ = {};
     resp_ = {};
+}
+
+// ---- Nightly baseline (W-4) ----
+
+int NightlyAggregator::Acc::mean() const {
+    return n > 0 ? static_cast<int>(std::lround(sum / static_cast<double>(n))) : PersonalBaseline::kNotReady;
+}
+
+std::optional<NightSummary> NightlyAggregator::close() {
+    std::optional<NightSummary> out;
+    if (open_ && samples_ >= kMinNightSamples) {
+        NightSummary s;
+        s.nightId = id_;
+        s.samples = samples_;
+        s.hr = hr_.mean();
+        s.hrv = hrv_.mean();
+        s.skinTempC = temp_.mean();
+        s.respiration = resp_.mean();
+        out = s;
+    }
+    samples_ = 0;
+    hr_ = hrv_ = temp_ = resp_ = Acc{};
+    return out;
+}
+
+std::optional<NightSummary> NightlyAggregator::add(uint32_t nightId, bool resting, std::optional<int> hr,
+                                                   std::optional<int> hrv, std::optional<int> skinTempC,
+                                                   std::optional<int> respiration) {
+    std::optional<NightSummary> done;
+    if (!open_) {
+        open_ = true;
+        id_ = nightId;
+    } else if (nightId < id_) {
+        return std::nullopt;  // out-of-order night id: ignored
+    } else if (nightId > id_) {
+        done = close();
+        id_ = nightId;
+    }
+    if (resting) {
+        hr_.add(hr);
+        hrv_.add(hrv);
+        temp_.add(skinTempC);
+        resp_.add(respiration);
+        ++samples_;
+    }
+    return done;
+}
+
+void NightlyAggregator::reset() {
+    open_ = false;
+    id_ = 0;
+    samples_ = 0;
+    hr_ = hrv_ = temp_ = resp_ = Acc{};
+}
+
+void NightlyBaseline::Ch::feed(int v) {
+    const double x = static_cast<double>(v);
+    if (!seeded) {
+        value = x;
+        variance = 0.0;
+        seeded = true;
+    } else {
+        const double diff = x - value;
+        const double incr = kNightAlpha * diff;
+        value += incr;
+        variance = (1.0 - kNightAlpha) * (variance + diff * incr);
+    }
+}
+
+double NightlyBaseline::floorOf(NightChannel c) {
+    switch (c) {
+        case NightChannel::Hr: return kFloorHr;
+        case NightChannel::Hrv: return kFloorHrv;
+        case NightChannel::SkinTemp: return kFloorTemp;
+        case NightChannel::Resp: return kFloorResp;
+    }
+    return 1.0;
+}
+
+double NightlyBaseline::mean(NightChannel c) const {
+    const Ch& ch = ch_[static_cast<std::size_t>(c)];
+    return ch.seeded ? ch.value : -1.0;
+}
+
+double NightlyBaseline::sd(NightChannel c) const {
+    const Ch& ch = ch_[static_cast<std::size_t>(c)];
+    return std::max(std::sqrt(ch.variance), floorOf(c));
+}
+
+std::array<double, kNightChannels> NightlyBaseline::adverseZ(const NightSummary& n) const {
+    std::array<double, kNightChannels> z{};
+    if (!ready()) return z;
+    const int vals[kNightChannels] = {n.hr, n.hrv, n.skinTempC, n.respiration};
+    for (std::size_t i = 0; i < kNightChannels; ++i) {
+        const Ch& ch = ch_[i];
+        if (vals[i] < 0 || !ch.seeded) continue;  // absent channel contributes nothing
+        const NightChannel c = static_cast<NightChannel>(i);
+        const double dev = (c == NightChannel::Hrv) ? ch.value - vals[i] : vals[i] - ch.value;
+        z[i] = dev / sd(c);
+    }
+    return z;
+}
+
+void NightlyBaseline::update(const NightSummary& n) {
+    const int vals[kNightChannels] = {n.hr, n.hrv, n.skinTempC, n.respiration};
+    for (std::size_t i = 0; i < kNightChannels; ++i)
+        if (vals[i] >= 0) ch_[i].feed(vals[i]);
+    ++nights_;
+}
+
+void NightlyBaseline::reset() {
+    ch_ = {};
+    nights_ = 0;
 }
 
 }  // namespace totem::wellness

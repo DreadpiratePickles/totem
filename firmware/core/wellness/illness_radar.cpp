@@ -61,4 +61,32 @@ IllnessState IllnessRadar::state() const {
     return IllnessState::Normal;
 }
 
+void IllnessTrend::onNight(const NightSummary& night, IllnessState state) {
+    // z against the baseline as it stood BEFORE this night.
+    const auto z = base_.adverseZ(night);
+    for (std::size_t i = 0; i < kNightChannels; ++i) s_[i] = std::max(0.0, s_[i] + z[i] - kSlack);
+
+    if (state != IllnessState::Normal && freezeNights_ < kMaxFreezeNights) {
+        ++freezeNights_;  // illness flagged: do not let it become the new normal
+        lastFrozen_ = true;
+    } else {
+        base_.update(night);
+        lastFrozen_ = false;
+        if (state == IllnessState::Normal) freezeNights_ = 0;
+    }
+}
+
+bool IllnessTrend::alarm() const {
+    for (double v : s_)
+        if (v >= kAlarmH) return true;
+    return false;
+}
+
+void IllnessTrend::reset() {
+    base_.reset();
+    s_ = {};
+    freezeNights_ = 0;
+    lastFrozen_ = false;
+}
+
 }  // namespace totem::wellness

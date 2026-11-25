@@ -154,3 +154,87 @@ TEST(IllnessRadar, HighVariabilityBaselineIsMoreTolerant) {
     EXPECT_LT(rVaried.score(), rFlat.score());  // adaptive: high variability -> lower alarm
     EXPECT_GT(rVaried.score(), 0);
 }
+
+// ---- W-4: nightly CuSum trend and bounded baseline freeze ----
+
+namespace {
+NightSummary nightOf(uint32_t id, int hr, int hrv = 40, int temp = 3650, int resp = 14) {
+    NightSummary s;
+    s.nightId = id;
+    s.samples = 100;
+    s.hr = hr;
+    s.hrv = hrv;
+    s.skinTempC = temp;
+    s.respiration = resp;
+    return s;
+}
+IllnessTrend warmTrend(int nights = 7) {
+    IllnessTrend t;
+    for (int i = 0; i < nights; ++i) t.onNight(nightOf(i, 60), IllnessState::Normal);
+    return t;
+}
+}  // namespace
+
+TEST(IllnessTrend, QuietBeforeBaselineReady) {
+    IllnessTrend t;
+    for (int i = 0; i < NightlyBaseline::kMinNights - 1; ++i)
+        t.onNight(nightOf(i, 90), IllnessState::Normal);
+    EXPECT_EQ(t.cusum(NightChannel::Hr), 0.0);
+    EXPECT_FALSE(t.alarm());
+}
+
+TEST(IllnessTrend, CusumAccumulatesAdverseNightsAndAlarms) {
+    auto t = warmTrend();
+    EXPECT_FALSE(t.alarm());
+    t.onNight(nightOf(10, 70), IllnessState::Normal);  // z = 10 / 3.333 = 3.0 -> S = 2.5
+    EXPECT_NEAR(t.cusum(NightChannel::Hr), 3.0 - IllnessTrend::kSlack, 1e-9);
+    EXPECT_FALSE(t.alarm());
+    t.onNight(nightOf(11, 70), IllnessState::Normal);  // another adverse night
+    EXPECT_TRUE(t.alarm());
+    EXPECT_GE(t.cusum(NightChannel::Hr), IllnessTrend::kAlarmH);
+}
+
+TEST(IllnessTrend, CusumIsOneSidedAndDecaysToZero) {
+    auto t = warmTrend();
+    t.onNight(nightOf(10, 70), IllnessState::Normal);
+    EXPECT_GT(t.cusum(NightChannel::Hr), 0.0);
+    // Favourable nights (lower HR) only ever pull the sum down to the floor of 0, never below it.
+    for (int i = 0; i < 6; ++i) t.onNight(nightOf(11 + i, 45), IllnessState::Normal);
+    EXPECT_EQ(t.cusum(NightChannel::Hr), 0.0);
+}
+
+TEST(IllnessTrend, BaselineFrozenWhileIllnessNotNormal) {
+    auto frozen = warmTrend();
+    auto control = warmTrend();
+    for (int i = 0; i < 5; ++i) {
+        frozen.onNight(nightOf(10 + i, 80), IllnessState::Elevated);
+        control.onNight(nightOf(10 + i, 80), IllnessState::Normal);
+    }
+    EXPECT_TRUE(frozen.frozen());
+    EXPECT_EQ(frozen.freezeNights(), 5);
+    EXPECT_NEAR(frozen.baseline().mean(NightChannel::Hr), 60.0, 1e-9);  // illness did not become normal
+    EXPECT_EQ(frozen.baseline().nights(), 7);
+    EXPECT_GT(control.baseline().mean(NightChannel::Hr), 70.0);  // unfrozen control drifted
+    EXPECT_TRUE(frozen.alarm());  // CuSum kept accumulating during the freeze
+    EXPECT_GT(frozen.cusum(NightChannel::Hr), control.cusum(NightChannel::Hr));
+}
+
+TEST(IllnessTrend, FreezeIsBoundedAndResumesLearning) {
+    auto t = warmTrend();
+    for (int i = 0; i < IllnessTrend::kMaxFreezeNights; ++i)
+        t.onNight(nightOf(10 + i, 80), IllnessState::Watch);
+    EXPECT_EQ(t.freezeNights(), IllnessTrend::kMaxFreezeNights);
+    EXPECT_NEAR(t.baseline().mean(NightChannel::Hr), 60.0, 1e-9);
+    t.onNight(nightOf(100, 80), IllnessState::Watch);  // freeze budget spent: learning resumes
+    EXPECT_FALSE(t.frozen());
+    EXPECT_GT(t.baseline().mean(NightChannel::Hr), 60.0);
+}
+
+TEST(IllnessTrend, NormalNightResetsFreezeBudget) {
+    auto t = warmTrend();
+    for (int i = 0; i < 3; ++i) t.onNight(nightOf(10 + i, 62), IllnessState::Watch);
+    EXPECT_EQ(t.freezeNights(), 3);
+    t.onNight(nightOf(20, 60), IllnessState::Normal);
+    EXPECT_EQ(t.freezeNights(), 0);
+    EXPECT_FALSE(t.frozen());
+}

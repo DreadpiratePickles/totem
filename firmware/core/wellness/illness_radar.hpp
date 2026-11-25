@@ -58,4 +58,40 @@ private:
     int score_ = 0;
 };
 
+// ---------------------------------------------------------------------------------------------
+// IllnessTrend (W-4): nightly z-scores against the personal NIGHTLY baseline, accumulated across
+// nights by a one-sided CuSum per channel. A wellness indicator, not a diagnosis.
+//
+//   z_c      = adverse z-score of the night (NightlyBaseline::adverseZ, computed BEFORE learning it)
+//   S_c      = max(0, S_c + z_c - kSlack)       (Page's one-sided CuSum, adverse direction only)
+//   alarm()  = any channel's S_c >= kAlarmH     (kSlack = 0.5, kAlarmH = 4.0: the conventional k and h
+//                                                in SD units; engineering defaults, not tuned to data)
+//
+// Freeze: while the illness state passed to onNight() is not Normal, the baseline does NOT learn from
+// that night, so an illness does not become the new normal. The freeze is bounded: after
+// kMaxFreezeNights consecutive frozen nights the baseline resumes learning (so it cannot stick
+// forever); the freeze counter resets as soon as a Normal night is seen. The CuSum keeps accumulating
+// while frozen. Until the nightly baseline is ready (kMinNights) z is 0 and the CuSum stays 0.
+// ---------------------------------------------------------------------------------------------
+class IllnessTrend {
+public:
+    static constexpr double kSlack = 0.5;
+    static constexpr double kAlarmH = 4.0;
+    static constexpr int kMaxFreezeNights = 14;
+
+    void onNight(const NightSummary& night, IllnessState state);
+    double cusum(NightChannel c) const { return s_[static_cast<std::size_t>(c)]; }
+    bool alarm() const;
+    bool frozen() const { return lastFrozen_; }  // the most recent night was not learned
+    int freezeNights() const { return freezeNights_; }
+    const NightlyBaseline& baseline() const { return base_; }
+    void reset();
+
+private:
+    NightlyBaseline base_;
+    std::array<double, kNightChannels> s_{};
+    int freezeNights_ = 0;
+    bool lastFrozen_ = false;
+};
+
 }  // namespace totem::wellness
