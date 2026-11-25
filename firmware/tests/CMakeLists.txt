@@ -3,6 +3,7 @@ include(GoogleTest)
 add_executable(totem_tests
     test_smoke.cpp
     crypto/test_primitives.cpp
+    crypto/test_noise.cpp
     bus/test_value.cpp
     bus/test_bus_events.cpp
     bus/test_wire_codec.cpp
