@@ -33,6 +33,13 @@
 //      => return before steps 4-7 (strain frozen, no vitals event). Once stale, illness decays to
 //      0/Normal, readiness to -1, the Elevated buzz is re-armed, and those two changes are published
 //      on change (no buzz). Within the stale window the last values are kept.
+//   3b. nightly trend (W-4): the same resting step also feeds NightlyAggregator, keyed by a night id =
+//      newest sample t_ms / kNightMs (a day bucket of the injected sample clock; there is no wall clock
+//      or sleep detector yet, so this is a stand-in for "one night"). When the night id moves on, the
+//      closed night's summary goes to IllnessTrend::onNight() together with the illness state at that
+//      moment: nightly z-scores vs the personal nightly baseline, a one-sided CuSum across nights, and
+//      the baseline is frozen (bounded) while the state is not Normal. Read-only via nightlyTrend();
+//      no bus event or command exposes it yet. resetBaseline() clears it as well.
 //   4. ECTemp: when hr() is available and (never updated || now_ms - lastUpdate >= kStrainIntervalMs
 //      (60000 ms)), thermal.setBaselines(kDefaultCt0, baseline resting HR if ready) then
 //      thermal.updateHr(hr). Decimates HR to ~1/min as ThermalStrain requires.
@@ -93,6 +100,7 @@ public:
     static constexpr int kBadArgs = 400;  // command result: malformed args (same code as ArmoryService)
     static constexpr uint8_t kHapticFall = 0x20;
     static constexpr uint8_t kHapticIllness = 0x21;
+    static constexpr uint64_t kNightMs = 24ull * 60ull * 60ull * 1000ull;  // night-id bucket (see 3b)
     static constexpr int32_t kRestingMeanMilliG = 1200;
     static constexpr uint64_t kRestingWindowMs = 10000;
     static constexpr uint64_t kStrainIntervalMs = 60000;
@@ -127,6 +135,7 @@ public:
     void resetBaseline();
 
     const wellness::PersonalBaseline& baseline() const { return baseline_; }
+    const wellness::IllnessTrend& nightlyTrend() const { return trend_; }
     Snapshot snapshot() const { return snap_; }
     int readiness() const { return snap_.readiness; }
     int illnessScore() const { return snap_.illnessScore; }
@@ -150,6 +159,8 @@ private:
     wellness::PersonalBaseline baseline_;
     wellness::VitalsWindow vitals_;
     wellness::IllnessRadar illness_;
+    wellness::NightlyAggregator nights_;
+    wellness::IllnessTrend trend_;
     wellness::ThermalStrain thermal_;
     wellness::ReadinessScore readiness_;
     wellness::FallGait fall_;

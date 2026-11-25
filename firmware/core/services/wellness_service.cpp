@@ -76,6 +76,8 @@ void WellnessService::resetState_() {
     baseline_ = wellness::PersonalBaseline{};
     vitals_ = wellness::VitalsWindow{};
     illness_ = wellness::IllnessRadar{};
+    nights_ = wellness::NightlyAggregator{};
+    trend_ = wellness::IllnessTrend{};
     thermal_ = wellness::ThermalStrain{};
     fall_ = wellness::FallGait{};
     accel_.clear();
@@ -97,6 +99,8 @@ void WellnessService::resetState_() {
 
 void WellnessService::resetBaseline() {
     baseline_.reset();
+    nights_.reset();
+    trend_.reset();
     thermal_.setBaselines(wellness::ThermalStrain::kDefaultCt0, wellness::ThermalStrain::kDefaultRestingHr);
     illness_.update(baseline_, 0, 0, 0, 0);  // unready baseline => 0 / Normal
     snap_.readiness = wellness::ReadinessScore::kWarmingUp;
@@ -163,7 +167,14 @@ void WellnessService::tick(uint64_t now_ms) {
     snap_.skinTempC = skin.value_or(0);
 
     // 3. Baseline: only on a tick with fresh vitals, and only the resting flag lets it move.
-    if (freshVitals && (hr || rmssd || skin || resp)) baseline_.update(resting_(), hr, rmssd, skin, resp);
+    if (freshVitals && (hr || rmssd || skin || resp)) {
+        const bool rest = resting_();
+        baseline_.update(rest, hr, rmssd, skin, resp);
+        // Nightly trend: one summary per night (sample-clock day bucket), judged against the illness
+        // state as it stood before this tick.
+        if (const auto night = nights_.add(static_cast<uint32_t>(newestT_ / kNightMs), rest, hr, rmssd, skin, resp))
+            trend_.onNight(*night, snap_.illnessState);
+    }
 
     if (freshHr) lastHrMs_ = now_ms;
     const bool hrStale = !lastHrMs_ || now_ms - *lastHrMs_ >= kHrStaleMs;

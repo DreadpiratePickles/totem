@@ -273,3 +273,25 @@ TEST(WellnessService, StaleHrDecaysIllnessAndReadiness) {
     EXPECT_EQ(r.svc.illnessState(), wellness::IllnessState::Elevated);
     EXPECT_EQ(r.board.count(WellnessService::kHapticIllness), 2);
 }
+
+// ---- W-4: the service feeds one resting summary per night into the nightly trend ----
+
+TEST(WellnessService, NightlyTrendLearnsOneSummaryPerNight) {
+    Rig r;
+    // Six "nights" (day buckets of the sample clock), 12 resting ticks each.
+    for (uint64_t d = 0; d < 6; ++d) {
+        for (uint64_t i = 0; i < 12; ++i) {
+            const uint64_t t = d * WellnessService::kNightMs + (i + 1) * 1000;
+            r.nominalAt(t);
+            r.svc.tick(t);
+        }
+    }
+    // Nights 0..4 have closed (night 5 is still open): one baseline update per night, not per tick.
+    EXPECT_EQ(r.svc.nightlyTrend().baseline().nights(), 5);
+    EXPECT_TRUE(r.svc.nightlyTrend().baseline().ready());
+    EXPECT_NEAR(r.svc.nightlyTrend().baseline().mean(wellness::NightChannel::Hr), 60.0, 1e-9);
+    EXPECT_FALSE(r.svc.nightlyTrend().alarm());
+
+    r.svc.resetBaseline();
+    EXPECT_EQ(r.svc.nightlyTrend().baseline().nights(), 0);
+}
