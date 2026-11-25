@@ -37,3 +37,6 @@ Request: "resume", following the local resume steps. No push or merge without th
 - Final gates on b1ef162: debug 828/828, release 803/803, ASan/UBSan 824/824, web 52/52, dev and release device images
   exit 0 (they contain no mesh code). gitleaks over origin/main..HEAD: no leaks. Later commits are docs only.
 - Stopped here: push and merge need the owner's yes.
+
+## Merged
+The owner said push and merge. gitleaks clean, PR #35 green on hosted CI (firmware, firmware-release, web, board, on branch and PR), merged as ee935ba. Reviewed state unchanged: b1ef162 is still the one commit without an independent review.

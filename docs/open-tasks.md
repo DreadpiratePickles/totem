@@ -2,8 +2,8 @@
 
 Updated 2026-11-25. Remove an item when it is done; the session logs keep the history.
 
-## Next: merge the mesh availability fixes
-Branch `wip/mesh-availability`: main is merged in, gates and review passed on 2026-11-25 (see the session log). Waits for the owner's yes to push and merge.
+## Next: host-testable known gaps
+PR #35 (mesh availability) merged on 2026-11-25. One branch per item from "Known gaps".
 
 ## Owner decisions
 - Sigmoid ECTemp: implemented on branch `hold/ectemp-sigmoid`, not merged. US 12,426,839 B2 (US Army, active to 2042) claims it. The quadratic model in main has its own Army patent family (US 10,702,165). Get advice before shipping either.
@@ -14,6 +14,7 @@ Branch `wip/mesh-availability`: main is merged in, gates and review passed on 20
 - PR #33 (sensor and clock drivers) conflicts with the device image changes of 2026-11-24.
 
 ## Needs hardware
+- Board layout: not fab-ready (`hardware/LAYOUT_HANDOFF.md`: 1108 DRC errors, 340 unconnected, stand-in antenna and NFC footprints). Owner's, in KiCad.
 - Nothing in `firmware/device` has run on a chip. It compiles on IDF v6.1.1.
 - `esp_fill_random` behind `crypto::IEntropy`, with an entropy source enabled before the radios are up.
 - A real motion hub must feed `ArmoryService::onMotion()`, or co-travel never escalates.
