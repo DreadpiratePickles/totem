@@ -1,10 +1,13 @@
 #include "core/services/capture_service.hpp"
 
+#include <algorithm>
 #include <utility>
 
 #include "core/capture/ble_ll_phdr.hpp"
 #include "core/capture/pcap_writer.hpp"
+#include "core/capture/pcapng_writer.hpp"
 #include "core/capture/radiotap.hpp"
+#include "core/capture/transmitter.hpp"
 
 namespace totem {
 
@@ -36,7 +39,10 @@ CaptureService::CaptureService(capture::ICaptureSource& source)
     : source_(source), wifi_(capture::kLinktypeRadiotap), ble_(capture::kLinktypeBleLlPhdr) {}
 
 void CaptureService::start(ServiceContext& ctx) {
+    if (bus_ == &ctx.bus && detectionSub_ != 0) bus_->unsubscribe(detectionSub_);
     bus_ = &ctx.bus;
+    detectionSub_ = bus_->subscribe("armory.detection", [this](const ferrum::Event& e) { onDetection_(e); });
+    labels_.clear();
     wifi_.clear();
     ble_.clear();
     capturing_ = false;
@@ -74,6 +80,7 @@ void CaptureService::start(ServiceContext& ctx) {
     bus_->registerHandler("capture.clear", ferrum::Tier::T1, [this](const ferrum::Command&) {
         wifi_.clear();
         ble_.clear();
+        labels_.clear();
         publishState_(true);
         return ferrum::CommandResult{0, {}};
     });
@@ -81,19 +88,66 @@ void CaptureService::start(ServiceContext& ctx) {
     // KEYSTONE: exporting captured traffic off-device is sensitive, so it is Tier-3. A direct
     // dispatch is answered 202 by the bus and never reaches this lambda; it runs only when the
     // Security-Vault re-dispatches it as Source::Confirmed after a Local crown-hold security.confirm.
-    // The sole side effect is the capture.exported event (the active band's libpcap blob).
-    bus_->registerHandler("armory.pcap.export", ferrum::Tier::T3, [this](const ferrum::Command&) {
+    // The sole side effect is the capture.exported event (the active band's capture file).
+    bus_->registerHandler("armory.pcap.export", ferrum::Tier::T3, [this](const ferrum::Command& cmd) {
+        bool ng = false;
+        if (const ferrum::Value* f = cmd.args.get("format")) {
+            if (!f->is<std::string>()) return ferrum::CommandResult{kBadArgs, {}};
+            ng = f->as<std::string>() == "pcapng";
+            if (!ng && f->as<std::string>() != "pcap") return ferrum::CommandResult{kBadArgs, {}};
+        }
         const uint32_t linktype =
             band_ == armory::Band::Ble ? capture::kLinktypeBleLlPhdr : capture::kLinktypeRadiotap;
-        std::vector<uint8_t> blob = activeBuffer().exportPcap();
+        std::vector<uint8_t> blob =
+            ng ? activeBuffer().exportPcapng([this](const armory::Mac& m) { return commentFor_(m); })
+               : activeBuffer().exportPcap();
         const int64_t size = static_cast<int64_t>(blob.size());
+        const char* format = ng ? "pcapng" : "pcap";
         bus_->publish(ferrum::Event{
             "capture.exported",
             ferrum::Value(ferrum::Value::Map{{"linktype", ferrum::Value(static_cast<int64_t>(linktype))},
                                              {"bytes", ferrum::Value(size)},
-                                             {"pcap", ferrum::Value(std::move(blob))}})});
+                                             {"format", ferrum::Value(format)},
+                                             {format, ferrum::Value(std::move(blob))}})});
         return ferrum::CommandResult{0, {}};
     });
+}
+
+void CaptureService::onDetection_(const ferrum::Event& e) {
+    const ferrum::Value* a = e.data.get("addr");
+    const ferrum::Value* l = e.data.get("label");
+    const ferrum::Value* m = e.data.get("submode");
+    if (!a || !a->is<ferrum::Value::Bytes>() || !l || !l->is<std::string>() || !m || !m->is<int64_t>()) return;
+    const auto& bytes = a->as<ferrum::Value::Bytes>();
+    const int64_t sm = m->as<int64_t>();
+    armory::Mac addr{};
+    if (bytes.size() != addr.size()) return;
+    if (sm < 0 || sm > static_cast<int64_t>(armory::Submode::TrackerWatch)) return;
+    const auto submode = static_cast<armory::Submode>(sm);
+    if (submode == armory::Submode::BleSurvey) return;
+    std::copy(bytes.begin(), bytes.end(), addr.begin());
+
+    auto it = std::find_if(labels_.begin(), labels_.end(),
+                           [&](const Label& x) { return x.addr == addr && x.submode == submode; });
+    if (it == labels_.end()) {
+        if (labels_.size() >= kMaxLabels)
+            labels_.erase(std::min_element(labels_.begin(), labels_.end(),
+                                           [](const Label& x, const Label& y) { return x.seq < y.seq; }));
+        labels_.push_back(Label{addr, submode, {}, 0});
+        it = labels_.end() - 1;
+    }
+    it->text = l->as<std::string>().substr(0, capture::PcapngWriter::kMaxCommentBytes);
+    it->seq = ++labelSeq_;
+}
+
+std::string CaptureService::commentFor_(const armory::Mac& addr) const {
+    std::vector<const Label*> hits;
+    for (const Label& l : labels_)
+        if (l.addr == addr) hits.push_back(&l);
+    std::sort(hits.begin(), hits.end(), [](const Label* x, const Label* y) { return x->submode < y->submode; });
+    std::string out;
+    for (const Label* l : hits) out += (out.empty() ? "TOTEM: " : "; ") + l->text;
+    return out;
 }
 
 void CaptureService::tick(uint64_t /*now_ms*/) {
@@ -103,9 +157,9 @@ void CaptureService::tick(uint64_t /*now_ms*/) {
         for (const capture::CapturedFrame& f : buf_) {
             if (f.band != band_) continue;
             if (f.band == armory::Band::Wifi24)
-                wifi_.append(f.t_us, capture::wrapRadiotap(f));
+                wifi_.append(f.t_us, capture::wrapRadiotap(f), capture::transmitterOf(f));
             else
-                ble_.append(f.t_us, capture::wrapBleLlPhdr(f));
+                ble_.append(f.t_us, capture::wrapBleLlPhdr(f), capture::transmitterOf(f));
         }
     }
     publishState_(false);

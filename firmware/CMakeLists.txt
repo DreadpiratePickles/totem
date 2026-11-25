@@ -53,6 +53,8 @@ target_sources(totem_core INTERFACE
     ${CMAKE_CURRENT_SOURCE_DIR}/core/armory/sim_scan_source.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core/capture/sim_capture_source.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core/capture/pcap_writer.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/core/capture/pcapng_writer.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/core/capture/transmitter.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core/capture/radiotap.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core/capture/ble_ll_phdr.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core/capture/capture_buffer.cpp
@@ -69,6 +71,7 @@ target_sources(totem_core INTERFACE
     ${CMAKE_CURRENT_SOURCE_DIR}/core/armory/submodes/sentinel_submode.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core/armory/submodes/trackerwatch_submode.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core/armory/tracker.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/core/armory/co_travel.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core/armory/scan_scheduler.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core/wellness/sim_sensor_source.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core/hal/sim_motion_hub.cpp

@@ -3,7 +3,12 @@
 #include <cstddef>
 #include <cstdint>
 #include <deque>
+#include <functional>
+#include <optional>
+#include <string>
 #include <vector>
+
+#include "core/armory/observation.hpp"
 
 namespace totem::capture {
 
@@ -21,8 +26,10 @@ public:
     explicit CaptureBuffer(uint32_t linktype, size_t maxBytes = kDefaultMaxBytes);
 
     // Appends a framed packet. If framedPacket.size() > maxBytes on its own it
-    // is dropped (not stored) and nothing existing is evicted.
-    void append(uint64_t t_us, std::vector<uint8_t> framedPacket);
+    // is dropped (not stored) and nothing existing is evicted. `transmitter` is the sender's
+    // address when known; exportPcapng() passes it to its comment lookup.
+    void append(uint64_t t_us, std::vector<uint8_t> framedPacket,
+                std::optional<armory::Mac> transmitter = std::nullopt);
 
     size_t frameCount() const { return records_.size(); }
     // Sum of retained framedPacket sizes (payload only; excludes the 16-byte
@@ -32,12 +39,18 @@ public:
     // PcapWriter(linktype) over the retained records, oldest first.
     std::vector<uint8_t> exportPcap() const;
 
+    // PcapngWriter(linktype) over the same records. commentFor gives the comment for a packet's
+    // transmitter; an empty string (or an unknown transmitter) writes no comment.
+    using CommentFor = std::function<std::string(const armory::Mac&)>;
+    std::vector<uint8_t> exportPcapng(const CommentFor& commentFor) const;
+
     void clear();
 
 private:
     struct Record {
         uint64_t t_us;
         std::vector<uint8_t> packet;
+        std::optional<armory::Mac> transmitter;
     };
 
     uint32_t linktype_;

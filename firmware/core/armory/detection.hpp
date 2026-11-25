@@ -38,6 +38,7 @@ struct Detection {
     uint32_t hits;
     Category category{Category::Unknown};       // for UI glyphing (surveillance categories)
     Confidence confidence{Confidence::Confirmed};  // deterministic detectors are Confirmed
+    bool coTravel{false};  // TrackerWatch: heard over time and across wearer movement (co_travel.hpp)
 };
 
 struct Proximity {

@@ -7,8 +7,8 @@
 
 namespace totem::armory {
 
-// Passive Remote ID detector (OUI-Spy "Sky Spy"). Open Drone ID rides inside BLE adverts
-// (BleAdv.mfrData) and Wi-Fi beacons (WifiFrame.vendorIe); both are parsed with parseOdid().
+// Passive Remote ID detector (OUI-Spy "Sky Spy"). Open Drone ID rides inside BLE adverts (Service
+// Data, UUID 0xFFFA) and Wi-Fi beacons (a vendor-specific element); see core/armory/odid.hpp.
 // A payload that yields a Basic ID emits Detection{category=Drone, source=DroneWatch,
 // label=<serial>}. If a Location message was also present the label becomes
 // "<serial> @<lat_e7>,<lon_e7>" (raw degrees*1e7 integers, e.g. "SN1 @377749000,-1224194000").

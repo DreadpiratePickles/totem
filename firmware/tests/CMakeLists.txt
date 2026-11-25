@@ -53,9 +53,11 @@ add_executable(totem_tests
     armory/test_foxhunter.cpp
     armory/test_sentinel.cpp
     armory/test_trackerwatch.cpp
+    armory/test_co_travel.cpp
     armory/test_scan_scheduler.cpp
     capture/test_sim_capture_source.cpp
     capture/test_pcap_writer.cpp
+    capture/test_pcapng_writer.cpp
     capture/test_framers.cpp
     capture/test_capture_buffer.cpp
     wellness/test_sim_sensor_source.cpp

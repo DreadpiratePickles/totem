@@ -5,6 +5,7 @@
 #include <utility>
 
 #include "core/capture/pcap_writer.hpp"
+#include "core/capture/pcapng_writer.hpp"
 
 namespace totem::capture {
 
@@ -14,7 +15,8 @@ CaptureBuffer::CaptureBuffer(uint32_t linktype, size_t maxBytes)
     // the 32-bit target, no matter what budget a caller passes. The shipped budget is 2 MiB.
     : linktype_(linktype), maxBytes_(std::min(maxBytes, SIZE_MAX / 2)) {}
 
-void CaptureBuffer::append(uint64_t t_us, std::vector<uint8_t> framedPacket) {
+void CaptureBuffer::append(uint64_t t_us, std::vector<uint8_t> framedPacket,
+                           std::optional<armory::Mac> transmitter) {
     const size_t n = framedPacket.size();
     if (n > maxBytes_) return;  // can never fit; don't disturb retained records
 
@@ -23,12 +25,19 @@ void CaptureBuffer::append(uint64_t t_us, std::vector<uint8_t> framedPacket) {
         records_.pop_front();
     }
     bytes_ += n;
-    records_.push_back(Record{t_us, std::move(framedPacket)});
+    records_.push_back(Record{t_us, std::move(framedPacket), transmitter});
 }
 
 std::vector<uint8_t> CaptureBuffer::exportPcap() const {
     PcapWriter w(linktype_);
     for (const auto& r : records_) w.append(r.t_us, r.packet);
+    return w.bytes();
+}
+
+std::vector<uint8_t> CaptureBuffer::exportPcapng(const CommentFor& commentFor) const {
+    PcapngWriter w(static_cast<uint16_t>(linktype_));
+    for (const auto& r : records_)
+        w.append(r.t_us, r.packet, r.transmitter && commentFor ? commentFor(*r.transmitter) : std::string());
     return w.bytes();
 }
 
