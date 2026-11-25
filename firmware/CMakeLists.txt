@@ -28,6 +28,7 @@ target_sources(totem_core INTERFACE
     ${CMAKE_CURRENT_SOURCE_DIR}/core/bus/wire_codec.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core/crypto/primitives.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core/crypto/xwing.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/core/crypto/noise.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core/bus/bus.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core/services/container.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core/services/power_service.cpp
@@ -49,6 +50,7 @@ target_sources(totem_core INTERFACE
     ${CMAKE_CURRENT_SOURCE_DIR}/core/mesh/mem_conversation_store.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core/mesh/contact_card.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core/mesh/wire.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/core/mesh/session.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core/mesh/sim_mesh_adapter.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core/mesh/radio_arbiter.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core/armory/sim_scan_source.cpp

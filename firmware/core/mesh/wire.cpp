@@ -6,7 +6,7 @@ namespace totem::mesh {
 
 namespace {
 
-constexpr size_t kHeaderSize = 1 + 1 + 8 + 6 + 6 + 8 + 2;  // 32
+constexpr size_t kHeaderSize = kFrameHeaderSize;
 
 void putU64(std::vector<uint8_t>& out, uint64_t v) {
     for (int i = 0; i < 8; ++i) out.push_back(static_cast<uint8_t>((v >> (8 * i)) & 0xFF));
@@ -83,7 +83,7 @@ std::vector<uint8_t> encodeSecure(const Frame& f, const crypto::Key32& key, cons
 }
 
 std::optional<Frame> decodeSecure(const std::vector<uint8_t>& bytes, const crypto::Key32& key) {
-    constexpr size_t kPrefix = 1 + 24 + 16;
+    constexpr size_t kPrefix = kSecureOverhead;
     if (bytes.size() < kPrefix) return std::nullopt;
     if (bytes[0] != kSecureVersion) return std::nullopt;
     crypto::Nonce24 nonce{};

@@ -40,6 +40,23 @@
 //   * Frames whose claimed sender differs from the transport-level sender, or that are not
 //     addressed to this node, are dropped.
 //
+// Per-peer sessions (C-2). Only with a link key set.
+//   A contact is BOUND when it is Verified, has a real public key, and its id is peerIdOf(that key);
+//   only tap-to-trust or contact.verify produce that. Traffic with a bound contact uses version 3
+//   frames (core/mesh/session.hpp) and nothing else, in either direction:
+//   * A version 1 or 2 frame claiming to be from a bound contact is refused, whether or not a session
+//     exists yet. Sessions are RAM only, so "refuse only while a session exists" would let any link-key
+//     holder speak as that contact after every reboot or expiry.
+//   * Nothing is ever sent to a bound contact under the shared key. Binding is therefore mutual: if only
+//     one side has tapped, its messages to the other end as Failed.
+//   * A version 3 frame from a peer that is not bound is dropped unread. It creates no contact, no
+//     session and no reply.
+//   * The text inside a session must name that session's peer as sender and this node as recipient.
+//   A message to a bound contact stays Queued until the handshake completes; it is then transmitted and
+//   gets the usual kMaxRetries. The handshake has its own bound (PeerSessions::kMaxSends).
+//   The stack's self() must be this identity's id, or no session can authenticate.
+//   Every other peer keeps using version 2. Un-verifying a contact wipes its session.
+//
 // Where the sender's public key comes from: the sim wire Frame carries only a PeerId, not a
 // public key, so TOFU here creates the contact with an all-zero placeholder `pub`. The real
 // key binding happens out of band via tap-to-trust (NFC contact card, Task 10), which is the
@@ -88,6 +105,7 @@
 // ---------------------------------------------------------------------------------------
 
 #include <cstdint>
+#include <memory>
 #include <optional>
 #include <string>
 #include <vector>
@@ -101,6 +119,7 @@
 #include "core/mesh/identity.hpp"
 #include "core/mesh/mesh_stack.hpp"
 #include "core/mesh/radio_arbiter.hpp"
+#include "core/mesh/session.hpp"
 #include "core/mesh/wire.hpp"
 #include "core/services/service.hpp"
 
@@ -151,10 +170,13 @@ public:
     // This node's identity (read-only; reset is Tier-3 and inert in Phase 0).
     const mesh::Identity& identity() const { return identity_; }
 
-    // 32-byte mesh link key. When set, every frame on the air is version 2
-    // (XChaCha20-Poly1305) with a random nonce from `entropy`, which must outlive the service.
-    // A release build refuses to start without a key.
-    void setLinkKey(const crypto::Key32& key, crypto::IEntropy& entropy);
+    // 32-byte mesh link key. When set, every frame on the air is version 2 (XChaCha20-Poly1305 with a
+    // random nonce) or, with bound contacts, version 3 (a session with this key as its PSK). `entropy`
+    // must outlive the service. Message ids then start at a random value, so a reboot or a second sender
+    // cannot reuse one a peer has already stored.
+    // False for an all-zero key: nothing changes, and a service left without a key then sends nothing.
+    // A release build refuses to start without a key and neither sends nor reads plaintext.
+    bool setLinkKey(const crypto::Key32& key, crypto::IEntropy& entropy);
     bool hasLinkKey() const { return linkKey_.has_value(); }
 
 private:
@@ -164,6 +186,7 @@ private:
         std::string body;
         uint64_t last_send_ms;
         int retries;  // re-sends performed so far (0 = only the initial transmit)
+        bool sent;    // the radio has accepted it at least once
     };
     mesh::MsgId allocId_();
     void setDelivery_(mesh::MsgId id, mesh::Delivery d);
@@ -173,6 +196,17 @@ private:
     void onAck_(const mesh::Frame& f);
     // Encode + transmit a frame on the current stack (always stamps kCurrentVersion).
     bool sendFrame_(mesh::FrameType type, mesh::MsgId id, const mesh::PeerId& to, const std::string& body);
+    // The contact when it is bound (see above), else nullptr. Invalidated like IContactStore::get().
+    const mesh::Contact* boundPeer_(const mesh::PeerId& id) const;
+    // Dev and host builds without a key only.
+    bool plaintextAllowed_() const;
+    bool sendSession_(const mesh::Frame& f, const mesh::PublicKey& peer);
+    void onSessionFrame_(const mesh::MeshPacket& pkt);
+    void onFrame_(const mesh::Frame& f, const mesh::PeerId& from);
+    // Transmits what was waiting for a session with the peer. False when nothing was.
+    bool flush_(const mesh::PeerId& peer);
+    void markSent_(mesh::MsgId id);
+    uint64_t nowMs_() const { return clock_ ? clock_->now_ms() : 0; }
     void publish_(const char* topic, ferrum::Value::Map data);
     void publishContact_(const mesh::Contact& c);
 
@@ -185,7 +219,9 @@ private:
     hal::IHaptics* haptics_ = nullptr;
     mesh::MsgId nextId_ = 1;
     crypto::IEntropy* entropy_ = nullptr;  // set together with linkKey_
-    std::optional<crypto::Key32> linkKey_;
+    std::optional<crypto::noise::Secret> linkKey_;
+    bool keyRefused_ = false;  // someone meant to encrypt: no plaintext, even in a dev build
+    std::unique_ptr<mesh::PeerSessions> sessions_;  // set together with linkKey_
     std::vector<Pending> pending_;  // outbound messages awaiting an ack, in send order
 };
 

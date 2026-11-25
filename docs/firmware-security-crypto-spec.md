@@ -80,6 +80,30 @@ collision / TOFU poisoning; a differing pubkey for a known id is silently droppe
 - Add a safety-number / SAS comparison value for non-NFC verification.
 - Replace the placeholder `peerIdOf` hash with BLAKE2b/SHA-256 (truncation for display only).
 
+## 4a. Per-peer mesh sessions (C-2, implemented on the host)
+Code: `core/crypto/noise.*`, `core/mesh/session.*`, `core/services/mesh_service.*`. Wire layout and the
+reasons for each bound are in `core/mesh/session.hpp`; the policy is in `core/services/mesh_service.hpp`.
+- `Noise_IKpsk2_25519_ChaChaPoly_BLAKE2b` between mutually bound (Verified) contacts, link key as PSK.
+  Checked against the cacophony vector and RFC 8439 2.8.2.
+- Overhead on top of the 32-byte frame header: version 2 = 41 bytes, version 3 transport = 26. 180 bytes of
+  text is 253 and 238 bytes on the air, under the 255 of LoRa. A handshake is 26 + 34 + 126 + 74 = 260 bytes.
+- IKpsk2 message 1 does not authenticate the PSK, and the responder has done a Diffie-Hellman before it can
+  reject anything. So every control frame carries a MAC under the link key, and Handshake1 a token the
+  responder issued less than 40 s ago (Hello / Challenge). Without the link key nothing reaches X25519.
+- The symmetric ratchet steps every 16 messages by the explicit counter. No skipped-message keys are kept.
+  There is no DH ratchet: it needs an answer per step, which LoRa does not give. Sessions are replaced by a
+  new handshake after 30 min or 768 messages and wiped at 60 min or 1024.
+- A bound contact is never sent, and never believed in, version 1 or 2.
+
+Open:
+- Version 2 (peers that are not bound) has no freshness: a recording is accepted again once the conversation log no
+  longer holds it (a reboot, or 256 newer messages), and any link-key holder can speak as such a peer. It lands
+  as an Unverified contact. Pinned by `ReleaseImage.KnownLimitAVersion2RecordingIsAcceptedAgainAfterAReboot`.
+- `MeshCore` `MAX_PACKET_PAYLOAD` is 184 (its `src/MeshCore.h`, read 2026-11-24), below LoRa's 255. Version 3
+  fits 126 bytes of text in that, version 2 fits 111. The adapter must lower `kMaxBody` or fragment.
+- The device clock behind `IClock` must keep counting through sleep, or lifetimes stretch.
+- The link key is still shared: whoever holds it can spend the Diffie-Hellman budget (burst 8, one per 2 s).
+
 ## 5. Re-auth after wrist-loss (design; sim models the policy)
 "On-wrist = owner" lets a thief who dons the watch pass the latch. Design: on `TrustMachine` transition
 to Locked (wrist off), require a **re-auth factor** before Unlocked — PIN/chord, or paired-phone / NFC

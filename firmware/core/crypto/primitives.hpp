@@ -51,4 +51,8 @@ template <std::size_t N>
 void wipe(std::array<uint8_t, N>& a) { wipe(a.data(), N); }
 inline void wipe(std::vector<uint8_t>& v) { wipe(v.data(), v.size()); }
 
+// Keyed BLAKE2b with a 16-byte output, and its constant-time check.
+Mac16 blake2bMac(const Key32& key, const std::vector<uint8_t>& msg);
+bool blake2bMacOk(const Key32& key, const std::vector<uint8_t>& msg, const Mac16& mac);
+
 }  // namespace totem::crypto

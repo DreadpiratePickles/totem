@@ -10,6 +10,9 @@
 
 namespace totem {
 
+// One retry clock: the handshake and the message it carries step together.
+static_assert(mesh::PeerSessions::kRetryMs == MeshService::kAckTimeoutMs);
+
 namespace {
 
 ferrum::Value peerValue(const mesh::PeerId& p) {
@@ -34,9 +37,30 @@ MeshService::MeshService(mesh::Identity self, mesh::IContactStore& contacts,
                          mesh::IConversationStore& conversations, mesh::RadioArbiter& radio)
     : identity_(std::move(self)), contacts_(contacts), conversations_(conversations), radio_(radio) {}
 
-void MeshService::setLinkKey(const crypto::Key32& key, crypto::IEntropy& entropy) {
-    linkKey_ = key;
+bool MeshService::setLinkKey(const crypto::Key32& key, crypto::IEntropy& entropy) {
+    if (crypto::equal32(key, crypto::Key32{})) {
+        keyRefused_ = true;
+        return false;
+    }
+    linkKey_ = crypto::noise::Secret(key);
     entropy_ = &entropy;
+    sessions_ = std::make_unique<mesh::PeerSessions>(identity_, key, entropy);
+    uint8_t b[8];
+    // On failure ids stay at 1; nothing can be transmitted without entropy anyway.
+    if (entropy.fill(b, sizeof b)) {
+        uint64_t v = 0;
+        for (uint8_t x : b) v = (v << 8) | x;
+        nextId_ = (v >> 2) | 1;  // positive as int64, with room to count up
+    }
+    return true;
+}
+
+bool MeshService::plaintextAllowed_() const {
+#if defined(TOTEM_RELEASE)
+    return false;
+#else
+    return !linkKey_ && !keyRefused_;
+#endif
 }
 
 void MeshService::start(ServiceContext& ctx) {
@@ -157,14 +181,49 @@ int MeshService::send(const mesh::PeerId& peer, const std::string& body, mesh::M
                               {"dir", ferrum::Value(static_cast<int64_t>(m.dir))},
                               {"delivery", ferrum::Value(static_cast<int64_t>(m.delivery))}});
 
-    pending_.push_back(Pending{m.id, peer, body, now, 0});
-    if (sendFrame_(mesh::FrameType::Text, m.id, peer, body)) setDelivery_(m.id, mesh::Delivery::Sent);
-    // else: stays Queued; tick() retries it.
+    pending_.push_back(Pending{m.id, peer, body, now, 0, false});
+    if (sendFrame_(mesh::FrameType::Text, m.id, peer, body)) markSent_(m.id);
+    // else: stays Queued; tick() retries it, or flush_() sends it when a session is ready.
     if (out_id) *out_id = m.id;
     return kSendOk;
 }
 
+void MeshService::markSent_(mesh::MsgId id) {
+    for (Pending& p : pending_)
+        if (p.id == id) p.sent = true;
+    // A no-op for a message already past Queued (setDelivery_ would re-publish, so check first).
+    for (const mesh::Message& m : conversations_.all()) {
+        if (m.id != id) continue;
+        if (m.delivery == mesh::Delivery::Queued) setDelivery_(id, mesh::Delivery::Sent);
+        break;
+    }
+}
+
+bool MeshService::flush_(const mesh::PeerId& peer) {
+    // Ids first: markSent_ publishes, and a subscriber may call send().
+    std::vector<mesh::MsgId> ids;
+    for (const Pending& p : pending_)
+        if (p.peer == peer && (!p.sent || p.retries > 0)) ids.push_back(p.id);
+    for (mesh::MsgId id : ids) {
+        auto it = std::find_if(pending_.begin(), pending_.end(), [&](const Pending& p) { return p.id == id; });
+        if (it == pending_.end()) continue;
+        // What was spent waiting for the session does not count against the message itself.
+        if (!it->sent) it->retries = 0;
+        it->last_send_ms = nowMs_();
+        const std::string body = it->body;
+        if (sendFrame_(mesh::FrameType::Text, id, peer, body)) markSent_(id);
+    }
+    return !ids.empty();
+}
+
 void MeshService::tick(uint64_t now_ms) {
+    if (sessions_ && bus_) {
+        sessions_->retain([this](const mesh::PublicKey& pub) {
+            const mesh::Contact* c = boundPeer_(mesh::peerIdOf(pub));
+            return c && c->pub == pub;
+        });
+        for (const auto& out : sessions_->tick(now_ms)) radio_.current().send(out.bytes, out.to);
+    }
     // Iterate by index and re-read pending_.size() each pass (no cached size/iterators):
     // entries are erased mid-loop, and setDelivery_ publishes to subscribers which could
     // (in principle) call send() and grow pending_ re-entrantly.
@@ -185,16 +244,8 @@ void MeshService::tick(uint64_t now_ms) {
         const mesh::MsgId id = p.id;
         const mesh::PeerId peer = p.peer;
         const std::string body = p.body;
-        if (sendFrame_(mesh::FrameType::Text, id, peer, body)) {
-            // Promotes a message whose first transmit was refused (Queued) to Sent; a no-op
-            // for an already-Sent one (setDelivery_ would re-publish, so check first).
-            for (const mesh::Message& m : conversations_.all()) {
-                if (m.id == id) {
-                    if (m.delivery == mesh::Delivery::Queued) setDelivery_(id, mesh::Delivery::Sent);
-                    break;
-                }
-            }
-        }
+        // Promotes a message whose first transmit was refused (Queued) to Sent.
+        if (sendFrame_(mesh::FrameType::Text, id, peer, body)) markSent_(id);
         ++i;
     }
 }
@@ -207,36 +258,89 @@ bool MeshService::sendFrame_(mesh::FrameType type, mesh::MsgId id, const mesh::P
                              const std::string& body) {
     mesh::IMeshStack& stack = radio_.current();
     mesh::Frame f{mesh::kCurrentVersion, type, id, stack.self(), to, clock_ ? clock_->now_ms() : 0, body};
+    if (const mesh::Contact* c = boundPeer_(to)) return sendSession_(f, c->pub);
     std::vector<uint8_t> bytes;
     if (linkKey_) {
         crypto::Nonce24 nonce{};
         // Fail closed: no entropy, no frame. tick() retries it.
         if (!entropy_->fill(nonce.data(), nonce.size())) return false;
-        bytes = mesh::encodeSecure(f, *linkKey_, nonce);
-    } else {
+        bytes = mesh::encodeSecure(f, linkKey_->b, nonce);
+    } else if (plaintextAllowed_()) {
         bytes = mesh::encode(f);
     }
-    if (bytes.empty()) return false;  // encode() signals an oversize body with an empty vector
+    if (bytes.empty()) return false;  // an oversize body, or plaintext that is not allowed
     return stack.send(bytes, to);
 }
 
+const mesh::Contact* MeshService::boundPeer_(const mesh::PeerId& id) const {
+    if (!linkKey_ || id == identity_.id) return nullptr;
+    const mesh::Contact* c = contacts_.get(id);
+    if (!c || c->trust != mesh::Trust::Verified || c->pub == mesh::PublicKey{}) return nullptr;
+    return mesh::peerIdOf(c->pub) == id ? c : nullptr;
+}
+
+bool MeshService::sendSession_(const mesh::Frame& f, const mesh::PublicKey& peerRef) {
+    const mesh::PublicKey peer = peerRef;  // the contact store may move under us
+    const uint64_t now = nowMs_();
+    const std::vector<uint8_t> plain = mesh::encode(f);
+    if (plain.empty()) return false;  // oversize body
+    const bool text = f.type == mesh::FrameType::Text;
+    mesh::IMeshStack& stack = radio_.current();
+    const auto bytes = sessions_->seal(peer, plain, text, now);
+    const bool sent = bytes && stack.send(*bytes, f.to);
+    // An ack never opens a session.
+    if (text && sessions_->needsHandshake(peer, now)) {
+        const std::vector<uint8_t> hello = sessions_->initiate(peer, now);
+        if (!hello.empty()) stack.send(hello, f.to);  // refused: sessions_->tick() sends it again
+    }
+    return sent;
+}
+
+void MeshService::onSessionFrame_(const mesh::MeshPacket& pkt) {
+    const mesh::Contact* c = boundPeer_(pkt.from);
+    if (!c) {
+        sessions_->forget(pkt.from);  // it was bound once, or there is nothing to forget
+        return;
+    }
+    const mesh::PublicKey peer = c->pub;
+    auto rx = sessions_->receive(peer, pkt.bytes, nowMs_());
+    if (!rx.reply.empty()) radio_.current().send(rx.reply, pkt.from);
+    if (rx.payload && !rx.payload->empty()) {
+        // pkt.from is the id of the key that authenticated this payload.
+        if (const auto f = mesh::decode(*rx.payload)) onFrame_(*f, pkt.from);
+    }
+    if (rx.established && !flush_(pkt.from) && !rx.payload) {
+        // We opened it and have nothing left to say: confirm it, or the peer cannot use it.
+        if (const auto bytes = sessions_->seal(peer, {}, false, nowMs_())) radio_.current().send(*bytes, pkt.from);
+    }
+}
+
 void MeshService::onReceive_(const mesh::MeshPacket& pkt) {
+    if (linkKey_ && !pkt.bytes.empty() && pkt.bytes[0] == mesh::kSessionVersion) {
+        onSessionFrame_(pkt);
+        return;
+    }
+    // No downgrade: a bound contact speaks version 3 only.
+    if (boundPeer_(pkt.from)) return;
     // Malformed / wrong-version / truncated / bad mac => nullopt => silently ignored.
     std::optional<mesh::Frame> f;
     if (linkKey_ && !pkt.bytes.empty() && pkt.bytes[0] == mesh::kSecureVersion) {
-        f = mesh::decodeSecure(pkt.bytes, *linkKey_);
-    } else if (!linkKey_) {
+        f = mesh::decodeSecure(pkt.bytes, linkKey_->b);
+    } else if (plaintextAllowed_()) {
         f = mesh::decode(pkt.bytes);
     }
-    if (!f) return;
+    if (f) onFrame_(*f, pkt.from);
+}
+
+void MeshService::onFrame_(const mesh::Frame& f, const mesh::PeerId& from) {
     // Anti-spoof: the frame's claimed sender must be the transport-level sender, and the
     // frame must be addressed to us. Otherwise it cannot create or alter any state.
-    if (f->from != pkt.from) return;
-    if (f->to != radio_.current().self()) return;
+    if (f.from != from) return;
+    if (f.to != radio_.current().self()) return;
 
-    switch (f->type) {
-        case mesh::FrameType::Text: onText_(*f); break;
-        case mesh::FrameType::Ack: onAck_(*f); break;
+    switch (f.type) {
+        case mesh::FrameType::Text: onText_(f); break;
+        case mesh::FrameType::Ack: onAck_(f); break;
     }
 }
 
