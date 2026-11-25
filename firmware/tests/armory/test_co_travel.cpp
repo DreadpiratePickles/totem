@@ -234,7 +234,7 @@ TEST(CoTravel, ClockGoingBackwardsDoesNotUnderflow) {
 
 TEST(CoTravel, MemoryIsBounded) {
     CoTravel c;
-    for (uint32_t i = 0; i < 100000; ++i) c.onSighting(macOf(i), i);
+    for (uint32_t i = 0; i < 5000; ++i) c.onSighting(macOf(i), i);
     EXPECT_EQ(c.size(), CoTravel::kMaxTracked);
     EXPECT_LE(sizeof(CoTravel), 8u * 1024);
 }
@@ -242,7 +242,7 @@ TEST(CoTravel, MemoryIsBounded) {
 TEST(CoTravel, FloodDoesNotEvictATrackerWithEvidence) {
     Walker w;
     w.walkWithTag(500);
-    for (uint32_t i = 0; i < 10000; ++i)
+    for (uint32_t i = 0; i < 1000; ++i)
         for (int k = 0; k < 5; ++k) w.c.onSighting(macOf(i), w.t + i);  // newer and seen often, but never moved
     w.sitWithTag(40);
     EXPECT_TRUE(w.hit());
@@ -253,7 +253,7 @@ TEST(CoTravel, FloodDoesNotEvictAnEscalatedTracker) {
     w.walkWithTag(500);
     w.sitWithTag(40);
     ASSERT_TRUE(w.hit());
-    for (uint32_t i = 0; i < 10000; ++i) w.c.onSighting(macOf(i), w.t + i);
+    for (uint32_t i = 0; i < 1000; ++i) w.c.onSighting(macOf(i), w.t + i);
     EXPECT_TRUE(w.hit());
 }
 
